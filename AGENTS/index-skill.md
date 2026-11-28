@@ -176,13 +176,13 @@ visuelles Profil am Body über eine Klasse wie `theme-mueller`, `theme-osman`
 oder `theme-raven`. Die gemeinsame Basis bildet zugleich den Default, wenn
 kein Profil gesetzt ist.
 
-Jedes Profil hat einen SCSS-Einstieg für alle Komponenten. Es setzt bevorzugt
-gemeinsame CSS-Variablen und ergänzt bei Bedarf lokal begrenzte visuelle
-Regeln. Dazu gehören Farben, Typografie, Rahmen und Trennlinien, Rundungen,
-Schatten sowie visuelle Innen- und Außenabstände und Gaps. Ein Profil muss
-mit jeder unterstützten `style-*`-Variante kombinierbar sein. Es darf weder
-Slots oder Inhaltsbereiche ein- und ausblenden noch Reihenfolge, Interaktion,
-Spaltenlogik oder responsive Umbruchregeln umschalten.
+Austauschbare Variantenklassen `variant-*` folgen
+[§ 2.2](2_Theme.md#-22-themevariants): Sie setzen CSS-Variablen im eigenen Scope
+und erlauben zusätzliche visuelle Regeln nur für Element Pairings zwischen
+Geschwisterelementen. Eine Variante muss mit jeder unterstützten
+`style-*`-Komposition kombinierbar sein. Sie darf weder Slots oder
+Inhaltsbereiche ein- und ausblenden noch Reihenfolge, Interaktion, Spaltenlogik
+oder responsive Umbruchregeln umschalten.
 
 Pro NTL- oder NTE-Instanz darf höchstens eine `style-*`-Klasse gesetzt sein.
 Wenn keine Style-Variante angegeben ist, setzt die Komponente automatisch

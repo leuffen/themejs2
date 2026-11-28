@@ -17,9 +17,10 @@ theme/
         `-- _<name>.scss
 ```
 
-`theme/` bündelt Element-Styles, seitenweite Variants und noch nicht zugeordnete
-Styles unter `misc/`. Element-Styles definieren die funktionale Darstellung,
-Variants die visuellen Werte über CSS-Variablen. Dieses Dokument definiert
+`theme/` bündelt Element-Styles, Variants und noch nicht zugeordnete Styles
+unter `misc/`. Element-Styles definieren die funktionale Darstellung, Variants
+die visuellen Werte über CSS-Variablen und das Zusammenspiel von
+Geschwisterelementen über Element Pairings. Dieses Dokument definiert
 den verbindlichen Zielzustand: eine gemeinsame Theme-Basis und genau eine
 öffentliche SCSS-API für alle Styles, keine separaten Kunden-Themes.
 
@@ -47,11 +48,11 @@ nicht abdecken.
 
 ### § 2.1.2 Struktur eines Elements
 
-Der vollständige Pfad eines Element-Styles lautet
+Ein Element-Style wird über die CSS-Klasse `style-<style-name>` am
+betreffenden Element gewählt. Die zugehörigen SCSS-Regeln liegen unter
 `theme/elements/<element-name>/_style-<style-name>.scss`.
 Bei einem HTML-Tag oder einer Web Component entspricht `<element-name>`
-dem Tag-Namen. Die Datei definiert die Klasse `style-<style-name>` für
-dieses Element.
+dem Tag-Namen.
 
 | SCSS-Datei | Verwendung im Markup |
 | --- | --- |
@@ -93,10 +94,10 @@ Datei liegt unter `theme/elements/table/_style-open-hours.scss`.
 
 ### § 2.1.4 Modifier
 
-Ein Style-Mixin registriert den Style am zugehörigen Element, zum Beispiel
-`table.style-open-hours`. Binde das Mixin über den SCSS-Einstieg des
-Elements ein. Definiere Modifier im selben Mixin als zusätzliche Klassen
-am selben Element. Das Namensmuster ist `<style-name>-<modifier>`, etwa
+Ein Modifier ist eine zusätzliche CSS-Klasse am selben Element wie die
+`style-*`-Klasse. Definiere seine Regeln im selben Mixin wie den Element-Style.
+Das Mixin registriert den Style am zugehörigen Element, zum Beispiel
+`table.style-open-hours`; binde es über den SCSS-Einstieg des Elements ein. Das Namensmuster ist `<style-name>-<modifier>`, etwa
 `open-hours-vertical`, `open-hours-horizontal` oder `open-hours-dark`.
 Ein allgemeiner Klassenname wie `dark` ist nur als ausdrücklich
 dokumentierte Ausnahme zulässig.
@@ -137,11 +138,26 @@ werden, genügt ein HTML-Beispiel.
 
 ## § 2.2 `theme/variants/`
 
-Lege pro seitenweiter Variant genau eine Datei
-`theme/variants/_variant-<name>.scss` an. Die Datei exportiert genau ein
-Sass-Mixin `variant-<name>`. Das Mixin gibt genau eine CSS-Klasse
-`.variant-<name>` aus. Der Klassenblock enthält ausschließlich
-CSS-Custom-Property-Deklarationen.
+Eine Variante ist eine CSS-Klasse mit dem Namen `variant-<name>`. Setze sie
+in der Regel am `<body>`, bei Bedarf an einem untergeordneten Element. Der
+Klassenwechsel verändert das Look and Feel, ohne Inhalt oder Markup-Struktur
+zu ändern.
+
+Für eine Variantenklasse sind ausschließlich zwei Arten von CSS-Regeln
+zulässig:
+
+1. **Variantenklasse:** `.variant-<name>` selbst enthält ausschließlich
+   CSS-Custom-Property-Deklarationen.
+2. **Element Pairing:** Regeln im Scope von `.variant-<name>` gestalten nur das
+   Zusammenspiel zweier Geschwisterelemente. Der Selektor muss die Beziehung
+   über einen Sibling-Kombinator ausdrücken: `+` für das unmittelbar folgende
+   Geschwister, `~` nur wenn auch später folgende Geschwister gemeint sind.
+   Beispiel: `.variant-demonstration .style-cta + #footer` für einen Footer direkt
+   nach einem CTA.
+
+Weitere Selektoren sind nicht zulässig. Verwende den Variant-Scope nicht,
+um einzelne Elemente ohne Sibling-Bezug zu gestalten. Eigenständige
+Komponenten-Styles gehören in `theme/elements/`.
 
 Setze regulär nur vorhandene `--nt-*`-Variablen aus Nextrap Style Base.
 Dazu gehören Werte für Schriften, Farben, Rahmen und Hintergründe.
@@ -149,8 +165,10 @@ Verwende semantische Defaults und leite weitere Werte nach Möglichkeit
 von der Primärfarbe ab. Neue `--theme-*`-Variablen erfordern die
 ausdrückliche Zustimmung des Entwicklers.
 
-Für Dommer exportiert `_variant-dommer.scss` das Mixin `variant-dommer`,
-das `.variant-dommer` mit den zugehörigen Token-Werten ausgibt.
+Die SCSS-Ablage ist ein Implementierungsdetail: Die Regeln einer
+Variantenklasse liegen in `theme/variants/_variant-<name>.scss` und werden
+über das Sass-Mixin `variant-<name>` eingebunden. Im Markup wird nur die
+CSS-Klasse gewählt, zum Beispiel `variant-dommer`.
 
 Das [Variant-Beispiel](references/2_Theme/_variant-demonstration.scss) zeigt eine
 Klasse mit einem konkreten Primärwert und weiteren Nextrap-Tokens.

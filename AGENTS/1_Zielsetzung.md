@@ -22,8 +22,9 @@ wie Kundenprojekte. Der Frame bleibt im Kundenprojekt editierbar; vorhandene
 Komponenten und Styles werden wiederverwendet, wenn sie die Funktion abdecken.
 
 Layouts definieren Struktur und verfügbare Inhalte, Element-Styles die
-funktionale Darstellung. Seitenweite Variants liefern visuelle Werte über
-CSS-Variablen.
+funktionale Darstellung. Varianten sind CSS-Klassen (`variant-*`), die
+visuelle Werte über CSS-Variablen liefern und das Zusammenspiel von
+Geschwisterelementen gestalten können.
 
 ## § 1.4 Für KI-Nutzung optimieren
 
@@ -35,3 +36,25 @@ APIs haben Vorrang vor eigenen Implementierungen.
 
 Nextrap und TrunkJS sind verbindliche Grundlagen. Auswahl, Verwendung,
 Beispiele und References regelt [§ 4 Libraries](4_Libraries.md).
+
+### § 1.5.6 Einfaches Ändern von Stylings
+
+Eine fertige Seite soll allein durch den Wechsel einer `variant-*`-Klasse
+mitsamt ihrem Look and Feel umgestaltet werden können. Inhalt und
+Markup-Struktur bleiben gleich. Die Klasse sitzt normalerweise am `<body>`;
+für einen begrenzten Geltungsbereich kann sie an einem untergeordneten
+Element gesetzt werden.
+
+Varianten (`variant-*`), Element-Styles (`style-*`) und Modifier werden über
+CSS-Klassen am Markup gewählt, nicht über SCSS-Dateien. Für die Regeln einer
+Variante sind nur zwei Arten von Selektoren zulässig: die Variantenklasse
+selbst, auf der ausschließlich CSS-Variablen gesetzt werden, und
+Element-Pairing-Selektoren im Geltungsbereich dieser Klasse. Die Gestaltungswerte
+sind Fachwerte der Variante. Dazu gehören die Werte der von Nextrap Style
+Base bereitgestellten `--nt-*`-Variablen für Farben, Rahmen, Hintergründe,
+Schriften und weitere visuelle Eigenschaften.
+
+Element Pairings gestalten ausschließlich das Zusammenspiel von Elementen,
+die als Geschwister aufeinander folgen, etwa einen CTA direkt vor dem Footer.
+Einzelne Elemente dürfen nicht über eigenständige Selektoren innerhalb der
+Variante gestylt werden. Die Details regelt [§ 2.2](2_Theme.md#-22-themevariants).

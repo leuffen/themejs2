@@ -10,3 +10,15 @@ show_title: false
 [Weitere Theme-Profile]({{ '/pages/bausteine/karten/vergleich.html' | relative_url }})
 
 {% include_relative _ribbon.md %}
+  allow_protected_resource_writes: false
+
+
+
+sadf5
+asfd4
+owh24094bb
+
+
+asfd3
+asdf2
+asdf1
