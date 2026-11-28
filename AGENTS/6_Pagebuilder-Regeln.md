@@ -65,7 +65,8 @@ konkret den Pfad der betroffenen Quelldatei und den zu ändernden Abschnitt
 an, etwa den Selektor, das Mixin oder den Regelblock. Ist nur die Stelle im
 vorhandenen CSS nachgewiesen, nenne deren Dateipfad und Selektor und markiere
 die Zuordnung zur SCSS-Quelle als offen. Nenne bei Nextrap die Quellstelle,
-soweit bekannt. Kennzeichne vermutete Ursachen als solche.
+soweit bekannt. Kennzeichne vermutete Ursachen als solche und gib die
+Fehlerart nach § 6.3 an.
 
 ### § 6.2.2 Neue Features
 
@@ -90,3 +91,22 @@ Build und keine bestätigte visuelle Wirkung ohne entsprechende Prüfung.
 Übertrage bewährte Änderungen erst in einem gesondert beauftragten
 Entwicklungsschritt in die zuständigen SCSS-Quellen. Entferne einen temporären
 Patch erst, wenn die dauerhafte Korrektur in der ausgelieferten Version wirkt.
+
+## § 6.3 Fehlerarten
+
+Kennzeichne die Fehlerart oben im Beschreibungskommentar jeder Bugfix-Datei
+mit `Fehlerart:`. Beschreibe je nach Fehlerart den betroffenen Zusammenhang:
+
+- **Element-Pairing-Fehler:** Der Konflikt entsteht erst, wenn ein Element auf
+  ein anderes folgt und beide in dieser Kombination eigene Styles benötigen.
+  Nenne beide Elemente und gegebenenfalls ihre Varianten in der Reihenfolge,
+  in der sie auftreten. Beispiel: `Konflikt: Auf ntl-hero folgt
+  ntl-card-row.style-ribbon; dazwischen entsteht ein unerwünschter Abstand.`
+- **Elementspezifischer Fehler:** Das Problem tritt innerhalb eines einzelnen
+  Elements auf, unabhängig von der Abfolge mit einem anderen Element. Nenne
+  das betroffene Element sowie gegebenenfalls seine Variante, seinen Zustand
+  oder den fehlerhaften Teil.
+- **Regression:** Eine Änderung an einem Element oder dessen Styles verursacht
+  einen unbeabsichtigten Seiteneffekt bei einem anderen Element. Nenne die
+  auslösende Änderung, das betroffene Element und die beobachtete Auswirkung.
+  Ist der Zusammenhang noch nicht bestätigt, kennzeichne ihn als Vermutung.

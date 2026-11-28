@@ -2,6 +2,9 @@
 // Die Werte entsprechen den Eingabe-Tokens aus @nextrap/style-base.
 // Wird über assets/custom.scss nach der Theme-Basis eingebunden.
 
+// Bindet die lokale Korrektur für den Übergang vom Glas-Hero zum Ribbon ein.
+@use "./bugfix-themejs2/tj-content-pane-hero-ribbon-abstand";
+
 :root {
   --nt-primary: red;
 
@@ -40,10 +43,4 @@
   // --nt-spacing-layout: 2rem !important;
   // --nt-spacing-section: clamp(3rem, 5vw, 6rem) !important;
   // --nt-container-gutter: 1.5rem !important;
-}
-
-// Schließt das Informationsband direkt an den Glas-Hero an, ohne andere
-// Section-Abstände oder ausdrücklich gewählte Ribbon-Überlappungen zu verändern.
-tj-content-pane > ntl-hero.style-image-text.image-text-glass + ntl-card-row.style-ribbon:not(.ribbon-overlap) {
-  margin-block-start: 0;
 }

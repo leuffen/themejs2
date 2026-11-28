@@ -1,0 +1,14 @@
+// Schließt ein Ribbon ohne Zwischenraum an jede direkt vorangehende
+// ntl-hero-Variante im Content Pane an.
+// ThemeJS2-Quellstellen: theme/elements/tj-content-pane/_style-default.scss,
+// Mixin style-default(), Geschwisterregel mit --nt-spacing-section; außerdem
+// theme/elements/ntl-hero/_style-editorial.scss, &:has(nte-slider) im Mixin
+// style-editorial(), das dem Hero einen unteren Außenabstand gibt.
+tj-content-pane > ntl-hero:has(+ ntl-card-row.style-ribbon) {
+  margin-block-end: 0;
+}
+
+// Entfernt den Abschnittsabstand, ohne die gewählte Ribbon-Überlappung aufzuheben.
+tj-content-pane > ntl-hero + ntl-card-row.style-ribbon:not(.ribbon-overlap) {
+  margin-block-start: 0;
+}
