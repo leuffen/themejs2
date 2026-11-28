@@ -21,6 +21,12 @@ Konflikt hat das Repository-Regelwerk Vorrang.
 - [§ 4 Libraries](4_Libraries.md) regelt Nextrap und TrunkJS.
 - [§ 5 Skills](5_Skills.md) grenzt ausgelieferte Nutzungs-Skills
   von Skills für die Repository-Entwicklung ab.
+- [§ 6 Pagebuilder-Regeln](6_Pagebuilder-Regeln.md) regelt den Arbeitsablauf
+  im PageBuilder. Kennzeichnet der System-Prompt oder der von der Anwendung
+  bereitgestellte Session-Kontext die aktuelle Session ausdrücklich als
+  PageBuilder-Session, ist § 6 vor der Arbeit zu lesen und verbindlich
+  anzuwenden. Für diesen Arbeitsablauf gilt § 6 anstelle allgemeiner Vorgaben,
+  die eine vollständige Entwicklungsumgebung voraussetzen.
 
 Der Name jeder nummerierten Regeldatei unter `AGENTS/` beginnt mit der
 Nummer des Hauptparagrafen und einem Unterstrich. Der Titel beginnt mit

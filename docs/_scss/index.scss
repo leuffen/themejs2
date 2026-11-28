@@ -1,9 +1,9 @@
 // Zentrale, unabhängige Website-Konfiguration.
 // Die Werte entsprechen den Eingabe-Tokens aus @nextrap/style-base.
-// !important stellt sicher, dass die vor ThemeJS2 geladene Konfiguration erhalten bleibt.
+// Wird über assets/custom.scss nach der Theme-Basis eingebunden.
 
 :root {
-  --nt-primary: #b5835a;
+  --nt-primary: red;
 
   // Marken- und Statusfarben
   // --nt-accent: #ff8400 !important;
@@ -40,4 +40,10 @@
   // --nt-spacing-layout: 2rem !important;
   // --nt-spacing-section: clamp(3rem, 5vw, 6rem) !important;
   // --nt-container-gutter: 1.5rem !important;
+}
+
+// Schließt das Informationsband direkt an den Glas-Hero an, ohne andere
+// Section-Abstände oder ausdrücklich gewählte Ribbon-Überlappungen zu verändern.
+tj-content-pane > ntl-hero.style-image-text.image-text-glass + ntl-card-row.style-ribbon:not(.ribbon-overlap) {
+  margin-block-start: 0;
 }

@@ -15,4 +15,5 @@ languages: [de]
 default_lang: de
 
 ai:
+  allow_protected_resource_writes: true
   web_access: true

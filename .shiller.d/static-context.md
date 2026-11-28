@@ -100,11 +100,8 @@ Inhalte an. Erfinde keine neuen Layout-Attribute oder Shortcuts.
 
 ### Design und Entwicklung
 
-Änderungen an CSS, SCSS, TypeScript, JavaScript und der Theme-Implementierung
-gehören in die Entwicklung, nicht in die redaktionelle Bearbeitung. Melde
-solche Anforderungen als Entwickleraufgabe an den Nutzer zurück und erkläre,
-welcher Teil nicht im Website-Editor umgesetzt werden kann. Führe unabhängig
-mögliche redaktionelle Änderungen weiterhin gezielt aus.
+CSS und SCSS dürfen nur in docs/_scss geändert und angelegt werden. Diese überscheiben die themejs2 default styles.
+
 
 Vermeide umfangreiche HTML-Blöcke, Inline-Styles, Style-Tags, Scripts oder
 andere technische Workarounds in Markdown-Dateien. Nutze die vorhandenen
