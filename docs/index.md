@@ -10,6 +10,10 @@ show_title: false
 # ThemeJS2
 {: #seitenverzeichnis }
 
+## Websites
+
+- [Hausarztpraxis]({{ '/content/aerzte/' | relative_url }})
+
 ## Themes
 {: #themes }
 

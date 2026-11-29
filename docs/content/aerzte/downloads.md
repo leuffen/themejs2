@@ -1,0 +1,42 @@
+---
+layout: website-default
+theme_profile: mueller
+lang: de
+navigation_root: content/aerzte
+brand_url: /content/aerzte/
+permalink: /content/aerzte/downloads/
+title: "Downloads"
+---
+
+## Fragebögen & Informationsmaterial zum Download
+{: layout="ntl-2col" }
+
+Liebe Eltern, hier finden Sie wichtige Formulare und Informationsmaterialien zum Download. 
+Bitte laden Sie die entsprechenden Dokumente herunter, füllen Sie diese aus und bringen Sie sie zu Ihrem nächsten Termin mit.
+
+
+![](https://cdn.leuffen.de//leu-stock/v2/378/c_gfedcba/AdobeStock_1308835693.webp)
+
+
+### Vorsorgeuntersuchungen
+
+
+## Links
+{: layout="ntl-2col" }
+
+Nachfolgend finden Sie wichtige Links.
+
+- [Giftnotrufzentralen in Deutschland](https://www.ggiz-erfurt.de/home.html){: target="_blank" rel="noopener noreferrer"}
+- [Apotheken Notdienstsuche](https://www.aponet.de/apotheke/notdienstsuche){: target="_blank" rel="noopener noreferrer"}
+
+
+
+
+## Kontakt
+{: layout="ntl-2col.style-cta"}
+
+Informationen zu unseren Leistungen, Sprechstundenzeiten und Kontaktdaten finden Sie auf den nachfolgenden Seiten. 
+
+[Home](/)
+[Leistungen](/content/aerzte/leistungen/)
+[Kontakt & Anfahrt](/content/aerzte/kontakt-anfahrt/)

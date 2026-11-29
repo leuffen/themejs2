@@ -1,0 +1,55 @@
+---
+layout: website-default
+theme_profile: mueller
+lang: de
+navigation_root: content/aerzte
+brand_url: /content/aerzte/
+permalink: /content/aerzte/service/online-vcard/
+title: "VCard"
+---
+
+## Testimonial
+{: layout="ntl-2col.style-testimonial"}
+
+
+
+#### {{ site.data.general.name}}
+
+{{ site.data.general.desc}}
+
+Eine VCard steht nicht zum Download bereit.
+
+<nte-icon class="bi bi-telephone-forward" aria-hidden="true"></nte-icon> **Telefon:** <br>[{{site.data.general.standorte.default.phone1_text}}]({{site.data.general.standorte.default.phone1}})
+
+
+<nte-icon class="bi bi-envelope" aria-hidden="true"></nte-icon> **E-Mail:**<br>
+[{{site.data.general.standorte.default.email}}](mailto:{{site.data.general.standorte.default.email}})
+
+
+<nte-icon class="bi bi-geo-alt" aria-hidden="true"></nte-icon> **Anschrift:**<br>
+{{site.data.general.standorte.default.street}}<br>
+{{site.data.general.standorte.default.zip}} {{site.data.general.standorte.default.city}}
+
+
+
+
+
+
+
+
+
+## Nachricht schreiben
+{: layout="ntl-2col"}
+
+> Der Online-Versand ist nicht verfügbar.
+
+#[nte-input.hoverlabel type="text" name="name" label="Name" required]
+#[nte-input.hoverlabel type="email" name="email" label="E-Mail" required]
+#[nte-input.hoverlabel type="tel" name="telefon" label="Telefon" required]
+#[nte-input.hoverlabel type="textarea" name="nachricht" label="Ihre Nachricht (optional)" style="height: 120px;"]
+#[nte-input type="checkbox" name="datenschutz" label="Ich akzeptiere die Datenschutzbestimmungen" required]
+<button type="button" class="btn btn-primary" disabled>Absenden</button>
+## Mehr erfahren?
+{: layout="ntl-2col.style-cta"}
+
+[Zur Website](/)
