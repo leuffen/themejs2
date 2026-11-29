@@ -22,3 +22,7 @@ werden ersetzt, statt widersprüchliche Einträge anzuhäufen.
 - Ist eine Vorgabe der `AGENTS.md` nicht umsetzbar oder widerspricht sie einer
   höherrangigen Vorgabe, wird die Einschränkung ausdrücklich benannt. Eine
   notwendige Abweichung wird offengelegt und nicht stillschweigend vorgenommen.
+- Screenshots nur anfertigen, wenn ausdrücklich auf einen Style-Fehler
+  hingewiesen oder ausdrücklich um Screenshots gebeten wird. Andernfalls vor
+  dem Anfertigen von Screenshots zuerst um Erlaubnis fragen. Sofern möglich,
+  Screenshots vermeiden, um Kontext, Zeit und Kosten zu sparen.
