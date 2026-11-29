@@ -9,7 +9,6 @@ layout: blank
 <!-- Der Frame bleibt unabhängig von der am Body gewählten Variant. -->
 <div>
 {% unless page.show_navbar == false %}
-<leuffen-announcements class="style-banner">Momentan keine Meldungen.</leuffen-announcements>
 <!-- Verwendet dieselben Navigationsziele für Desktop und mobiles Menü. -->
 <nte-navbar id="navbar" class="style-default {{ page.navbar_classes | default: '-default-dark -default-overlay' | escape }}" style="--brand-height: 75px" style-xl="--brand-height: 100px">
   <nte-navbar-line class="navbar-line" style="--height: 75px" style-xl="--height: 100px">
@@ -37,6 +36,11 @@ layout: blank
   <img class="img-fluid" src="{{ page.hero_image | relative_url | escape }}" alt="{{ page.hero_image_alt | escape }}">
   {% endif %}
   <h1>{{ page.title | escape }}</h1>
+  <!-- Zeigt aktive Meldungstitel; Schließen blendet die Zeile bis zum nächsten Seitenaufruf aus. -->
+  <div class="announcement-line">
+    <leuffen-announcements class="style-single-line" display-mode="title"></leuffen-announcements>
+    <button type="button" class="close-btn" aria-label="Meldungen schließen" onclick="this.parentElement.hidden = true"></button>
+  </div>
   {% if page.description and page.description != empty %}
   <p>{{ page.description | escape }}</p>
   {% endif %}
@@ -62,7 +66,7 @@ layout: blank
       </ul>
     </nav>
   </div>
-  <div class="container pb-3 text-center small">© {{ location.name | escape }} {{ site.time | date: '%Y' }}</div>
+  {% include components/leuffen-footer.html %}
 </footer>
 {% endunless %}
 </div>

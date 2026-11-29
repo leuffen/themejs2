@@ -2,8 +2,9 @@
 # Important: site_base_url - Always with https://www.! - No trailing slash! - Keep UNKNOWN_DOMAIN.XXX unless domain was explicitly stated!
 site_base_url: "https://www.UNKNOWN_DOMAIN.XXX" ## Change to the domain of the website (leave UNKNOWN_DOMAIN.XXX if not known)
 subscription_id: leuffen
-title: Praxis Dr. Heike Muster - hausärztlich internistische Praxis in Musterstadt
-logoalt: Dr. Heike Muster
+title: Musterpraxis - hausärztlich internistische Praxis in Musterstadt
+logoalt: Musterpraxis
+copyright: "© Musterpraxis"
 domain: "www.UNKNOWN_DOMAIN.XXX"  ## Change to the domain of the website (leave UNKNOWN_DOMAIN.XXX if not known) - Dont add http:// or https:// - keep www.
 
 # Standorte
@@ -13,33 +14,33 @@ domain: "www.UNKNOWN_DOMAIN.XXX"  ## Change to the domain of the website (leave 
 # angesprochen werden.
 standorte:
   default:
-    name: Praxis Dr. Heike Muster
+    name: Musterpraxis
     name2: ~
     desc: Fachärztin für Innere Medizin
     fachrichtung: Hausärztlich internistische Praxis
 
-    street: Musterstraße. 13
-    zip: 72250
+    street: Musterstraße 1
+    zip: '00000'
     city: Musterstadt
 
     # Telefonnummer wie sie angezeigt wird
-    phone1_text: "(0 74 41) 81 605"
+    phone1_text: "(030) 23125-000"
     # Telefonnummer mit Länderpräfix für tel:-Links (ohne Leerzeichen)
-    phone1: "+49744181605"
-    fax1_text: "(07441) 51 722"
-    email: mail@UNKNOWN_DOMAIN.XXX
+    phone1: "+493023125000"
+    fax1_text: "(030) 23125-001"
+    email: praxis@example.invalid
 
     termin_url: "/online-termin" ## Auf /online-termin stehen lassen, wenn nichts anderes angegeben wurde.
     google_rating_link: ""
-    map_url: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d286.188825789242!2d8.449496546318292!3d48.47202968557242!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x479735c1aeacb92d%3A0x9eeaecce18dcfa29!2sOrtsstra%C3%9Fe%2013%2C%2072250%20Freudenstadt!5e0!3m2!1sde!2sde!4v1695118965248!5m2!1sde!2sde"
-    map_link: "https://www.google.com/maps/place/Ortsstr.+13+%2C+72250+Freudenstadt-Wittlensweiler/@,"
+    map_url: ""
+    map_link: ""
 
   dommer:
-    name: Dr. Karsten Dommer
-    street: Lieneschweg 57
-    city: Osnabrück-Westerberg
+    name: Musterzahnarztpraxis
+    street: Beispielweg 2
+    city: Musterstadt
     termin_url: /termin
-    map_url: "https://maps.google.com/maps?q=Lieneschweg%2057%2C%20Osnabr%C3%BCck&output=embed"
+    map_url: ""
 
 datenschutzbeauftragter: |
 bildnachweise: |

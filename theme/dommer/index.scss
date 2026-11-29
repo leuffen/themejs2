@@ -47,8 +47,8 @@
 
 // Formatiert echte Meldungen und reserviert ohne Meldung keinen Platz.
 .variant-dommer .dommer-topbar > .dommer-topline {
-  background: #b77743;
-  color: #141414;
+  background: var(--nt-warning);
+  color: var(--nt-text-on-warning);
   padding-block: 0.625rem;
   padding-inline: 1.25rem;
 

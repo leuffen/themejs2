@@ -1,0 +1,52 @@
+// Reiht fett gesetzte Meldungstitel mit Trennpunkten aneinander und erlaubt Umbruch auf schmalen Displays.
+@mixin style-single-line() {
+  leuffen-announcements.style-single-line {
+    flex: 1;
+    min-inline-size: 0;
+    text-align: start;
+    font-weight: var(--nt-font-weight-bold);
+    overflow-wrap: anywhere;
+
+    .leuffen-announcement,
+    .leuffen-announcement-title {
+      display: inline;
+    }
+
+    .leuffen-announcement + .leuffen-announcement::before {
+      content: ' • ';
+      font-weight: var(--nt-font-weight-bold);
+    }
+  }
+
+  // Zeigt die Zeile samt Schließen-Button erst nach Ausgabe aktiver Meldungen.
+  .announcement-line:not(:has(leuffen-announcements.style-single-line:not(.no-announcements) > [data-owner='leuffen-announcements'])),
+  .announcement-line[hidden] {
+    display: none;
+  }
+
+  // Blendet die Zeile nach oben aus, bevor display: none den Platz freigibt.
+  @media (prefers-reduced-motion: no-preference) {
+    .announcement-line {
+      transition: opacity 180ms ease-out, translate 180ms ease-out, display 180ms allow-discrete;
+    }
+
+    .announcement-line[hidden] {
+      opacity: 0;
+      translate: 0 -100%;
+      pointer-events: none;
+    }
+  }
+
+  // Hält den Schließen-Button auch bei umgebrochenen Titeln am rechten Rand.
+  .announcement-line:not([hidden]):has(> leuffen-announcements.style-single-line),
+  .announcement-line-content {
+    display: flex;
+    align-items: center;
+    gap: var(--nt-spacing-control);
+
+    > .close-btn {
+      flex: none;
+      margin-inline-start: auto;
+    }
+  }
+}

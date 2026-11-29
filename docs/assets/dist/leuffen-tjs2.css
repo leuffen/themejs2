@@ -2175,6 +2175,16 @@
       transition-duration: 0.01ms;
     }
   }
+  :where(:root) leuffen-announcements.style-default {
+    display: block;
+    overflow-wrap: anywhere;
+  }
+  :where(:root) leuffen-announcements.style-default .leuffen-announcement + .leuffen-announcement {
+    margin-block-start: var(--nt-spacing-text);
+  }
+  :where(:root) leuffen-announcements.style-default .leuffen-announcement-title {
+    font-weight: var(--nt-font-weight-bold);
+  }
   :where(:root) leuffen-announcements.style-banner {
     display: block;
     padding: var(--nt-spacing-control) var(--nt-spacing-text);
@@ -2190,6 +2200,185 @@
   }
   :where(:root) leuffen-announcements.style-banner [data-owner=leuffen-announcement] {
     margin: 0;
+  }
+  :where(:root) leuffen-announcements.style-single-line {
+    flex: 1;
+    min-inline-size: 0;
+    text-align: start;
+    font-weight: var(--nt-font-weight-bold);
+    overflow-wrap: anywhere;
+  }
+  :where(:root) leuffen-announcements.style-single-line .leuffen-announcement,
+  :where(:root) leuffen-announcements.style-single-line .leuffen-announcement-title {
+    display: inline;
+  }
+  :where(:root) leuffen-announcements.style-single-line .leuffen-announcement + .leuffen-announcement::before {
+    content: " • ";
+    font-weight: var(--nt-font-weight-bold);
+  }
+  :where(:root) .announcement-line:not(:has(leuffen-announcements.style-single-line:not(.no-announcements) > [data-owner=leuffen-announcements])),
+  :where(:root) .announcement-line[hidden] {
+    display: none;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    :where(:root) .announcement-line {
+      transition: opacity 180ms ease-out, translate 180ms ease-out, display 180ms allow-discrete;
+    }
+    :where(:root) .announcement-line[hidden] {
+      opacity: 0;
+      translate: 0 -100%;
+      pointer-events: none;
+    }
+  }
+  :where(:root) .announcement-line:not([hidden]):has(> leuffen-announcements.style-single-line),
+  :where(:root) .announcement-line-content {
+    display: flex;
+    align-items: center;
+    gap: var(--nt-spacing-control);
+  }
+  :where(:root) .announcement-line:not([hidden]):has(> leuffen-announcements.style-single-line) > .close-btn,
+  :where(:root) .announcement-line-content > .close-btn {
+    flex: none;
+    margin-inline-start: auto;
+  }
+  :where(:root) leuffen-announcements.style-full-output-box {
+    display: block;
+  }
+  :where(:root) leuffen-announcements.style-full-output-box .announcement-variant-info {
+    --announcement-header-background: var(--nt-info);
+    --announcement-header-color: var(--nt-text-on-info);
+    --announcement-background: var(--nt-info-subtle);
+  }
+  :where(:root) leuffen-announcements.style-full-output-box .announcement-variant-success {
+    --announcement-header-background: var(--nt-success);
+    --announcement-header-color: var(--nt-text-on-success);
+    --announcement-background: var(--nt-success-subtle);
+  }
+  :where(:root) leuffen-announcements.style-full-output-box .announcement-variant-warning {
+    --announcement-header-background: var(--nt-warning);
+    --announcement-header-color: var(--nt-text-on-warning);
+    --announcement-background: var(--nt-warning-subtle);
+  }
+  :where(:root) leuffen-announcements.style-full-output-box .announcement-variant-danger {
+    --announcement-header-background: var(--nt-danger);
+    --announcement-header-color: var(--nt-text-on-danger);
+    --announcement-background: var(--nt-danger-subtle);
+  }
+  :where(:root) leuffen-announcements.style-full-output-box .leuffen-announcement {
+    background: var(--announcement-background, var(--nt-info-subtle));
+    border-radius: var(--nt-radius);
+    overflow: hidden;
+    overflow-wrap: anywhere;
+  }
+  :where(:root) leuffen-announcements.style-full-output-box .leuffen-announcement + .leuffen-announcement {
+    margin-block-start: var(--nt-spacing-text);
+  }
+  :where(:root) leuffen-announcements.style-full-output-box .leuffen-announcement-title {
+    padding: var(--nt-spacing-control) var(--nt-spacing-text);
+    background: var(--announcement-header-background, var(--nt-info));
+    color: var(--announcement-header-color, var(--nt-text-on-info));
+    font-size: 1.25em;
+    font-weight: var(--nt-font-weight-bold);
+  }
+  :where(:root) leuffen-announcements.style-full-output-box .leuffen-announcement-title::before {
+    content: "";
+    display: inline-block;
+    inline-size: 1em;
+    block-size: 1em;
+    margin-inline-end: 0.5em;
+    vertical-align: -0.125em;
+    background: currentColor;
+    mask: var(--announcement-icon, none) center/contain no-repeat;
+  }
+  :where(:root) leuffen-announcements.style-full-output-box .leuffen-announcement-body {
+    padding: var(--nt-spacing-text);
+  }
+  :where(:root) :is(leuffen-announcements.style-full-output-box, leuffen-vacation-dialog) .announcement-variant-info {
+    --announcement-icon: var(--announcement-icon-info, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' d='M12 11v5m0-8h.01 M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Z'/%3E%3C/svg%3E"));
+  }
+  :where(:root) :is(leuffen-announcements.style-full-output-box, leuffen-vacation-dialog) .announcement-variant-success {
+    --announcement-icon: var(--announcement-icon-success, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' d='m5 12 4 4L19 6'/%3E%3C/svg%3E"));
+  }
+  :where(:root) :is(leuffen-announcements.style-full-output-box, leuffen-vacation-dialog) .announcement-variant-warning {
+    --announcement-icon: var(--announcement-icon-warning, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' d='M12 3 2 21h20L12 3Zm0 6v5m0 3h.01'/%3E%3C/svg%3E"));
+  }
+  :where(:root) :is(leuffen-announcements.style-full-output-box, leuffen-vacation-dialog) .announcement-variant-danger {
+    --announcement-icon: var(--announcement-icon-danger, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' d='m8 8 8 8m0-8-8 8 M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Z'/%3E%3C/svg%3E"));
+  }
+  :where(:root) leuffen-vacation-dialog {
+    --nte-dialog-background: var(--nt-surface-raised, #fff);
+  }
+  :where(:root) leuffen-vacation-dialog .leuffen-announcement-icon {
+    display: inline-block;
+    inline-size: 1em;
+    block-size: 1em;
+    overflow: hidden;
+    text-indent: 100%;
+    white-space: nowrap;
+    vertical-align: -0.125em;
+    background: currentColor;
+    mask: var(--announcement-icon, none) center/contain no-repeat;
+  }
+  :where(:root) .leuffen-footer {
+    padding-block: var(--nt-spacing-control);
+    background: var(--leuffen-footer-background);
+    color: var(--leuffen-footer-color);
+  }
+  :where(:root) .leuffen-footer.style-light {
+    --leuffen-footer-background: var(--nt-white);
+    --leuffen-footer-color: var(--nt-black);
+    --leuffen-footer-logo-filter: brightness(0);
+  }
+  :where(:root) .leuffen-footer.style-dark {
+    --leuffen-footer-background: var(--nt-black);
+    --leuffen-footer-color: var(--nt-white);
+  }
+  :where(:root) .leuffen-footer__content {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+    gap: var(--nt-spacing-control);
+  }
+  :where(:root) .leuffen-footer__copyright {
+    text-align: left;
+    overflow-wrap: anywhere;
+  }
+  :where(:root) .leuffen-footer__edit {
+    justify-self: end;
+  }
+  :where(:root) .leuffen-footer__edit:not(:hover, :focus-visible) svg {
+    opacity: 0.5;
+  }
+  :where(:root) .leuffen-footer__brand, :where(:root) .leuffen-footer__edit {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--nt-spacing-control);
+    color: inherit;
+    text-decoration: none;
+  }
+  :where(:root) .leuffen-footer__logo {
+    display: inline-grid;
+  }
+  :where(:root) .leuffen-footer__logo img {
+    grid-area: 1/1;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    :where(:root) .leuffen-footer__logo img {
+      transition: opacity 200ms ease-in-out;
+    }
+  }
+  :where(:root) .leuffen-footer__logo-soft {
+    filter: var(--leuffen-footer-logo-filter, none);
+    opacity: 0.65;
+  }
+  :where(:root) .leuffen-footer__logo-full {
+    opacity: 0;
+  }
+  :where(:root) .leuffen-footer__brand:is(:hover, :focus-visible) .leuffen-footer__logo-soft {
+    opacity: 0;
+  }
+  :where(:root) .leuffen-footer__brand:is(:hover, :focus-visible) .leuffen-footer__logo-full {
+    opacity: 1;
   }
   :where(:root) nte-accordion-item.style-summary-end {
     overflow: hidden;
@@ -12504,8 +12693,8 @@
     overflow-wrap: anywhere;
   }
   :where(:root) .variant-dommer .dommer-topbar > .dommer-topline {
-    background: #b77743;
-    color: #141414;
+    background: var(--nt-warning);
+    color: var(--nt-text-on-warning);
     padding-block: 0.625rem;
     padding-inline: 1.25rem;
     margin: 0;

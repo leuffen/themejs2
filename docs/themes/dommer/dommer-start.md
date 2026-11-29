@@ -35,6 +35,8 @@ shiller:
 
 ![](https://cdn.leuffen.de//leu-stock/v2/12/c_gfedcba/smiling-dentist-explaining-tooth-implantation-2021-09-24-03-53-51-utc.webp)
 
+<leuffen-announcements class="style-full-output-box" type="info" display-mode="full"></leuffen-announcements>
+
 ## Ihr Zahnarzt in Osnabrück-Westerberg
 
 In unserer Zahnarztpraxis am Lieneschweg 57 liegen die Schwerpunkte auf Zahnersatz und Implantatprothetik. Dazu gehören Kronen, Brücken, Prothesen und implantatgetragene Versorgungen.

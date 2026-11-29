@@ -18,6 +18,8 @@ export default defineConfig({
     host: "0.0.0.0",
     allowedHosts: ["localhost", ".local", "main"],
     proxy: {
+      // Jekyll kompiliert das individuelle Stylesheet; Vite reicht es unverändert durch.
+      "^/assets/custom\\.css(?:\\?.*)?$": "http://localhost:4999",
       "^(?!/@vite|/@fs/|/@id/|/docs/_src/|/node_modules/|/workspaces/|.*\\.(?:js|css|ts|tsx|vue|svelte|scss|sass|less|map)(?:\\?.*)?$).*": {
         target: "http://localhost:4999",
         changeOrigin: false,

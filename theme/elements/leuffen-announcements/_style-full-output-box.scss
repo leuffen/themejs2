@@ -1,0 +1,53 @@
+// Zeigt jede Meldung als Box mit kräftigem Titelstreifen und weichem Texthintergrund.
+@mixin style-full-output-box() {
+  leuffen-announcements.style-full-output-box {
+    display: block;
+
+    // Ordnet den Meldungsvarianten ihre Nextrap-Statusfarben zu.
+    @each $variant in info, success, warning, danger {
+      .announcement-variant-#{$variant} {
+        --announcement-header-background: var(--nt-#{$variant});
+        --announcement-header-color: var(--nt-text-on-#{$variant});
+        --announcement-background: var(--nt-#{$variant}-subtle);
+      }
+    }
+
+    // Rundet die Box ab und trennt aufeinanderfolgende Meldungen.
+    .leuffen-announcement {
+      background: var(--announcement-background, var(--nt-info-subtle));
+      border-radius: var(--nt-radius);
+      overflow: hidden;
+      overflow-wrap: anywhere;
+
+      + .leuffen-announcement {
+        margin-block-start: var(--nt-spacing-text);
+      }
+    }
+
+    // Hebt den Titel unabhängig von der Länge des Meldungstextes hervor.
+    .leuffen-announcement-title {
+      padding: var(--nt-spacing-control) var(--nt-spacing-text);
+      background: var(--announcement-header-background, var(--nt-info));
+      color: var(--announcement-header-color, var(--nt-text-on-info));
+      font-size: 1.25em;
+      font-weight: var(--nt-font-weight-bold);
+
+      // Ergänzt das dekorative Statussymbol vor dem Titel.
+      &::before {
+        content: '';
+        display: inline-block;
+        inline-size: 1em;
+        block-size: 1em;
+        margin-inline-end: 0.5em;
+        vertical-align: -0.125em;
+        background: currentColor;
+        mask: var(--announcement-icon, none) center / contain no-repeat;
+      }
+    }
+
+    // Gibt dem Beschreibungstext denselben seitlichen Abstand wie dem Titel.
+    .leuffen-announcement-body {
+      padding: var(--nt-spacing-text);
+    }
+  }
+}

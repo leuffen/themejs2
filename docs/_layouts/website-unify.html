@@ -135,7 +135,6 @@ layout: blank
     <!-- Verwendet dieselben Standort- und Social-Daten wie die übrigen Website-Frames. -->
     <div class="unify-footer__bottom">
       <div class="unify-footer__meta">
-        <span>© {{ location.name | escape }} {{ site.time | date: '%Y' }}</span>
         <a href="{{ '/pages/legal/impressum.html' | relative_url }}">Impressum</a>
         <a href="{{ '/pages/legal/datenschutz.html' | relative_url }}">Datenschutz</a>
       </div>
@@ -146,5 +145,6 @@ layout: blank
       </div>
     </div>
   </div>
+  {% include components/leuffen-footer.html %}
 </footer>
 {% endunless %}

@@ -1,0 +1,15 @@
+// Stellt vollständige Meldungen untereinander mit hervorgehobenen Titeln dar.
+@mixin style-default() {
+  leuffen-announcements.style-default {
+    display: block;
+    overflow-wrap: anywhere;
+
+    .leuffen-announcement + .leuffen-announcement {
+      margin-block-start: var(--nt-spacing-text);
+    }
+
+    .leuffen-announcement-title {
+      font-weight: var(--nt-font-weight-bold);
+    }
+  }
+}

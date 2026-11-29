@@ -10,7 +10,13 @@ layout: blank
 {% unless page.show_navbar == false %}
 <!-- Hält Meldung und Navigation beim Scrollen zusammen, auch wenn die Meldung umbricht. -->
 <div class="dommer-topbar">
-<leuffen-announcements class="style-banner dommer-topline">Momentan keine Meldungen.</leuffen-announcements>
+<!-- Zeigt aktive Meldungstitel; Schließen blendet die Zeile bis zum nächsten Seitenaufruf aus. -->
+<div class="announcement-line dommer-topline">
+  <div class="container announcement-line-content">
+    <leuffen-announcements class="style-single-line" type="vacation" display-mode="title"></leuffen-announcements>
+    <button type="button" class="close-btn" aria-label="Meldungen schließen" onclick="this.closest('.announcement-line').hidden = true"></button>
+  </div>
+</div>
 <!-- Platziert die Standortmarke und verwendet dieselben Links in beiden Menüansichten. -->
 <nte-navbar id="navbar" class="style-default {{ page.navbar_classes | default: '-default-dark -default-overlay' | escape }}" style-xs="--brand-height: 75px" style-xl="--brand-height: 100px">
   <nte-navbar-line style-xs="--height: 75px" style-xl="--height: 100px">
@@ -56,6 +62,7 @@ layout: blank
       </ul>
     </nav>
   </div>
+  {% include components/leuffen-footer.html style="style-dark" %}
 </footer>
 {% endunless %}
 </div>

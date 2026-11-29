@@ -98,6 +98,8 @@
   @layer themes.components {
     @include button.style-button();
     @include meta.load-css("./elements/leuffen-announcements/leuffen-announcements");
+    // Lädt die helle und dunkle Variante des Leuffen-Abspanns.
+    @include meta.load-css("./elements/leuffen-footer/leuffen-footer");
     @include meta.load-css("./elements/nte-accordion-item/nte-accordion-item");
     @include meta.load-css("./elements/nte-accordion/nte-accordion");
     @include meta.load-css("./elements/nte-card/nte-card");

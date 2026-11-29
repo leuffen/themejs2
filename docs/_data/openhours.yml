@@ -47,6 +47,49 @@ json:
     till: '12:00'
     status: ''
 vacation:
+  # Zeigt zwei aktive Beispiele; die übrigen Varianten sind auf 2099 terminiert.
+  - type: vacation
+    variant: warning
+    from: '2026-11-29'
+    till: '2026-12-31'
+    popup: false # Deaktiviert, weil das Popup sonst beim Designen stört.
+    title: 'Demo: Zeitgesteuerte Urlaubsmeldung'
+    text: >-
+      Dies ist eine Urlaubsmeldung mit Start- und Enddatum. Der Titel erscheint
+      während dieses Zeitraums in der oberen Meldungszeile. Das Popup ist deaktiviert.
+  - type: info
+    variant: success
+    title: 'Demo: Info-Meldung ohne Popup'
+    text: >-
+      Dies ist eine allgemeine Info-Meldung ohne Datumsgrenzen. Oben erscheint
+      nur der Titel. Im Inhaltsbereich werden Titel und Beschreibung angezeigt.
+      Diese Meldung öffnet kein Popup.
+  - type: info
+    from: '2099-01-01'
+    till: '2099-12-31'
+    variant: warning
+    title: 'Demo-Hinweis: Bitte bringen Sie Ihre Versichertenkarte mit.'
+    text: >-
+      Bitte bringen Sie zu Ihrem Termin Ihre aktuelle Versichertenkarte mit.
+      Wenn Sie zum ersten Mal zu uns kommen, können Sie auch vorhandene
+      Röntgenbilder und einen aktuellen Medikationsplan mitbringen.
+  - type: info
+    from: '2099-01-01'
+    till: '2099-12-31'
+    variant: info
+    title: 'Demo-Hinweis: Rezepte können telefonisch vorbestellt werden.'
+    text: >-
+      Rufen Sie uns für ein Folgerezept bitte während der Sprechzeiten an und
+      halten Sie den Namen des Medikaments und die Dosierung bereit. Bei der
+      Bestellung teilen wir Ihnen mit, wann das Rezept abholbereit ist.
+  - type: info
+    from: '2099-01-01'
+    till: '2099-12-31'
+    variant: danger
+    title: >-
+      Demo-Hinweis: Die Online-Terminbuchung ist wegen Wartungsarbeiten
+      vorübergehend nicht erreichbar. Bitte vereinbaren Sie Ihren Termin
+      während unserer Sprechzeiten telefonisch mit dem Praxisteam.
   -
     from: '2023-09-18'
     till: '2025-09-18'
