@@ -86,6 +86,10 @@ abgewogen? Ergibt sich der CTA logisch aus der Information?
 
 ## Seitentypen
 
+Bei ThemeJS2-Dateien begrenzen die [Seitenregeln](../../page-specific-rules/SKILL.md)
+die folgenden Muster. Neue CTAs, FAQs und Sections nur im dort erlaubten
+oder ausdrücklich beauftragten Umfang ergänzen.
+
 **Startseite:** Wer ist der Anbieter, wem hilft das tatsaechliche
 Angebot und wohin fuehrt der passende naechste Schritt? Kurzer,
 einladender Einstieg ohne erfundene Vorzuege. Echte Schwerpunkte

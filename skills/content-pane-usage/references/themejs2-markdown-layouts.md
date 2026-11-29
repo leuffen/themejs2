@@ -25,7 +25,7 @@ Kramdown-Attribute besitzen.
 
 ```markdown
 ## Unsere Leistungen
-{: layout="ntl-2col.style-default" section-style="--cols: 6;" }
+{: layout="ntl-2col" section-style="--cols: 6;" }
 
 Ein kurzer Einleitungstext.
 
@@ -41,17 +41,9 @@ die Gliederung das gewünschte Container-Ende nicht beschreiben kann.
 
 ## Layout-Index und Section-Grenzen
 
-- layout="ntl-2col" erzeugt ein Element auf der abgeleiteten Ebene.
-- layout="3;ntl-2col" erzeugt ein Element auf der expliziten Ebene 3.
-- layout="=3;" hängt Inhalt an die vorhandene Section der Ebene 3 an.
-- layout="!;" belässt das Element ohne neue Section.
-- layout="/3;" beendet die Ebene 3 und tiefere Ebenen (nur HR).
-- layout="/;" schließt den aktuellen HR-Wrapper (nur HR).
-- layout="nte-card#kontakt.highlighted[data-kind=info]" unterstützt
-  CSS-Selector-Syntax einschließlich ID, Klassen und Attributen.
-- Attribute mit dem Präfix section- gehören zur erzeugten Section;
-  etwa section-class und section-style, jeweils ohne Präfix übertragen.
-- Veraltete +i/-i-Syntax nicht für neue Inhalte verwenden.
+Die [Layout-Referenz](../../content-pane-layout/SKILL.md) definiert die
+Indexnotation und Selector-Syntax. Attribute mit dem Präfix `section-`
+werden ohne Präfix auf die erzeugte Section übertragen.
 
 Bei einem Container ohne eigene Überschrift stattdessen eine horizontale
 Linie mit Layout verwenden. Das HR erhält ohne expliziten Index die Ebene
@@ -63,7 +55,7 @@ der letzten festen Section plus 0,5:
 Einleitender Absatz außerhalb des Akkordeons.
 
 ---
-{: layout="nte-accordion.style-default[exclusive]" }
+{: layout="nte-accordion[exclusive]" }
 
 ### Wie vereinbare ich einen Termin?
 
@@ -79,7 +71,7 @@ HR-Wrapper mit anschließendem Abschluss einsetzen:
 
 ```markdown
 ---
-{: layout="1;div.page-background" }
+{: layout="1;div" }
 
 ## Einstieg
 
@@ -102,7 +94,7 @@ einzelne Elemente als eigenen Zeilen-Shortcut schreiben:
 
 ```markdown
 #[i class="bi bi-shield-check" aria-hidden="true"]
-#[nte-input.style-default type="email" name="email" label="E-Mail"]
+#[nte-input type="email" name="email" label="E-Mail"]
 ```
 
 Shortcuts nicht inline in Überschriften, Links oder Fließtext schreiben.

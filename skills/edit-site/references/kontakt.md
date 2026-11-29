@@ -1,85 +1,52 @@
-# Kontaktseite: erreichbare Informationen und Layoutvarianten
+# Kontakt: Informationen, Karte und Formular
 
-Dieser Leitfaden gilt für Kontaktseiten wie `kontakt.md` oder
-`kontakt/index.md`. Bei normaler
-Anpassung die bestehende Position von Kontaktdaten, Karte, Formular,
-Consent-Blocker und Layout-Slots erhalten. Nur nach ausdrücklichem
-Layoutauftrag zwischen den folgenden Varianten wechseln.
+Bei einer Inhaltsanpassung bestehende Kontaktdaten, Karte, Formular,
+Consent-Blocker und Slots nach [edit-site](../SKILL.md) erhalten.
+Die folgenden Muster nur bei beauftragtem Neuaufbau oder Layoutwechsel
+verwenden.
 
-## Inhalt zuerst
+## Daten und Kontaktwege
 
 Adresse, Telefon, E-Mail, Sprechzeiten, Terminweg, Barrierefreiheit,
-Parkhinweise und ÖPNV nur aus Projektkontext oder bestehenden belegten
-Dateien übernehmen. Fehlende Angaben nicht ergänzen. Links als echte
-tel:-, mailto:- oder vorhandene Termin-URLs schreiben, wenn zutreffend.
-Anfahrt und Erreichbarkeit klar voneinander trennen; Formulare nur
-anbieten, wenn die Verarbeitung tatsächlich funktioniert.
+Parkhinweise und ÖPNV aus belegtem Projektkontext übernehmen. Fehlendes
+benennen. Vorhandene `tel:`-, `mailto:`- und Terminziele verwenden;
+eine Anfrage nicht als bestätigte Buchung darstellen.
 
-## Variante A: Kontaktinformationen oben
+Gemeinsam ausgegebene Daten aus den vorhandenen Includes beziehen:
+[Adresse](../../../docs/_includes/components/contact/address.html) und
+[Öffnungszeiten](../../../docs/_includes/components/site/opening-hours.html).
+Keine zweite Datenquelle mit abweichenden Werten anlegen.
 
-Ein klarer Kontaktblock direkt nach der Überschrift, gefolgt von
-Anfahrtsbeschreibung und einer optionalen Karte. Das ist besonders
-geeignet, wenn Telefonnummer und Adresse im Vordergrund stehen.
+## Kontakt mit Karte
 
-```markdown
-# Kontakt
-{: layout="ntl-2col.with-justify-top.surface-white" }
-
-**Praxisname**
-
-Straße und Ort laut Projektkontext.
-
-[Anrufen](tel:+49000000000){: .btn .btn-primary }
-
----
-{: layout="nte-accordion.style-default.bottom[exclusive]" }
-
-### Anreise
-
-Bestätigte Hinweise zur Anfahrt.
-```
-
-Die Telefonnummer ist im Beispiel nur ein Platzhalter und darf niemals
-als echte Kundennummer übernommen werden.
-
-## Variante B: Kontakt / Karte im Aside (Raven)
-
-Die Raven-Demo nutzt eine ntl-2col-Section mit Kontaktinformationen im
-Hauptinhalt und Consent-Blocker als Aside; darunter optional ein
-eigenständiges Formular oder ein CTA:
+`ntl-2col` kann Kontaktinformationen und einen Consent-Blocker im
+`aside`-Slot aufnehmen. Das Beispiel setzt das vorhandene inerte Template
+`#google-maps-default` im Seitenrahmen und `pre-parser="text-block"` voraus:
 
 ```markdown
 ## Kontakt und Anfahrt
-{: layout="ntl-2col.with-justify-top.surface-white" section-style="--cols: 5;" }
+{: layout="ntl-2col" }
 
-**Bestätigter Standort**
+Bestätigte Hinweise zum Standort und zur Anreise.
 
-Straße und Ort aus dem Projektkontext.
-
-<nte-consent-blocker class="style-default aside">
-  <template>
-    <!-- Hier nur ein bereits bestätigtes iframe aus dem Projekt einsetzen. -->
-  </template>
-</nte-consent-blocker>
+#[nte-consent-blocker.aside style="--default-template-selector: #google-maps-default;"]
 ```
 
-Für ein Medien-/Map-Element im Top-Slot statt im Aside nur das
-dokumentierte Slot-Muster des aktiven Themes verwenden, wie in der
-Osman-Demo bei Kontakt & Anfahrt gezeigt. Karten nie ungefragt
-einbetten; bestehende Consent-Logik beibehalten.
+Template-ID und Standort gegen das Kundenprojekt prüfen. Externe Inhalte
+nicht ungefragt einbetten. Die
+[Consent-Usage](../../../theme/elements/nte-consent-blocker/_style-default.usage.md)
+beschreibt die Anbindung; kein ungeslottetes Inline-Template als Ersatz
+für diese Schnittstelle verwenden. Andere Top-/Aside-Anordnungen nur nach
+dem dokumentierten Slot-Vertrag des gewählten Layouts setzen.
 
-## Formular als eigener Abschnitt
+## Formular
 
-Ein Formular mit tj-form und nte-input gehört nur auf die Seite, wenn
-Action, Validierung, Datenschutz und Versand bereits funktionsfähig
-bereitstehen. Raven zeigt ein eigenes Formularlayout mit style-form,
-Top-/Aside-Teilen und Inputs. Keine funktionslosen Buttons als
-scheinbare Versandmöglichkeit ergänzen.
+`tj-form` und `nte-input` nur mit vorhandener, funktionsfähiger Anbindung
+anbieten. Action, Validierung und Versand müssen zum Kundenprojekt passen.
+Deaktivierte Demo-Formulare ohne konfigurierte Anbindung deaktiviert lassen.
+Kein zusätzlicher Formularabschnitt allein aufgrund dieses Musters.
 
-Zur Auswahl: Kontaktdaten oben für schnelle Erreichbarkeit, nebeneinander
-mit Karte für Standortorientierung, Formular als zusätzliche Handlung.
-Die Variante muss zum gewünschten Seitenziel und aktiven Theme passen.
-
-Quellen: leuffen/themejs2/docs/pages/theme-raven/raven-start.md
-(Kontakt & Anfahrt, Formular) sowie
-docs/pages/theme-osman/osman-elements.md (Top-Slot, Aside, Formular).
+Quellen: [Raven-Kontakt](../../../docs/themes/raven/raven-kontakt.md),
+[Osman-Start](../../../docs/themes/osman/osman-start.md) und
+[Ärzte-Kontaktvorlage](../../../docs/content/aerzte/kontakt-anfahrt.md).
+Weitere Bausteine im [Ärzte-Katalog](../../../docs/content/aerzte/__INDEX.md).

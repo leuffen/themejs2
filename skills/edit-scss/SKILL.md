@@ -1,31 +1,41 @@
 ---
 name: edit-scss
-description: Bearbeitet SCSS- und CSS-Styles in Kundenprojekten mit @leuffen/themejs2. Verwenden bei Änderungen unter docs/_src/, Theme-Imports, Schriftarten, Farbvariablen und CSS Cascade Layer Overrides.
+description: >-
+  CSS und SCSS in Kundenprojekten mit @leuffen/themejs2 bearbeiten.
+  Für Website-Tokens, Schriftarten, Styles unter docs/_scss/, bestehende
+  SCSS-Entries und CSS-Layer-Overrides verwenden.
 ---
 
-# SCSS und CSS bearbeiten
+# CSS und SCSS bearbeiten
 
-## Einstieg und Dateien
+## Zuständige Dateien
 
-Bearbeite in einem kopierten Kundenprojekt die Quelldateien unter `docs/_src/`.
-Die zentrale Entry-Datei ist `docs/_src/style.scss` (im ThemeJS2-Paket als
-`_tpl/_root/docs/_src/style.scss` vorgegeben). Zusätzliche Partials können
-unter `docs/_src/` liegen und werden explizit aus `style.scss` eingebunden.
-Schreibe nicht in generierte Dateien unter `docs/assets/`; die werden gebaut.
-Prüfe vor jeder Änderung die tatsächliche Projektkonfiguration und bestehende
-Styles. ThemeJS2 enthält die Basisregeln und Komponentenstyles.
+Prüfe zuerst Stylesheets, Einbindung und Build-Konfiguration des Kundenprojekts.
+Übernimm dessen tatsächliche Pfade.
 
-## Einfaches Setup
+| Aufgabe | Aktuelle ThemeJS2-Struktur |
+| --- | --- |
+| Website-Werte und individuelle Regeln | `docs/_scss/index.scss` und dessen Partials |
+| Einbindung durch Jekyll | `docs/assets/custom.scss`, Ausgabe als `assets/custom.css` |
+| Gemeinsame Theme-Basis | `docs/_src/leuffen-tjs2.scss`, eingebunden durch den TypeScript-Entry |
+| Generierte Theme-Dateien | `docs/assets/dist/`; nicht von Hand ändern |
+
+`docs/assets/custom.scss` ist eine Quelldatei mit erforderlichem Jekyll-Front
+Matter. Erhalte ihre Weiterleitung auf `_scss/index.scss`; ändere die
+Website-Regeln dort. Kundenprojekte können andere Entry-Namen verwenden.
+
+Für Website-Anpassungen die vorhandene Override-Datei bearbeiten. Die
+Theme-Basis nicht nochmals importieren oder `theme()` darin erneut aufrufen.
+Installierte Paketdateien unter `node_modules` unverändert lassen.
+
+## Tokens und Website-Overrides
+
+Verwende zuerst vorhandene semantische `--nt-*`-Tokens für Farben, Schriften,
+Abstände und Formen. Lies bei Komponenten deren dokumentierte Variablen,
+Modifier und Parts. Erfinde keine Tokens oder parallelen Skalen.
 
 ```scss
-@use "@leuffen/themejs2" as theme;
-
-// Lädt Reset, Scheme, Layer und das Theme global für die ganze Website.
-:where(:root) {
-  @include theme.theme();
-}
-
-// Individuelle Werte der Website überschreiben die Theme-Defaults.
+// Setzt die Markenwerte im bereits verwendeten Website-Profil.
 @layer website {
   :where(body.variant-raven) {
     --nt-primary: #3f4632;
@@ -35,31 +45,56 @@ Styles. ThemeJS2 enthält die Basisregeln und Komponentenstyles.
 }
 ```
 
-Die Primärfarbe `--nt-primary` in der Website ausdrücklich setzen; für die
-Schrift `--nt-font-family` und bei Bedarf `--nt-font-family-header`
-verwenden. Weiterhin stehen die Theme-Vorgaben als Fallback zur Verfügung.
-Die Website verwendet `class="variant-raven"` am Body; andere visuelle
-Profile wählen eine andere `variant-*`-Klasse. Alle Profile teilen denselben
-Root-Entry und dasselbe `theme()`-Mixin. Element-Styles und ihre Usage-Sidecars
-liegen unter `theme/elements/`; eine Variant verändert keine Komposition.
+Den Scope an die tatsächlich gesetzte `variant-*`-Klasse anpassen.
+Farbwerte zentral in Tokens setzen. Direkte Selektor-Overrides oder feste
+Abstände nur verwenden, wenn vorhandene Tokens und Komponentenoptionen
+nicht ausreichen; die Ausnahme kurz am Code begründen. Kein zusätzliches
+`!important` einsetzen.
 
-## Vorhandene Schriften und optische Schriftgröße
+Pro Element höchstens eine `style-*`-Klasse wählen; dokumentierte Modifier
+ergänzen diese. Die [Bausteinübersicht](../../docs/content/aerzte/__INDEX.md)
+verlinkt die Usage-Dateien unter `theme/elements/`. Responsive
+Content-Anpassungen regelt [trunkjs-responsive](../trunkjs-responsive/SKILL.md).
 
-Importiere eines der bereits vorhandenen SCSS-Fontmodule über `@use`.
-Die Module liefern Body- und Heading-Familie sowie zwei getrennte
-Zielmetriken, **ohne** je Schrift eigene CSS-Regeln oder Mixins zu benötigen.
+## Theme-Entry und Layer
+
+Nur bei beauftragten Änderungen an der Basis-Einbindung den vorhandenen
+SCSS-Entry anpassen. Alle `@use`-Anweisungen vor CSS-Ausgabe schreiben.
 
 ```scss
 @use "@leuffen/themejs2" as theme;
-@use "@leuffen/themejs2/font/garamond-opensans" as font;
 
+// Bindet die gemeinsame Theme-Basis einmal mit Spezifität 0 ein.
 :where(:root) {
   @include theme.theme();
 }
+```
 
+`theme()` deklariert die Reihenfolge `reset, schemes, themes, website`.
+Innerhalb von `themes` folgen `tokens, base, typography, elements,
+components, patterns, utilities`. Die Website-Overrides liegen im
+`website`-Layer; die vorhandene Lade- und Layer-Reihenfolge erhalten.
+
+Regeln in einem bestehenden Layer ergänzen diesen. Bei neuen Partials
+`@use` oben im Entry platzieren; benötigte Mixins erst nach der Theme-Basis
+aufrufen. Kein `@use` hinter bereits ausgegebenes CSS setzen.
+
+## Schriften
+
+Verwende die vorhandenen Fontmodule: `ubuntu`, `work-sans`,
+`opensans-regular`, `cinzel-opensans`, `garamond-opensans` und
+`urbanist-opensans`. Ihre öffentlichen Importpfade beginnen mit
+`@leuffen/themejs2/font/`. Prüfe die im konkreten Paketstand vorhandene Datei.
+
+Bei einem Fontwechsel im bestehenden SCSS-Build die exportierten Familien
+und bei Bedarf die getrennten optischen Zielmetriken übernehmen:
+
+```scss
+@use "@leuffen/themejs2/font/garamond-opensans" as font;
+
+// Übernimmt die im Fontmodul gepflegten Familien und Zielmetriken.
 @layer website {
   :where(body.variant-raven) {
-    --nt-primary: #3f4632;
     --nt-font-family: #{font.$font-family-base};
     --nt-font-family-header: #{font.$font-family-header};
     font-size-adjust: ex-height #{font.$font-size-adjust-base};
@@ -71,97 +106,13 @@ Zielmetriken, **ohne** je Schrift eigene CSS-Regeln oder Mixins zu benötigen.
 }
 ```
 
-Das optionale Website-Beispiel setzt `font-size-adjust: ex-height` für
-Fließtext und `font-size-adjust: cap-height` für `h1` bis `h6`. Die zwei Zielwerte sind bewusst unabhängig von den
-normalen Größen-Tokens `--nt-font-size` und `--nt-font-size-header`.
-Mit `font-size-adjust` wird die optische Buchstabenhöhe angeglichen;
-die Schriftgröße und Hierarchie des Themes bleiben erhalten.
-
-Die mit `!default` definierten Sass-Variablen dürfen über
-`@use ".../font/..." with (...)` überschrieben werden. Alternativ
-setze die CSS-Properties im `website`-Layer wie oben.
-Die Ausgangswerte 0.50 (x-Höhe) und 0.66 (Versalhöhe) orientieren sich
-an publizierten Font-Metriken von Work Sans. Es sind **gemeinsame
-Referenz-Zielhöhen**, keine gemessenen Individualmetriken der anderen
-Schriftarten. Quelle: https://fontkind.com/font/work-sans Der Browser ermittelt die tatsächliche
-Anpassung anhand der jeweiligen Font-Metriken selbst. Die Werte vor
-dem Einsatz auf einer Kundenseite mit den tatsächlich geladenen Fonts
-visuell überprüfen und gegebenenfalls kalibrieren.
-
-Verfügbare Fontmodule: `ubuntu`, `work-sans`, `metropolis`,
-`opensans-regular`, `opensans-condensed`, `cinzel-opensans`,
-`forum-opensans`, `garamond-opensans`, `urbanist-opensans`.
-Die mit `@use` geladenen Dateien importieren ihre vorhandenen
-`font/_vendor/`-Schriftdefinitionen. Keine eigenen `@font-face`-
-Deklarationen und keine festen Ersatz-Schriftgrößen hinzufügen.
-
-## Layer-Reihenfolge
-
-Die globale Reihenfolge wird ausschließlich von `theme.theme()` deklariert:
-
-```scss
-@layer reset, schemes, themes, website;
-@layer themes {
-  @layer tokens, base, typography, elements, components, patterns, utilities;
-}
-```
-
-`reset` normalisiert native Browserstile; `schemes` initialisiert
-Farbschemata. Im `themes`-Layer liegen der Reihe nach Tokens, Basis,
-Typografie, Elemente, Komponenten, Patterns und Utilities. `website` hat
-bei normalen Deklarationen Vorrang vor diesen Theme-Layern, unabhängig von
-der Selektor-Spezifität; bei `!important` kehrt sich die Layer-Priorität um.
-Keine zusätzliche Layer-Reihenfolge im Kundenprojekt definieren.
-
-## Zusätzliche Regeln
-
-Website-Anpassungen gehören nach dem `theme()`-Aufruf in den
-`website`-Layer. CSS/SCSS in einem bereits existierenden benannten Layer
-ergänzt diesen Layer und ersetzt ihn nicht.
-
-```scss
-// Einfache Anpassung der Website, ohne Theme-Komponenten zu verändern.
-@layer website {
-  .page-title {
-    letter-spacing: -.02em;
-  }
-
-  .btn {
-    border-radius: 0;
-  }
-}
-```
-
-Für größere Änderungen ein Partial `docs/_src/_custom.scss` erstellen:
-
-```scss
-// docs/_src/style.scss: Nach dem Theme-Aufruf einbinden.
-@use "./custom";
-```
-
-```scss
-// docs/_src/_custom.scss
-@layer website {
-  .page-title {
-    letter-spacing: -.02em;
-  }
-}
-```
-
-Für globale Farben und Typografie zuerst `--nt-*`-Tokens verwenden, dann
-dokumentierte Komponentenvariablen oder `::part()` nutzen. Direkte
-Selektor-Overrides nur für tatsächliche Website-Ausnahmen. Keine Änderungen
-in `node_modules`, am zentralen Theme oder an generiertem CSS vornehmen, wenn
-ausschließlich ein Kundenprojekt angepasst werden soll. Keine zusätzlichen
-`!important`-Deklarationen einführen.
-
-Verwende für Abstände (`margin`, `padding`, `gap` und Abstands-Offsets) zuerst die vorhandenen semantischen `--nt-*`-Variablen aus Nextrap Style Base. Prüfe die verfügbaren Tokens im eingebundenen Style Base und nutze die passende Rolle oder Stufe der Abstands-Skala. Verwende einen festen Abstandswert nur, wenn sich der benötigte Abstand mit keinem vorhandenen Token sinnvoll ausdrücken lässt. Begründe diese Ausnahme kurz am Code. Erfinde keine `--nt-*`-Variablen und lege keine parallele Abstands-Skala an.
-
-Verwende für Farben vorhandene semantische `--nt-*`-Farbvariablen aus Nextrap Style Base, statt Farbwerte in einzelnen Komponenten fest einzutragen. Wenn die Dommer-Farbpalette abweicht, überschreibe bei Bedarf `--nt-primary` und weitere vorhandene Farbvariablen zentral im dafür vorgesehenen Theme-Scope. Begrenze die Überschreibung auf den vorgesehenen Bereich, wenn das Layout von weiteren Seiten genutzt wird. Feste Farbwerte gehören in die Token-Definition, nicht in die Komponentenregeln.
+Die Module laden ihre vorhandenen Schriftdefinitionen selbst. Keine
+doppelten `@font-face`-Regeln ergänzen. Die optischen Zielmetriken ersetzen
+nicht die Größen-Tokens; die geladenen Fonts und ihre Darstellung prüfen.
 
 ## Prüfung
 
-Vorhandenes Build-Kommando des Kundenprojekts ausführen (typisch
-`npm run build` beziehungsweise `vite build`). Kontrollieren, dass Fonts
-auslieferbar sind, `--nt-primary` greift, eigene Overrides wirken, die
-Layer-Reihenfolge erhalten bleibt und bestehende Komponenten unverändert sind.
+Prüfe den betroffenen Ausgabepfad: Website-Overrides über den vorhandenen
+Jekyll-Build, Änderungen am Theme-Entry zusätzlich über das konfigurierte
+Vite-Build-Kommando. Kontrolliere Font-Dateien, wirksame Tokens, Layer-
+Reihenfolge und betroffene Komponenten. Nicht ausgeführte Prüfungen benennen.

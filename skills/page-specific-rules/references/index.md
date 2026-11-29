@@ -61,61 +61,25 @@ Ohne belegtes Angebot einer offenen Sprechstunde keine Ribbon-Karte
 ersetzen, keine Tabelle hinzufügen und keine Notfallinformation
 verschieben.
 
-## Titelbild der Hero-Section
+## Bilder einschließlich Hero
 
-Pruefe das vorhandene Titel- beziehungsweise Hintergrundbild der
-Hero-Section auf der Home-Seite ausdruecklich bei jedem AI-Adjust.
-Ersetze seine bestehende Bild-URL durch ein geeignetes, verifiziertes
-Bild aus dem Kundenkontext, bevorzugt durch ein kundenindividuelles
-Praxisbild. Wenn dort kein passendes Bild vorliegt, verwende ein
-fachlich geeignetes freigegebenes Bild aus dem Kontext. Beruecksichtige
-Bildbeschreibung, Dateiname, Motiv und Eignung als Hero-Hintergrund.
-Das gilt auch bei Markdown-Bildern in einem Hero-Background-Slot.
-Bewahre Hero-Layout, Bildposition, Markdown-Syntax und Slot-Attribute.
-Keine URL erfinden; fehlt ein passendes Bild, melde die offene Stelle.
-Beachte zusaetzlich die allgemeinen Bildregeln, insbesondere dass
-echte Bildmotive auf derselben Seite nicht doppelt erscheinen.
+Prüfe vorhandene Bildpositionen nach
+[Bildauswahl und Bestandsschutz](images.md). Das gilt auch für
+Hero-Hintergründe, Front-Matter-Bilder und Bilder in Slots. Ein passenderes
+Motiv im Kontext erlaubt keinen Austausch vorhandener Kundenbilder.
+
+Ersetze nur nach der zentralen Bildregel austauschbare Referenzen.
+Bewahre Position, Syntax, Slots, Sections und Layout. Passe den Alt-Text
+an ein tatsächlich geändertes Motiv an oder korrigiere eine sachlich falsche
+Beschreibung; keine URL oder Personenzuordnung erfinden.
 
 ## Bewerbungsfoto aus der Vorlage beibehalten
 
-Bei jedem AI-Adjust und Kontextwechsel der Startseite das bereits in
-der ursprünglichen Vorlage vorhandene Foto im Bewerbungsabschnitt
-(z. B. „Jetzt bewerben“) unverändert übernehmen. Seine Bild-URL bzw.
-Dateireferenz und sein Motiv dürfen weder durch Kundenbilder noch
-durch generische Bilder oder Platzhalter ersetzt werden. Diese
-Bildposition ist ausdrücklich von der Pflicht zum Austausch von
-Template-, Demo- und Stockbildern ausgenommen; sie bleibt auch dann
-erhalten, wenn für andere Abschnitte neue Kundenbilder vorliegen.
-Die Vorgabe hat für genau diese Bildposition Vorrang vor den
-allgemeinen Bildregeln und dem folgenden Bild-URL-Abgleich.
-Bildposition, Bildsyntax, Section und Layout unverändert lassen.
-Entsteht dadurch eine Bilddoppelung, eine andere betroffene
-Bildposition anpassen oder den Konflikt melden; das Bewerbungsfoto
-nicht austauschen.
-
-## Bild-URLs der Startseite verbindlich anpassen
-
-Prüfe bei jedem AI-Adjust der `index.md` jede vorhandene Markdown-
-Bildposition (`![Alt-Text](Bild-URL)`), einschließlich Hero-, Leistungs-,
-Team- und sonstiger Abschnittsbilder, gegen die konkrete Bildliste im
-Kundenkontext – ausgenommen das unverändert zu übernehmende Bewerbungsfoto
-im Abschnitt „Jetzt bewerben“. Ist für die Bildfunktion ein passendes und zulässiges
-Motiv mit belegter Bild-URL vorhanden, **ersetze die bisherige
-Markdown-Bild-URL durch genau diese Kontext-URL**. Insbesondere dürfen
-alte Template-, Demo- und Stockbild-URLs nicht allein aufgrund des
-Structure Locks beibehalten werden. Diese Anweisung ist die für
-`index.md` ausdrücklich erlaubte Ausnahme von der allgemeinen
-Bildreferenz-Erhaltung im Shiller-Adjust-Basisskill. Markdown-Syntax,
-Bildpositionen, Sections, Layouts und Liquid unverändert lassen; den
-Alt-Text nur dann ändern, wenn er andernfalls sachlich falsch wäre,
-insbesondere bei personenbezogenen Motiven. Die verbindlichen
-Zuordnungs- und Personenschutzregeln aus `images.md` gelten weiter.
-Gibt es keine eindeutig passende freigegebene Bild-URL, keine URL
-erfinden oder ein fachlich falsches Motiv einsetzen, sondern die
-ungeklärte Bildposition melden. Vor Abschluss alle Markdown-Bild-URLs
-der Ausgangsdatei mit dem Ergebnis und der Kontext-Bildliste abgleichen
-und nicht ersetzte alte URLs jeweils begründen; das geschützte
-Bewerbungsfoto gilt dabei ausdrücklich als begründete Ausnahme.
+Das vorhandene Foto im Bewerbungsabschnitt „Jetzt bewerben“ bleibt
+einschließlich Bild-URL und Motiv erhalten. Diese Position ist auch bei
+einem Stockbild vom Austausch ausgenommen. Eine Bilddoppelung nur an
+einer anderen zulässig austauschbaren Position beheben; andernfalls den
+Konflikt melden.
 
 Vorhandene Hinweise, besonders „Aktuelle Hinweise zum Coronavirus“,
 Statement-Komponenten, Liquid und Includes unangetastet lassen.

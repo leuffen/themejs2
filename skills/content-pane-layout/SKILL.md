@@ -26,7 +26,7 @@ layout="/;"   close the current HR wrapper; HR only
 - An HR without explicit `i` uses the last fixed `i + 0.5`.
 - Prefer inferred `i`; set it explicitly only when the heading tree cannot
   express the boundary.
-- Selector syntax: `layout="card-box#id.cls[attr=value]"`.
+- Selector syntax: `layout="div#kontakt.container[data-kind=info]"`.
 - Legacy `+i` means `=i`; legacy `-i` means `!i`.
 
 For authoring Markdown, Kramdown, demos, or Jekyll, also use

@@ -1,23 +1,45 @@
-# Leistungsseiten: Index und Zusammenfassung
+# Leistungsseiten: Übersicht, Zusammenfassung und Details
 
-Die Regeln gelten für Leistungsindex, Leistungszusammenfassung und Detailseiten. Die allgemeine Struktur bleibt erhalten, außer der nachfolgend ausdrücklich erlaubten H2-Ergänzung auf der Zusammenfassungsseite.
+## Maßgebliche Leistungsübersicht
 
-## Leistungsindex
+Ermittle die tatsächliche Leistungsübersicht im Kundenprojekt. Die Auswahl
+im [Ärzte-Katalog](../../../docs/content/aerzte/__INDEX.md) umfasst
+`leistungen.md` und die Vorlagen unter `leistungen/`; eine zusätzliche
+`leistungen/index.md` wird nicht vorausgesetzt. Verwende nur eine eindeutig
+zugeordnete Quelle mit belegten Leistungen.
 
-Die Datei `leistungen/index.md` ist die maßgebliche Leistungsübersicht. Erfasse jeden separaten H3-Block, der eine tatsächlich angebotene Leistung beschreibt, inklusive zugehöriger Erklärung und Bildreferenz. H3-Fragen in FAQ-Bereichen zählen nicht als eigene Leistungen. Bestehende Sections des Index bleiben erhalten.
+Bestehen eine getrennte Übersicht und eine zusammenfassende `leistungen.md`,
+gilt die folgende H3-zu-H2-Ableitung. Ohne diese Aufteilung die vorhandene
+Seite direkt anpassen; keine zusätzliche Datei oder Doppelstruktur erzeugen.
+FAQ-Fragen zählen nicht als eigenständige Leistungen.
 
-## Übergreifende `leistungen.md`
+## Getrennte Zusammenfassung
 
-Lies den zugehörigen Leistungsindex und verwende für jede H3-Leistung genau einen H2-Block auf der zusammenfassenden `leistungen.md`. Übernimm die Reihenfolge und benenne jede Leistung zutreffend. Erkläre jede Leistung kurz und verständlich; vorhandene Fragen und Antworten aus dem Index dürfen als Quelle für die Erklärung dienen. Keine unbelegten Leistungen hinzufügen.
+Erfasse jeden H3-Block der Übersicht, der eine angebotene Leistung beschreibt,
+mit Erklärung und zugeordneter Bildreferenz. Verwende dafür in derselben
+Reihenfolge je einen H2-Leistungsblock auf der zusammenfassenden Seite.
+Fasse die belegten Inhalte verständlich zusammen, ohne Leistungen zu erfinden.
 
-Wenn noch H2-Leistungsblöcke fehlen, dürfen ausschließlich auf dieser Zusammenfassungsseite bestehende vollständige H2-Leistungsblöcke einschließlich Kramdown-Attributen, Layout und Bildpositionen kopiert werden. Texte und belegte Bild-URLs der Kopien anpassen, die Struktur innerhalb der kopierten Blöcke unverändert lassen. Andere Sections weder entfernen noch ergänzen. Ist keine passende Struktur vorhanden, den Konflikt melden.
+Fehlende H2-Leistungsblöcke dürfen ausschließlich auf dieser Zusammenfassung
+als vollständige Kopien passender vorhandener Blöcke ergänzt werden. Layout,
+Kramdown-Attribute und Bildpositionen innerhalb der Kopie erhalten; andere
+Sections weder entfernen noch ergänzen. Fehlt ein passender Block, den
+Strukturkonflikt melden.
 
-Übernimm das je H3-Leistung eindeutig zugeordnete Bild aus dem Index in die vorhandene oder kopierte Bildposition des entsprechenden H2-Blocks. Verwende dieselbe belegte Bild-URL, aber vermeide doppelte echte Bildmotive auf derselben Zusammenfassungsseite. Bei fehlender oder unklarer Zuordnung keine Bilder oder Bildpositionen erfinden; offene Stelle melden.
+Übernimm zugeordnete Bilder nur in neue, fehlende oder nach
+[Bildregeln](images.md) austauschbare Positionen. Vorhandene Kundenbilder
+bleiben erhalten. Eine Doppelung oder ein abweichendes Bild in der Übersicht
+begründet keinen Austausch eines geschützten Kundenfotos.
 
 ## Einzelne Leistungsseiten
 
-Detailseiten im Verzeichnis `leistungen/` behandeln jeweils ihre einzelne Leistung. Bestehende Texte, Bildpositionen und Fragen an diese Leistung anpassen, keine neuen Sections, Leistungskarten oder CTAs ergänzen. Die H3-zu-H2-Ableitung gilt nur für die übergreifende Zusammenfassung, nicht für Detailseiten oder den Index.
+Detailseiten behandeln ihre tatsächliche Leistung. Passe vorhandene Texte
+und Fragen daran an; keine neuen Sections, Karten oder CTAs ergänzen.
+Die H3-zu-H2-Ableitung gilt nicht für Detailseiten oder die Übersicht selbst.
 
 ## Abschluss
 
-H3-Leistungen aus dem Index gegen H2-Leistungsblöcke der Zusammenfassung auf Vollständigkeit, fachlich passende Kurztexte und Bilder prüfen. Globale Kontaktdaten und Termin-Buttons nur bei ausdrücklichem Auftrag ergänzen.
+Prüfe bei einer getrennten Zusammenfassung die vollständige Zuordnung ihrer
+Leistungen zur Übersicht. Kontrolliere Kurztexte, Bilder und Links gegen
+den Kundenkontext. Globale Kontaktdaten und Termin-Buttons nur bei
+entsprechendem Auftrag ergänzen.
