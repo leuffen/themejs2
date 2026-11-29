@@ -35,9 +35,10 @@ Bestätigte Hinweise zum Standort und zur Anreise.
 Template-ID und Standort gegen das Kundenprojekt prüfen. Externe Inhalte
 nicht ungefragt einbetten. Die
 [Consent-Usage](../../../theme/elements/nte-consent-blocker/_style-default.usage.md)
-beschreibt die Anbindung; kein ungeslottetes Inline-Template als Ersatz
-für diese Schnittstelle verwenden. Andere Top-/Aside-Anordnungen nur nach
-dem dokumentierten Slot-Vertrag des gewählten Layouts setzen.
+beschreibt die Anbindung. Externe Embeds in einem inerten `<template>`
+bereitstellen und die vorhandene Consent-Struktur erhalten. Andere
+Top-/Aside-Anordnungen nur nach dem dokumentierten Slot-Vertrag des
+gewählten Layouts setzen.
 
 ## Formular
 
