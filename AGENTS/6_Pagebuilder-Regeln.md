@@ -18,10 +18,8 @@ verarbeitet die Styles unter `docs/_scss/` automatisch für die Preview.
 Implementiere Style-Änderungen zuerst ausschließlich dort, damit sie in der
 Preview geprüft werden können.
 
-Auch vorläufige Varianten-Styles im PageBuilder folgen dem Variant-Vertrag
-nach [§ 2.2](2_Theme.md#-22-themevariants): Die Variantenklasse selbst setzt
-nur CSS-Variablen. Weitere Regeln innerhalb der Variante sind ausschließlich
-als Element Pairings mit Sibling-Selektoren zulässig.
+Auch vorläufige Varianten-Styles im PageBuilder folgen den Regeln für
+[Theme-Variants nach § 2.2](2_Theme.md#-22-themevariants).
 
 Andere SCSS-Quellen, insbesondere unter `theme/`, dienen zunächst als Referenz
 für die Ursachenanalyse. Änderungen dort haben ohne separaten Theme-Build
@@ -90,6 +88,8 @@ sie später in die zuständigen SCSS-Quellen übertragen kann.
 
 Prüfe visuelle Änderungen mit den verfügbaren Preview-Werkzeugen vor und nach
 der Änderung auf Desktop und Mobilgeräten, soweit die Preview erreichbar ist.
+Für Screenshots gilt die Freigabepflicht nach
+[§ 7.1](7_Repository-Entwicklung.md#-71-verbindliche-skills) auch in der Preview.
 Benenne fehlende Prüfungen und offene Befunde. Melde keinen erfolgreichen
 Build und keine bestätigte visuelle Wirkung ohne entsprechende Prüfung.
 

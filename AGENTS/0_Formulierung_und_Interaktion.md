@@ -31,3 +31,24 @@ ist. Ergänze nur notwendige Erläuterungen.
 Bevorzuge etablierte englische Fachbegriffe: etwa „Frame“ statt „Rahmen“.
 Übernimm Projektbegriffe und Bezeichner unverändert. Der übrige Text bleibt in
 der Sprache des Users.
+
+## § 0.5 Dateispezifische Regeln (Sidecars)
+
+Prüfe beim Laden oder Lesen einer Repository-Datei und vor jeder Bearbeitung,
+ob im selben Verzeichnis eine Regeldatei nach dem Muster
+`_<Dateiname ohne Endung>.rules.md` vorhanden ist. Zu `beispiel.md` gehört
+also `_beispiel.rules.md`.
+
+Lies eine vorhandene Sidecar-Datei vollständig, bevor du die Zieldatei
+inhaltlich auswertest oder bearbeitest. Beachte ihre Regeln ausschließlich
+für die zugehörige Datei. Höherrangige Vorgaben, Berechtigungen und der
+beauftragte Umfang bleiben unverändert. Sidecars selbst lösen keine weitere
+Sidecar-Suche aus.
+
+## § 0.6 Bestehende Regellisten erweitern
+
+Ergänze neue Regeln als zusätzliche Punkte in der passenden bestehenden
+Liste, statt die Liste durch Fließtext zu ersetzen. Erhalte die bisherigen
+Punkte, ihre Reihenfolge und das Listenformat, sofern der Auftrag keine
+Änderung daran verlangt. Passe bei Bedarf die in der Einleitung genannte
+Anzahl und die Nummerierung an.

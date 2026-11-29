@@ -143,21 +143,27 @@ in der Regel am `<body>`, bei Bedarf an einem untergeordneten Element. Der
 Klassenwechsel verändert das Look and Feel, ohne Inhalt oder Markup-Struktur
 zu ändern.
 
-Für eine Variantenklasse sind ausschließlich zwei Arten von CSS-Regeln
+Für eine Variantenklasse sind ausschließlich drei Arten von CSS-Regeln
 zulässig:
 
 1. **Variantenklasse:** `.variant-<name>` selbst enthält ausschließlich
    CSS-Custom-Property-Deklarationen.
-2. **Element Pairing:** Regeln im Scope von `.variant-<name>` gestalten nur das
+2. **Element Pairing:** Regeln im Scope von `.variant-<name>` gestalten das
    Zusammenspiel zweier Geschwisterelemente. Der Selektor muss die Beziehung
    über einen Sibling-Kombinator ausdrücken: `+` für das unmittelbar folgende
    Geschwister, `~` nur wenn auch später folgende Geschwister gemeint sind.
    Beispiel: `.variant-demonstration .style-cta + #footer` für einen Footer direkt
    nach einem CTA.
+3. **Einzelne Elemente:** Regeln im Scope von `.variant-<name>` dürfen einzelne
+   Elemente auch ohne Sibling-Bezug gezielt gestalten, ausblenden oder wieder
+   einblenden. Beispiel: Bei unverändertem `website-default` kann die Variante
+   die Urlaubsmeldungsleiste oberhalb der Navbar mit `display: none` ausblenden.
+   Bei Bedarf kann die Meldung stattdessen im Seiteninhalt eingebunden werden.
+   Die `show_*`-Schalter für ganze Frame-Bereiche gelten weiterhin.
 
-Weitere Selektoren sind nicht zulässig. Verwende den Variant-Scope nicht,
-um einzelne Elemente ohne Sibling-Bezug zu gestalten. Eigenständige
-Komponenten-Styles gehören in `theme/elements/`.
+Beschränke Selektoren auf die betroffenen Elemente, damit andere Varianten
+und der Default unverändert bleiben. Eigenständige Komponenten-Styles gehören
+weiterhin in `theme/elements/`.
 
 Setze regulär nur vorhandene `--nt-*`-Variablen aus Nextrap Style Base.
 Dazu gehören Werte für Schriften, Farben, Rahmen und Hintergründe.

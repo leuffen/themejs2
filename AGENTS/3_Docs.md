@@ -69,7 +69,7 @@ Die vorhandenen Includes und ihre Schnittstellen sind vorgegeben.
 Verwende sie mit ihren vorhandenen Parametern und passe bei Bedarf das
 aufrufende Layout oder die Seite an. Neue Includes und Änderungen an
 bestehenden Includes erfordern vorab eine separate Freigabe. Für
-gemeinsame Pfade gilt [§ 5.11](index-skill.md#-511-include-namen-und-_root-als-quelle-der-wahrheit).
+gemeinsame Pfade gilt [§ 7.11](7_Repository-Entwicklung.md#-711-include-namen-und-_root-als-quelle-der-wahrheit).
 
 Verwende für Hauptnavigation und Footer-Navigation die vorgesehenen
 Includes `components/navigation/main.html` und
@@ -91,8 +91,8 @@ gemeinsamen Laufzeitbausteinen bereit. `blank.html` erbt von `20_body`
 und reicht den Seiteninhalt weiter. Eine konkrete Seite kann mit
 `layout: blank` direkt den initialisierten Dokumentrahmen verwenden.
 Website-Layouts bauen ebenfalls auf `blank` auf. Die Layoutketten
-bestehender Demos sind in [§ 5.8](index-skill.md#-58-demo-layouts-und-seitenverzeichnis)
-und [§ 5.10](index-skill.md#-510-zusammenspiel-und-synchronisation-der-beiden-versionen)
+bestehender Demos sind in [§ 7.8](7_Repository-Entwicklung.md#-78-demo-layouts-und-seitenverzeichnis)
+und [§ 7.10](7_Repository-Entwicklung.md#-710-zusammenspiel-und-synchronisation-der-beiden-versionen)
 beschrieben.
 
 ### § 3.3.2 Website-Default und Varianten
@@ -119,6 +119,23 @@ Konfiguriere den Standard-Frame über seine Parameter, statt ihn umzubauen.
 Erfordern Page-Header, Navbar oder Footer deutlich anderes HTML, nutze ein
 Layout nach `website-<variantenname>.html`. Kunden- und Demo-Seiten wählen es
 über `layout`.
+
+Für variantenspezifische Styles und die Sichtbarkeit einzelner Elemente gilt
+[§ 2.2 Theme-Variants](2_Theme.md#-22-themevariants).
+
+### § 3.3.3 Zurück-Link in der Demo-Navbar
+
+Jedes Website-Layout unter `docs/_layouts/` führt in seiner Navbar als letzten
+Eintrag ein eigenständiges, manuell eingefügtes Navbar-Item mit der Beschriftung
+`Zurück /`. Das bestehende Include `components/navigation/main.html` bleibt
+unverändert; das Item steht direkt nach dem Include im Layout und zeigt, wie
+sich eigene Einträge zur generierten Navigation ergänzen lassen.
+
+Das Item verlinkt direkt auf die Hauptseite der Demo (`docs/index.md`). Löse
+`/` mit Jekylls `relative_url` auf, damit der Link auch bei einer konfigurierten
+`baseurl` stimmt. Weder die `navigation_root` des jeweiligen Bundles noch
+der Browserverlauf bestimmen das Ziel. Der Eintrag gehört nur zur Demo und
+wird nicht in die Kundenvorlage `_root/` übernommen.
 
 ## § 3.4 Reservierter SCSS-Bereich
 
@@ -188,7 +205,8 @@ gezielt nach Optimierungsmöglichkeiten, statt nur auffällige Fehler zu beheben
 
 1. Ermittle die betroffenen Seiten, Komponenten und Varianten sowie die dafür
    zuständigen Layouts, Styles und Datenquellen. Lies vor der visuellen Prüfung
-   die nach § 5.1 der Repository-Regeln verbindlichen Skills.
+   die nach [§ 7.1](7_Repository-Entwicklung.md#-71-verbindliche-skills)
+   verbindlichen Skills.
 2. Erfasse den Ausgangszustand in beiden vom lokalen Debugging-Skill
    vorgeschriebenen Viewports. Prüfe die gerenderte Darstellung und bei Bedarf
    die berechneten Styles; leite visuelle Befunde nicht allein aus dem Code ab.
@@ -197,8 +215,8 @@ gezielt nach Optimierungsmöglichkeiten, statt nur auffällige Fehler zu beheben
    Varianten, damit unbeabsichtigte Unterschiede sichtbar werden.
 4. Halte konkrete Befunde mit Seite, Element, Zustand und Verbesserungsvorschlag
    fest. Unterscheide Fehler von gestalterischen Empfehlungen. Prüfe mögliche
-   Seiteneffekte gemäß § 5.15 der Repository-Regeln und frage bei unklaren
-   Auswirkungen vor der Umsetzung nach.
+   Seiteneffekte gemäß [§ 7.15](7_Repository-Entwicklung.md#-715-responsive-zuständigkeit)
+   und frage bei unklaren Auswirkungen vor der Umsetzung nach.
 5. Setze freigegebene Verbesserungen auf der zuständigen Ebene um. Verwende
    vorhandene Komponenten, Varianten und CSS-Variablen; umgehe das Theme nicht
    durch lokale Sonderlösungen oder Änderungen an generierten Build-Dateien.
