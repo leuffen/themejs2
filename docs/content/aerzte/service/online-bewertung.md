@@ -11,7 +11,7 @@ title: "Online bewerten"
 ## Ihre Meinung zählt!
 {: layout="ntl-2col" data-kicker="Online bewerten" }
 
-![](https://cdn.leuffen.de//leu-stock/v2/260/134-87_gfedcba/AdobeStock_860408697.webp)
+![](https://cdn.leuffen.de//leu-stock/v2/195/c_gfedcba/AdobeStock_513258614.webp)
 
 
 Wenn Sie mit unserem Service zufrieden waren, freuen wir uns über Ihre Bewertung bei Google. Ihre positive Rückmeldung hilft uns, anderen Patienten zu zeigen, dass sie bei uns in guten Händen sind.

@@ -15,7 +15,7 @@ Liebe Eltern, hier finden Sie wichtige Formulare und Informationsmaterialien zum
 Bitte laden Sie die entsprechenden Dokumente herunter, füllen Sie diese aus und bringen Sie sie zu Ihrem nächsten Termin mit.
 
 
-![](https://cdn.leuffen.de//leu-stock/v2/378/c_gfedcba/AdobeStock_1308835693.webp)
+![](https://cdn.leuffen.de//leu-stock/v2/290/206-135_gfedcba/AdobeStock_197740438.webp)
 
 
 ### Vorsorgeuntersuchungen

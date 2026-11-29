@@ -12,7 +12,7 @@ order: 50
 
 ## Werden Sie Teil unseres Teams
 {: layout="ntl-2col" data-kicker="Karriere" }
-![](https://cdn.leuffen.de//leu-stock/v2/147/c_gfedcba/AdobeStock_131548362.webp)
+![](https://cdn.leuffen.de//leu-stock/v2/211/167-69_gfedcba/AdobeStock_412929752.webp)
 
 Wir sind stets auf der Suche nach engagierten und qualifizierten Mitarbeitern, die unser Team verstärken. Bei uns erwarten Sie nicht nur spannende und abwechslungsreiche Aufgaben, sondern auch zahlreiche Benefits, die wir unseren Mitarbeitern bieten. Dazu gehören eine faire Vergütung, flexible Arbeitszeiten, vermögenswirksame Leistungen, ein unbefristeter Arbeitsvertrag und vieles mehr. 
 

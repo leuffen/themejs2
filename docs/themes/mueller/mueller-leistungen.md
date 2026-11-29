@@ -15,7 +15,7 @@ show_title: false
 Innere Medizin, Diabetologie und Adipositasbehandlung bilden das
 Leistungsspektrum dieser Referenzpraxis.
 
-![](https://cdn.leuffen.de//k-dommer-k207/v2/2/c_gfedcba/IMG_6511.webp)
+![](https://cdn.leuffen.de//leu-stock/v2/9/1024-683_gfedcba/AdobeStock_417585744.webp)
 
 ## Unsere Schwerpunkte
 {: layout="ntl-card-row" section-style="--cols: 4;" }

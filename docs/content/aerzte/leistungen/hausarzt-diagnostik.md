@@ -13,7 +13,7 @@ title: "Diagnostik"
 
 > Spezialisierte medizinische Diagnostik
 
-![](https://cdn.leuffen.de//leu-stock/v2/65/91-54_gfedcba/AdobeStock_263023711.webp)
+![](https://cdn.leuffen.de//leu-stock/v2/9/1024-683_gfedcba/AdobeStock_417585744.webp)
 
 In unserer Praxis bieten wir Ihnen ein umfangreiches Diagnostikkonzept an: Ruhe- und Belastungs-EKG, Lungenfunktionsuntersuchungen, 24-Stunden EKG, 24-Stunden-Blutdruckmessung, Ultraschalluntersuchungen, Laboruntersuchungen und viele mehr.
 
@@ -26,7 +26,7 @@ Unsere Diagnostikansätze basieren auf aktuellen wissenschaftlichen Erkenntnisse
 
 > Medizinische Untersuchungen in Ihrer Hausarztpraxis
 
-![](https://cdn.leuffen.de//leu-stock/v2/72/103-71_gfedcba/AdobeStock_155589557.webp)
+![](https://cdn.leuffen.de//leu-stock/v2/21/c_gfedcba/AdobeStock_349906385.webp)
 
 Ruhe- und Belastungs-EKG sind bewährte Ansätze in der Diagnostik von Herz-Kreislauf-Erkrankungen. Dabei wird die elektrische Aktivität Ihres Herzens gemessen, um mögliche Abweichungen festzustellen.
 
@@ -72,7 +72,7 @@ Ultraschalluntersuchungen (Sonographien) sind bildgebende Verfahren, die auf der
 [Jetzt Termin vereinbaren](/content/aerzte/service/online-termin/){: .btn .fw-bold .btn-secondary .mt-4}
 
 
-![](https://cdn.leuffen.de//leu-stock/v2/22/460-307_gfedcba/AdobeStock_484261570.webp)
+![](https://cdn.leuffen.de//leu-stock/v2/70/77-51_gfedcba/AdobeStock_87378997.webp)
 
 ---
 {: layout="use: accordion()"}
@@ -93,7 +93,7 @@ Mit dem Ultraschall der Bauchorgane können Leber, Gallenblase, Bauchspeicheldr�
 
 > Individuell und zielgerichtet
 
-![](https://cdn.leuffen.de//leu-stock/v2/106/c_gfedcba/AdobeStock_103728647.webp)
+![](https://cdn.leuffen.de//leu-stock/v2/9/1024-683_gfedcba/AdobeStock_417585744.webp)
 
 Laboruntersuchungen spielen eine entscheidende Rolle bei der Diagnose und Behandlung von Krankheiten. Sie helfen dem Arzt, die genaue Ursache von Beschwerden zu identifizieren und die richtige Behandlung zu bestimmen. Im Folgenden geben wir Ihnen einen kurzen Überblick über die verschiedenen Typen von Laboruntersuchungen, die in unserer Praxis angeboten werden.
 

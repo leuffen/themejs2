@@ -66,12 +66,12 @@ In unserer Praxis bieten wir individuelle und professionelle medizinische Versor
 
 Für weitere Informationen oder zur Terminvereinbarung kontaktieren Sie uns bitte!
 
-![](https://cdn.leuffen.de//leu-stock/v2/69/131-86_gfedcba/AdobeStock_319898261.webp)
+![](https://cdn.leuffen.de//leu-stock/v2/32/304-205_gfedcba/AdobeStock_138200241.webp)
 
 ## Werden Sie Teil unseres Teams
 {: layout="ntl-2col" data-kicker="Jobs & Bewerbung" section-style="--cols: 8;" }
 
-![](https://cdn.leuffen.de//leu-stock/v2/147/c_gfedcba/AdobeStock_131548362.webp)
+![](https://cdn.leuffen.de//leu-stock/v2/211/167-69_gfedcba/AdobeStock_412929752.webp)
 
 Wir suchen neue Mitarbeiter für unser Team. Werden Sie Teil unseres Teams und unterstützen Sie uns bei der medizinischen Versorgung unserer Patienten. Wir freuen uns auf Ihre Bewerbung.
 
@@ -102,7 +102,7 @@ Wir bieten eine umfassende Vorsorgeuntersuchung an, um Krankheiten frühzeitig z
 
 ### Diagnostik
 
-![](https://cdn.leuffen.de//leu-stock/v2/22/460-307_gfedcba/AdobeStock_484261570.webp)
+![](https://cdn.leuffen.de//leu-stock/v2/21/c_gfedcba/AdobeStock_349906385.webp)
 
 Unsere Praxis ist mit modernsten Diagnosegeräten ausgestattet, um eine genaue und schnelle Diagnose zu gewährleisten.
 
@@ -124,7 +124,7 @@ Wir bieten eine breite Palette von Therapien an, um eine effektive Behandlung zu
 ## Testimonial
 {: layout="ntl-2col.style-testimonial"}
 
-![](https://cdn.leuffen.de//leu-stock/v2/73/991-661_gfedcba/AdobeStock_185581198.webp)
+![](https://cdn.leuffen.de//leu-stock/v2/195/c_gfedcba/AdobeStock_513258614.webp)
 
 „In unserer Praxis legen wir großen Wert auf individuelle und professionelle medizinische Versorgung. Wir nutzen modernste Diagnoseverfahren und Behandlungsmethoden, um unseren Patienten die bestmögliche Versorgung zu bieten. Unser Ziel ist es, dass sich jeder Patient bei uns gut aufgehoben fühlt.“
 
@@ -135,7 +135,7 @@ Wir bieten eine breite Palette von Therapien an, um eine effektive Behandlung zu
 
 ## Ihr vertrauensvolles Team
 {: layout="ntl-2col" data-kicker="Lernen Sie uns kennen" }
-![](https://cdn.leuffen.de//leu-stock/v2/60/418-279_gfedcba/AdobeStock_99592855.webp)
+![](https://cdn.leuffen.de//leu-stock/v2/164/107-92_ba/default-person-male.webp)
 
 
 

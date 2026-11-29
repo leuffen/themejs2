@@ -111,6 +111,9 @@ Zahnersatzes geeignet ist, richtet sich nach dem individuellen Befund.
 
 
 ---
+{: layout="/1.5;"}
+
+---
 {: layout="2;ntl-2col.style-testimonial"}
 
 ![Bild Portrait Arzt](https://cdn.leuffen.de//k-dommer-k207/v2/3/a_fedcba/Dommer-K-080926-1x1.webp)
@@ -120,6 +123,9 @@ Angebot gehören festsitzender und herausnehmbarer Zahnersatz sowie Kronen,
 Brücken und Prothesen auf Implantaten.
 
 — Dr. med. dent. Karsten Dommer
+
+---
+{: layout="1.5;ntl-columns.dommer-intro.dommer-services" section-class="xl:preserve-empty" section-style="--start-cols: 2.5; --center-cols: 6; --end-cols: 2.25;"}
 
 ## Implantatprothetik
 {: data-kicker="Gut zu wissen" }

@@ -13,7 +13,7 @@ order: 10
 ## Professionelle Diagnostik und Behandlung von Begleiterkrankungen des Diabetes (KHK, Karotisstenose)
 {: layout="ntl-2col" data-kicker="Innere Medizin" }
 
-![](https://cdn.leuffen.de//leu-stock/v2/8/c_gfedcba/AdobeStock_118428197.webp)
+![](https://cdn.leuffen.de//leu-stock/v2/9/1024-683_gfedcba/AdobeStock_417585744.webp)
 
 In unserer Praxis für Innere Medizin 
 bieten wir Ihnen ein umfangreiches Therapiekonzept an: Professionelle Diagnostik
@@ -28,7 +28,7 @@ Ihre Gesundheit langfristig zu erhalten.
 ## Beratung und Therapie
 {: layout="ntl-2col" data-kicker="Vorsorgeuntersuchungen" }
 
-![](https://cdn.leuffen.de//leu-stock/v2/5/d_gfedcba/AdobeStock_284541276.webp)
+![](https://cdn.leuffen.de//leu-stock/v2/70/77-51_gfedcba/AdobeStock_87378997.webp)
 
 ---
 {: layout="nte-accordion"}
@@ -71,7 +71,7 @@ ein ganzes Leben.“
 ## Früherkennung und Prävention
 {: layout="ntl-2col" data-kicker="Professionelle Diagnostik" }
 
-![](https://cdn.leuffen.de//leu-stock/v2/56/1048-699_gfedcba/woman-getting-her-neck-examined-by-female-doctor-u-2022-05-31-02-21-32-utc.webp)
+![](https://cdn.leuffen.de//leu-stock/v2/76/c_gfedcba/AdobeStock_79790308.webp)
 
 Früherkennung und Prävention sind wichtige Aspekte der Inneren Medizin. Durch
 regelmäßige Untersuchungen und Gesundheitschecks können wir Erkrankungen

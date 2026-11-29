@@ -12,7 +12,7 @@ title: "Ablauf & Kosten"
 {: layout="ntl-2col" data-kicker="PATIENT WERDEN" }
 Wir sind eine Privatpraxis. Auf dieser Seite finden Sie alle Informationen zum Ablauf und den Kosten der Behandlung.
 
-![](https://cdn.leuffen.de//leu-stock/v2/182/3-1_gfedcba/AdobeStock_208031909.webp)
+![](https://cdn.leuffen.de//leu-stock/v2/32/304-205_gfedcba/AdobeStock_138200241.webp)
 
 
 

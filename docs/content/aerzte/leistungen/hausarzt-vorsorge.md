@@ -96,7 +96,7 @@ Uns ist eine umfassende Aufklärung über die Möglichkeiten der Vorsorge und ei
 [Jetzt Termin vereinbaren](/content/aerzte/service/online-termin/){: .btn .fw-bold .btn-secondary .mt-4}
 
 
-![](https://cdn.leuffen.de//leu-stock/v2/107/1315-877_gfedcba/AdobeStock_610198709.webp)
+![](https://cdn.leuffen.de//leu-stock/v2/31/c_gfedcba/AdobeStock_114414482.webp)
 
 ---
 {: layout="use: accordion()"}
