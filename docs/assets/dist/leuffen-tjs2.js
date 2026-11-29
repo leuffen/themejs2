@@ -63,41 +63,41 @@ function nextrap_element(features2 = {}) {
   }
   return constructor;
 }
-const style$u = "/* General Purpose SCSS Reset */\n*,\n*::before,\n*::after {\n  box-sizing: border-box;\n  margin: 0;\n  padding: 0;\n}\n\nhtml,\nbody {\n  height: 100%;\n  width: 100%;\n  -webkit-font-smoothing: antialiased;\n  -moz-osx-font-smoothing: grayscale;\n}\n\nimg,\npicture,\nvideo,\ncanvas,\nsvg {\n  display: block;\n  max-width: 100%;\n}\n\ninput,\nbutton,\ntextarea,\nselect {\n  font: inherit;\n  color: inherit;\n  background: none;\n  border: none;\n  outline: none;\n}\n\ndialog {\n  color: inherit;\n  background: transparent;\n  border: none;\n}\n\na,\ni {\n  color: inherit;\n  text-decoration: none;\n}\n\ntable {\n  border-collapse: collapse;\n  border-spacing: 0;\n}\n\nslot {\n  display: contents;\n}\n\n:host {\n  --container-width: var(--nt-container-width, 100%);\n  --nte-navbar-position: static;\n  --nte-navbar-scroll-threshold: 1;\n  --nte-navbar-top: 0;\n  --nte-navbar-background: Canvas;\n  --nte-navbar-background-at-top: var(--nte-navbar-background);\n  --nte-navbar-shadow: 0 0.25rem 1rem color-mix(in srgb, currentColor 12%, transparent);\n  --nte-navbar-overlay-offset: 0px;\n  display: block;\n  position: var(--nte-navbar-position);\n  inset-block-start: var(--nte-navbar-top);\n  z-index: var(--nt-navbar-z-index, 10);\n  width: 100%;\n  background: var(--nte-navbar-background);\n  transition: background-color 0.2s ease-in-out, box-shadow 0.2s ease-in-out;\n}\n\n:host(.with-shadow) {\n  box-shadow: var(--nte-navbar-shadow);\n}\n\n:host(.with-shadow-on-scroll.is-below-threshold) {\n  box-shadow: var(--nte-navbar-shadow);\n}\n\n:host(.with-transparent-at-top:not(.is-below-threshold)) {\n  background: transparent;\n  box-shadow: none;\n}\n\n:host(.with-overlay-at-top:not(.is-below-threshold)) {\n  margin-block-end: calc(-1 * var(--nte-navbar-overlay-offset));\n}\n\n#navbar {\n  display: block;\n  width: 100%;\n}";
-var __create$j = Object.create;
-var __defProp$l = Object.defineProperty;
-var __getOwnPropDesc$n = Object.getOwnPropertyDescriptor;
-var __knownSymbol$j = (name, symbol) => (symbol = Symbol[name]) ? symbol : /* @__PURE__ */ Symbol.for("Symbol." + name);
-var __typeError$j = (msg) => {
+const style$v = "/* General Purpose SCSS Reset */\n*,\n*::before,\n*::after {\n  box-sizing: border-box;\n  margin: 0;\n  padding: 0;\n}\n\nhtml,\nbody {\n  height: 100%;\n  width: 100%;\n  -webkit-font-smoothing: antialiased;\n  -moz-osx-font-smoothing: grayscale;\n}\n\nimg,\npicture,\nvideo,\ncanvas,\nsvg {\n  display: block;\n  max-width: 100%;\n}\n\ninput,\nbutton,\ntextarea,\nselect {\n  font: inherit;\n  color: inherit;\n  background: none;\n  border: none;\n  outline: none;\n}\n\ndialog {\n  color: inherit;\n  background: transparent;\n  border: none;\n}\n\na,\ni {\n  color: inherit;\n  text-decoration: none;\n}\n\ntable {\n  border-collapse: collapse;\n  border-spacing: 0;\n}\n\nslot {\n  display: contents;\n}\n\n:host {\n  --container-width: var(--nt-container-width, 100%);\n  --nte-navbar-position: static;\n  --nte-navbar-scroll-threshold: 1;\n  --nte-navbar-top: 0;\n  --nte-navbar-background: Canvas;\n  --nte-navbar-background-at-top: var(--nte-navbar-background);\n  --nte-navbar-shadow: 0 0.25rem 1rem color-mix(in srgb, currentColor 12%, transparent);\n  --nte-navbar-overlay-offset: 0px;\n  display: block;\n  position: var(--nte-navbar-position);\n  inset-block-start: var(--nte-navbar-top);\n  z-index: var(--nt-navbar-z-index, 10);\n  width: 100%;\n  background: var(--nte-navbar-background);\n  transition: background-color 0.2s ease-in-out, box-shadow 0.2s ease-in-out;\n}\n\n:host(.with-shadow) {\n  box-shadow: var(--nte-navbar-shadow);\n}\n\n:host(.with-shadow-on-scroll.is-below-threshold) {\n  box-shadow: var(--nte-navbar-shadow);\n}\n\n:host(.with-transparent-at-top:not(.is-below-threshold)) {\n  background: transparent;\n  box-shadow: none;\n}\n\n:host(.with-overlay-at-top:not(.is-below-threshold)) {\n  margin-block-end: calc(-1 * var(--nte-navbar-overlay-offset));\n}\n\n#navbar {\n  display: block;\n  width: 100%;\n}";
+var __create$l = Object.create;
+var __defProp$n = Object.defineProperty;
+var __getOwnPropDesc$p = Object.getOwnPropertyDescriptor;
+var __knownSymbol$l = (name, symbol) => (symbol = Symbol[name]) ? symbol : /* @__PURE__ */ Symbol.for("Symbol." + name);
+var __typeError$l = (msg) => {
   throw TypeError(msg);
 };
-var __defNormalProp$j = (obj, key, value) => key in obj ? __defProp$l(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
-var __name$j = (target, value) => __defProp$l(target, "name", { value, configurable: true });
-var __decoratorStart$j = (base) => [, , , __create$j(base?.[__knownSymbol$j("metadata")] ?? null)];
-var __decoratorStrings$j = ["class", "method", "getter", "setter", "accessor", "field", "value", "get", "set"];
-var __expectFn$j = (fn) => fn !== void 0 && typeof fn !== "function" ? __typeError$j("Function expected") : fn;
-var __decoratorContext$j = (kind, name, done, metadata, fns) => ({ kind: __decoratorStrings$j[kind], name, metadata, addInitializer: (fn) => done._ ? __typeError$j("Already initialized") : fns.push(__expectFn$j(fn || null)) });
-var __decoratorMetadata$j = (array, target) => __defNormalProp$j(target, __knownSymbol$j("metadata"), array[3]);
-var __runInitializers$j = (array, flags, self, value) => {
+var __defNormalProp$l = (obj, key, value) => key in obj ? __defProp$n(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
+var __name$k = (target, value) => __defProp$n(target, "name", { value, configurable: true });
+var __decoratorStart$l = (base) => [, , , __create$l(base?.[__knownSymbol$l("metadata")] ?? null)];
+var __decoratorStrings$l = ["class", "method", "getter", "setter", "accessor", "field", "value", "get", "set"];
+var __expectFn$l = (fn) => fn !== void 0 && typeof fn !== "function" ? __typeError$l("Function expected") : fn;
+var __decoratorContext$l = (kind, name, done, metadata, fns) => ({ kind: __decoratorStrings$l[kind], name, metadata, addInitializer: (fn) => done._ ? __typeError$l("Already initialized") : fns.push(__expectFn$l(fn || null)) });
+var __decoratorMetadata$l = (array, target) => __defNormalProp$l(target, __knownSymbol$l("metadata"), array[3]);
+var __runInitializers$l = (array, flags, self, value) => {
   for (var i2 = 0, fns = array[flags >> 1], n2 = fns && fns.length; i2 < n2; i2++) fns[i2].call(self);
   return value;
 };
-var __decorateElement$j = (array, flags, name, decorators, target, extra) => {
+var __decorateElement$l = (array, flags, name, decorators, target, extra) => {
   var it, done, ctx, k = flags & 7, p = false;
   var j = 0;
   var extraInitializers = array[j] || (array[j] = []);
-  var desc = k && (target = target.prototype, k < 5 && (k > 3 || !p) && __getOwnPropDesc$n(target, name));
-  __name$j(target, name);
+  var desc = k && (target = target.prototype, k < 5 && (k > 3 || !p) && __getOwnPropDesc$p(target, name));
+  __name$k(target, name);
   for (var i2 = decorators.length - 1; i2 >= 0; i2--) {
-    ctx = __decoratorContext$j(k, name, done = {}, array[3], extraInitializers);
+    ctx = __decoratorContext$l(k, name, done = {}, array[3], extraInitializers);
     it = (0, decorators[i2])(target, ctx), done._ = 1;
-    __expectFn$j(it) && (target = it);
+    __expectFn$l(it) && (target = it);
   }
-  return __decoratorMetadata$j(array, target), desc && __defProp$l(target, name, desc), p ? k ^ 4 ? extra : desc : target;
+  return __decoratorMetadata$l(array, target), desc && __defProp$n(target, name, desc), p ? k ^ 4 ? extra : desc : target;
 };
-var _NteNavbar_decorators, _init$j, _a$j;
+var _NteNavbar_decorators, _init$l, _a$l;
 _NteNavbar_decorators = [t("nte-navbar")];
-const _NteNavbar = class _NteNavbar extends (_a$j = nextrap_element({})) {
+const _NteNavbar = class _NteNavbar extends (_a$l = nextrap_element({})) {
   constructor() {
     super(...arguments);
     this.scrollThreshold = 1;
@@ -150,46 +150,46 @@ const _NteNavbar = class _NteNavbar extends (_a$j = nextrap_element({})) {
     return b`<div id="navbar" part="navbar"><slot @slotchange=${this._onSlotChange}></slot></div>`;
   }
 };
-_NteNavbar.styles = [r(style$u)];
+_NteNavbar.styles = [r(style$v)];
 let NteNavbar = _NteNavbar;
-_init$j = __decoratorStart$j(_a$j);
-NteNavbar = __decorateElement$j(_init$j, 0, "NteNavbar", _NteNavbar_decorators, NteNavbar);
-__runInitializers$j(_init$j, 1, NteNavbar);
-const style$t = "/* General Purpose SCSS Reset */\n*,\n*::before,\n*::after {\n  box-sizing: border-box;\n  margin: 0;\n  padding: 0;\n}\n\nhtml,\nbody {\n  height: 100%;\n  width: 100%;\n  -webkit-font-smoothing: antialiased;\n  -moz-osx-font-smoothing: grayscale;\n}\n\nimg,\npicture,\nvideo,\ncanvas,\nsvg {\n  display: block;\n  max-width: 100%;\n}\n\ninput,\nbutton,\ntextarea,\nselect {\n  font: inherit;\n  color: inherit;\n  background: none;\n  border: none;\n  outline: none;\n}\n\ndialog {\n  color: inherit;\n  background: transparent;\n  border: none;\n}\n\na,\ni {\n  color: inherit;\n  text-decoration: none;\n}\n\ntable {\n  border-collapse: collapse;\n  border-spacing: 0;\n}\n\nslot {\n  display: contents;\n}\n\n:host {\n  --height: auto;\n  --height-scrolled: var(--height);\n  --background: transparent;\n  --text-color: var(--nt-text);\n  display: block;\n  position: relative;\n  isolation: isolate;\n  width: 100%;\n  block-size: var(--height);\n  max-block-size: var(--height);\n  min-block-size: 0;\n  overflow: clip;\n  color: var(--text-color);\n  background: var(--background);\n  transition: block-size 0.2s ease-in-out, max-block-size 0.2s ease-in-out, opacity 0.2s ease-in-out;\n}\n\n:host(.with-shrink-on-scroll) {\n  max-block-size: var(--height);\n}\n\n:host(.is-navbar-below-threshold.with-shrink-on-scroll) {\n  block-size: var(--height-scrolled);\n  max-block-size: var(--height-scrolled);\n}\n\n:host(.with-collapse-on-scroll),\n:host(.hide-on-scroll) {\n  max-block-size: var(--height);\n}\n\n:host(.is-navbar-below-threshold.with-collapse-on-scroll),\n:host(.is-navbar-below-threshold.hide-on-scroll) {\n  block-size: 0;\n  max-block-size: 0;\n  opacity: 0;\n}\n\n#line {\n  width: 100%;\n  block-size: 100%;\n  min-block-size: 0;\n}\n\n#container {\n  width: min(100%, var(--container-width, var(--nt-container-width, 100%)));\n  block-size: 100%;\n  min-block-size: 0;\n  margin-inline: auto;\n  display: grid;\n  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);\n  align-items: center;\n}\n\n.region {\n  min-width: 0;\n  min-block-size: 0;\n  block-size: 100%;\n  display: flex;\n  align-items: center;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n.region ::slotted(*) {\n  min-width: 0;\n  max-width: 100%;\n  overflow: hidden;\n  text-overflow: ellipsis;\n}\n\n#start {\n  justify-content: flex-start;\n}\n\n#center {\n  justify-content: center;\n  justify-self: center;\n}\n\n#end {\n  justify-content: flex-end;\n}\n\n#container:has(> #center > slot.slot-empty) {\n  display: flex;\n  justify-content: space-between;\n}\n\n#container:has(> #center > slot.slot-empty) #start,\n#container:has(> #center > slot.slot-empty) #end {\n  flex: 0 1 auto;\n}\n\n#container:has(> #center > slot.slot-empty) #center {\n  display: none;\n}\n\n.region:has(> slot.slot-empty) {\n  visibility: hidden;\n  pointer-events: none;\n}";
-var __create$i = Object.create;
-var __defProp$k = Object.defineProperty;
-var __getOwnPropDesc$m = Object.getOwnPropertyDescriptor;
-var __knownSymbol$i = (name, symbol) => (symbol = Symbol[name]) ? symbol : /* @__PURE__ */ Symbol.for("Symbol." + name);
-var __typeError$i = (msg) => {
+_init$l = __decoratorStart$l(_a$l);
+NteNavbar = __decorateElement$l(_init$l, 0, "NteNavbar", _NteNavbar_decorators, NteNavbar);
+__runInitializers$l(_init$l, 1, NteNavbar);
+const style$u = "/* General Purpose SCSS Reset */\n*,\n*::before,\n*::after {\n  box-sizing: border-box;\n  margin: 0;\n  padding: 0;\n}\n\nhtml,\nbody {\n  height: 100%;\n  width: 100%;\n  -webkit-font-smoothing: antialiased;\n  -moz-osx-font-smoothing: grayscale;\n}\n\nimg,\npicture,\nvideo,\ncanvas,\nsvg {\n  display: block;\n  max-width: 100%;\n}\n\ninput,\nbutton,\ntextarea,\nselect {\n  font: inherit;\n  color: inherit;\n  background: none;\n  border: none;\n  outline: none;\n}\n\ndialog {\n  color: inherit;\n  background: transparent;\n  border: none;\n}\n\na,\ni {\n  color: inherit;\n  text-decoration: none;\n}\n\ntable {\n  border-collapse: collapse;\n  border-spacing: 0;\n}\n\nslot {\n  display: contents;\n}\n\n:host {\n  --height: auto;\n  --height-scrolled: var(--height);\n  --background: transparent;\n  --text-color: var(--nt-text);\n  display: block;\n  position: relative;\n  isolation: isolate;\n  width: 100%;\n  block-size: var(--height);\n  max-block-size: var(--height);\n  min-block-size: 0;\n  overflow: clip;\n  color: var(--text-color);\n  background: var(--background);\n  transition: block-size 0.2s ease-in-out, max-block-size 0.2s ease-in-out, opacity 0.2s ease-in-out;\n}\n\n:host(.with-shrink-on-scroll) {\n  max-block-size: var(--height);\n}\n\n:host(.is-navbar-below-threshold.with-shrink-on-scroll) {\n  block-size: var(--height-scrolled);\n  max-block-size: var(--height-scrolled);\n}\n\n:host(.with-collapse-on-scroll),\n:host(.hide-on-scroll) {\n  max-block-size: var(--height);\n}\n\n:host(.is-navbar-below-threshold.with-collapse-on-scroll),\n:host(.is-navbar-below-threshold.hide-on-scroll) {\n  block-size: 0;\n  max-block-size: 0;\n  opacity: 0;\n}\n\n#line {\n  width: 100%;\n  block-size: 100%;\n  min-block-size: 0;\n}\n\n#container {\n  width: min(100%, var(--container-width, var(--nt-container-width, 100%)));\n  block-size: 100%;\n  min-block-size: 0;\n  margin-inline: auto;\n  display: grid;\n  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);\n  align-items: center;\n}\n\n.region {\n  min-width: 0;\n  min-block-size: 0;\n  block-size: 100%;\n  display: flex;\n  align-items: center;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n.region ::slotted(*) {\n  min-width: 0;\n  max-width: 100%;\n  overflow: hidden;\n  text-overflow: ellipsis;\n}\n\n#start {\n  justify-content: flex-start;\n}\n\n#center {\n  justify-content: center;\n  justify-self: center;\n}\n\n#end {\n  justify-content: flex-end;\n}\n\n#container:has(> #center > slot.slot-empty) {\n  display: flex;\n  justify-content: space-between;\n}\n\n#container:has(> #center > slot.slot-empty) #start,\n#container:has(> #center > slot.slot-empty) #end {\n  flex: 0 1 auto;\n}\n\n#container:has(> #center > slot.slot-empty) #center {\n  display: none;\n}\n\n.region:has(> slot.slot-empty) {\n  visibility: hidden;\n  pointer-events: none;\n}";
+var __create$k = Object.create;
+var __defProp$m = Object.defineProperty;
+var __getOwnPropDesc$o = Object.getOwnPropertyDescriptor;
+var __knownSymbol$k = (name, symbol) => (symbol = Symbol[name]) ? symbol : /* @__PURE__ */ Symbol.for("Symbol." + name);
+var __typeError$k = (msg) => {
   throw TypeError(msg);
 };
-var __defNormalProp$i = (obj, key, value) => key in obj ? __defProp$k(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
-var __name$i = (target, value) => __defProp$k(target, "name", { value, configurable: true });
-var __decoratorStart$i = (base) => [, , , __create$i(base?.[__knownSymbol$i("metadata")] ?? null)];
-var __decoratorStrings$i = ["class", "method", "getter", "setter", "accessor", "field", "value", "get", "set"];
-var __expectFn$i = (fn) => fn !== void 0 && typeof fn !== "function" ? __typeError$i("Function expected") : fn;
-var __decoratorContext$i = (kind, name, done, metadata, fns) => ({ kind: __decoratorStrings$i[kind], name, metadata, addInitializer: (fn) => done._ ? __typeError$i("Already initialized") : fns.push(__expectFn$i(fn || null)) });
-var __decoratorMetadata$i = (array, target) => __defNormalProp$i(target, __knownSymbol$i("metadata"), array[3]);
-var __runInitializers$i = (array, flags, self, value) => {
+var __defNormalProp$k = (obj, key, value) => key in obj ? __defProp$m(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
+var __name$j = (target, value) => __defProp$m(target, "name", { value, configurable: true });
+var __decoratorStart$k = (base) => [, , , __create$k(base?.[__knownSymbol$k("metadata")] ?? null)];
+var __decoratorStrings$k = ["class", "method", "getter", "setter", "accessor", "field", "value", "get", "set"];
+var __expectFn$k = (fn) => fn !== void 0 && typeof fn !== "function" ? __typeError$k("Function expected") : fn;
+var __decoratorContext$k = (kind, name, done, metadata, fns) => ({ kind: __decoratorStrings$k[kind], name, metadata, addInitializer: (fn) => done._ ? __typeError$k("Already initialized") : fns.push(__expectFn$k(fn || null)) });
+var __decoratorMetadata$k = (array, target) => __defNormalProp$k(target, __knownSymbol$k("metadata"), array[3]);
+var __runInitializers$k = (array, flags, self, value) => {
   for (var i2 = 0, fns = array[flags >> 1], n2 = fns && fns.length; i2 < n2; i2++) fns[i2].call(self);
   return value;
 };
-var __decorateElement$i = (array, flags, name, decorators, target, extra) => {
+var __decorateElement$k = (array, flags, name, decorators, target, extra) => {
   var it, done, ctx, k = flags & 7, p = false;
   var j = 0;
   var extraInitializers = array[j] || (array[j] = []);
-  var desc = k && (target = target.prototype, k < 5 && (k > 3 || !p) && __getOwnPropDesc$m(target, name));
-  __name$i(target, name);
+  var desc = k && (target = target.prototype, k < 5 && (k > 3 || !p) && __getOwnPropDesc$o(target, name));
+  __name$j(target, name);
   for (var i2 = decorators.length - 1; i2 >= 0; i2--) {
-    ctx = __decoratorContext$i(k, name, done = {}, array[3], extraInitializers);
+    ctx = __decoratorContext$k(k, name, done = {}, array[3], extraInitializers);
     it = (0, decorators[i2])(target, ctx), done._ = 1;
-    __expectFn$i(it) && (target = it);
+    __expectFn$k(it) && (target = it);
   }
-  return __decoratorMetadata$i(array, target), desc && __defProp$k(target, name, desc), p ? k ^ 4 ? extra : desc : target;
+  return __decoratorMetadata$k(array, target), desc && __defProp$m(target, name, desc), p ? k ^ 4 ? extra : desc : target;
 };
-var _NteNavbarLine_decorators, _init$i, _a$i;
+var _NteNavbarLine_decorators, _init$k, _a$k;
 _NteNavbarLine_decorators = [t("nte-navbar-line")];
-const _NteNavbarLine = class _NteNavbarLine extends (_a$i = nextrap_element({ slotVisibility: true })) {
+const _NteNavbarLine = class _NteNavbarLine extends (_a$k = nextrap_element({ slotVisibility: true })) {
   static get is() {
     return "nte-navbar-line";
   }
@@ -207,66 +207,66 @@ const _NteNavbarLine = class _NteNavbarLine extends (_a$i = nextrap_element({ sl
     `;
   }
 };
-_NteNavbarLine.styles = [r(style$t)];
+_NteNavbarLine.styles = [r(style$u)];
 let NteNavbarLine = _NteNavbarLine;
-_init$i = __decoratorStart$i(_a$i);
-NteNavbarLine = __decorateElement$i(_init$i, 0, "NteNavbarLine", _NteNavbarLine_decorators, NteNavbarLine);
-__runInitializers$i(_init$i, 1, NteNavbarLine);
-const style$s = "/* General Purpose SCSS Reset */\n*,\n*::before,\n*::after {\n  box-sizing: border-box;\n  margin: 0;\n  padding: 0;\n}\n\nhtml,\nbody {\n  height: 100%;\n  width: 100%;\n  -webkit-font-smoothing: antialiased;\n  -moz-osx-font-smoothing: grayscale;\n}\n\nimg,\npicture,\nvideo,\ncanvas,\nsvg {\n  display: block;\n  max-width: 100%;\n}\n\ninput,\nbutton,\ntextarea,\nselect {\n  font: inherit;\n  color: inherit;\n  background: none;\n  border: none;\n  outline: none;\n}\n\ndialog {\n  color: inherit;\n  background: transparent;\n  border: none;\n}\n\na,\ni {\n  color: inherit;\n  text-decoration: none;\n}\n\ntable {\n  border-collapse: collapse;\n  border-spacing: 0;\n}\n\nslot {\n  display: contents;\n}\n\n:host {\n  --nte-nav-flow: row;\n  --nte-nav-align: stretch;\n  --nte-nav-justify: flex-start;\n  --nte-nav-gap: 0;\n  --nte-nav-item-gap: 0.5rem;\n  --nte-nav-submenu-gap: 0.25rem;\n  --nte-nav-submenu-min-inline-size: 12rem;\n  --nte-nav-submenu-inline-size: max(100%, var(--nte-nav-submenu-min-inline-size));\n  --nte-nav-submenu-max-block-size: min(70vh, 32rem);\n  --nte-nav-submenu-position: absolute;\n  --nte-nav-submenu-inset-block-start: 100%;\n  --nte-nav-submenu-inset-inline-start: 0;\n  --nte-nav-nested-submenu-inset-block-start: 0;\n  --nte-nav-nested-submenu-inset-inline-start: 100%;\n  --nte-nav-submenu-position-area: block-end span-inline-end;\n  --nte-nav-nested-submenu-position-area: inline-end span-block-end;\n  --nte-nav-submenu-enter-transform: translateY(-0.35rem);\n  --nte-nav-nested-submenu-enter-transform: translateX(-0.35rem);\n  --nte-nav-transition-duration: 160ms;\n  display: block;\n  inline-size: fit-content;\n  max-inline-size: 100%;\n}\n\n#nav {\n  display: block;\n}\n\n#list {\n  display: flex;\n  flex-flow: var(--nte-nav-flow) nowrap;\n  align-items: var(--nte-nav-align);\n  justify-content: var(--nte-nav-justify);\n  gap: var(--nte-nav-gap);\n  min-inline-size: 0;\n}\n\n#list > slot {\n  display: contents;\n}";
-var __create$h = Object.create;
-var __defProp$j = Object.defineProperty;
-var __getOwnPropDesc$l = Object.getOwnPropertyDescriptor;
-var __knownSymbol$h = (name, symbol) => (symbol = Symbol[name]) ? symbol : /* @__PURE__ */ Symbol.for("Symbol." + name);
-var __typeError$h = (msg) => {
+_init$k = __decoratorStart$k(_a$k);
+NteNavbarLine = __decorateElement$k(_init$k, 0, "NteNavbarLine", _NteNavbarLine_decorators, NteNavbarLine);
+__runInitializers$k(_init$k, 1, NteNavbarLine);
+const style$t = "/* General Purpose SCSS Reset */\n*,\n*::before,\n*::after {\n  box-sizing: border-box;\n  margin: 0;\n  padding: 0;\n}\n\nhtml,\nbody {\n  height: 100%;\n  width: 100%;\n  -webkit-font-smoothing: antialiased;\n  -moz-osx-font-smoothing: grayscale;\n}\n\nimg,\npicture,\nvideo,\ncanvas,\nsvg {\n  display: block;\n  max-width: 100%;\n}\n\ninput,\nbutton,\ntextarea,\nselect {\n  font: inherit;\n  color: inherit;\n  background: none;\n  border: none;\n  outline: none;\n}\n\ndialog {\n  color: inherit;\n  background: transparent;\n  border: none;\n}\n\na,\ni {\n  color: inherit;\n  text-decoration: none;\n}\n\ntable {\n  border-collapse: collapse;\n  border-spacing: 0;\n}\n\nslot {\n  display: contents;\n}\n\n:host {\n  --nte-nav-flow: row;\n  --nte-nav-align: stretch;\n  --nte-nav-justify: flex-start;\n  --nte-nav-gap: 0;\n  --nte-nav-item-gap: 0.5rem;\n  --nte-nav-submenu-gap: 0.25rem;\n  --nte-nav-submenu-min-inline-size: 12rem;\n  --nte-nav-submenu-inline-size: max(100%, var(--nte-nav-submenu-min-inline-size));\n  --nte-nav-submenu-max-block-size: min(70vh, 32rem);\n  --nte-nav-submenu-position: absolute;\n  --nte-nav-submenu-inset-block-start: 100%;\n  --nte-nav-submenu-inset-inline-start: 0;\n  --nte-nav-nested-submenu-inset-block-start: 0;\n  --nte-nav-nested-submenu-inset-inline-start: 100%;\n  --nte-nav-submenu-position-area: block-end span-inline-end;\n  --nte-nav-nested-submenu-position-area: inline-end span-block-end;\n  --nte-nav-submenu-enter-transform: translateY(-0.35rem);\n  --nte-nav-nested-submenu-enter-transform: translateX(-0.35rem);\n  --nte-nav-transition-duration: 160ms;\n  display: block;\n  inline-size: fit-content;\n  max-inline-size: 100%;\n}\n\n#nav {\n  display: block;\n}\n\n#list {\n  display: flex;\n  flex-flow: var(--nte-nav-flow) nowrap;\n  align-items: var(--nte-nav-align);\n  justify-content: var(--nte-nav-justify);\n  gap: var(--nte-nav-gap);\n  min-inline-size: 0;\n}\n\n#list > slot {\n  display: contents;\n}";
+var __create$j = Object.create;
+var __defProp$l = Object.defineProperty;
+var __getOwnPropDesc$n = Object.getOwnPropertyDescriptor;
+var __knownSymbol$j = (name, symbol) => (symbol = Symbol[name]) ? symbol : /* @__PURE__ */ Symbol.for("Symbol." + name);
+var __typeError$j = (msg) => {
   throw TypeError(msg);
 };
-var __defNormalProp$h = (obj, key, value) => key in obj ? __defProp$j(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
-var __name$h = (target, value) => __defProp$j(target, "name", { value, configurable: true });
-var __decoratorStart$h = (base) => [, , , __create$h(base?.[__knownSymbol$h("metadata")] ?? null)];
-var __decoratorStrings$h = ["class", "method", "getter", "setter", "accessor", "field", "value", "get", "set"];
-var __expectFn$h = (fn) => fn !== void 0 && typeof fn !== "function" ? __typeError$h("Function expected") : fn;
-var __decoratorContext$h = (kind, name, done, metadata, fns) => ({ kind: __decoratorStrings$h[kind], name, metadata, addInitializer: (fn) => done._ ? __typeError$h("Already initialized") : fns.push(__expectFn$h(fn || null)) });
-var __decoratorMetadata$h = (array, target) => __defNormalProp$h(target, __knownSymbol$h("metadata"), array[3]);
-var __runInitializers$h = (array, flags, self, value) => {
+var __defNormalProp$j = (obj, key, value) => key in obj ? __defProp$l(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
+var __name$i = (target, value) => __defProp$l(target, "name", { value, configurable: true });
+var __decoratorStart$j = (base) => [, , , __create$j(base?.[__knownSymbol$j("metadata")] ?? null)];
+var __decoratorStrings$j = ["class", "method", "getter", "setter", "accessor", "field", "value", "get", "set"];
+var __expectFn$j = (fn) => fn !== void 0 && typeof fn !== "function" ? __typeError$j("Function expected") : fn;
+var __decoratorContext$j = (kind, name, done, metadata, fns) => ({ kind: __decoratorStrings$j[kind], name, metadata, addInitializer: (fn) => done._ ? __typeError$j("Already initialized") : fns.push(__expectFn$j(fn || null)) });
+var __decoratorMetadata$j = (array, target) => __defNormalProp$j(target, __knownSymbol$j("metadata"), array[3]);
+var __runInitializers$j = (array, flags, self, value) => {
   for (var i2 = 0, fns = array[flags >> 1], n2 = fns && fns.length; i2 < n2; i2++) flags & 1 ? fns[i2].call(self) : value = fns[i2].call(self, value);
   return value;
 };
-var __decorateElement$h = (array, flags, name, decorators, target, extra) => {
+var __decorateElement$j = (array, flags, name, decorators, target, extra) => {
   var fn, it, done, ctx, access, k = flags & 7, s = !!(flags & 8), p = !!(flags & 16);
-  var j = k > 3 ? array.length + 1 : k ? s ? 1 : 2 : 0, key = __decoratorStrings$h[k + 5];
+  var j = k > 3 ? array.length + 1 : k ? s ? 1 : 2 : 0, key = __decoratorStrings$j[k + 5];
   var initializers = k > 3 && (array[j - 1] = []), extraInitializers = array[j] || (array[j] = []);
-  var desc = k && (!p && !s && (target = target.prototype), k < 5 && (k > 3 || !p) && __getOwnPropDesc$l(k < 4 ? target : { get [name]() {
-    return __privateGet$f(this, extra);
+  var desc = k && (!p && !s && (target = target.prototype), k < 5 && (k > 3 || !p) && __getOwnPropDesc$n(k < 4 ? target : { get [name]() {
+    return __privateGet$h(this, extra);
   }, set [name](x) {
-    return __privateSet$f(this, extra, x);
+    return __privateSet$h(this, extra, x);
   } }, name));
-  k ? p && k < 4 && __name$h(extra, (k > 2 ? "set " : k > 1 ? "get " : "") + name) : __name$h(target, name);
+  k ? p && k < 4 && __name$i(extra, (k > 2 ? "set " : k > 1 ? "get " : "") + name) : __name$i(target, name);
   for (var i2 = decorators.length - 1; i2 >= 0; i2--) {
-    ctx = __decoratorContext$h(k, name, done = {}, array[3], extraInitializers);
+    ctx = __decoratorContext$j(k, name, done = {}, array[3], extraInitializers);
     if (k) {
-      ctx.static = s, ctx.private = p, access = ctx.access = { has: p ? (x) => __privateIn$f(target, x) : (x) => name in x };
-      if (k ^ 3) access.get = p ? (x) => (k ^ 1 ? __privateGet$f : __privateMethod$f)(x, target, k ^ 4 ? extra : desc.get) : (x) => x[name];
-      if (k > 2) access.set = p ? (x, y2) => __privateSet$f(x, target, y2, k ^ 4 ? extra : desc.set) : (x, y2) => x[name] = y2;
+      ctx.static = s, ctx.private = p, access = ctx.access = { has: p ? (x) => __privateIn$g(target, x) : (x) => name in x };
+      if (k ^ 3) access.get = p ? (x) => (k ^ 1 ? __privateGet$h : __privateMethod$g)(x, target, k ^ 4 ? extra : desc.get) : (x) => x[name];
+      if (k > 2) access.set = p ? (x, y2) => __privateSet$h(x, target, y2, k ^ 4 ? extra : desc.set) : (x, y2) => x[name] = y2;
     }
     it = (0, decorators[i2])(k ? k < 4 ? p ? extra : desc[key] : k > 4 ? void 0 : { get: desc.get, set: desc.set } : target, ctx), done._ = 1;
-    if (k ^ 4 || it === void 0) __expectFn$h(it) && (k > 4 ? initializers.unshift(it) : k ? p ? extra = it : desc[key] = it : target = it);
-    else if (typeof it !== "object" || it === null) __typeError$h("Object expected");
-    else __expectFn$h(fn = it.get) && (desc.get = fn), __expectFn$h(fn = it.set) && (desc.set = fn), __expectFn$h(fn = it.init) && initializers.unshift(fn);
+    if (k ^ 4 || it === void 0) __expectFn$j(it) && (k > 4 ? initializers.unshift(it) : k ? p ? extra = it : desc[key] = it : target = it);
+    else if (typeof it !== "object" || it === null) __typeError$j("Object expected");
+    else __expectFn$j(fn = it.get) && (desc.get = fn), __expectFn$j(fn = it.set) && (desc.set = fn), __expectFn$j(fn = it.init) && initializers.unshift(fn);
   }
-  return k || __decoratorMetadata$h(array, target), desc && __defProp$j(target, name, desc), p ? k ^ 4 ? extra : desc : target;
+  return k || __decoratorMetadata$j(array, target), desc && __defProp$l(target, name, desc), p ? k ^ 4 ? extra : desc : target;
 };
-var __accessCheck$f = (obj, member, msg) => member.has(obj) || __typeError$h("Cannot " + msg);
-var __privateIn$f = (member, obj) => Object(obj) !== obj ? __typeError$h('Cannot use the "in" operator on this value') : member.has(obj);
-var __privateGet$f = (obj, member, getter) => (__accessCheck$f(obj, member, "read from private field"), getter ? getter.call(obj) : member.get(obj));
-var __privateAdd$f = (obj, member, value) => member.has(obj) ? __typeError$h("Cannot add the same private member more than once") : member instanceof WeakSet ? member.add(obj) : member.set(obj, value);
-var __privateSet$f = (obj, member, value, setter) => (__accessCheck$f(obj, member, "write to private field"), setter ? setter.call(obj, value) : member.set(obj, value), value);
-var __privateMethod$f = (obj, member, method) => (__accessCheck$f(obj, member, "access private method"), method);
-var _ariaLabel_dec, _a$h, _NteNav_decorators, _init$h, _ariaLabel;
+var __accessCheck$h = (obj, member, msg) => member.has(obj) || __typeError$j("Cannot " + msg);
+var __privateIn$g = (member, obj) => Object(obj) !== obj ? __typeError$j('Cannot use the "in" operator on this value') : member.has(obj);
+var __privateGet$h = (obj, member, getter) => (__accessCheck$h(obj, member, "read from private field"), getter ? getter.call(obj) : member.get(obj));
+var __privateAdd$h = (obj, member, value) => member.has(obj) ? __typeError$j("Cannot add the same private member more than once") : member instanceof WeakSet ? member.add(obj) : member.set(obj, value);
+var __privateSet$h = (obj, member, value, setter) => (__accessCheck$h(obj, member, "write to private field"), setter ? setter.call(obj, value) : member.set(obj, value), value);
+var __privateMethod$g = (obj, member, method) => (__accessCheck$h(obj, member, "access private method"), method);
+var _ariaLabel_dec, _a$j, _NteNav_decorators, _init$j, _ariaLabel;
 _NteNav_decorators = [t("nte-nav")];
-class NteNav extends (_a$h = nextrap_element(), _ariaLabel_dec = [n({ type: String, reflect: true, attribute: "aria-label" })], _a$h) {
+class NteNav extends (_a$j = nextrap_element(), _ariaLabel_dec = [n({ type: String, reflect: true, attribute: "aria-label" })], _a$j) {
   constructor() {
     super(...arguments);
-    __privateAdd$f(this, _ariaLabel, __runInitializers$h(_init$h, 8, this, "")), __runInitializers$h(_init$h, 11, this);
+    __privateAdd$h(this, _ariaLabel, __runInitializers$j(_init$j, 8, this, "")), __runInitializers$j(_init$j, 11, this);
   }
   render() {
     super.render();
@@ -288,75 +288,75 @@ class NteNav extends (_a$h = nextrap_element(), _ariaLabel_dec = [n({ type: Stri
     });
   }
 }
-_init$h = __decoratorStart$h(_a$h);
+_init$j = __decoratorStart$j(_a$j);
 _ariaLabel = /* @__PURE__ */ new WeakMap();
-__decorateElement$h(_init$h, 4, "ariaLabel", _ariaLabel_dec, NteNav, _ariaLabel);
-NteNav = __decorateElement$h(_init$h, 0, "NteNav", _NteNav_decorators, NteNav);
-NteNav.styles = [r(style$s)];
-__runInitializers$h(_init$h, 1, NteNav);
-const style$r = "/* General Purpose SCSS Reset */\n*,\n*::before,\n*::after {\n  box-sizing: border-box;\n  margin: 0;\n  padding: 0;\n}\n\nhtml,\nbody {\n  height: 100%;\n  width: 100%;\n  -webkit-font-smoothing: antialiased;\n  -moz-osx-font-smoothing: grayscale;\n}\n\nimg,\npicture,\nvideo,\ncanvas,\nsvg {\n  display: block;\n  max-width: 100%;\n}\n\ninput,\nbutton,\ntextarea,\nselect {\n  font: inherit;\n  color: inherit;\n  background: none;\n  border: none;\n  outline: none;\n}\n\ndialog {\n  color: inherit;\n  background: transparent;\n  border: none;\n}\n\na,\ni {\n  color: inherit;\n  text-decoration: none;\n}\n\ntable {\n  border-collapse: collapse;\n  border-spacing: 0;\n}\n\nslot {\n  display: contents;\n}\n\nslot.slot-empty {\n  display: none !important;\n}\n\n:host {\n  --order: 0;\n  display: block;\n  position: relative;\n  order: var(--order);\n  min-inline-size: 0;\n}\n\n#link,\n#text,\n#disclosure,\n#toggle {\n  display: flex;\n  align-items: center;\n}\n\n#item {\n  display: grid;\n  grid-template-columns: minmax(0, 1fr) auto;\n  align-items: stretch;\n  min-block-size: 100%;\n}\n\n#details {\n  display: contents;\n}\n\n#link,\n#text,\n#disclosure {\n  flex: 1 1 auto;\n  min-inline-size: 0;\n  gap: var(--nte-nav-item-gap);\n}\n\n#label {\n  min-inline-size: 0;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n#link,\n#text,\n#disclosure {\n  grid-column: 1/-1;\n  grid-row: 1;\n}\n\n#item:has(#toggle) > #link {\n  grid-column: 1;\n}\n\n#toggle {\n  grid-column: 2;\n  grid-row: 1;\n  flex: 0 0 auto;\n  justify-content: center;\n}\n\n#disclosure,\n#toggle {\n  anchor-name: --nte-nav-submenu-anchor;\n  list-style: none;\n}\n\n#disclosure::-webkit-details-marker,\n#toggle::-webkit-details-marker {\n  display: none;\n}\n\n#icon:has(> slot.slot-empty) {\n  display: none !important;\n}\n\n#icon,\n#indicator {\n  flex: 0 0 auto;\n}\n\n#indicator {\n  inline-size: 1em;\n  block-size: 1em;\n  transition: transform var(--nte-nav-transition-duration) ease;\n}\n\n#details[open] #indicator,\n#item:has(#submenu:popover-open) #indicator {\n  transform: rotate(180deg);\n}\n\n#submenu {\n  z-index: 10;\n  display: grid;\n  grid-column: 1/-1;\n  grid-row: 2;\n  grid-template-rows: 0fr;\n  inline-size: var(--nte-nav-submenu-inline-size);\n  min-inline-size: var(--nte-nav-submenu-min-inline-size);\n  max-block-size: var(--nte-nav-submenu-max-block-size);\n  margin: 0;\n  padding: 0;\n  overflow: hidden;\n  position: var(--nte-nav-submenu-position);\n  inset-block-start: var(--nte-nav-submenu-inset-block-start);\n  inset-inline-start: var(--nte-nav-submenu-inset-inline-start);\n  opacity: 0;\n  transform: var(--nte-nav-submenu-enter-transform);\n  visibility: hidden;\n  pointer-events: none;\n  transition: grid-template-rows var(--nte-nav-transition-duration) ease, opacity var(--nte-nav-transition-duration) ease, transform var(--nte-nav-transition-duration) ease, visibility var(--nte-nav-transition-duration) allow-discrete;\n}\n\n#details[open] #submenu {\n  grid-template-rows: 1fr;\n  margin-block-start: var(--nte-nav-submenu-gap);\n  opacity: 1;\n  transform: none;\n  visibility: visible;\n  pointer-events: auto;\n}\n\n#submenu[popover] {\n  inline-size: max-content;\n  max-inline-size: calc(100vw - 2rem);\n  margin: var(--nte-nav-submenu-gap) 0 0;\n  overflow: hidden;\n  position: fixed;\n  position-anchor: --nte-nav-submenu-anchor;\n  position-area: var(--nte-nav-submenu-position-area);\n  position-try-fallbacks: flip-block, flip-inline;\n  inset: auto;\n  transition: opacity var(--nte-nav-transition-duration) ease, transform var(--nte-nav-transition-duration) ease, display var(--nte-nav-transition-duration) allow-discrete, overlay var(--nte-nav-transition-duration) allow-discrete;\n}\n\n@supports (inline-size: anchor-size(inline)) {\n  #submenu[popover] {\n    inline-size: max(anchor-size(inline), var(--nte-nav-submenu-min-inline-size));\n  }\n}\n#submenu[popover]:not(:popover-open) {\n  display: none;\n}\n\n#submenu[popover]:popover-open {\n  display: grid;\n  grid-template-rows: 1fr;\n  opacity: 1;\n  transform: none;\n  visibility: visible;\n  pointer-events: auto;\n}\n\n@starting-style {\n  #submenu[popover]:popover-open {\n    opacity: 0;\n    transform: var(--nte-nav-submenu-enter-transform);\n  }\n}\n#submenu-inner {\n  min-block-size: 0;\n  overflow: auto;\n}\n\n#submenu slot {\n  display: flex;\n  flex-direction: column;\n  align-items: stretch;\n}\n\n#submenu slot::slotted(nte-nav-item) {\n  --nte-nav-submenu-inset-block-start: var(--nte-nav-nested-submenu-inset-block-start);\n  --nte-nav-submenu-inset-inline-start: var(--nte-nav-nested-submenu-inset-inline-start);\n  --nte-nav-submenu-position-area: var(--nte-nav-nested-submenu-position-area);\n  --nte-nav-submenu-enter-transform: var(--nte-nav-nested-submenu-enter-transform);\n}\n\n@media (prefers-reduced-motion: reduce) {\n  #indicator,\n  #submenu {\n    transition-duration: 0.01ms;\n  }\n}";
-var __create$g = Object.create;
-var __defProp$i = Object.defineProperty;
-var __getOwnPropDesc$k = Object.getOwnPropertyDescriptor;
-var __knownSymbol$g = (name, symbol) => (symbol = Symbol[name]) ? symbol : /* @__PURE__ */ Symbol.for("Symbol." + name);
-var __typeError$g = (msg) => {
+__decorateElement$j(_init$j, 4, "ariaLabel", _ariaLabel_dec, NteNav, _ariaLabel);
+NteNav = __decorateElement$j(_init$j, 0, "NteNav", _NteNav_decorators, NteNav);
+NteNav.styles = [r(style$t)];
+__runInitializers$j(_init$j, 1, NteNav);
+const style$s = "/* General Purpose SCSS Reset */\n*,\n*::before,\n*::after {\n  box-sizing: border-box;\n  margin: 0;\n  padding: 0;\n}\n\nhtml,\nbody {\n  height: 100%;\n  width: 100%;\n  -webkit-font-smoothing: antialiased;\n  -moz-osx-font-smoothing: grayscale;\n}\n\nimg,\npicture,\nvideo,\ncanvas,\nsvg {\n  display: block;\n  max-width: 100%;\n}\n\ninput,\nbutton,\ntextarea,\nselect {\n  font: inherit;\n  color: inherit;\n  background: none;\n  border: none;\n  outline: none;\n}\n\ndialog {\n  color: inherit;\n  background: transparent;\n  border: none;\n}\n\na,\ni {\n  color: inherit;\n  text-decoration: none;\n}\n\ntable {\n  border-collapse: collapse;\n  border-spacing: 0;\n}\n\nslot {\n  display: contents;\n}\n\nslot.slot-empty {\n  display: none !important;\n}\n\n:host {\n  --order: 0;\n  display: block;\n  position: relative;\n  order: var(--order);\n  min-inline-size: 0;\n}\n\n#link,\n#text,\n#disclosure,\n#toggle {\n  display: flex;\n  align-items: center;\n}\n\n#item {\n  display: grid;\n  grid-template-columns: minmax(0, 1fr) auto;\n  align-items: stretch;\n  min-block-size: 100%;\n}\n\n#details {\n  display: contents;\n}\n\n#link,\n#text,\n#disclosure {\n  flex: 1 1 auto;\n  min-inline-size: 0;\n  gap: var(--nte-nav-item-gap);\n}\n\n#label {\n  min-inline-size: 0;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n#link,\n#text,\n#disclosure {\n  grid-column: 1/-1;\n  grid-row: 1;\n}\n\n#item:has(#toggle) > #link {\n  grid-column: 1;\n}\n\n#toggle {\n  grid-column: 2;\n  grid-row: 1;\n  flex: 0 0 auto;\n  justify-content: center;\n}\n\n#disclosure,\n#toggle {\n  anchor-name: --nte-nav-submenu-anchor;\n  list-style: none;\n}\n\n#disclosure::-webkit-details-marker,\n#toggle::-webkit-details-marker {\n  display: none;\n}\n\n#icon:has(> slot.slot-empty) {\n  display: none !important;\n}\n\n#icon,\n#indicator {\n  flex: 0 0 auto;\n}\n\n#indicator {\n  inline-size: 1em;\n  block-size: 1em;\n  transition: transform var(--nte-nav-transition-duration) ease;\n}\n\n#details[open] #indicator,\n#item:has(#submenu:popover-open) #indicator {\n  transform: rotate(180deg);\n}\n\n#submenu {\n  z-index: 10;\n  display: grid;\n  grid-column: 1/-1;\n  grid-row: 2;\n  grid-template-rows: 0fr;\n  inline-size: var(--nte-nav-submenu-inline-size);\n  min-inline-size: var(--nte-nav-submenu-min-inline-size);\n  max-block-size: var(--nte-nav-submenu-max-block-size);\n  margin: 0;\n  padding: 0;\n  overflow: hidden;\n  position: var(--nte-nav-submenu-position);\n  inset-block-start: var(--nte-nav-submenu-inset-block-start);\n  inset-inline-start: var(--nte-nav-submenu-inset-inline-start);\n  opacity: 0;\n  transform: var(--nte-nav-submenu-enter-transform);\n  visibility: hidden;\n  pointer-events: none;\n  transition: grid-template-rows var(--nte-nav-transition-duration) ease, opacity var(--nte-nav-transition-duration) ease, transform var(--nte-nav-transition-duration) ease, visibility var(--nte-nav-transition-duration) allow-discrete;\n}\n\n#details[open] #submenu {\n  grid-template-rows: 1fr;\n  margin-block-start: var(--nte-nav-submenu-gap);\n  opacity: 1;\n  transform: none;\n  visibility: visible;\n  pointer-events: auto;\n}\n\n#submenu[popover] {\n  inline-size: max-content;\n  max-inline-size: calc(100vw - 2rem);\n  margin: var(--nte-nav-submenu-gap) 0 0;\n  overflow: hidden;\n  position: fixed;\n  position-anchor: --nte-nav-submenu-anchor;\n  position-area: var(--nte-nav-submenu-position-area);\n  position-try-fallbacks: flip-block, flip-inline;\n  inset: auto;\n  transition: opacity var(--nte-nav-transition-duration) ease, transform var(--nte-nav-transition-duration) ease, display var(--nte-nav-transition-duration) allow-discrete, overlay var(--nte-nav-transition-duration) allow-discrete;\n}\n\n@supports (inline-size: anchor-size(inline)) {\n  #submenu[popover] {\n    inline-size: max(anchor-size(inline), var(--nte-nav-submenu-min-inline-size));\n  }\n}\n#submenu[popover]:not(:popover-open) {\n  display: none;\n}\n\n#submenu[popover]:popover-open {\n  display: grid;\n  grid-template-rows: 1fr;\n  opacity: 1;\n  transform: none;\n  visibility: visible;\n  pointer-events: auto;\n}\n\n@starting-style {\n  #submenu[popover]:popover-open {\n    opacity: 0;\n    transform: var(--nte-nav-submenu-enter-transform);\n  }\n}\n#submenu-inner {\n  min-block-size: 0;\n  overflow: auto;\n}\n\n#submenu slot {\n  display: flex;\n  flex-direction: column;\n  align-items: stretch;\n}\n\n#submenu slot::slotted(nte-nav-item) {\n  --nte-nav-submenu-inset-block-start: var(--nte-nav-nested-submenu-inset-block-start);\n  --nte-nav-submenu-inset-inline-start: var(--nte-nav-nested-submenu-inset-inline-start);\n  --nte-nav-submenu-position-area: var(--nte-nav-nested-submenu-position-area);\n  --nte-nav-submenu-enter-transform: var(--nte-nav-nested-submenu-enter-transform);\n}\n\n@media (prefers-reduced-motion: reduce) {\n  #indicator,\n  #submenu {\n    transition-duration: 0.01ms;\n  }\n}";
+var __create$i = Object.create;
+var __defProp$k = Object.defineProperty;
+var __getOwnPropDesc$m = Object.getOwnPropertyDescriptor;
+var __knownSymbol$i = (name, symbol) => (symbol = Symbol[name]) ? symbol : /* @__PURE__ */ Symbol.for("Symbol." + name);
+var __typeError$i = (msg) => {
   throw TypeError(msg);
 };
-var __defNormalProp$g = (obj, key, value) => key in obj ? __defProp$i(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
-var __name$g = (target, value) => __defProp$i(target, "name", { value, configurable: true });
-var __decoratorStart$g = (base) => [, , , __create$g(base?.[__knownSymbol$g("metadata")] ?? null)];
-var __decoratorStrings$g = ["class", "method", "getter", "setter", "accessor", "field", "value", "get", "set"];
-var __expectFn$g = (fn) => fn !== void 0 && typeof fn !== "function" ? __typeError$g("Function expected") : fn;
-var __decoratorContext$g = (kind, name, done, metadata, fns) => ({ kind: __decoratorStrings$g[kind], name, metadata, addInitializer: (fn) => done._ ? __typeError$g("Already initialized") : fns.push(__expectFn$g(fn || null)) });
-var __decoratorMetadata$g = (array, target) => __defNormalProp$g(target, __knownSymbol$g("metadata"), array[3]);
-var __runInitializers$g = (array, flags, self, value) => {
+var __defNormalProp$i = (obj, key, value) => key in obj ? __defProp$k(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
+var __name$h = (target, value) => __defProp$k(target, "name", { value, configurable: true });
+var __decoratorStart$i = (base) => [, , , __create$i(base?.[__knownSymbol$i("metadata")] ?? null)];
+var __decoratorStrings$i = ["class", "method", "getter", "setter", "accessor", "field", "value", "get", "set"];
+var __expectFn$i = (fn) => fn !== void 0 && typeof fn !== "function" ? __typeError$i("Function expected") : fn;
+var __decoratorContext$i = (kind, name, done, metadata, fns) => ({ kind: __decoratorStrings$i[kind], name, metadata, addInitializer: (fn) => done._ ? __typeError$i("Already initialized") : fns.push(__expectFn$i(fn || null)) });
+var __decoratorMetadata$i = (array, target) => __defNormalProp$i(target, __knownSymbol$i("metadata"), array[3]);
+var __runInitializers$i = (array, flags, self, value) => {
   for (var i2 = 0, fns = array[flags >> 1], n2 = fns && fns.length; i2 < n2; i2++) flags & 1 ? fns[i2].call(self) : value = fns[i2].call(self, value);
   return value;
 };
-var __decorateElement$g = (array, flags, name, decorators, target, extra) => {
+var __decorateElement$i = (array, flags, name, decorators, target, extra) => {
   var fn, it, done, ctx, access, k = flags & 7, s = !!(flags & 8), p = !!(flags & 16);
-  var j = k > 3 ? array.length + 1 : k ? s ? 1 : 2 : 0, key = __decoratorStrings$g[k + 5];
+  var j = k > 3 ? array.length + 1 : k ? s ? 1 : 2 : 0, key = __decoratorStrings$i[k + 5];
   var initializers = k > 3 && (array[j - 1] = []), extraInitializers = array[j] || (array[j] = []);
-  var desc = k && (!p && !s && (target = target.prototype), k < 5 && (k > 3 || !p) && __getOwnPropDesc$k(k < 4 ? target : { get [name]() {
-    return __privateGet$e(this, extra);
+  var desc = k && (!p && !s && (target = target.prototype), k < 5 && (k > 3 || !p) && __getOwnPropDesc$m(k < 4 ? target : { get [name]() {
+    return __privateGet$g(this, extra);
   }, set [name](x) {
-    return __privateSet$e(this, extra, x);
+    return __privateSet$g(this, extra, x);
   } }, name));
-  k ? p && k < 4 && __name$g(extra, (k > 2 ? "set " : k > 1 ? "get " : "") + name) : __name$g(target, name);
+  k ? p && k < 4 && __name$h(extra, (k > 2 ? "set " : k > 1 ? "get " : "") + name) : __name$h(target, name);
   for (var i2 = decorators.length - 1; i2 >= 0; i2--) {
-    ctx = __decoratorContext$g(k, name, done = {}, array[3], extraInitializers);
+    ctx = __decoratorContext$i(k, name, done = {}, array[3], extraInitializers);
     if (k) {
-      ctx.static = s, ctx.private = p, access = ctx.access = { has: p ? (x) => __privateIn$e(target, x) : (x) => name in x };
-      if (k ^ 3) access.get = p ? (x) => (k ^ 1 ? __privateGet$e : __privateMethod$e)(x, target, k ^ 4 ? extra : desc.get) : (x) => x[name];
-      if (k > 2) access.set = p ? (x, y2) => __privateSet$e(x, target, y2, k ^ 4 ? extra : desc.set) : (x, y2) => x[name] = y2;
+      ctx.static = s, ctx.private = p, access = ctx.access = { has: p ? (x) => __privateIn$f(target, x) : (x) => name in x };
+      if (k ^ 3) access.get = p ? (x) => (k ^ 1 ? __privateGet$g : __privateMethod$f)(x, target, k ^ 4 ? extra : desc.get) : (x) => x[name];
+      if (k > 2) access.set = p ? (x, y2) => __privateSet$g(x, target, y2, k ^ 4 ? extra : desc.set) : (x, y2) => x[name] = y2;
     }
     it = (0, decorators[i2])(k ? k < 4 ? p ? extra : desc[key] : k > 4 ? void 0 : { get: desc.get, set: desc.set } : target, ctx), done._ = 1;
-    if (k ^ 4 || it === void 0) __expectFn$g(it) && (k > 4 ? initializers.unshift(it) : k ? p ? extra = it : desc[key] = it : target = it);
-    else if (typeof it !== "object" || it === null) __typeError$g("Object expected");
-    else __expectFn$g(fn = it.get) && (desc.get = fn), __expectFn$g(fn = it.set) && (desc.set = fn), __expectFn$g(fn = it.init) && initializers.unshift(fn);
+    if (k ^ 4 || it === void 0) __expectFn$i(it) && (k > 4 ? initializers.unshift(it) : k ? p ? extra = it : desc[key] = it : target = it);
+    else if (typeof it !== "object" || it === null) __typeError$i("Object expected");
+    else __expectFn$i(fn = it.get) && (desc.get = fn), __expectFn$i(fn = it.set) && (desc.set = fn), __expectFn$i(fn = it.init) && initializers.unshift(fn);
   }
-  return k || __decoratorMetadata$g(array, target), desc && __defProp$i(target, name, desc), p ? k ^ 4 ? extra : desc : target;
+  return k || __decoratorMetadata$i(array, target), desc && __defProp$k(target, name, desc), p ? k ^ 4 ? extra : desc : target;
 };
-var __accessCheck$e = (obj, member, msg) => member.has(obj) || __typeError$g("Cannot " + msg);
-var __privateIn$e = (member, obj) => Object(obj) !== obj ? __typeError$g('Cannot use the "in" operator on this value') : member.has(obj);
-var __privateGet$e = (obj, member, getter) => (__accessCheck$e(obj, member, "read from private field"), getter ? getter.call(obj) : member.get(obj));
-var __privateAdd$e = (obj, member, value) => member.has(obj) ? __typeError$g("Cannot add the same private member more than once") : member instanceof WeakSet ? member.add(obj) : member.set(obj, value);
-var __privateSet$e = (obj, member, value, setter) => (__accessCheck$e(obj, member, "write to private field"), setter ? setter.call(obj, value) : member.set(obj, value), value);
-var __privateMethod$e = (obj, member, method) => (__accessCheck$e(obj, member, "access private method"), method);
-var __labelText_dec, __hasSubmenu_dec, _submenuLabel_dec, _submenuPopover_dec, _current_dec, _download_dec, _rel_dec, _target_dec, _href_dec, _a$g, _NteNavItem_decorators, _init$g, _href, _target, _rel, _download, _current, _submenuPopover, _submenuLabel, __hasSubmenu, __labelText;
+var __accessCheck$g = (obj, member, msg) => member.has(obj) || __typeError$i("Cannot " + msg);
+var __privateIn$f = (member, obj) => Object(obj) !== obj ? __typeError$i('Cannot use the "in" operator on this value') : member.has(obj);
+var __privateGet$g = (obj, member, getter) => (__accessCheck$g(obj, member, "read from private field"), getter ? getter.call(obj) : member.get(obj));
+var __privateAdd$g = (obj, member, value) => member.has(obj) ? __typeError$i("Cannot add the same private member more than once") : member instanceof WeakSet ? member.add(obj) : member.set(obj, value);
+var __privateSet$g = (obj, member, value, setter) => (__accessCheck$g(obj, member, "write to private field"), setter ? setter.call(obj, value) : member.set(obj, value), value);
+var __privateMethod$f = (obj, member, method) => (__accessCheck$g(obj, member, "access private method"), method);
+var __labelText_dec, __hasSubmenu_dec, _submenuLabel_dec, _submenuPopover_dec, _current_dec, _download_dec, _rel_dec, _target_dec, _href_dec, _a$i, _NteNavItem_decorators, _init$i, _href, _target, _rel, _download, _current, _submenuPopover, _submenuLabel, __hasSubmenu, __labelText;
 _NteNavItem_decorators = [t("nte-nav-item")];
-class NteNavItem extends (_a$g = nextrap_element({ slotVisibility: true }), _href_dec = [n({ type: String, reflect: true })], _target_dec = [n({ type: String, reflect: true })], _rel_dec = [n({ type: String, reflect: true })], _download_dec = [n({ type: String })], _current_dec = [n({ type: String, reflect: true })], _submenuPopover_dec = [n({ type: Boolean, reflect: true, attribute: "submenu-popover" })], _submenuLabel_dec = [n({ type: String, attribute: "submenu-label" })], __hasSubmenu_dec = [r$1()], __labelText_dec = [r$1()], _a$g) {
+class NteNavItem extends (_a$i = nextrap_element({ slotVisibility: true }), _href_dec = [n({ type: String, reflect: true })], _target_dec = [n({ type: String, reflect: true })], _rel_dec = [n({ type: String, reflect: true })], _download_dec = [n({ type: String })], _current_dec = [n({ type: String, reflect: true })], _submenuPopover_dec = [n({ type: Boolean, reflect: true, attribute: "submenu-popover" })], _submenuLabel_dec = [n({ type: String, attribute: "submenu-label" })], __hasSubmenu_dec = [r$1()], __labelText_dec = [r$1()], _a$i) {
   constructor() {
     super(...arguments);
-    __privateAdd$e(this, _href, __runInitializers$g(_init$g, 8, this, "")), __runInitializers$g(_init$g, 11, this);
-    __privateAdd$e(this, _target, __runInitializers$g(_init$g, 12, this, "")), __runInitializers$g(_init$g, 15, this);
-    __privateAdd$e(this, _rel, __runInitializers$g(_init$g, 16, this, "")), __runInitializers$g(_init$g, 19, this);
-    __privateAdd$e(this, _download, __runInitializers$g(_init$g, 20, this, "")), __runInitializers$g(_init$g, 23, this);
-    __privateAdd$e(this, _current, __runInitializers$g(_init$g, 24, this, "")), __runInitializers$g(_init$g, 27, this);
-    __privateAdd$e(this, _submenuPopover, __runInitializers$g(_init$g, 28, this, false)), __runInitializers$g(_init$g, 31, this);
-    __privateAdd$e(this, _submenuLabel, __runInitializers$g(_init$g, 32, this, "Untermenü")), __runInitializers$g(_init$g, 35, this);
-    __privateAdd$e(this, __hasSubmenu, __runInitializers$g(_init$g, 36, this, false)), __runInitializers$g(_init$g, 39, this);
-    __privateAdd$e(this, __labelText, __runInitializers$g(_init$g, 40, this, "")), __runInitializers$g(_init$g, 43, this);
+    __privateAdd$g(this, _href, __runInitializers$i(_init$i, 8, this, "")), __runInitializers$i(_init$i, 11, this);
+    __privateAdd$g(this, _target, __runInitializers$i(_init$i, 12, this, "")), __runInitializers$i(_init$i, 15, this);
+    __privateAdd$g(this, _rel, __runInitializers$i(_init$i, 16, this, "")), __runInitializers$i(_init$i, 19, this);
+    __privateAdd$g(this, _download, __runInitializers$i(_init$i, 20, this, "")), __runInitializers$i(_init$i, 23, this);
+    __privateAdd$g(this, _current, __runInitializers$i(_init$i, 24, this, "")), __runInitializers$i(_init$i, 27, this);
+    __privateAdd$g(this, _submenuPopover, __runInitializers$i(_init$i, 28, this, false)), __runInitializers$i(_init$i, 31, this);
+    __privateAdd$g(this, _submenuLabel, __runInitializers$i(_init$i, 32, this, "Untermenü")), __runInitializers$i(_init$i, 35, this);
+    __privateAdd$g(this, __hasSubmenu, __runInitializers$i(_init$i, 36, this, false)), __runInitializers$i(_init$i, 39, this);
+    __privateAdd$g(this, __labelText, __runInitializers$i(_init$i, 40, this, "")), __runInitializers$i(_init$i, 43, this);
   }
   connectedCallback() {
     super.connectedCallback();
@@ -483,7 +483,7 @@ class NteNavItem extends (_a$g = nextrap_element({ slotVisibility: true }), _hre
     this._hasSubmenu = nestedItems.length > 0;
   }
 }
-_init$g = __decoratorStart$g(_a$g);
+_init$i = __decoratorStart$i(_a$i);
 _href = /* @__PURE__ */ new WeakMap();
 _target = /* @__PURE__ */ new WeakMap();
 _rel = /* @__PURE__ */ new WeakMap();
@@ -493,18 +493,18 @@ _submenuPopover = /* @__PURE__ */ new WeakMap();
 _submenuLabel = /* @__PURE__ */ new WeakMap();
 __hasSubmenu = /* @__PURE__ */ new WeakMap();
 __labelText = /* @__PURE__ */ new WeakMap();
-__decorateElement$g(_init$g, 4, "href", _href_dec, NteNavItem, _href);
-__decorateElement$g(_init$g, 4, "target", _target_dec, NteNavItem, _target);
-__decorateElement$g(_init$g, 4, "rel", _rel_dec, NteNavItem, _rel);
-__decorateElement$g(_init$g, 4, "download", _download_dec, NteNavItem, _download);
-__decorateElement$g(_init$g, 4, "current", _current_dec, NteNavItem, _current);
-__decorateElement$g(_init$g, 4, "submenuPopover", _submenuPopover_dec, NteNavItem, _submenuPopover);
-__decorateElement$g(_init$g, 4, "submenuLabel", _submenuLabel_dec, NteNavItem, _submenuLabel);
-__decorateElement$g(_init$g, 4, "_hasSubmenu", __hasSubmenu_dec, NteNavItem, __hasSubmenu);
-__decorateElement$g(_init$g, 4, "_labelText", __labelText_dec, NteNavItem, __labelText);
-NteNavItem = __decorateElement$g(_init$g, 0, "NteNavItem", _NteNavItem_decorators, NteNavItem);
-NteNavItem.styles = [r(style$r)];
-__runInitializers$g(_init$g, 1, NteNavItem);
+__decorateElement$i(_init$i, 4, "href", _href_dec, NteNavItem, _href);
+__decorateElement$i(_init$i, 4, "target", _target_dec, NteNavItem, _target);
+__decorateElement$i(_init$i, 4, "rel", _rel_dec, NteNavItem, _rel);
+__decorateElement$i(_init$i, 4, "download", _download_dec, NteNavItem, _download);
+__decorateElement$i(_init$i, 4, "current", _current_dec, NteNavItem, _current);
+__decorateElement$i(_init$i, 4, "submenuPopover", _submenuPopover_dec, NteNavItem, _submenuPopover);
+__decorateElement$i(_init$i, 4, "submenuLabel", _submenuLabel_dec, NteNavItem, _submenuLabel);
+__decorateElement$i(_init$i, 4, "_hasSubmenu", __hasSubmenu_dec, NteNavItem, __hasSubmenu);
+__decorateElement$i(_init$i, 4, "_labelText", __labelText_dec, NteNavItem, __labelText);
+NteNavItem = __decorateElement$i(_init$i, 0, "NteNavItem", _NteNavItem_decorators, NteNavItem);
+NteNavItem.styles = [r(style$s)];
+__runInitializers$i(_init$i, 1, NteNavItem);
 class Debouncer {
   /**
    *
@@ -635,70 +635,70 @@ _NtSimpleElement.DEFINITION = {
   attributes: {}
 };
 let NtSimpleElement = _NtSimpleElement;
-const style$q = ":host {\n  --size: 2.75rem;\n  --color: var(--nt-text, black);\n  --color-hover: var(--color);\n  --width: max(2px, calc(var(--size) / 11));\n  --bar-width: 62%;\n  --transition-duration: 200ms;\n  display: inline-block;\n  inline-size: var(--size);\n  block-size: var(--size);\n  min-inline-size: 44px;\n  min-block-size: 44px;\n}\n\n#button {\n  padding: 0;\n  inline-size: 100%;\n  block-size: 100%;\n  cursor: pointer;\n}\n\n.hamburger {\n  display: block;\n  appearance: none;\n  border: 0 none;\n  background: none;\n  position: relative;\n  color: var(--color);\n  touch-action: manipulation;\n}\n.hamburger:hover {\n  color: var(--color-hover);\n}\n.hamburger:focus-visible {\n  outline: 2px solid currentColor;\n  outline-offset: 2px;\n}\n.hamburger:disabled {\n  cursor: not-allowed;\n  opacity: 0.5;\n}\n\n:host([open]) .hamburger .bar:nth-of-type(1) {\n  transform: translate(-50%, -50%) rotate(45deg);\n}\n:host([open]) .hamburger .bar:nth-of-type(2) {\n  opacity: 0;\n}\n:host([open]) .hamburger .bar:nth-of-type(3) {\n  transform: translate(-50%, -50%) rotate(-45deg);\n}\n\n:host(:focus-within) .hamburger {\n  outline: 2px solid currentColor;\n  outline-offset: -2px;\n  border-radius: var(--nt-border-radius, 0.375rem);\n}\n\n:host(:not([open])) #button:hover .bar:nth-of-type(1) {\n  transform: translate(-50%, calc(-50% - var(--size) * 0.22));\n}\n:host(:not([open])) #button:hover .bar:nth-of-type(2) {\n  transform: translate(-50%, -50%);\n}\n:host(:not([open])) #button:hover .bar:nth-of-type(3) {\n  transform: translate(-50%, calc(-50% + var(--size) * 0.22));\n}\n\n.bar {\n  position: absolute;\n  inset-block-start: 50%;\n  inset-inline-start: 50%;\n  inline-size: var(--bar-width);\n  block-size: var(--width);\n  border-radius: var(--width);\n  background-color: currentColor;\n  transition: transform var(--transition-duration) ease, opacity var(--transition-duration) ease;\n}\n.bar:nth-of-type(1) {\n  transform: translate(-50%, calc(-50% - var(--size) * 0.18));\n}\n.bar:nth-of-type(2) {\n  transform: translate(-50%, -50%);\n}\n.bar:nth-of-type(3) {\n  transform: translate(-50%, calc(-50% + var(--size) * 0.18));\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .bar {\n    transition-duration: 0.01ms;\n  }\n}";
-var __create$f = Object.create;
-var __defProp$h = Object.defineProperty;
-var __getOwnPropDesc$j = Object.getOwnPropertyDescriptor;
-var __knownSymbol$f = (name, symbol) => (symbol = Symbol[name]) ? symbol : /* @__PURE__ */ Symbol.for("Symbol." + name);
-var __typeError$f = (msg) => {
+const style$r = ":host {\n  --size: 2.75rem;\n  --color: var(--nt-text, black);\n  --color-hover: var(--color);\n  --width: max(2px, calc(var(--size) / 11));\n  --bar-width: 62%;\n  --transition-duration: 200ms;\n  display: inline-block;\n  inline-size: var(--size);\n  block-size: var(--size);\n  min-inline-size: 44px;\n  min-block-size: 44px;\n}\n\n#button {\n  padding: 0;\n  inline-size: 100%;\n  block-size: 100%;\n  cursor: pointer;\n}\n\n.hamburger {\n  display: block;\n  appearance: none;\n  border: 0 none;\n  background: none;\n  position: relative;\n  color: var(--color);\n  touch-action: manipulation;\n}\n.hamburger:hover {\n  color: var(--color-hover);\n}\n.hamburger:focus-visible {\n  outline: 2px solid currentColor;\n  outline-offset: 2px;\n}\n.hamburger:disabled {\n  cursor: not-allowed;\n  opacity: 0.5;\n}\n\n:host([open]) .hamburger .bar:nth-of-type(1) {\n  transform: translate(-50%, -50%) rotate(45deg);\n}\n:host([open]) .hamburger .bar:nth-of-type(2) {\n  opacity: 0;\n}\n:host([open]) .hamburger .bar:nth-of-type(3) {\n  transform: translate(-50%, -50%) rotate(-45deg);\n}\n\n:host(:focus-within) .hamburger {\n  outline: 2px solid currentColor;\n  outline-offset: -2px;\n  border-radius: var(--nt-border-radius, 0.375rem);\n}\n\n:host(:not([open])) #button:hover .bar:nth-of-type(1) {\n  transform: translate(-50%, calc(-50% - var(--size) * 0.22));\n}\n:host(:not([open])) #button:hover .bar:nth-of-type(2) {\n  transform: translate(-50%, -50%);\n}\n:host(:not([open])) #button:hover .bar:nth-of-type(3) {\n  transform: translate(-50%, calc(-50% + var(--size) * 0.22));\n}\n\n.bar {\n  position: absolute;\n  inset-block-start: 50%;\n  inset-inline-start: 50%;\n  inline-size: var(--bar-width);\n  block-size: var(--width);\n  border-radius: var(--width);\n  background-color: currentColor;\n  transition: transform var(--transition-duration) ease, opacity var(--transition-duration) ease;\n}\n.bar:nth-of-type(1) {\n  transform: translate(-50%, calc(-50% - var(--size) * 0.18));\n}\n.bar:nth-of-type(2) {\n  transform: translate(-50%, -50%);\n}\n.bar:nth-of-type(3) {\n  transform: translate(-50%, calc(-50% + var(--size) * 0.18));\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .bar {\n    transition-duration: 0.01ms;\n  }\n}";
+var __create$h = Object.create;
+var __defProp$j = Object.defineProperty;
+var __getOwnPropDesc$l = Object.getOwnPropertyDescriptor;
+var __knownSymbol$h = (name, symbol) => (symbol = Symbol[name]) ? symbol : /* @__PURE__ */ Symbol.for("Symbol." + name);
+var __typeError$h = (msg) => {
   throw TypeError(msg);
 };
-var __defNormalProp$f = (obj, key, value) => key in obj ? __defProp$h(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
-var __name$f = (target, value) => __defProp$h(target, "name", { value, configurable: true });
-var __decoratorStart$f = (base) => [, , , __create$f(base?.[__knownSymbol$f("metadata")] ?? null)];
-var __decoratorStrings$f = ["class", "method", "getter", "setter", "accessor", "field", "value", "get", "set"];
-var __expectFn$f = (fn) => fn !== void 0 && typeof fn !== "function" ? __typeError$f("Function expected") : fn;
-var __decoratorContext$f = (kind, name, done, metadata, fns) => ({ kind: __decoratorStrings$f[kind], name, metadata, addInitializer: (fn) => done._ ? __typeError$f("Already initialized") : fns.push(__expectFn$f(fn || null)) });
-var __decoratorMetadata$f = (array, target) => __defNormalProp$f(target, __knownSymbol$f("metadata"), array[3]);
-var __runInitializers$f = (array, flags, self, value) => {
+var __defNormalProp$h = (obj, key, value) => key in obj ? __defProp$j(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
+var __name$g = (target, value) => __defProp$j(target, "name", { value, configurable: true });
+var __decoratorStart$h = (base) => [, , , __create$h(base?.[__knownSymbol$h("metadata")] ?? null)];
+var __decoratorStrings$h = ["class", "method", "getter", "setter", "accessor", "field", "value", "get", "set"];
+var __expectFn$h = (fn) => fn !== void 0 && typeof fn !== "function" ? __typeError$h("Function expected") : fn;
+var __decoratorContext$h = (kind, name, done, metadata, fns) => ({ kind: __decoratorStrings$h[kind], name, metadata, addInitializer: (fn) => done._ ? __typeError$h("Already initialized") : fns.push(__expectFn$h(fn || null)) });
+var __decoratorMetadata$h = (array, target) => __defNormalProp$h(target, __knownSymbol$h("metadata"), array[3]);
+var __runInitializers$h = (array, flags, self, value) => {
   for (var i2 = 0, fns = array[flags >> 1], n2 = fns && fns.length; i2 < n2; i2++) flags & 1 ? fns[i2].call(self) : value = fns[i2].call(self, value);
   return value;
 };
-var __decorateElement$f = (array, flags, name, decorators, target, extra) => {
+var __decorateElement$h = (array, flags, name, decorators, target, extra) => {
   var fn, it, done, ctx, access, k = flags & 7, s = !!(flags & 8), p = !!(flags & 16);
-  var j = k > 3 ? array.length + 1 : k ? s ? 1 : 2 : 0, key = __decoratorStrings$f[k + 5];
+  var j = k > 3 ? array.length + 1 : k ? s ? 1 : 2 : 0, key = __decoratorStrings$h[k + 5];
   var initializers = k > 3 && (array[j - 1] = []), extraInitializers = array[j] || (array[j] = []);
-  var desc = k && (!p && !s && (target = target.prototype), k < 5 && (k > 3 || !p) && __getOwnPropDesc$j(k < 4 ? target : { get [name]() {
-    return __privateGet$d(this, extra);
+  var desc = k && (!p && !s && (target = target.prototype), k < 5 && (k > 3 || !p) && __getOwnPropDesc$l(k < 4 ? target : { get [name]() {
+    return __privateGet$f(this, extra);
   }, set [name](x) {
-    return __privateSet$d(this, extra, x);
+    return __privateSet$f(this, extra, x);
   } }, name));
-  k ? p && k < 4 && __name$f(extra, (k > 2 ? "set " : k > 1 ? "get " : "") + name) : __name$f(target, name);
+  k ? p && k < 4 && __name$g(extra, (k > 2 ? "set " : k > 1 ? "get " : "") + name) : __name$g(target, name);
   for (var i2 = decorators.length - 1; i2 >= 0; i2--) {
-    ctx = __decoratorContext$f(k, name, done = {}, array[3], extraInitializers);
+    ctx = __decoratorContext$h(k, name, done = {}, array[3], extraInitializers);
     if (k) {
-      ctx.static = s, ctx.private = p, access = ctx.access = { has: p ? (x) => __privateIn$d(target, x) : (x) => name in x };
-      if (k ^ 3) access.get = p ? (x) => (k ^ 1 ? __privateGet$d : __privateMethod$d)(x, target, k ^ 4 ? extra : desc.get) : (x) => x[name];
-      if (k > 2) access.set = p ? (x, y2) => __privateSet$d(x, target, y2, k ^ 4 ? extra : desc.set) : (x, y2) => x[name] = y2;
+      ctx.static = s, ctx.private = p, access = ctx.access = { has: p ? (x) => __privateIn$e(target, x) : (x) => name in x };
+      if (k ^ 3) access.get = p ? (x) => (k ^ 1 ? __privateGet$f : __privateMethod$e)(x, target, k ^ 4 ? extra : desc.get) : (x) => x[name];
+      if (k > 2) access.set = p ? (x, y2) => __privateSet$f(x, target, y2, k ^ 4 ? extra : desc.set) : (x, y2) => x[name] = y2;
     }
     it = (0, decorators[i2])(k ? k < 4 ? p ? extra : desc[key] : k > 4 ? void 0 : { get: desc.get, set: desc.set } : target, ctx), done._ = 1;
-    if (k ^ 4 || it === void 0) __expectFn$f(it) && (k > 4 ? initializers.unshift(it) : k ? p ? extra = it : desc[key] = it : target = it);
-    else if (typeof it !== "object" || it === null) __typeError$f("Object expected");
-    else __expectFn$f(fn = it.get) && (desc.get = fn), __expectFn$f(fn = it.set) && (desc.set = fn), __expectFn$f(fn = it.init) && initializers.unshift(fn);
+    if (k ^ 4 || it === void 0) __expectFn$h(it) && (k > 4 ? initializers.unshift(it) : k ? p ? extra = it : desc[key] = it : target = it);
+    else if (typeof it !== "object" || it === null) __typeError$h("Object expected");
+    else __expectFn$h(fn = it.get) && (desc.get = fn), __expectFn$h(fn = it.set) && (desc.set = fn), __expectFn$h(fn = it.init) && initializers.unshift(fn);
   }
-  return k || __decoratorMetadata$f(array, target), desc && __defProp$h(target, name, desc), p ? k ^ 4 ? extra : desc : target;
+  return k || __decoratorMetadata$h(array, target), desc && __defProp$j(target, name, desc), p ? k ^ 4 ? extra : desc : target;
 };
-var __accessCheck$d = (obj, member, msg) => member.has(obj) || __typeError$f("Cannot " + msg);
-var __privateIn$d = (member, obj) => Object(obj) !== obj ? __typeError$f('Cannot use the "in" operator on this value') : member.has(obj);
-var __privateGet$d = (obj, member, getter) => (__accessCheck$d(obj, member, "read from private field"), getter ? getter.call(obj) : member.get(obj));
-var __privateAdd$d = (obj, member, value) => member.has(obj) ? __typeError$f("Cannot add the same private member more than once") : member instanceof WeakSet ? member.add(obj) : member.set(obj, value);
-var __privateSet$d = (obj, member, value, setter) => (__accessCheck$d(obj, member, "write to private field"), setter ? setter.call(obj, value) : member.set(obj, value), value);
-var __privateMethod$d = (obj, member, method) => (__accessCheck$d(obj, member, "access private method"), method);
-var _listenEvents_dec, _dataGroupName_dec, _disabled_dec$1, _controls_dec, _accessibleLabel_dec, _text_dec, _staticState_dec, _open_dec$1, _a$f, _NteBurger_decorators, _init$f, _open$1, _staticState, _text, _accessibleLabel, _controls, _disabled$1, _dataGroupName;
+var __accessCheck$f = (obj, member, msg) => member.has(obj) || __typeError$h("Cannot " + msg);
+var __privateIn$e = (member, obj) => Object(obj) !== obj ? __typeError$h('Cannot use the "in" operator on this value') : member.has(obj);
+var __privateGet$f = (obj, member, getter) => (__accessCheck$f(obj, member, "read from private field"), getter ? getter.call(obj) : member.get(obj));
+var __privateAdd$f = (obj, member, value) => member.has(obj) ? __typeError$h("Cannot add the same private member more than once") : member instanceof WeakSet ? member.add(obj) : member.set(obj, value);
+var __privateSet$f = (obj, member, value, setter) => (__accessCheck$f(obj, member, "write to private field"), setter ? setter.call(obj, value) : member.set(obj, value), value);
+var __privateMethod$e = (obj, member, method) => (__accessCheck$f(obj, member, "access private method"), method);
+var _listenEvents_dec, _dataGroupName_dec, _disabled_dec$1, _controls_dec, _accessibleLabel_dec, _text_dec, _staticState_dec, _open_dec$1, _a$h, _NteBurger_decorators, _init$h, _open$1, _staticState, _text, _accessibleLabel, _controls, _disabled$1, _dataGroupName;
 _NteBurger_decorators = [t("nte-burger")];
-class NteBurger extends (_a$f = nextrap_element({
+class NteBurger extends (_a$h = nextrap_element({
   eventBinding: true
-}), _open_dec$1 = [n({ type: Boolean, attribute: "open", reflect: true })], _staticState_dec = [n({ type: Boolean, attribute: "static-state", reflect: true })], _text_dec = [n({ type: String, reflect: true })], _accessibleLabel_dec = [n({ type: String, attribute: "aria-label" })], _controls_dec = [n({ type: String, attribute: "aria-controls" })], _disabled_dec$1 = [n({ type: Boolean, reflect: true })], _dataGroupName_dec = [n({ type: String, reflect: false, attribute: "data-group-name" })], _listenEvents_dec = [wt(EVENT_NAME_GROUP_OPEN_CLOSE, { target: "document" })], _a$f) {
+}), _open_dec$1 = [n({ type: Boolean, attribute: "open", reflect: true })], _staticState_dec = [n({ type: Boolean, attribute: "static-state", reflect: true })], _text_dec = [n({ type: String, reflect: true })], _accessibleLabel_dec = [n({ type: String, attribute: "aria-label" })], _controls_dec = [n({ type: String, attribute: "aria-controls" })], _disabled_dec$1 = [n({ type: Boolean, reflect: true })], _dataGroupName_dec = [n({ type: String, reflect: false, attribute: "data-group-name" })], _listenEvents_dec = [wt(EVENT_NAME_GROUP_OPEN_CLOSE, { target: "document" })], _a$h) {
   constructor() {
     super(...arguments);
-    __runInitializers$f(_init$f, 5, this);
-    __privateAdd$d(this, _open$1, __runInitializers$f(_init$f, 8, this, false)), __runInitializers$f(_init$f, 11, this);
-    __privateAdd$d(this, _staticState, __runInitializers$f(_init$f, 12, this, false)), __runInitializers$f(_init$f, 15, this);
-    __privateAdd$d(this, _text, __runInitializers$f(_init$f, 16, this, "Menu")), __runInitializers$f(_init$f, 19, this);
-    __privateAdd$d(this, _accessibleLabel, __runInitializers$f(_init$f, 20, this, "")), __runInitializers$f(_init$f, 23, this);
-    __privateAdd$d(this, _controls, __runInitializers$f(_init$f, 24, this, "")), __runInitializers$f(_init$f, 27, this);
-    __privateAdd$d(this, _disabled$1, __runInitializers$f(_init$f, 28, this, false)), __runInitializers$f(_init$f, 31, this);
-    __privateAdd$d(this, _dataGroupName, __runInitializers$f(_init$f, 32, this, "")), __runInitializers$f(_init$f, 35, this);
+    __runInitializers$h(_init$h, 5, this);
+    __privateAdd$f(this, _open$1, __runInitializers$h(_init$h, 8, this, false)), __runInitializers$h(_init$h, 11, this);
+    __privateAdd$f(this, _staticState, __runInitializers$h(_init$h, 12, this, false)), __runInitializers$h(_init$h, 15, this);
+    __privateAdd$f(this, _text, __runInitializers$h(_init$h, 16, this, "Menu")), __runInitializers$h(_init$h, 19, this);
+    __privateAdd$f(this, _accessibleLabel, __runInitializers$h(_init$h, 20, this, "")), __runInitializers$h(_init$h, 23, this);
+    __privateAdd$f(this, _controls, __runInitializers$h(_init$h, 24, this, "")), __runInitializers$h(_init$h, 27, this);
+    __privateAdd$f(this, _disabled$1, __runInitializers$h(_init$h, 28, this, false)), __runInitializers$h(_init$h, 31, this);
+    __privateAdd$f(this, _dataGroupName, __runInitializers$h(_init$h, 32, this, "")), __runInitializers$h(_init$h, 35, this);
   }
   render() {
     return b`
@@ -738,7 +738,7 @@ class NteBurger extends (_a$f = nextrap_element({
     }
   }
 }
-_init$f = __decoratorStart$f(_a$f);
+_init$h = __decoratorStart$h(_a$h);
 _open$1 = /* @__PURE__ */ new WeakMap();
 _staticState = /* @__PURE__ */ new WeakMap();
 _text = /* @__PURE__ */ new WeakMap();
@@ -746,69 +746,69 @@ _accessibleLabel = /* @__PURE__ */ new WeakMap();
 _controls = /* @__PURE__ */ new WeakMap();
 _disabled$1 = /* @__PURE__ */ new WeakMap();
 _dataGroupName = /* @__PURE__ */ new WeakMap();
-__decorateElement$f(_init$f, 4, "open", _open_dec$1, NteBurger, _open$1);
-__decorateElement$f(_init$f, 4, "staticState", _staticState_dec, NteBurger, _staticState);
-__decorateElement$f(_init$f, 4, "text", _text_dec, NteBurger, _text);
-__decorateElement$f(_init$f, 4, "accessibleLabel", _accessibleLabel_dec, NteBurger, _accessibleLabel);
-__decorateElement$f(_init$f, 4, "controls", _controls_dec, NteBurger, _controls);
-__decorateElement$f(_init$f, 4, "disabled", _disabled_dec$1, NteBurger, _disabled$1);
-__decorateElement$f(_init$f, 4, "dataGroupName", _dataGroupName_dec, NteBurger, _dataGroupName);
-__decorateElement$f(_init$f, 1, "listenEvents", _listenEvents_dec, NteBurger);
-NteBurger = __decorateElement$f(_init$f, 0, "NteBurger", _NteBurger_decorators, NteBurger);
-NteBurger.styles = [r(style$q)];
-__runInitializers$f(_init$f, 1, NteBurger);
-const style$p = "";
-const resetStyle = style$p;
-const style$o = ':host {\n  --nte-offcanvas-placement: right;\n  --nte-offcanvas-mode: overlay;\n  --nte-offcanvas-modal: 1;\n  --nte-offcanvas-width: var(--width, 33vw);\n  --nte-offcanvas-min-width: var(--min-width, 250px);\n  --nte-offcanvas-max-width: var(--max-width, 400px);\n  --nte-offcanvas-height: auto;\n  --nte-offcanvas-max-height: 100dvh;\n  --nte-offcanvas-transition-duration: var(--transition-duration, 240ms);\n  --nte-offcanvas-transition-easing: cubic-bezier(0.2, 0.8, 0.2, 1);\n  --nte-offcanvas-backdrop-blur: 4px;\n  --nte-offcanvas-close-display: flex;\n  display: contents;\n}\n\n#dialog {\n  position: fixed;\n  inset: auto;\n  margin: 0;\n  padding: 0;\n  border: 0;\n  overflow: hidden;\n  box-sizing: border-box;\n  max-width: none;\n  max-height: none;\n  color: inherit;\n  z-index: var(--z-index, 2000);\n  background-color: var(--nte-offcanvas-background, var(--nt-surface));\n  box-shadow: var(--nte-offcanvas-shadow, none);\n  flex-direction: column;\n  opacity: 1;\n  transition: opacity var(--nte-offcanvas-transition-duration) var(--nte-offcanvas-transition-easing), transform var(--nte-offcanvas-transition-duration) var(--nte-offcanvas-transition-easing);\n}\n\n#dialog[open] {\n  display: flex;\n}\n\n#dialog::backdrop {\n  background: var(--nte-offcanvas-backdrop, transparent);\n  backdrop-filter: blur(var(--nte-offcanvas-backdrop-blur));\n  opacity: 1;\n  transition: opacity var(--nte-offcanvas-transition-duration) var(--nte-offcanvas-transition-easing), backdrop-filter var(--nte-offcanvas-transition-duration) var(--nte-offcanvas-transition-easing);\n}\n\n#dialog[data-backdrop=hidden]::backdrop {\n  background: transparent;\n  backdrop-filter: none;\n  pointer-events: none;\n}\n\n#dialog[data-state=opening]::backdrop,\n#dialog[data-state=open]::backdrop {\n  opacity: 1;\n}\n\n#dialog[data-state=closing]::backdrop,\n#dialog[data-state=closed]::backdrop {\n  opacity: 0;\n}\n\n#dialog[data-placement=left],\n#dialog[data-placement=right] {\n  top: 0;\n  bottom: 0;\n  width: var(--nte-offcanvas-width);\n  min-width: var(--nte-offcanvas-min-width);\n  max-width: var(--nte-offcanvas-max-width);\n  height: 100dvh;\n}\n\n#dialog[data-placement=left] {\n  left: 0;\n  box-shadow: -2.5vw 0 0 2.5vw var(--nte-offcanvas-background, var(--nt-surface)), var(--nte-offcanvas-shadow, 0 0 transparent);\n}\n\n#dialog[data-placement=right] {\n  right: 0;\n  box-shadow: 2.5vw 0 0 2.5vw var(--nte-offcanvas-background, var(--nt-surface)), var(--nte-offcanvas-shadow, 0 0 transparent);\n}\n\n#dialog[data-placement=left][data-state=closed] {\n  transform: translateX(-100%);\n}\n\n#dialog[data-placement=right][data-state=closed] {\n  transform: translateX(100%);\n}\n\n#dialog[data-placement=left][data-state=opening] {\n  animation: nte-offcanvas-open-left var(--nte-offcanvas-transition-duration) var(--nte-offcanvas-transition-easing) both;\n}\n\n#dialog[data-placement=left][data-state=closing] {\n  animation: nte-offcanvas-close-left var(--nte-offcanvas-transition-duration) var(--nte-offcanvas-transition-easing) both;\n}\n\n#dialog[data-placement=right][data-state=opening] {\n  animation: nte-offcanvas-open-right var(--nte-offcanvas-transition-duration) var(--nte-offcanvas-transition-easing) both;\n}\n\n#dialog[data-placement=right][data-state=closing] {\n  animation: nte-offcanvas-close-right var(--nte-offcanvas-transition-duration) var(--nte-offcanvas-transition-easing) both;\n}\n\n#dialog[data-placement=left][data-state=open],\n#dialog[data-placement=right][data-state=open] {\n  transform: translateX(0);\n}\n\n#dialog[data-placement=top],\n#dialog[data-placement=bottom] {\n  left: 0;\n  right: 0;\n  width: 100vw;\n  height: var(--nte-offcanvas-height);\n  max-height: var(--nte-offcanvas-max-height);\n}\n\n#dialog[data-placement=top] {\n  top: 0;\n}\n\n#dialog[data-placement=bottom] {\n  bottom: 0;\n}\n\n#dialog[data-placement=top][data-state=closed] {\n  transform: translateY(-100%);\n}\n\n#dialog[data-placement=bottom][data-state=closed] {\n  transform: translateY(100%);\n}\n\n#dialog[data-placement=top][data-state=opening] {\n  animation: nte-offcanvas-open-top var(--nte-offcanvas-transition-duration) var(--nte-offcanvas-transition-easing) both;\n}\n\n#dialog[data-placement=top][data-state=closing] {\n  animation: nte-offcanvas-close-top var(--nte-offcanvas-transition-duration) var(--nte-offcanvas-transition-easing) both;\n}\n\n#dialog[data-placement=bottom][data-state=opening] {\n  animation: nte-offcanvas-open-bottom var(--nte-offcanvas-transition-duration) var(--nte-offcanvas-transition-easing) both;\n}\n\n#dialog[data-placement=bottom][data-state=closing] {\n  animation: nte-offcanvas-close-bottom var(--nte-offcanvas-transition-duration) var(--nte-offcanvas-transition-easing) both;\n}\n\n#dialog[data-placement=top][data-state=open],\n#dialog[data-placement=bottom][data-state=open] {\n  transform: translateY(0);\n}\n\n#dialog[data-placement=fullscreen] {\n  inset: 0;\n  width: 100vw;\n  height: 100dvh;\n}\n\n#dialog[data-placement=fullscreen][data-state=closed] {\n  transform: translateY(-100%);\n}\n\n#dialog[data-placement=fullscreen][data-state=opening] {\n  animation: nte-offcanvas-open-fullscreen var(--nte-offcanvas-transition-duration) var(--nte-offcanvas-transition-easing) both;\n}\n\n#dialog[data-placement=fullscreen][data-state=closing] {\n  animation: nte-offcanvas-close-fullscreen var(--nte-offcanvas-transition-duration) var(--nte-offcanvas-transition-easing) both;\n}\n\n#dialog[data-placement=fullscreen][data-state=open] {\n  transform: translateY(0);\n}\n\n#top {\n  position: relative;\n  display: flex;\n  width: 100%;\n  box-sizing: border-box;\n  align-items: center;\n  flex: 0 0 auto;\n  background: var(--header-background, transparent);\n}\n\n#header {\n  display: flex;\n  min-width: 0;\n  box-sizing: border-box;\n  align-items: center;\n  flex: 1 1 auto;\n  padding: var(--header-padding, 0);\n}\n\n#header:has(> slot[name=header].slot-empty) {\n  display: none;\n}\n\n#main {\n  display: flex;\n  width: 100%;\n  min-height: min(var(--main-min-height, 0px), 100%);\n  max-height: 100%;\n  box-sizing: border-box;\n  flex: 1 1 auto;\n  padding: var(--main-padding, 0);\n  overflow-x: hidden;\n  overflow-y: auto;\n  scrollbar-gutter: auto;\n}\n\n#footer {\n  display: flex;\n  width: 100%;\n  box-sizing: border-box;\n  flex-direction: row;\n  justify-content: space-between;\n  align-items: center;\n  flex: 0 0 auto;\n  padding: var(--footer-padding, var(--header-padding, 0));\n}\n\n#footer:has(> slot.slot-empty) {\n  display: none;\n}\n\n#close {\n  display: var(--nte-offcanvas-close-display);\n  margin-inline-start: auto;\n  padding: var(--header-padding, 0);\n  flex: 0 0 auto;\n}\n\n#header:not(:has(> slot[name=header].slot-empty)) + #close {\n  padding-inline-start: 0;\n}\n\n#default-close {\n  appearance: none;\n  display: inline-grid;\n  place-items: center;\n  inline-size: var(--close-btn-size, 2.5rem);\n  block-size: var(--close-btn-size, 2.5rem);\n  padding: 0;\n  border: 0;\n  border-radius: var(--close-btn-border-radius, 999px);\n  background: var(--close-btn-background, transparent);\n  color: var(--close-btn-color, inherit);\n  cursor: pointer;\n  transition: background-color 0.15s ease, color 0.15s ease, opacity 0.15s ease;\n}\n#default-close::before {\n  content: "";\n  display: block;\n  inline-size: var(--close-btn-icon-size, 1.25rem);\n  block-size: var(--close-btn-icon-size, 1.25rem);\n  background-color: currentColor;\n  mask: var(--nt-icon-close) center/contain no-repeat;\n}\n#default-close:hover {\n  background: var(--close-btn-hover-background, color-mix(in srgb, currentColor 8%, transparent));\n}\n#default-close:focus-visible {\n  outline: 2px solid var(--nt-focus, currentColor);\n  outline-offset: 2px;\n}\n#default-close:disabled {\n  opacity: 0.5;\n  cursor: not-allowed;\n}\n\n@keyframes nte-offcanvas-open-left {\n  0% {\n    transform: translateX(-100%);\n  }\n  82% {\n    transform: translateX(5%);\n  }\n  100% {\n    transform: translateX(0);\n  }\n}\n@keyframes nte-offcanvas-close-left {\n  0% {\n    transform: translateX(0);\n  }\n  18% {\n    transform: translateX(5%);\n  }\n  100% {\n    transform: translateX(-100%);\n  }\n}\n@keyframes nte-offcanvas-open-right {\n  0% {\n    transform: translateX(100%);\n  }\n  82% {\n    transform: translateX(-5%);\n  }\n  100% {\n    transform: translateX(0);\n  }\n}\n@keyframes nte-offcanvas-close-right {\n  0% {\n    transform: translateX(0);\n  }\n  18% {\n    transform: translateX(-5%);\n  }\n  100% {\n    transform: translateX(100%);\n  }\n}\n@keyframes nte-offcanvas-open-top {\n  from {\n    transform: translateY(-100%);\n  }\n  to {\n    transform: translateY(0);\n  }\n}\n@keyframes nte-offcanvas-close-top {\n  from {\n    transform: translateY(0);\n  }\n  to {\n    transform: translateY(-100%);\n  }\n}\n@keyframes nte-offcanvas-open-fullscreen {\n  from {\n    transform: translateY(-100%);\n  }\n  to {\n    transform: translateY(0);\n  }\n}\n@keyframes nte-offcanvas-close-fullscreen {\n  from {\n    transform: translateY(0);\n  }\n  to {\n    transform: translateY(-100%);\n  }\n}\n@keyframes nte-offcanvas-open-bottom {\n  from {\n    transform: translateY(100%);\n  }\n  to {\n    transform: translateY(0);\n  }\n}\n@keyframes nte-offcanvas-close-bottom {\n  from {\n    transform: translateY(0);\n  }\n  to {\n    transform: translateY(100%);\n  }\n}\n@media (prefers-reduced-motion: reduce) {\n  #dialog,\n  #dialog::backdrop {\n    animation-duration: 1ms !important;\n    transition-duration: 1ms !important;\n  }\n}';
-var __create$e = Object.create;
-var __defProp$g = Object.defineProperty;
-var __getOwnPropDesc$i = Object.getOwnPropertyDescriptor;
-var __knownSymbol$e = (name, symbol) => (symbol = Symbol[name]) ? symbol : /* @__PURE__ */ Symbol.for("Symbol." + name);
-var __typeError$e = (msg) => {
+__decorateElement$h(_init$h, 4, "open", _open_dec$1, NteBurger, _open$1);
+__decorateElement$h(_init$h, 4, "staticState", _staticState_dec, NteBurger, _staticState);
+__decorateElement$h(_init$h, 4, "text", _text_dec, NteBurger, _text);
+__decorateElement$h(_init$h, 4, "accessibleLabel", _accessibleLabel_dec, NteBurger, _accessibleLabel);
+__decorateElement$h(_init$h, 4, "controls", _controls_dec, NteBurger, _controls);
+__decorateElement$h(_init$h, 4, "disabled", _disabled_dec$1, NteBurger, _disabled$1);
+__decorateElement$h(_init$h, 4, "dataGroupName", _dataGroupName_dec, NteBurger, _dataGroupName);
+__decorateElement$h(_init$h, 1, "listenEvents", _listenEvents_dec, NteBurger);
+NteBurger = __decorateElement$h(_init$h, 0, "NteBurger", _NteBurger_decorators, NteBurger);
+NteBurger.styles = [r(style$r)];
+__runInitializers$h(_init$h, 1, NteBurger);
+const style$q = "";
+const resetStyle = style$q;
+const style$p = ':host {\n  --nte-offcanvas-placement: right;\n  --nte-offcanvas-mode: overlay;\n  --nte-offcanvas-modal: 1;\n  --nte-offcanvas-width: var(--width, 33vw);\n  --nte-offcanvas-min-width: var(--min-width, 250px);\n  --nte-offcanvas-max-width: var(--max-width, 400px);\n  --nte-offcanvas-height: auto;\n  --nte-offcanvas-max-height: 100dvh;\n  --nte-offcanvas-transition-duration: var(--transition-duration, 240ms);\n  --nte-offcanvas-transition-easing: cubic-bezier(0.2, 0.8, 0.2, 1);\n  --nte-offcanvas-backdrop-blur: 4px;\n  --nte-offcanvas-close-display: flex;\n  display: contents;\n}\n\n#dialog {\n  position: fixed;\n  inset: auto;\n  margin: 0;\n  padding: 0;\n  border: 0;\n  overflow: hidden;\n  box-sizing: border-box;\n  max-width: none;\n  max-height: none;\n  color: inherit;\n  z-index: var(--z-index, 2000);\n  background-color: var(--nte-offcanvas-background, var(--nt-surface));\n  box-shadow: var(--nte-offcanvas-shadow, none);\n  flex-direction: column;\n  opacity: 1;\n  transition: opacity var(--nte-offcanvas-transition-duration) var(--nte-offcanvas-transition-easing), transform var(--nte-offcanvas-transition-duration) var(--nte-offcanvas-transition-easing);\n}\n\n#dialog[open] {\n  display: flex;\n}\n\n#dialog::backdrop {\n  background: var(--nte-offcanvas-backdrop, transparent);\n  backdrop-filter: blur(var(--nte-offcanvas-backdrop-blur));\n  opacity: 1;\n  transition: opacity var(--nte-offcanvas-transition-duration) var(--nte-offcanvas-transition-easing), backdrop-filter var(--nte-offcanvas-transition-duration) var(--nte-offcanvas-transition-easing);\n}\n\n#dialog[data-backdrop=hidden]::backdrop {\n  background: transparent;\n  backdrop-filter: none;\n  pointer-events: none;\n}\n\n#dialog[data-state=opening]::backdrop,\n#dialog[data-state=open]::backdrop {\n  opacity: 1;\n}\n\n#dialog[data-state=closing]::backdrop,\n#dialog[data-state=closed]::backdrop {\n  opacity: 0;\n}\n\n#dialog[data-placement=left],\n#dialog[data-placement=right] {\n  top: 0;\n  bottom: 0;\n  width: var(--nte-offcanvas-width);\n  min-width: var(--nte-offcanvas-min-width);\n  max-width: var(--nte-offcanvas-max-width);\n  height: 100dvh;\n}\n\n#dialog[data-placement=left] {\n  left: 0;\n  box-shadow: -2.5vw 0 0 2.5vw var(--nte-offcanvas-background, var(--nt-surface)), var(--nte-offcanvas-shadow, 0 0 transparent);\n}\n\n#dialog[data-placement=right] {\n  right: 0;\n  box-shadow: 2.5vw 0 0 2.5vw var(--nte-offcanvas-background, var(--nt-surface)), var(--nte-offcanvas-shadow, 0 0 transparent);\n}\n\n#dialog[data-placement=left][data-state=closed] {\n  transform: translateX(-100%);\n}\n\n#dialog[data-placement=right][data-state=closed] {\n  transform: translateX(100%);\n}\n\n#dialog[data-placement=left][data-state=opening] {\n  animation: nte-offcanvas-open-left var(--nte-offcanvas-transition-duration) var(--nte-offcanvas-transition-easing) both;\n}\n\n#dialog[data-placement=left][data-state=closing] {\n  animation: nte-offcanvas-close-left var(--nte-offcanvas-transition-duration) var(--nte-offcanvas-transition-easing) both;\n}\n\n#dialog[data-placement=right][data-state=opening] {\n  animation: nte-offcanvas-open-right var(--nte-offcanvas-transition-duration) var(--nte-offcanvas-transition-easing) both;\n}\n\n#dialog[data-placement=right][data-state=closing] {\n  animation: nte-offcanvas-close-right var(--nte-offcanvas-transition-duration) var(--nte-offcanvas-transition-easing) both;\n}\n\n#dialog[data-placement=left][data-state=open],\n#dialog[data-placement=right][data-state=open] {\n  transform: translateX(0);\n}\n\n#dialog[data-placement=top],\n#dialog[data-placement=bottom] {\n  left: 0;\n  right: 0;\n  width: 100vw;\n  height: var(--nte-offcanvas-height);\n  max-height: var(--nte-offcanvas-max-height);\n}\n\n#dialog[data-placement=top] {\n  top: 0;\n}\n\n#dialog[data-placement=bottom] {\n  bottom: 0;\n}\n\n#dialog[data-placement=top][data-state=closed] {\n  transform: translateY(-100%);\n}\n\n#dialog[data-placement=bottom][data-state=closed] {\n  transform: translateY(100%);\n}\n\n#dialog[data-placement=top][data-state=opening] {\n  animation: nte-offcanvas-open-top var(--nte-offcanvas-transition-duration) var(--nte-offcanvas-transition-easing) both;\n}\n\n#dialog[data-placement=top][data-state=closing] {\n  animation: nte-offcanvas-close-top var(--nte-offcanvas-transition-duration) var(--nte-offcanvas-transition-easing) both;\n}\n\n#dialog[data-placement=bottom][data-state=opening] {\n  animation: nte-offcanvas-open-bottom var(--nte-offcanvas-transition-duration) var(--nte-offcanvas-transition-easing) both;\n}\n\n#dialog[data-placement=bottom][data-state=closing] {\n  animation: nte-offcanvas-close-bottom var(--nte-offcanvas-transition-duration) var(--nte-offcanvas-transition-easing) both;\n}\n\n#dialog[data-placement=top][data-state=open],\n#dialog[data-placement=bottom][data-state=open] {\n  transform: translateY(0);\n}\n\n#dialog[data-placement=fullscreen] {\n  inset: 0;\n  width: 100vw;\n  height: 100dvh;\n}\n\n#dialog[data-placement=fullscreen][data-state=closed] {\n  transform: translateY(-100%);\n}\n\n#dialog[data-placement=fullscreen][data-state=opening] {\n  animation: nte-offcanvas-open-fullscreen var(--nte-offcanvas-transition-duration) var(--nte-offcanvas-transition-easing) both;\n}\n\n#dialog[data-placement=fullscreen][data-state=closing] {\n  animation: nte-offcanvas-close-fullscreen var(--nte-offcanvas-transition-duration) var(--nte-offcanvas-transition-easing) both;\n}\n\n#dialog[data-placement=fullscreen][data-state=open] {\n  transform: translateY(0);\n}\n\n#top {\n  position: relative;\n  display: flex;\n  width: 100%;\n  box-sizing: border-box;\n  align-items: center;\n  flex: 0 0 auto;\n  background: var(--header-background, transparent);\n}\n\n#header {\n  display: flex;\n  min-width: 0;\n  box-sizing: border-box;\n  align-items: center;\n  flex: 1 1 auto;\n  padding: var(--header-padding, 0);\n}\n\n#header:has(> slot[name=header].slot-empty) {\n  display: none;\n}\n\n#main {\n  display: flex;\n  width: 100%;\n  min-height: min(var(--main-min-height, 0px), 100%);\n  max-height: 100%;\n  box-sizing: border-box;\n  flex: 1 1 auto;\n  padding: var(--main-padding, 0);\n  overflow-x: hidden;\n  overflow-y: auto;\n  scrollbar-gutter: auto;\n}\n\n#footer {\n  display: flex;\n  width: 100%;\n  box-sizing: border-box;\n  flex-direction: row;\n  justify-content: space-between;\n  align-items: center;\n  flex: 0 0 auto;\n  padding: var(--footer-padding, var(--header-padding, 0));\n}\n\n#footer:has(> slot.slot-empty) {\n  display: none;\n}\n\n#close {\n  display: var(--nte-offcanvas-close-display);\n  margin-inline-start: auto;\n  padding: var(--header-padding, 0);\n  flex: 0 0 auto;\n}\n\n#header:not(:has(> slot[name=header].slot-empty)) + #close {\n  padding-inline-start: 0;\n}\n\n#default-close {\n  appearance: none;\n  display: inline-grid;\n  place-items: center;\n  inline-size: var(--close-btn-size, 2.5rem);\n  block-size: var(--close-btn-size, 2.5rem);\n  padding: 0;\n  border: 0;\n  border-radius: var(--close-btn-border-radius, 999px);\n  background: var(--close-btn-background, transparent);\n  color: var(--close-btn-color, inherit);\n  cursor: pointer;\n  transition: background-color 0.15s ease, color 0.15s ease, opacity 0.15s ease;\n}\n#default-close::before {\n  content: "";\n  display: block;\n  inline-size: var(--close-btn-icon-size, 1.25rem);\n  block-size: var(--close-btn-icon-size, 1.25rem);\n  background-color: currentColor;\n  mask: var(--nt-icon-close) center/contain no-repeat;\n}\n#default-close:hover {\n  background: var(--close-btn-hover-background, color-mix(in srgb, currentColor 8%, transparent));\n}\n#default-close:focus-visible {\n  outline: 2px solid var(--nt-focus, currentColor);\n  outline-offset: 2px;\n}\n#default-close:disabled {\n  opacity: 0.5;\n  cursor: not-allowed;\n}\n\n@keyframes nte-offcanvas-open-left {\n  0% {\n    transform: translateX(-100%);\n  }\n  82% {\n    transform: translateX(5%);\n  }\n  100% {\n    transform: translateX(0);\n  }\n}\n@keyframes nte-offcanvas-close-left {\n  0% {\n    transform: translateX(0);\n  }\n  18% {\n    transform: translateX(5%);\n  }\n  100% {\n    transform: translateX(-100%);\n  }\n}\n@keyframes nte-offcanvas-open-right {\n  0% {\n    transform: translateX(100%);\n  }\n  82% {\n    transform: translateX(-5%);\n  }\n  100% {\n    transform: translateX(0);\n  }\n}\n@keyframes nte-offcanvas-close-right {\n  0% {\n    transform: translateX(0);\n  }\n  18% {\n    transform: translateX(-5%);\n  }\n  100% {\n    transform: translateX(100%);\n  }\n}\n@keyframes nte-offcanvas-open-top {\n  from {\n    transform: translateY(-100%);\n  }\n  to {\n    transform: translateY(0);\n  }\n}\n@keyframes nte-offcanvas-close-top {\n  from {\n    transform: translateY(0);\n  }\n  to {\n    transform: translateY(-100%);\n  }\n}\n@keyframes nte-offcanvas-open-fullscreen {\n  from {\n    transform: translateY(-100%);\n  }\n  to {\n    transform: translateY(0);\n  }\n}\n@keyframes nte-offcanvas-close-fullscreen {\n  from {\n    transform: translateY(0);\n  }\n  to {\n    transform: translateY(-100%);\n  }\n}\n@keyframes nte-offcanvas-open-bottom {\n  from {\n    transform: translateY(100%);\n  }\n  to {\n    transform: translateY(0);\n  }\n}\n@keyframes nte-offcanvas-close-bottom {\n  from {\n    transform: translateY(0);\n  }\n  to {\n    transform: translateY(100%);\n  }\n}\n@media (prefers-reduced-motion: reduce) {\n  #dialog,\n  #dialog::backdrop {\n    animation-duration: 1ms !important;\n    transition-duration: 1ms !important;\n  }\n}';
+var __create$g = Object.create;
+var __defProp$i = Object.defineProperty;
+var __getOwnPropDesc$k = Object.getOwnPropertyDescriptor;
+var __knownSymbol$g = (name, symbol) => (symbol = Symbol[name]) ? symbol : /* @__PURE__ */ Symbol.for("Symbol." + name);
+var __typeError$g = (msg) => {
   throw TypeError(msg);
 };
-var __defNormalProp$e = (obj, key, value) => key in obj ? __defProp$g(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
-var __name$e = (target, value) => __defProp$g(target, "name", { value, configurable: true });
-var __decoratorStart$e = (base) => [, , , __create$e(base?.[__knownSymbol$e("metadata")] ?? null)];
-var __decoratorStrings$e = ["class", "method", "getter", "setter", "accessor", "field", "value", "get", "set"];
-var __expectFn$e = (fn) => fn !== void 0 && typeof fn !== "function" ? __typeError$e("Function expected") : fn;
-var __decoratorContext$e = (kind, name, done, metadata, fns) => ({ kind: __decoratorStrings$e[kind], name, metadata, addInitializer: (fn) => done._ ? __typeError$e("Already initialized") : fns.push(__expectFn$e(fn || null)) });
-var __decoratorMetadata$e = (array, target) => __defNormalProp$e(target, __knownSymbol$e("metadata"), array[3]);
-var __runInitializers$e = (array, flags, self, value) => {
+var __defNormalProp$g = (obj, key, value) => key in obj ? __defProp$i(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
+var __name$f = (target, value) => __defProp$i(target, "name", { value, configurable: true });
+var __decoratorStart$g = (base) => [, , , __create$g(base?.[__knownSymbol$g("metadata")] ?? null)];
+var __decoratorStrings$g = ["class", "method", "getter", "setter", "accessor", "field", "value", "get", "set"];
+var __expectFn$g = (fn) => fn !== void 0 && typeof fn !== "function" ? __typeError$g("Function expected") : fn;
+var __decoratorContext$g = (kind, name, done, metadata, fns) => ({ kind: __decoratorStrings$g[kind], name, metadata, addInitializer: (fn) => done._ ? __typeError$g("Already initialized") : fns.push(__expectFn$g(fn || null)) });
+var __decoratorMetadata$g = (array, target) => __defNormalProp$g(target, __knownSymbol$g("metadata"), array[3]);
+var __runInitializers$g = (array, flags, self, value) => {
   for (var i2 = 0, fns = array[flags >> 1], n2 = fns && fns.length; i2 < n2; i2++) flags & 1 ? fns[i2].call(self) : value = fns[i2].call(self, value);
   return value;
 };
-var __decorateElement$e = (array, flags, name, decorators, target, extra) => {
+var __decorateElement$g = (array, flags, name, decorators, target, extra) => {
   var fn, it, done, ctx, access, k = flags & 7, s = !!(flags & 8), p = !!(flags & 16);
-  var j = k > 3 ? array.length + 1 : k ? s ? 1 : 2 : 0, key = __decoratorStrings$e[k + 5];
+  var j = k > 3 ? array.length + 1 : k ? s ? 1 : 2 : 0, key = __decoratorStrings$g[k + 5];
   var initializers = k > 3 && (array[j - 1] = []), extraInitializers = array[j] || (array[j] = []);
-  var desc = k && (!p && !s && (target = target.prototype), k < 5 && (k > 3 || !p) && __getOwnPropDesc$i(k < 4 ? target : { get [name]() {
-    return __privateGet$c(this, extra);
+  var desc = k && (!p && !s && (target = target.prototype), k < 5 && (k > 3 || !p) && __getOwnPropDesc$k(k < 4 ? target : { get [name]() {
+    return __privateGet$e(this, extra);
   }, set [name](x) {
-    return __privateSet$c(this, extra, x);
+    return __privateSet$e(this, extra, x);
   } }, name));
-  k ? p && k < 4 && __name$e(extra, (k > 2 ? "set " : k > 1 ? "get " : "") + name) : __name$e(target, name);
+  k ? p && k < 4 && __name$f(extra, (k > 2 ? "set " : k > 1 ? "get " : "") + name) : __name$f(target, name);
   for (var i2 = decorators.length - 1; i2 >= 0; i2--) {
-    ctx = __decoratorContext$e(k, name, done = {}, array[3], extraInitializers);
+    ctx = __decoratorContext$g(k, name, done = {}, array[3], extraInitializers);
     if (k) {
-      ctx.static = s, ctx.private = p, access = ctx.access = { has: p ? (x) => __privateIn$c(target, x) : (x) => name in x };
-      if (k ^ 3) access.get = p ? (x) => (k ^ 1 ? __privateGet$c : __privateMethod$c)(x, target, k ^ 4 ? extra : desc.get) : (x) => x[name];
-      if (k > 2) access.set = p ? (x, y2) => __privateSet$c(x, target, y2, k ^ 4 ? extra : desc.set) : (x, y2) => x[name] = y2;
+      ctx.static = s, ctx.private = p, access = ctx.access = { has: p ? (x) => __privateIn$d(target, x) : (x) => name in x };
+      if (k ^ 3) access.get = p ? (x) => (k ^ 1 ? __privateGet$e : __privateMethod$d)(x, target, k ^ 4 ? extra : desc.get) : (x) => x[name];
+      if (k > 2) access.set = p ? (x, y2) => __privateSet$e(x, target, y2, k ^ 4 ? extra : desc.set) : (x, y2) => x[name] = y2;
     }
     it = (0, decorators[i2])(k ? k < 4 ? p ? extra : desc[key] : k > 4 ? void 0 : { get: desc.get, set: desc.set } : target, ctx), done._ = 1;
-    if (k ^ 4 || it === void 0) __expectFn$e(it) && (k > 4 ? initializers.unshift(it) : k ? p ? extra = it : desc[key] = it : target = it);
-    else if (typeof it !== "object" || it === null) __typeError$e("Object expected");
-    else __expectFn$e(fn = it.get) && (desc.get = fn), __expectFn$e(fn = it.set) && (desc.set = fn), __expectFn$e(fn = it.init) && initializers.unshift(fn);
+    if (k ^ 4 || it === void 0) __expectFn$g(it) && (k > 4 ? initializers.unshift(it) : k ? p ? extra = it : desc[key] = it : target = it);
+    else if (typeof it !== "object" || it === null) __typeError$g("Object expected");
+    else __expectFn$g(fn = it.get) && (desc.get = fn), __expectFn$g(fn = it.set) && (desc.set = fn), __expectFn$g(fn = it.init) && initializers.unshift(fn);
   }
-  return k || __decoratorMetadata$e(array, target), desc && __defProp$g(target, name, desc), p ? k ^ 4 ? extra : desc : target;
+  return k || __decoratorMetadata$g(array, target), desc && __defProp$i(target, name, desc), p ? k ^ 4 ? extra : desc : target;
 };
-var __accessCheck$c = (obj, member, msg) => member.has(obj) || __typeError$e("Cannot " + msg);
-var __privateIn$c = (member, obj) => Object(obj) !== obj ? __typeError$e('Cannot use the "in" operator on this value') : member.has(obj);
-var __privateGet$c = (obj, member, getter) => (__accessCheck$c(obj, member, "read from private field"), getter ? getter.call(obj) : member.get(obj));
-var __privateAdd$c = (obj, member, value) => member.has(obj) ? __typeError$e("Cannot add the same private member more than once") : member instanceof WeakSet ? member.add(obj) : member.set(obj, value);
-var __privateSet$c = (obj, member, value, setter) => (__accessCheck$c(obj, member, "write to private field"), setter ? setter.call(obj, value) : member.set(obj, value), value);
-var __privateMethod$c = (obj, member, method) => (__accessCheck$c(obj, member, "access private method"), method);
-var _onHostClick_dec, _onOtherOpening_dec, _programmaticContent_dec, _visualState_dec, _lifecycle_dec, _legacyGroupName_dec, _layoutGroup_dec$1, _openGroup_dec, _opened_dec, _backdrop_dec, _a$e, _NteOffcanvas_decorators, _init$e, _backdrop, _opened, _openGroup, _layoutGroup$1, _legacyGroupName, _lifecycle, _visualState, _programmaticContent;
+var __accessCheck$e = (obj, member, msg) => member.has(obj) || __typeError$g("Cannot " + msg);
+var __privateIn$d = (member, obj) => Object(obj) !== obj ? __typeError$g('Cannot use the "in" operator on this value') : member.has(obj);
+var __privateGet$e = (obj, member, getter) => (__accessCheck$e(obj, member, "read from private field"), getter ? getter.call(obj) : member.get(obj));
+var __privateAdd$e = (obj, member, value) => member.has(obj) ? __typeError$g("Cannot add the same private member more than once") : member instanceof WeakSet ? member.add(obj) : member.set(obj, value);
+var __privateSet$e = (obj, member, value, setter) => (__accessCheck$e(obj, member, "write to private field"), setter ? setter.call(obj, value) : member.set(obj, value), value);
+var __privateMethod$d = (obj, member, method) => (__accessCheck$e(obj, member, "access private method"), method);
+var _onHostClick_dec, _onOtherOpening_dec, _programmaticContent_dec, _visualState_dec, _lifecycle_dec, _legacyGroupName_dec, _layoutGroup_dec$1, _openGroup_dec, _opened_dec, _backdrop_dec, _a$g, _NteOffcanvas_decorators, _init$g, _backdrop, _opened, _openGroup, _layoutGroup$1, _legacyGroupName, _lifecycle, _visualState, _programmaticContent;
 const NTE_OFFCANVAS_EVENTS = {
   opening: "nte-offcanvas:opening",
   opened: "nte-offcanvas:opened",
@@ -818,21 +818,21 @@ const NTE_OFFCANVAS_EVENTS = {
 const PLACEMENTS = ["left", "right", "top", "bottom", "fullscreen"];
 const MODES = ["overlay", "push"];
 _NteOffcanvas_decorators = [t("nte-offcanvas")];
-let _NteOffcanvas = class _NteOffcanvas2 extends (_a$e = nextrap_element({
+let _NteOffcanvas = class _NteOffcanvas2 extends (_a$g = nextrap_element({
   eventBinding: true,
   slotVisibility: true
-}), _backdrop_dec = [n({ type: Boolean, reflect: true })], _opened_dec = [n({ type: Boolean, reflect: true })], _openGroup_dec = [n({ type: String, attribute: "open-group" })], _layoutGroup_dec$1 = [n({ type: String, attribute: "layout-group" })], _legacyGroupName_dec = [n({ type: String, attribute: "data-group-name" })], _lifecycle_dec = [r$1()], _visualState_dec = [r$1()], _programmaticContent_dec = [r$1()], _onOtherOpening_dec = [wt(NTE_OFFCANVAS_EVENTS.opening, { target: "window" })], _onHostClick_dec = [wt("click", { target: "host" })], _a$e) {
+}), _backdrop_dec = [n({ type: Boolean, reflect: true })], _opened_dec = [n({ type: Boolean, reflect: true })], _openGroup_dec = [n({ type: String, attribute: "open-group" })], _layoutGroup_dec$1 = [n({ type: String, attribute: "layout-group" })], _legacyGroupName_dec = [n({ type: String, attribute: "data-group-name" })], _lifecycle_dec = [r$1()], _visualState_dec = [r$1()], _programmaticContent_dec = [r$1()], _onOtherOpening_dec = [wt(NTE_OFFCANVAS_EVENTS.opening, { target: "window" })], _onHostClick_dec = [wt("click", { target: "host" })], _a$g) {
   constructor(options = {}) {
     super();
-    __runInitializers$e(_init$e, 5, this);
-    __privateAdd$c(this, _backdrop, __runInitializers$e(_init$e, 8, this, true)), __runInitializers$e(_init$e, 11, this);
-    __privateAdd$c(this, _opened, __runInitializers$e(_init$e, 12, this, false)), __runInitializers$e(_init$e, 15, this);
-    __privateAdd$c(this, _openGroup, __runInitializers$e(_init$e, 16, this, "")), __runInitializers$e(_init$e, 19, this);
-    __privateAdd$c(this, _layoutGroup$1, __runInitializers$e(_init$e, 20, this, "")), __runInitializers$e(_init$e, 23, this);
-    __privateAdd$c(this, _legacyGroupName, __runInitializers$e(_init$e, 24, this, "")), __runInitializers$e(_init$e, 27, this);
-    __privateAdd$c(this, _lifecycle, __runInitializers$e(_init$e, 28, this, "closed")), __runInitializers$e(_init$e, 31, this);
-    __privateAdd$c(this, _visualState, __runInitializers$e(_init$e, 32, this, "closed")), __runInitializers$e(_init$e, 35, this);
-    __privateAdd$c(this, _programmaticContent, __runInitializers$e(_init$e, 36, this)), __runInitializers$e(_init$e, 39, this);
+    __runInitializers$g(_init$g, 5, this);
+    __privateAdd$e(this, _backdrop, __runInitializers$g(_init$g, 8, this, true)), __runInitializers$g(_init$g, 11, this);
+    __privateAdd$e(this, _opened, __runInitializers$g(_init$g, 12, this, false)), __runInitializers$g(_init$g, 15, this);
+    __privateAdd$e(this, _openGroup, __runInitializers$g(_init$g, 16, this, "")), __runInitializers$g(_init$g, 19, this);
+    __privateAdd$e(this, _layoutGroup$1, __runInitializers$g(_init$g, 20, this, "")), __runInitializers$g(_init$g, 23, this);
+    __privateAdd$e(this, _legacyGroupName, __runInitializers$g(_init$g, 24, this, "")), __runInitializers$g(_init$g, 27, this);
+    __privateAdd$e(this, _lifecycle, __runInitializers$g(_init$g, 28, this, "closed")), __runInitializers$g(_init$g, 31, this);
+    __privateAdd$e(this, _visualState, __runInitializers$g(_init$g, 32, this, "closed")), __runInitializers$g(_init$g, 35, this);
+    __privateAdd$e(this, _programmaticContent, __runInitializers$g(_init$g, 36, this)), __runInitializers$g(_init$g, 39, this);
     this.instanceId = `nte-offcanvas-${++_NteOffcanvas2.instanceCounter}`;
     this.presentation = {
       placement: "right",
@@ -1184,7 +1184,7 @@ let _NteOffcanvas = class _NteOffcanvas2 extends (_a$e = nextrap_element({
     `;
   }
 };
-_init$e = __decoratorStart$e(_a$e);
+_init$g = __decoratorStart$g(_a$g);
 _backdrop = /* @__PURE__ */ new WeakMap();
 _opened = /* @__PURE__ */ new WeakMap();
 _openGroup = /* @__PURE__ */ new WeakMap();
@@ -1193,76 +1193,76 @@ _legacyGroupName = /* @__PURE__ */ new WeakMap();
 _lifecycle = /* @__PURE__ */ new WeakMap();
 _visualState = /* @__PURE__ */ new WeakMap();
 _programmaticContent = /* @__PURE__ */ new WeakMap();
-__decorateElement$e(_init$e, 4, "backdrop", _backdrop_dec, _NteOffcanvas, _backdrop);
-__decorateElement$e(_init$e, 4, "opened", _opened_dec, _NteOffcanvas, _opened);
-__decorateElement$e(_init$e, 4, "openGroup", _openGroup_dec, _NteOffcanvas, _openGroup);
-__decorateElement$e(_init$e, 4, "layoutGroup", _layoutGroup_dec$1, _NteOffcanvas, _layoutGroup$1);
-__decorateElement$e(_init$e, 4, "legacyGroupName", _legacyGroupName_dec, _NteOffcanvas, _legacyGroupName);
-__decorateElement$e(_init$e, 4, "lifecycle", _lifecycle_dec, _NteOffcanvas, _lifecycle);
-__decorateElement$e(_init$e, 4, "visualState", _visualState_dec, _NteOffcanvas, _visualState);
-__decorateElement$e(_init$e, 4, "programmaticContent", _programmaticContent_dec, _NteOffcanvas, _programmaticContent);
-__decorateElement$e(_init$e, 1, "onOtherOpening", _onOtherOpening_dec, _NteOffcanvas);
-__decorateElement$e(_init$e, 1, "onHostClick", _onHostClick_dec, _NteOffcanvas);
-_NteOffcanvas = __decorateElement$e(_init$e, 0, "NteOffcanvas", _NteOffcanvas_decorators, _NteOffcanvas);
-_NteOffcanvas.styles = [r(resetStyle), r(style$o)];
+__decorateElement$g(_init$g, 4, "backdrop", _backdrop_dec, _NteOffcanvas, _backdrop);
+__decorateElement$g(_init$g, 4, "opened", _opened_dec, _NteOffcanvas, _opened);
+__decorateElement$g(_init$g, 4, "openGroup", _openGroup_dec, _NteOffcanvas, _openGroup);
+__decorateElement$g(_init$g, 4, "layoutGroup", _layoutGroup_dec$1, _NteOffcanvas, _layoutGroup$1);
+__decorateElement$g(_init$g, 4, "legacyGroupName", _legacyGroupName_dec, _NteOffcanvas, _legacyGroupName);
+__decorateElement$g(_init$g, 4, "lifecycle", _lifecycle_dec, _NteOffcanvas, _lifecycle);
+__decorateElement$g(_init$g, 4, "visualState", _visualState_dec, _NteOffcanvas, _visualState);
+__decorateElement$g(_init$g, 4, "programmaticContent", _programmaticContent_dec, _NteOffcanvas, _programmaticContent);
+__decorateElement$g(_init$g, 1, "onOtherOpening", _onOtherOpening_dec, _NteOffcanvas);
+__decorateElement$g(_init$g, 1, "onHostClick", _onHostClick_dec, _NteOffcanvas);
+_NteOffcanvas = __decorateElement$g(_init$g, 0, "NteOffcanvas", _NteOffcanvas_decorators, _NteOffcanvas);
+_NteOffcanvas.styles = [r(resetStyle), r(style$p)];
 _NteOffcanvas.instanceCounter = 0;
-__runInitializers$e(_init$e, 1, _NteOffcanvas);
-const style$n = ":host {\n  --nte-offcanvas-pane-left: 0px;\n  --nte-offcanvas-pane-right: 0px;\n  --nte-offcanvas-pane-top: 0px;\n  --nte-offcanvas-pane-bottom: 0px;\n  --nte-offcanvas-pane-transition-duration: var(--nte-offcanvas-transition-duration, 240ms);\n  --nte-offcanvas-pane-transition-easing: var(--nte-offcanvas-transition-easing, ease-in-out);\n  display: block;\n  min-width: 0;\n  min-height: 0;\n}\n\n#pane {\n  box-sizing: border-box;\n  min-width: 0;\n  min-height: 0;\n  padding-left: var(--nte-offcanvas-pane-left);\n  padding-right: var(--nte-offcanvas-pane-right);\n  padding-top: var(--nte-offcanvas-pane-top);\n  padding-bottom: var(--nte-offcanvas-pane-bottom);\n  transition: padding-left var(--nte-offcanvas-pane-transition-duration) var(--nte-offcanvas-pane-transition-easing), padding-right var(--nte-offcanvas-pane-transition-duration) var(--nte-offcanvas-pane-transition-easing), padding-top var(--nte-offcanvas-pane-transition-duration) var(--nte-offcanvas-pane-transition-easing), padding-bottom var(--nte-offcanvas-pane-transition-duration) var(--nte-offcanvas-pane-transition-easing);\n}\n\n@media (prefers-reduced-motion: reduce) {\n  #pane {\n    transition-duration: 1ms;\n  }\n}";
-var __create$d = Object.create;
-var __defProp$f = Object.defineProperty;
-var __getOwnPropDesc$h = Object.getOwnPropertyDescriptor;
-var __knownSymbol$d = (name, symbol) => (symbol = Symbol[name]) ? symbol : /* @__PURE__ */ Symbol.for("Symbol." + name);
-var __typeError$d = (msg) => {
+__runInitializers$g(_init$g, 1, _NteOffcanvas);
+const style$o = ":host {\n  --nte-offcanvas-pane-left: 0px;\n  --nte-offcanvas-pane-right: 0px;\n  --nte-offcanvas-pane-top: 0px;\n  --nte-offcanvas-pane-bottom: 0px;\n  --nte-offcanvas-pane-transition-duration: var(--nte-offcanvas-transition-duration, 240ms);\n  --nte-offcanvas-pane-transition-easing: var(--nte-offcanvas-transition-easing, ease-in-out);\n  display: block;\n  min-width: 0;\n  min-height: 0;\n}\n\n#pane {\n  box-sizing: border-box;\n  min-width: 0;\n  min-height: 0;\n  padding-left: var(--nte-offcanvas-pane-left);\n  padding-right: var(--nte-offcanvas-pane-right);\n  padding-top: var(--nte-offcanvas-pane-top);\n  padding-bottom: var(--nte-offcanvas-pane-bottom);\n  transition: padding-left var(--nte-offcanvas-pane-transition-duration) var(--nte-offcanvas-pane-transition-easing), padding-right var(--nte-offcanvas-pane-transition-duration) var(--nte-offcanvas-pane-transition-easing), padding-top var(--nte-offcanvas-pane-transition-duration) var(--nte-offcanvas-pane-transition-easing), padding-bottom var(--nte-offcanvas-pane-transition-duration) var(--nte-offcanvas-pane-transition-easing);\n}\n\n@media (prefers-reduced-motion: reduce) {\n  #pane {\n    transition-duration: 1ms;\n  }\n}";
+var __create$f = Object.create;
+var __defProp$h = Object.defineProperty;
+var __getOwnPropDesc$j = Object.getOwnPropertyDescriptor;
+var __knownSymbol$f = (name, symbol) => (symbol = Symbol[name]) ? symbol : /* @__PURE__ */ Symbol.for("Symbol." + name);
+var __typeError$f = (msg) => {
   throw TypeError(msg);
 };
-var __defNormalProp$d = (obj, key, value) => key in obj ? __defProp$f(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
-var __name$d = (target, value) => __defProp$f(target, "name", { value, configurable: true });
-var __decoratorStart$d = (base) => [, , , __create$d(base?.[__knownSymbol$d("metadata")] ?? null)];
-var __decoratorStrings$d = ["class", "method", "getter", "setter", "accessor", "field", "value", "get", "set"];
-var __expectFn$d = (fn) => fn !== void 0 && typeof fn !== "function" ? __typeError$d("Function expected") : fn;
-var __decoratorContext$d = (kind, name, done, metadata, fns) => ({ kind: __decoratorStrings$d[kind], name, metadata, addInitializer: (fn) => done._ ? __typeError$d("Already initialized") : fns.push(__expectFn$d(fn || null)) });
-var __decoratorMetadata$d = (array, target) => __defNormalProp$d(target, __knownSymbol$d("metadata"), array[3]);
-var __runInitializers$d = (array, flags, self, value) => {
+var __defNormalProp$f = (obj, key, value) => key in obj ? __defProp$h(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
+var __name$e = (target, value) => __defProp$h(target, "name", { value, configurable: true });
+var __decoratorStart$f = (base) => [, , , __create$f(base?.[__knownSymbol$f("metadata")] ?? null)];
+var __decoratorStrings$f = ["class", "method", "getter", "setter", "accessor", "field", "value", "get", "set"];
+var __expectFn$f = (fn) => fn !== void 0 && typeof fn !== "function" ? __typeError$f("Function expected") : fn;
+var __decoratorContext$f = (kind, name, done, metadata, fns) => ({ kind: __decoratorStrings$f[kind], name, metadata, addInitializer: (fn) => done._ ? __typeError$f("Already initialized") : fns.push(__expectFn$f(fn || null)) });
+var __decoratorMetadata$f = (array, target) => __defNormalProp$f(target, __knownSymbol$f("metadata"), array[3]);
+var __runInitializers$f = (array, flags, self, value) => {
   for (var i2 = 0, fns = array[flags >> 1], n2 = fns && fns.length; i2 < n2; i2++) flags & 1 ? fns[i2].call(self) : value = fns[i2].call(self, value);
   return value;
 };
-var __decorateElement$d = (array, flags, name, decorators, target, extra) => {
+var __decorateElement$f = (array, flags, name, decorators, target, extra) => {
   var fn, it, done, ctx, access, k = flags & 7, s = !!(flags & 8), p = !!(flags & 16);
-  var j = k > 3 ? array.length + 1 : k ? s ? 1 : 2 : 0, key = __decoratorStrings$d[k + 5];
+  var j = k > 3 ? array.length + 1 : k ? s ? 1 : 2 : 0, key = __decoratorStrings$f[k + 5];
   var initializers = k > 3 && (array[j - 1] = []), extraInitializers = array[j] || (array[j] = []);
-  var desc = k && (!p && !s && (target = target.prototype), k < 5 && (k > 3 || !p) && __getOwnPropDesc$h(k < 4 ? target : { get [name]() {
-    return __privateGet$b(this, extra);
+  var desc = k && (!p && !s && (target = target.prototype), k < 5 && (k > 3 || !p) && __getOwnPropDesc$j(k < 4 ? target : { get [name]() {
+    return __privateGet$d(this, extra);
   }, set [name](x) {
-    return __privateSet$b(this, extra, x);
+    return __privateSet$d(this, extra, x);
   } }, name));
-  k ? p && k < 4 && __name$d(extra, (k > 2 ? "set " : k > 1 ? "get " : "") + name) : __name$d(target, name);
+  k ? p && k < 4 && __name$e(extra, (k > 2 ? "set " : k > 1 ? "get " : "") + name) : __name$e(target, name);
   for (var i2 = decorators.length - 1; i2 >= 0; i2--) {
-    ctx = __decoratorContext$d(k, name, done = {}, array[3], extraInitializers);
+    ctx = __decoratorContext$f(k, name, done = {}, array[3], extraInitializers);
     if (k) {
-      ctx.static = s, ctx.private = p, access = ctx.access = { has: p ? (x) => __privateIn$b(target, x) : (x) => name in x };
-      if (k ^ 3) access.get = p ? (x) => (k ^ 1 ? __privateGet$b : __privateMethod$b)(x, target, k ^ 4 ? extra : desc.get) : (x) => x[name];
-      if (k > 2) access.set = p ? (x, y2) => __privateSet$b(x, target, y2, k ^ 4 ? extra : desc.set) : (x, y2) => x[name] = y2;
+      ctx.static = s, ctx.private = p, access = ctx.access = { has: p ? (x) => __privateIn$c(target, x) : (x) => name in x };
+      if (k ^ 3) access.get = p ? (x) => (k ^ 1 ? __privateGet$d : __privateMethod$c)(x, target, k ^ 4 ? extra : desc.get) : (x) => x[name];
+      if (k > 2) access.set = p ? (x, y2) => __privateSet$d(x, target, y2, k ^ 4 ? extra : desc.set) : (x, y2) => x[name] = y2;
     }
     it = (0, decorators[i2])(k ? k < 4 ? p ? extra : desc[key] : k > 4 ? void 0 : { get: desc.get, set: desc.set } : target, ctx), done._ = 1;
-    if (k ^ 4 || it === void 0) __expectFn$d(it) && (k > 4 ? initializers.unshift(it) : k ? p ? extra = it : desc[key] = it : target = it);
-    else if (typeof it !== "object" || it === null) __typeError$d("Object expected");
-    else __expectFn$d(fn = it.get) && (desc.get = fn), __expectFn$d(fn = it.set) && (desc.set = fn), __expectFn$d(fn = it.init) && initializers.unshift(fn);
+    if (k ^ 4 || it === void 0) __expectFn$f(it) && (k > 4 ? initializers.unshift(it) : k ? p ? extra = it : desc[key] = it : target = it);
+    else if (typeof it !== "object" || it === null) __typeError$f("Object expected");
+    else __expectFn$f(fn = it.get) && (desc.get = fn), __expectFn$f(fn = it.set) && (desc.set = fn), __expectFn$f(fn = it.init) && initializers.unshift(fn);
   }
-  return k || __decoratorMetadata$d(array, target), desc && __defProp$f(target, name, desc), p ? k ^ 4 ? extra : desc : target;
+  return k || __decoratorMetadata$f(array, target), desc && __defProp$h(target, name, desc), p ? k ^ 4 ? extra : desc : target;
 };
-var __accessCheck$b = (obj, member, msg) => member.has(obj) || __typeError$d("Cannot " + msg);
-var __privateIn$b = (member, obj) => Object(obj) !== obj ? __typeError$d('Cannot use the "in" operator on this value') : member.has(obj);
-var __privateGet$b = (obj, member, getter) => (__accessCheck$b(obj, member, "read from private field"), getter ? getter.call(obj) : member.get(obj));
-var __privateAdd$b = (obj, member, value) => member.has(obj) ? __typeError$d("Cannot add the same private member more than once") : member instanceof WeakSet ? member.add(obj) : member.set(obj, value);
-var __privateSet$b = (obj, member, value, setter) => (__accessCheck$b(obj, member, "write to private field"), setter ? setter.call(obj, value) : member.set(obj, value), value);
-var __privateMethod$b = (obj, member, method) => (__accessCheck$b(obj, member, "access private method"), method);
-var _onOffcanvasClosed_dec, _onOffcanvasActive_dec, _layoutGroup_dec, _a$d, _NteOffcanvasPane_decorators, _init$d, _layoutGroup;
+var __accessCheck$d = (obj, member, msg) => member.has(obj) || __typeError$f("Cannot " + msg);
+var __privateIn$c = (member, obj) => Object(obj) !== obj ? __typeError$f('Cannot use the "in" operator on this value') : member.has(obj);
+var __privateGet$d = (obj, member, getter) => (__accessCheck$d(obj, member, "read from private field"), getter ? getter.call(obj) : member.get(obj));
+var __privateAdd$d = (obj, member, value) => member.has(obj) ? __typeError$f("Cannot add the same private member more than once") : member instanceof WeakSet ? member.add(obj) : member.set(obj, value);
+var __privateSet$d = (obj, member, value, setter) => (__accessCheck$d(obj, member, "write to private field"), setter ? setter.call(obj, value) : member.set(obj, value), value);
+var __privateMethod$c = (obj, member, method) => (__accessCheck$d(obj, member, "access private method"), method);
+var _onOffcanvasClosed_dec, _onOffcanvasActive_dec, _layoutGroup_dec, _a$f, _NteOffcanvasPane_decorators, _init$f, _layoutGroup;
 _NteOffcanvasPane_decorators = [t("nte-offcanvas-pane")];
-class NteOffcanvasPane extends (_a$d = nextrap_element({ eventBinding: true }), _layoutGroup_dec = [n({ type: String, attribute: "layout-group" })], _onOffcanvasActive_dec = [wt(NTE_OFFCANVAS_EVENTS.opening, { target: "window" }), wt(NTE_OFFCANVAS_EVENTS.opened, { target: "window" })], _onOffcanvasClosed_dec = [wt(NTE_OFFCANVAS_EVENTS.closed, { target: "window" })], _a$d) {
+class NteOffcanvasPane extends (_a$f = nextrap_element({ eventBinding: true }), _layoutGroup_dec = [n({ type: String, attribute: "layout-group" })], _onOffcanvasActive_dec = [wt(NTE_OFFCANVAS_EVENTS.opening, { target: "window" }), wt(NTE_OFFCANVAS_EVENTS.opened, { target: "window" })], _onOffcanvasClosed_dec = [wt(NTE_OFFCANVAS_EVENTS.closed, { target: "window" })], _a$f) {
   constructor() {
     super(...arguments);
-    __runInitializers$d(_init$d, 5, this);
-    __privateAdd$b(this, _layoutGroup, __runInitializers$d(_init$d, 8, this, "")), __runInitializers$d(_init$d, 11, this);
+    __runInitializers$f(_init$f, 5, this);
+    __privateAdd$d(this, _layoutGroup, __runInitializers$f(_init$f, 8, this, "")), __runInitializers$f(_init$f, 11, this);
     this.active = /* @__PURE__ */ new Map();
   }
   onOffcanvasActive(event) {
@@ -1317,15 +1317,15 @@ class NteOffcanvasPane extends (_a$d = nextrap_element({ eventBinding: true }), 
     return b`<div id="pane" part="pane"><slot></slot></div>`;
   }
 }
-_init$d = __decoratorStart$d(_a$d);
+_init$f = __decoratorStart$f(_a$f);
 _layoutGroup = /* @__PURE__ */ new WeakMap();
-__decorateElement$d(_init$d, 4, "layoutGroup", _layoutGroup_dec, NteOffcanvasPane, _layoutGroup);
-__decorateElement$d(_init$d, 1, "onOffcanvasActive", _onOffcanvasActive_dec, NteOffcanvasPane);
-__decorateElement$d(_init$d, 1, "onOffcanvasClosed", _onOffcanvasClosed_dec, NteOffcanvasPane);
-NteOffcanvasPane = __decorateElement$d(_init$d, 0, "NteOffcanvasPane", _NteOffcanvasPane_decorators, NteOffcanvasPane);
-NteOffcanvasPane.styles = [r(style$n)];
-__runInitializers$d(_init$d, 1, NteOffcanvasPane);
-const style$m = ":host {\n  /*\n  * delta: 25 => 75% loaded\n  */\n  --delta: 50;\n  --percentage: 1;\n  --percentage-txt: '1%';\n  --playtime: 1250ms;\n  --color-loader: #6a6a6a;\n  --color-checked: #55c900;\n  --color-progress: #509dde;\n  --color-cross: #df2f2f;\n  --color-info: #2196f3;\n  --color-warning: #ff9800;\n  --check-pop-delay: calc(var(--playtime) * 0.35);\n  --check-pop-duration: calc(var(--playtime) * 0.65);\n  aspect-ratio: 1/1;\n  display: inline-block;\n}\n\n:host > div {\n  display: block;\n  width: 100%;\n  height: 100%;\n}\n\n:host(.progress) #spinner {\n  animation: none;\n}\n:host(.progress) #spinner #spinner-viewbox {\n  animation: none;\n}\n:host(.progress) #spinner #spinner-text {\n  display: block;\n  animation: none;\n  opacity: 1;\n}\n:host(.progress) #spinner #spinner-circle {\n  animation: none;\n  stroke: var(--color-progress);\n  stroke-dasharray: 100;\n  fill: transparent;\n  transform: rotate(180deg);\n  stroke-dashoffset: calc((100 - var(--percentage)) * 1px);\n  transition: stroke-dashoffset 0.2s ease-out;\n}\n\n:host(.cross) #spinner {\n  animation-iteration-count: 1;\n  animation-fill-mode: forwards;\n  animation-name: fill;\n  animation-duration: var(--playtime);\n  animation-timing-function: ease-in-out;\n}\n:host(.cross) #spinner #spinner-circle {\n  animation-iteration-count: 1;\n  animation-fill-mode: forwards;\n  animation-name: fill;\n  animation-duration: var(--playtime);\n  stroke: var(--color-cross);\n  animation-timing-function: ease-in-out;\n}\n:host(.cross) #spinner #spinner-cross {\n  display: block;\n  animation-name: grow-cross;\n  animation-iteration-count: 1;\n  animation-fill-mode: forwards;\n  animation-duration: var(--playtime);\n  animation-timing-function: ease-in-out;\n}\n:host(.cross) #spinner #spinner-cross line {\n  animation-name: draw-cross;\n  animation-iteration-count: 1;\n  animation-fill-mode: forwards;\n  animation-duration: var(--playtime);\n  animation-timing-function: ease-in-out;\n}\n\n:host(.checked) #spinner {\n  animation-iteration-count: 1;\n  animation-fill-mode: forwards;\n  animation-name: fill-checked;\n  animation-duration: var(--playtime);\n  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);\n}\n:host(.checked) #spinner #spinner-circle {\n  animation-iteration-count: 1;\n  animation-fill-mode: forwards;\n  animation-name: fill-checked;\n  animation-duration: var(--playtime);\n  stroke: var(--color-checked);\n  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);\n}\n:host(.checked) #spinner #spinner-check {\n  display: block;\n  animation-name: check-pop;\n  animation-iteration-count: 1;\n  animation-fill-mode: forwards;\n  animation-delay: var(--check-pop-delay);\n  animation-duration: var(--check-pop-duration);\n  animation-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1);\n}\n\n:host(.info) #spinner {\n  animation-iteration-count: 1;\n  animation-fill-mode: forwards;\n  animation-name: fill-checked;\n  animation-duration: var(--playtime);\n  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);\n}\n:host(.info) #spinner #spinner-circle {\n  animation-iteration-count: 1;\n  animation-fill-mode: forwards;\n  animation-name: fill-checked;\n  animation-duration: var(--playtime);\n  stroke: var(--color-info);\n  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);\n}\n:host(.info) #spinner #spinner-info {\n  display: block;\n  animation-name: check-pop;\n  animation-iteration-count: 1;\n  animation-fill-mode: forwards;\n  animation-delay: var(--check-pop-delay);\n  animation-duration: var(--check-pop-duration);\n  animation-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1);\n}\n\n:host(.warning) #spinner {\n  animation-iteration-count: 1;\n  animation-fill-mode: forwards;\n  animation-name: fill-checked;\n  animation-duration: var(--playtime);\n  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);\n}\n:host(.warning) #spinner #spinner-circle {\n  animation-iteration-count: 1;\n  animation-fill-mode: forwards;\n  animation-name: fill-checked;\n  animation-duration: var(--playtime);\n  stroke: var(--color-warning);\n  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);\n}\n:host(.warning) #spinner #spinner-warning {\n  display: block;\n  animation-name: warning-pop;\n  animation-iteration-count: 1;\n  animation-fill-mode: forwards;\n  animation-delay: var(--check-pop-delay);\n  animation-duration: var(--check-pop-duration);\n  animation-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1);\n}\n\n#spinner {\n  position: relative;\n  height: 100%;\n  width: 100%;\n  transform-origin: 50% 50%;\n  animation: var(--playtime) linear infinite both spin;\n}\n#spinner svg {\n  display: block;\n  width: 100%;\n  height: 100%;\n  overflow: visible;\n}\n#spinner #spinner-circle {\n  animation: var(--playtime) ease-in-out infinite both chase;\n  fill: transparent;\n  stroke: var(--color-loader);\n  stroke-dasharray: 100;\n  stroke-linecap: round;\n  stroke-width: 5px;\n  transform-box: fill-box;\n  transform-origin: 50% 50%;\n}\n#spinner #spinner-text:before {\n  position: absolute;\n  font-size: 30px;\n  color: var(--color-loader);\n  content: var(--percentage-txt);\n  top: 0;\n  left: 0;\n  text-align: center;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  width: 100%;\n  height: 100%;\n}\n#spinner #spinner-text {\n  display: none;\n  opacity: 0;\n  transform-origin: 50% 50%;\n}\n#spinner #spinner-check {\n  position: absolute;\n  inset: 0;\n  display: none;\n  opacity: 0;\n  transform-origin: 50% 50%;\n}\n#spinner #spinner-check path {\n  transform: translate(25%, 25%) scale(2.5);\n  height: 1000px;\n  width: 100px;\n  fill: var(--color-checked);\n}\n#spinner #spinner-cross {\n  position: absolute;\n  inset: 0;\n  display: none;\n}\n#spinner #spinner-cross line {\n  stroke: var(--color-cross);\n  stroke-width: 6px;\n  stroke-linecap: round;\n  stroke-dasharray: 100;\n  stroke-dashoffset: 100;\n}\n#spinner #spinner-info {\n  position: absolute;\n  inset: 0;\n  display: none;\n  opacity: 0;\n  transform-origin: 50% 50%;\n}\n#spinner #spinner-info text {\n  fill: var(--color-info);\n}\n#spinner #spinner-warning {\n  position: absolute;\n  inset: 0;\n  display: none;\n  opacity: 0;\n  transform-origin: 50% 50%;\n}\n#spinner #spinner-warning text {\n  fill: var(--color-warning);\n}\n\n@keyframes spin {\n  0% {\n    transform: rotateZ(0deg);\n  }\n  100% {\n    transform: rotateZ(360deg);\n  }\n}\n@keyframes chase {\n  0% {\n    stroke-dashoffset: 99;\n    transform: rotate(0deg);\n  }\n  50% {\n    stroke-dashoffset: var(--delta);\n    transform: rotate(180deg);\n  }\n  100% {\n    stroke-dashoffset: 99;\n    transform: rotate(360deg);\n  }\n}\n@keyframes fill {\n  0% {\n    stroke-dashoffset: 99;\n    transform: rotate(0deg);\n  }\n  50%, 100% {\n    stroke-dashoffset: 0;\n    transform: rotate(360deg);\n  }\n}\n@keyframes fill-checked {\n  0% {\n    stroke-dashoffset: 99;\n    transform: rotate(0deg);\n  }\n  45% {\n    stroke-dashoffset: 0;\n    transform: rotate(300deg);\n  }\n  100% {\n    stroke-dashoffset: 0;\n    transform: rotate(360deg);\n  }\n}\n@keyframes grow {\n  0% {\n    transform: scale(0) rotate(0deg);\n  }\n  50%, 100% {\n    transform: scale(1) rotate(360deg);\n  }\n}\n@keyframes check-pop {\n  0% {\n    opacity: 0;\n    transform: scale(0.3) rotate(-14deg);\n  }\n  60% {\n    opacity: 1;\n    transform: scale(1.14) rotate(5deg);\n  }\n  80% {\n    transform: scale(0.96) rotate(-2deg);\n  }\n  100% {\n    opacity: 1;\n    transform: scale(1) rotate(0deg);\n  }\n}\n@keyframes grow-cross {\n  0% {\n    transform: scale(0) rotate(0deg);\n  }\n  50%, 100% {\n    transform: scale(1) rotate(180deg);\n  }\n}\n@keyframes draw-cross {\n  0%, 30% {\n    stroke-dashoffset: 100;\n  }\n  60%, 100% {\n    stroke-dashoffset: 0;\n  }\n}\n@keyframes warning-pop {\n  0% {\n    opacity: 0;\n    transform: scale(0.3) translateY(6px);\n  }\n  60% {\n    opacity: 1;\n    transform: scale(1.14) translateY(-3px);\n  }\n  80% {\n    transform: scale(0.96) translateY(1px);\n  }\n  100% {\n    opacity: 1;\n    transform: scale(1) translateY(0);\n  }\n}";
+__decorateElement$f(_init$f, 4, "layoutGroup", _layoutGroup_dec, NteOffcanvasPane, _layoutGroup);
+__decorateElement$f(_init$f, 1, "onOffcanvasActive", _onOffcanvasActive_dec, NteOffcanvasPane);
+__decorateElement$f(_init$f, 1, "onOffcanvasClosed", _onOffcanvasClosed_dec, NteOffcanvasPane);
+NteOffcanvasPane = __decorateElement$f(_init$f, 0, "NteOffcanvasPane", _NteOffcanvasPane_decorators, NteOffcanvasPane);
+NteOffcanvasPane.styles = [r(style$o)];
+__runInitializers$f(_init$f, 1, NteOffcanvasPane);
+const style$n = ":host {\n  /*\n  * delta: 25 => 75% loaded\n  */\n  --delta: 50;\n  --percentage: 1;\n  --percentage-txt: '1%';\n  --playtime: 1250ms;\n  --color-loader: #6a6a6a;\n  --color-checked: #55c900;\n  --color-progress: #509dde;\n  --color-cross: #df2f2f;\n  --color-info: #2196f3;\n  --color-warning: #ff9800;\n  --check-pop-delay: calc(var(--playtime) * 0.35);\n  --check-pop-duration: calc(var(--playtime) * 0.65);\n  aspect-ratio: 1/1;\n  display: inline-block;\n}\n\n:host > div {\n  display: block;\n  width: 100%;\n  height: 100%;\n}\n\n:host(.progress) #spinner {\n  animation: none;\n}\n:host(.progress) #spinner #spinner-viewbox {\n  animation: none;\n}\n:host(.progress) #spinner #spinner-text {\n  display: block;\n  animation: none;\n  opacity: 1;\n}\n:host(.progress) #spinner #spinner-circle {\n  animation: none;\n  stroke: var(--color-progress);\n  stroke-dasharray: 100;\n  fill: transparent;\n  transform: rotate(180deg);\n  stroke-dashoffset: calc((100 - var(--percentage)) * 1px);\n  transition: stroke-dashoffset 0.2s ease-out;\n}\n\n:host(.cross) #spinner {\n  animation-iteration-count: 1;\n  animation-fill-mode: forwards;\n  animation-name: fill;\n  animation-duration: var(--playtime);\n  animation-timing-function: ease-in-out;\n}\n:host(.cross) #spinner #spinner-circle {\n  animation-iteration-count: 1;\n  animation-fill-mode: forwards;\n  animation-name: fill;\n  animation-duration: var(--playtime);\n  stroke: var(--color-cross);\n  animation-timing-function: ease-in-out;\n}\n:host(.cross) #spinner #spinner-cross {\n  display: block;\n  animation-name: grow-cross;\n  animation-iteration-count: 1;\n  animation-fill-mode: forwards;\n  animation-duration: var(--playtime);\n  animation-timing-function: ease-in-out;\n}\n:host(.cross) #spinner #spinner-cross line {\n  animation-name: draw-cross;\n  animation-iteration-count: 1;\n  animation-fill-mode: forwards;\n  animation-duration: var(--playtime);\n  animation-timing-function: ease-in-out;\n}\n\n:host(.checked) #spinner {\n  animation-iteration-count: 1;\n  animation-fill-mode: forwards;\n  animation-name: fill-checked;\n  animation-duration: var(--playtime);\n  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);\n}\n:host(.checked) #spinner #spinner-circle {\n  animation-iteration-count: 1;\n  animation-fill-mode: forwards;\n  animation-name: fill-checked;\n  animation-duration: var(--playtime);\n  stroke: var(--color-checked);\n  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);\n}\n:host(.checked) #spinner #spinner-check {\n  display: block;\n  animation-name: check-pop;\n  animation-iteration-count: 1;\n  animation-fill-mode: forwards;\n  animation-delay: var(--check-pop-delay);\n  animation-duration: var(--check-pop-duration);\n  animation-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1);\n}\n\n:host(.info) #spinner {\n  animation-iteration-count: 1;\n  animation-fill-mode: forwards;\n  animation-name: fill-checked;\n  animation-duration: var(--playtime);\n  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);\n}\n:host(.info) #spinner #spinner-circle {\n  animation-iteration-count: 1;\n  animation-fill-mode: forwards;\n  animation-name: fill-checked;\n  animation-duration: var(--playtime);\n  stroke: var(--color-info);\n  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);\n}\n:host(.info) #spinner #spinner-info {\n  display: block;\n  animation-name: check-pop;\n  animation-iteration-count: 1;\n  animation-fill-mode: forwards;\n  animation-delay: var(--check-pop-delay);\n  animation-duration: var(--check-pop-duration);\n  animation-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1);\n}\n\n:host(.warning) #spinner {\n  animation-iteration-count: 1;\n  animation-fill-mode: forwards;\n  animation-name: fill-checked;\n  animation-duration: var(--playtime);\n  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);\n}\n:host(.warning) #spinner #spinner-circle {\n  animation-iteration-count: 1;\n  animation-fill-mode: forwards;\n  animation-name: fill-checked;\n  animation-duration: var(--playtime);\n  stroke: var(--color-warning);\n  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);\n}\n:host(.warning) #spinner #spinner-warning {\n  display: block;\n  animation-name: warning-pop;\n  animation-iteration-count: 1;\n  animation-fill-mode: forwards;\n  animation-delay: var(--check-pop-delay);\n  animation-duration: var(--check-pop-duration);\n  animation-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1);\n}\n\n#spinner {\n  position: relative;\n  height: 100%;\n  width: 100%;\n  transform-origin: 50% 50%;\n  animation: var(--playtime) linear infinite both spin;\n}\n#spinner svg {\n  display: block;\n  width: 100%;\n  height: 100%;\n  overflow: visible;\n}\n#spinner #spinner-circle {\n  animation: var(--playtime) ease-in-out infinite both chase;\n  fill: transparent;\n  stroke: var(--color-loader);\n  stroke-dasharray: 100;\n  stroke-linecap: round;\n  stroke-width: 5px;\n  transform-box: fill-box;\n  transform-origin: 50% 50%;\n}\n#spinner #spinner-text:before {\n  position: absolute;\n  font-size: 30px;\n  color: var(--color-loader);\n  content: var(--percentage-txt);\n  top: 0;\n  left: 0;\n  text-align: center;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  width: 100%;\n  height: 100%;\n}\n#spinner #spinner-text {\n  display: none;\n  opacity: 0;\n  transform-origin: 50% 50%;\n}\n#spinner #spinner-check {\n  position: absolute;\n  inset: 0;\n  display: none;\n  opacity: 0;\n  transform-origin: 50% 50%;\n}\n#spinner #spinner-check path {\n  transform: translate(25%, 25%) scale(2.5);\n  height: 1000px;\n  width: 100px;\n  fill: var(--color-checked);\n}\n#spinner #spinner-cross {\n  position: absolute;\n  inset: 0;\n  display: none;\n}\n#spinner #spinner-cross line {\n  stroke: var(--color-cross);\n  stroke-width: 6px;\n  stroke-linecap: round;\n  stroke-dasharray: 100;\n  stroke-dashoffset: 100;\n}\n#spinner #spinner-info {\n  position: absolute;\n  inset: 0;\n  display: none;\n  opacity: 0;\n  transform-origin: 50% 50%;\n}\n#spinner #spinner-info text {\n  fill: var(--color-info);\n}\n#spinner #spinner-warning {\n  position: absolute;\n  inset: 0;\n  display: none;\n  opacity: 0;\n  transform-origin: 50% 50%;\n}\n#spinner #spinner-warning text {\n  fill: var(--color-warning);\n}\n\n@keyframes spin {\n  0% {\n    transform: rotateZ(0deg);\n  }\n  100% {\n    transform: rotateZ(360deg);\n  }\n}\n@keyframes chase {\n  0% {\n    stroke-dashoffset: 99;\n    transform: rotate(0deg);\n  }\n  50% {\n    stroke-dashoffset: var(--delta);\n    transform: rotate(180deg);\n  }\n  100% {\n    stroke-dashoffset: 99;\n    transform: rotate(360deg);\n  }\n}\n@keyframes fill {\n  0% {\n    stroke-dashoffset: 99;\n    transform: rotate(0deg);\n  }\n  50%, 100% {\n    stroke-dashoffset: 0;\n    transform: rotate(360deg);\n  }\n}\n@keyframes fill-checked {\n  0% {\n    stroke-dashoffset: 99;\n    transform: rotate(0deg);\n  }\n  45% {\n    stroke-dashoffset: 0;\n    transform: rotate(300deg);\n  }\n  100% {\n    stroke-dashoffset: 0;\n    transform: rotate(360deg);\n  }\n}\n@keyframes grow {\n  0% {\n    transform: scale(0) rotate(0deg);\n  }\n  50%, 100% {\n    transform: scale(1) rotate(360deg);\n  }\n}\n@keyframes check-pop {\n  0% {\n    opacity: 0;\n    transform: scale(0.3) rotate(-14deg);\n  }\n  60% {\n    opacity: 1;\n    transform: scale(1.14) rotate(5deg);\n  }\n  80% {\n    transform: scale(0.96) rotate(-2deg);\n  }\n  100% {\n    opacity: 1;\n    transform: scale(1) rotate(0deg);\n  }\n}\n@keyframes grow-cross {\n  0% {\n    transform: scale(0) rotate(0deg);\n  }\n  50%, 100% {\n    transform: scale(1) rotate(180deg);\n  }\n}\n@keyframes draw-cross {\n  0%, 30% {\n    stroke-dashoffset: 100;\n  }\n  60%, 100% {\n    stroke-dashoffset: 0;\n  }\n}\n@keyframes warning-pop {\n  0% {\n    opacity: 0;\n    transform: scale(0.3) translateY(6px);\n  }\n  60% {\n    opacity: 1;\n    transform: scale(1.14) translateY(-3px);\n  }\n  80% {\n    transform: scale(0.96) translateY(1px);\n  }\n  100% {\n    opacity: 1;\n    transform: scale(1) translateY(0);\n  }\n}";
 const template = `
 <div id="spinner" part="spinner">
   <svg id="spinner-viewbox" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" part="viewbox">
@@ -1353,7 +1353,7 @@ class NteSpinnerElement extends HTMLElement {
     const shadowRoot = this.attachShadow({ mode: "open" });
     const styleElement = document.createElement("style");
     const rootElement = document.createElement("div");
-    styleElement.textContent = style$m;
+    styleElement.textContent = style$n;
     rootElement.innerHTML = template;
     shadowRoot.append(styleElement, rootElement);
   }
@@ -1362,76 +1362,76 @@ if (!customElements.get("nte-spinner")) {
   customElements.define("nte-spinner", NteSpinnerElement);
 }
 const NTE_FEEDBACK_DEFAULT_AUTO_CLOSE_MS = 1e4;
-const style$l = ':host {\n  position: relative;\n  z-index: 9999;\n}\n\n#mini-loader {\n  position: fixed;\n  inset: 0 0 auto;\n  width: 100%;\n  max-width: none;\n  height: 2px;\n  margin: 0;\n  padding: 0;\n  border: 0;\n  overflow: hidden;\n  background: transparent;\n  pointer-events: none;\n  z-index: 2147483647;\n  opacity: 1;\n}\n\n#mini-loader::backdrop {\n  background: transparent;\n  pointer-events: none;\n}\n\n#mini-loader.ready {\n  animation: mini-loader-finish 160ms ease-out 180ms forwards;\n}\n\n#mini-loader-value {\n  display: block;\n  width: 100%;\n  height: 100%;\n  background: var(--nt-primary);\n  transform: scaleX(0);\n  transform-origin: left center;\n  animation: mini-loader-progress 10s linear forwards;\n  transition: transform 180ms ease-out;\n}\n\n@keyframes mini-loader-progress {\n  0% {\n    transform: scaleX(0);\n  }\n  2% {\n    transform: scaleX(0.5);\n  }\n  10% {\n    transform: scaleX(0.75);\n  }\n  50% {\n    transform: scaleX(0.9);\n  }\n  100% {\n    transform: scaleX(0.95);\n  }\n}\n@keyframes mini-loader-finish {\n  to {\n    opacity: 0;\n  }\n}\n#dialog {\n  width: var(--nte-feedback-dialog-width, min(100vw - 2rem, 42rem));\n  max-height: var(--nte-feedback-dialog-max-height, calc(100vh - 2rem));\n  margin: 0;\n  padding: 0;\n  background: var(--nt-surface-raised);\n  border: var(--nt-border-width) solid var(--nt-border);\n  border-radius: var(--nt-border-radius-xl);\n  box-shadow: 0 0.5rem 1rem rgb(from var(--nt-text) r g b/0.15), 0 0.125rem 0.25rem rgb(from var(--nt-text) r g b/0.075);\n  color: var(--nt-text);\n  position: fixed;\n  inset: 50% auto auto 50%;\n  transform: translate(-50%, -50%);\n  overflow: visible;\n}\n\n#dialog:not([open]) {\n  display: none;\n}\n\n#dialog::backdrop {\n  background: rgb(from var(--nt-dark) r g b/0.5);\n  backdrop-filter: blur(6px);\n}\n\n#dialog.shake {\n  animation: dialog-shake 0.35s ease;\n}\n\n#panel {\n  position: relative;\n  display: grid;\n  gap: var(--nte-feedback-panel-gap, 1rem);\n  overflow: auto;\n  max-height: var(--nte-feedback-dialog-max-height, calc(100vh - 2rem));\n  padding: var(--nt-spacing-component);\n}\n\n#header {\n  display: grid;\n  grid-template-columns: minmax(0, 1fr) auto;\n  gap: var(--nte-feedback-header-gap, 1rem);\n  align-items: start;\n}\n\n#close {\n  appearance: none;\n  display: inline-grid;\n  place-items: center;\n  inline-size: var(--close-btn-size, 2.5rem);\n  block-size: var(--close-btn-size, 2.5rem);\n  padding: 0;\n  border: 0;\n  border-radius: var(--close-btn-border-radius, 999px);\n  background: var(--close-btn-background, transparent);\n  color: var(--close-btn-color, inherit);\n  cursor: pointer;\n  transition: background-color 0.15s ease, color 0.15s ease, opacity 0.15s ease;\n}\n#close::before {\n  content: "";\n  display: block;\n  inline-size: var(--close-btn-icon-size, 1.25rem);\n  block-size: var(--close-btn-icon-size, 1.25rem);\n  background-color: currentColor;\n  mask: var(--nt-icon-close) center/contain no-repeat;\n}\n#close:hover {\n  background: var(--close-btn-hover-background, color-mix(in srgb, currentColor 8%, transparent));\n}\n#close:focus-visible {\n  outline: 2px solid var(--nt-focus, currentColor);\n  outline-offset: 2px;\n}\n#close:disabled {\n  opacity: 0.5;\n  cursor: not-allowed;\n}\n\n#spinner {\n  justify-self: center;\n  width: 110px;\n}\n\n#content {\n  display: grid;\n  gap: var(--nte-feedback-content-gap, 0.75rem);\n}\n\n#details-summary {\n  cursor: pointer;\n}\n\n#details-content {\n  white-space: pre-wrap;\n  word-break: break-word;\n}\n\n#actions {\n  display: flex;\n  flex-wrap: wrap;\n  justify-content: flex-end;\n  gap: var(--nte-feedback-actions-gap, 0.75rem);\n}\n\n#assistive-context {\n  position: absolute;\n  width: 1px;\n  height: 1px;\n  padding: 0;\n  margin: -1px;\n  overflow: hidden;\n  clip: rect(0, 0, 0, 0);\n  white-space: nowrap;\n  border: 0;\n}\n\n.btn {\n  --btn-txt: var(--nt-text-on-primary, #fff);\n  --btn-bg: var(--nt-primary, #0d6efd);\n  --btn-bg-hover: var(--nt-primary-hover, var(--btn-bg));\n  --btn-bg-active: var(--nt-primary-active, var(--btn-bg));\n  --btn-padding-x: var(--nt-btn-padding-x, 1rem);\n  box-sizing: border-box;\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  appearance: none;\n  -webkit-appearance: none;\n  padding: var(--nt-btn-padding-y, 0.5rem) var(--btn-padding-x);\n  background-color: var(--btn-bg);\n  color: var(--btn-txt) !important;\n  border-radius: var(--nt-border-radius, var(--nt-radius, 0.375rem));\n  border: var(--nt-border-width, 1px) solid var(--btn-bg);\n  font: inherit;\n  font-weight: 500;\n  text-decoration: none;\n  text-align: center;\n  cursor: pointer;\n}\n.btn:focus-visible {\n  outline: 2px solid var(--nt-primary, #0d6efd);\n  outline-offset: 2px;\n}\n.btn {\n  transition: none;\n}\n.btn:link, .btn:visited {\n  color: var(--btn-txt) !important;\n}\n.btn:hover {\n  background-color: var(--btn-bg-hover);\n  color: var(--btn-txt) !important;\n  text-decoration: none;\n}\n.btn:active {\n  background-color: var(--btn-bg-active);\n  color: var(--btn-txt) !important;\n}\n.btn.disabled, .btn[disabled] {\n  background-color: rgb(from var(--btn-bg) r g b/0.5);\n  color: rgb(from var(--nt-text, currentColor) r g b/0.5) !important;\n  cursor: not-allowed;\n  pointer-events: none;\n}\n\n.btn[part~=button-primary] {\n  --btn-bg: var(--nt-primary) !important;\n  --btn-bg-hover: var(--nt-primary-hover, var(--nt-primary)) !important;\n  --btn-bg-active: var(--nt-primary-active, var(--nt-primary)) !important;\n  --btn-txt: var(--nt-text-on-primary, #fff) !important;\n  border-color: var(--nt-primary) !important;\n}\n\n.btn[part~=button-secondary] {\n  --btn-bg: var(--nt-secondary) !important;\n  --btn-bg-hover: var(--nt-secondary-hover, var(--nt-secondary)) !important;\n  --btn-bg-active: var(--nt-secondary-active, var(--nt-secondary)) !important;\n  --btn-txt: var(--nt-text-on-secondary, #fff) !important;\n  border-color: var(--nt-secondary) !important;\n}\n\n.btn[part~=button-danger] {\n  --btn-bg: var(--nt-danger) !important;\n  --btn-bg-hover: var(--nt-danger-hover, var(--nt-danger)) !important;\n  --btn-bg-active: var(--nt-danger-active, var(--nt-danger)) !important;\n  --btn-txt: var(--nt-text-on-danger, #fff) !important;\n  border-color: var(--nt-danger) !important;\n}\n\n@media (prefers-reduced-motion: reduce) {\n  #mini-loader-value {\n    animation: none;\n    transform: scaleX(0.5);\n    transition: none;\n  }\n  #mini-loader.ready {\n    animation-duration: 1ms;\n    animation-delay: 0s;\n  }\n  #dialog.shake {\n    animation: none;\n  }\n}\n@keyframes dialog-shake {\n  0%, 100% {\n    transform: translate(-50%, -50%) translateX(0);\n  }\n  15% {\n    transform: translate(-50%, -50%) translateX(-10px);\n  }\n  30% {\n    transform: translate(-50%, -50%) translateX(10px);\n  }\n  45% {\n    transform: translate(-50%, -50%) translateX(-8px);\n  }\n  60% {\n    transform: translate(-50%, -50%) translateX(8px);\n  }\n  75% {\n    transform: translate(-50%, -50%) translateX(-4px);\n  }\n}';
-var __create$c = Object.create;
-var __defProp$e = Object.defineProperty;
-var __getOwnPropDesc$g = Object.getOwnPropertyDescriptor;
-var __knownSymbol$c = (name, symbol) => (symbol = Symbol[name]) ? symbol : /* @__PURE__ */ Symbol.for("Symbol." + name);
-var __typeError$c = (msg) => {
+const style$m = ':host {\n  position: relative;\n  z-index: 9999;\n}\n\n#mini-loader {\n  position: fixed;\n  inset: 0 0 auto;\n  width: 100%;\n  max-width: none;\n  height: 2px;\n  margin: 0;\n  padding: 0;\n  border: 0;\n  overflow: hidden;\n  background: transparent;\n  pointer-events: none;\n  z-index: 2147483647;\n  opacity: 1;\n}\n\n#mini-loader::backdrop {\n  background: transparent;\n  pointer-events: none;\n}\n\n#mini-loader.ready {\n  animation: mini-loader-finish 160ms ease-out 180ms forwards;\n}\n\n#mini-loader-value {\n  display: block;\n  width: 100%;\n  height: 100%;\n  background: var(--nt-primary);\n  transform: scaleX(0);\n  transform-origin: left center;\n  animation: mini-loader-progress 10s linear forwards;\n  transition: transform 180ms ease-out;\n}\n\n@keyframes mini-loader-progress {\n  0% {\n    transform: scaleX(0);\n  }\n  2% {\n    transform: scaleX(0.5);\n  }\n  10% {\n    transform: scaleX(0.75);\n  }\n  50% {\n    transform: scaleX(0.9);\n  }\n  100% {\n    transform: scaleX(0.95);\n  }\n}\n@keyframes mini-loader-finish {\n  to {\n    opacity: 0;\n  }\n}\n#dialog {\n  width: var(--nte-feedback-dialog-width, min(100vw - 2rem, 42rem));\n  max-height: var(--nte-feedback-dialog-max-height, calc(100vh - 2rem));\n  margin: 0;\n  padding: 0;\n  background: var(--nt-surface-raised);\n  border: var(--nt-border-width) solid var(--nt-border);\n  border-radius: var(--nt-border-radius-xl);\n  box-shadow: 0 0.5rem 1rem rgb(from var(--nt-text) r g b/0.15), 0 0.125rem 0.25rem rgb(from var(--nt-text) r g b/0.075);\n  color: var(--nt-text);\n  position: fixed;\n  inset: 50% auto auto 50%;\n  transform: translate(-50%, -50%);\n  overflow: visible;\n}\n\n#dialog:not([open]) {\n  display: none;\n}\n\n#dialog::backdrop {\n  background: rgb(from var(--nt-dark) r g b/0.5);\n  backdrop-filter: blur(6px);\n}\n\n#dialog.shake {\n  animation: dialog-shake 0.35s ease;\n}\n\n#panel {\n  position: relative;\n  display: grid;\n  gap: var(--nte-feedback-panel-gap, 1rem);\n  overflow: auto;\n  max-height: var(--nte-feedback-dialog-max-height, calc(100vh - 2rem));\n  padding: var(--nt-spacing-component);\n}\n\n#header {\n  display: grid;\n  grid-template-columns: minmax(0, 1fr) auto;\n  gap: var(--nte-feedback-header-gap, 1rem);\n  align-items: start;\n}\n\n#close {\n  appearance: none;\n  display: inline-grid;\n  place-items: center;\n  inline-size: var(--close-btn-size, 2.5rem);\n  block-size: var(--close-btn-size, 2.5rem);\n  padding: 0;\n  border: 0;\n  border-radius: var(--close-btn-border-radius, 999px);\n  background: var(--close-btn-background, transparent);\n  color: var(--close-btn-color, inherit);\n  cursor: pointer;\n  transition: background-color 0.15s ease, color 0.15s ease, opacity 0.15s ease;\n}\n#close::before {\n  content: "";\n  display: block;\n  inline-size: var(--close-btn-icon-size, 1.25rem);\n  block-size: var(--close-btn-icon-size, 1.25rem);\n  background-color: currentColor;\n  mask: var(--nt-icon-close) center/contain no-repeat;\n}\n#close:hover {\n  background: var(--close-btn-hover-background, color-mix(in srgb, currentColor 8%, transparent));\n}\n#close:focus-visible {\n  outline: 2px solid var(--nt-focus, currentColor);\n  outline-offset: 2px;\n}\n#close:disabled {\n  opacity: 0.5;\n  cursor: not-allowed;\n}\n\n#spinner {\n  justify-self: center;\n  width: 110px;\n}\n\n#content {\n  display: grid;\n  gap: var(--nte-feedback-content-gap, 0.75rem);\n}\n\n#details-summary {\n  cursor: pointer;\n}\n\n#details-content {\n  white-space: pre-wrap;\n  word-break: break-word;\n}\n\n#actions {\n  display: flex;\n  flex-wrap: wrap;\n  justify-content: flex-end;\n  gap: var(--nte-feedback-actions-gap, 0.75rem);\n}\n\n#assistive-context {\n  position: absolute;\n  width: 1px;\n  height: 1px;\n  padding: 0;\n  margin: -1px;\n  overflow: hidden;\n  clip: rect(0, 0, 0, 0);\n  white-space: nowrap;\n  border: 0;\n}\n\n.btn {\n  --btn-txt: var(--nt-text-on-primary, #fff);\n  --btn-bg: var(--nt-primary, #0d6efd);\n  --btn-bg-hover: var(--nt-primary-hover, var(--btn-bg));\n  --btn-bg-active: var(--nt-primary-active, var(--btn-bg));\n  --btn-padding-x: var(--nt-btn-padding-x, 1rem);\n  box-sizing: border-box;\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  appearance: none;\n  -webkit-appearance: none;\n  padding: var(--nt-btn-padding-y, 0.5rem) var(--btn-padding-x);\n  background-color: var(--btn-bg);\n  color: var(--btn-txt) !important;\n  border-radius: var(--nt-border-radius, var(--nt-radius, 0.375rem));\n  border: var(--nt-border-width, 1px) solid var(--btn-bg);\n  font: inherit;\n  font-weight: 500;\n  text-decoration: none;\n  text-align: center;\n  cursor: pointer;\n}\n.btn:focus-visible {\n  outline: 2px solid var(--nt-primary, #0d6efd);\n  outline-offset: 2px;\n}\n.btn {\n  transition: none;\n}\n.btn:link, .btn:visited {\n  color: var(--btn-txt) !important;\n}\n.btn:hover {\n  background-color: var(--btn-bg-hover);\n  color: var(--btn-txt) !important;\n  text-decoration: none;\n}\n.btn:active {\n  background-color: var(--btn-bg-active);\n  color: var(--btn-txt) !important;\n}\n.btn.disabled, .btn[disabled] {\n  background-color: rgb(from var(--btn-bg) r g b/0.5);\n  color: rgb(from var(--nt-text, currentColor) r g b/0.5) !important;\n  cursor: not-allowed;\n  pointer-events: none;\n}\n\n.btn[part~=button-primary] {\n  --btn-bg: var(--nt-primary) !important;\n  --btn-bg-hover: var(--nt-primary-hover, var(--nt-primary)) !important;\n  --btn-bg-active: var(--nt-primary-active, var(--nt-primary)) !important;\n  --btn-txt: var(--nt-text-on-primary, #fff) !important;\n  border-color: var(--nt-primary) !important;\n}\n\n.btn[part~=button-secondary] {\n  --btn-bg: var(--nt-secondary) !important;\n  --btn-bg-hover: var(--nt-secondary-hover, var(--nt-secondary)) !important;\n  --btn-bg-active: var(--nt-secondary-active, var(--nt-secondary)) !important;\n  --btn-txt: var(--nt-text-on-secondary, #fff) !important;\n  border-color: var(--nt-secondary) !important;\n}\n\n.btn[part~=button-danger] {\n  --btn-bg: var(--nt-danger) !important;\n  --btn-bg-hover: var(--nt-danger-hover, var(--nt-danger)) !important;\n  --btn-bg-active: var(--nt-danger-active, var(--nt-danger)) !important;\n  --btn-txt: var(--nt-text-on-danger, #fff) !important;\n  border-color: var(--nt-danger) !important;\n}\n\n@media (prefers-reduced-motion: reduce) {\n  #mini-loader-value {\n    animation: none;\n    transform: scaleX(0.5);\n    transition: none;\n  }\n  #mini-loader.ready {\n    animation-duration: 1ms;\n    animation-delay: 0s;\n  }\n  #dialog.shake {\n    animation: none;\n  }\n}\n@keyframes dialog-shake {\n  0%, 100% {\n    transform: translate(-50%, -50%) translateX(0);\n  }\n  15% {\n    transform: translate(-50%, -50%) translateX(-10px);\n  }\n  30% {\n    transform: translate(-50%, -50%) translateX(10px);\n  }\n  45% {\n    transform: translate(-50%, -50%) translateX(-8px);\n  }\n  60% {\n    transform: translate(-50%, -50%) translateX(8px);\n  }\n  75% {\n    transform: translate(-50%, -50%) translateX(-4px);\n  }\n}';
+var __create$e = Object.create;
+var __defProp$g = Object.defineProperty;
+var __getOwnPropDesc$i = Object.getOwnPropertyDescriptor;
+var __knownSymbol$e = (name, symbol) => (symbol = Symbol[name]) ? symbol : /* @__PURE__ */ Symbol.for("Symbol." + name);
+var __typeError$e = (msg) => {
   throw TypeError(msg);
 };
-var __defNormalProp$c = (obj, key, value) => key in obj ? __defProp$e(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
-var __name$c = (target, value) => __defProp$e(target, "name", { value, configurable: true });
-var __decoratorStart$c = (base) => [, , , __create$c(base?.[__knownSymbol$c("metadata")] ?? null)];
-var __decoratorStrings$c = ["class", "method", "getter", "setter", "accessor", "field", "value", "get", "set"];
-var __expectFn$c = (fn) => fn !== void 0 && typeof fn !== "function" ? __typeError$c("Function expected") : fn;
-var __decoratorContext$c = (kind, name, done, metadata, fns) => ({ kind: __decoratorStrings$c[kind], name, metadata, addInitializer: (fn) => done._ ? __typeError$c("Already initialized") : fns.push(__expectFn$c(fn || null)) });
-var __decoratorMetadata$c = (array, target) => __defNormalProp$c(target, __knownSymbol$c("metadata"), array[3]);
-var __runInitializers$c = (array, flags, self, value) => {
+var __defNormalProp$e = (obj, key, value) => key in obj ? __defProp$g(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
+var __name$d = (target, value) => __defProp$g(target, "name", { value, configurable: true });
+var __decoratorStart$e = (base) => [, , , __create$e(base?.[__knownSymbol$e("metadata")] ?? null)];
+var __decoratorStrings$e = ["class", "method", "getter", "setter", "accessor", "field", "value", "get", "set"];
+var __expectFn$e = (fn) => fn !== void 0 && typeof fn !== "function" ? __typeError$e("Function expected") : fn;
+var __decoratorContext$e = (kind, name, done, metadata, fns) => ({ kind: __decoratorStrings$e[kind], name, metadata, addInitializer: (fn) => done._ ? __typeError$e("Already initialized") : fns.push(__expectFn$e(fn || null)) });
+var __decoratorMetadata$e = (array, target) => __defNormalProp$e(target, __knownSymbol$e("metadata"), array[3]);
+var __runInitializers$e = (array, flags, self, value) => {
   for (var i2 = 0, fns = array[flags >> 1], n2 = fns && fns.length; i2 < n2; i2++) flags & 1 ? fns[i2].call(self) : value = fns[i2].call(self, value);
   return value;
 };
-var __decorateElement$c = (array, flags, name, decorators, target, extra) => {
+var __decorateElement$e = (array, flags, name, decorators, target, extra) => {
   var fn, it, done, ctx, access, k = flags & 7, s = !!(flags & 8), p = !!(flags & 16);
-  var j = k > 3 ? array.length + 1 : k ? s ? 1 : 2 : 0, key = __decoratorStrings$c[k + 5];
+  var j = k > 3 ? array.length + 1 : k ? s ? 1 : 2 : 0, key = __decoratorStrings$e[k + 5];
   var initializers = k > 3 && (array[j - 1] = []), extraInitializers = array[j] || (array[j] = []);
-  var desc = k && (!p && !s && (target = target.prototype), k < 5 && (k > 3 || !p) && __getOwnPropDesc$g(k < 4 ? target : { get [name]() {
-    return __privateGet$a(this, extra);
+  var desc = k && (!p && !s && (target = target.prototype), k < 5 && (k > 3 || !p) && __getOwnPropDesc$i(k < 4 ? target : { get [name]() {
+    return __privateGet$c(this, extra);
   }, set [name](x) {
-    return __privateSet$a(this, extra, x);
+    return __privateSet$c(this, extra, x);
   } }, name));
-  k ? p && k < 4 && __name$c(extra, (k > 2 ? "set " : k > 1 ? "get " : "") + name) : __name$c(target, name);
+  k ? p && k < 4 && __name$d(extra, (k > 2 ? "set " : k > 1 ? "get " : "") + name) : __name$d(target, name);
   for (var i2 = decorators.length - 1; i2 >= 0; i2--) {
-    ctx = __decoratorContext$c(k, name, done = {}, array[3], extraInitializers);
+    ctx = __decoratorContext$e(k, name, done = {}, array[3], extraInitializers);
     if (k) {
-      ctx.static = s, ctx.private = p, access = ctx.access = { has: p ? (x) => __privateIn$a(target, x) : (x) => name in x };
-      if (k ^ 3) access.get = p ? (x) => (k ^ 1 ? __privateGet$a : __privateMethod$a)(x, target, k ^ 4 ? extra : desc.get) : (x) => x[name];
-      if (k > 2) access.set = p ? (x, y2) => __privateSet$a(x, target, y2, k ^ 4 ? extra : desc.set) : (x, y2) => x[name] = y2;
+      ctx.static = s, ctx.private = p, access = ctx.access = { has: p ? (x) => __privateIn$b(target, x) : (x) => name in x };
+      if (k ^ 3) access.get = p ? (x) => (k ^ 1 ? __privateGet$c : __privateMethod$b)(x, target, k ^ 4 ? extra : desc.get) : (x) => x[name];
+      if (k > 2) access.set = p ? (x, y2) => __privateSet$c(x, target, y2, k ^ 4 ? extra : desc.set) : (x, y2) => x[name] = y2;
     }
     it = (0, decorators[i2])(k ? k < 4 ? p ? extra : desc[key] : k > 4 ? void 0 : { get: desc.get, set: desc.set } : target, ctx), done._ = 1;
-    if (k ^ 4 || it === void 0) __expectFn$c(it) && (k > 4 ? initializers.unshift(it) : k ? p ? extra = it : desc[key] = it : target = it);
-    else if (typeof it !== "object" || it === null) __typeError$c("Object expected");
-    else __expectFn$c(fn = it.get) && (desc.get = fn), __expectFn$c(fn = it.set) && (desc.set = fn), __expectFn$c(fn = it.init) && initializers.unshift(fn);
+    if (k ^ 4 || it === void 0) __expectFn$e(it) && (k > 4 ? initializers.unshift(it) : k ? p ? extra = it : desc[key] = it : target = it);
+    else if (typeof it !== "object" || it === null) __typeError$e("Object expected");
+    else __expectFn$e(fn = it.get) && (desc.get = fn), __expectFn$e(fn = it.set) && (desc.set = fn), __expectFn$e(fn = it.init) && initializers.unshift(fn);
   }
-  return k || __decoratorMetadata$c(array, target), desc && __defProp$e(target, name, desc), p ? k ^ 4 ? extra : desc : target;
+  return k || __decoratorMetadata$e(array, target), desc && __defProp$g(target, name, desc), p ? k ^ 4 ? extra : desc : target;
 };
-var __accessCheck$a = (obj, member, msg) => member.has(obj) || __typeError$c("Cannot " + msg);
-var __privateIn$a = (member, obj) => Object(obj) !== obj ? __typeError$c('Cannot use the "in" operator on this value') : member.has(obj);
-var __privateGet$a = (obj, member, getter) => (__accessCheck$a(obj, member, "read from private field"), getter ? getter.call(obj) : member.get(obj));
-var __privateAdd$a = (obj, member, value) => member.has(obj) ? __typeError$c("Cannot add the same private member more than once") : member instanceof WeakSet ? member.add(obj) : member.set(obj, value);
-var __privateSet$a = (obj, member, value, setter) => (__accessCheck$a(obj, member, "write to private field"), setter ? setter.call(obj, value) : member.set(obj, value), value);
-var __privateMethod$a = (obj, member, method) => (__accessCheck$a(obj, member, "access private method"), method);
-var __handleConfirm_dec, __handleInfo_dec, __handleFail_dec, __handleSuccess_dec, __handleProgress_dec, __handleReady_dec, __handleLoading_dec, __handleClose_dec, __miniReady_dec, __loadingVariant_dec, __cancelable_dec, __referenceLabel_dec, __actions_dec, __confirmHtml_dec, __progress_dec, __details_dec, __message_dec, __title_dec, __status_dec, __open_dec, __miniLoaderElement_dec, __dialogElement_dec, _a$c, _NteFeedback_decorators, _init$c, __dialogElement, __miniLoaderElement, __open, __status, __title, __message, __details, __progress, __confirmHtml, __actions, __referenceLabel, __cancelable, __loadingVariant, __miniReady;
+var __accessCheck$c = (obj, member, msg) => member.has(obj) || __typeError$e("Cannot " + msg);
+var __privateIn$b = (member, obj) => Object(obj) !== obj ? __typeError$e('Cannot use the "in" operator on this value') : member.has(obj);
+var __privateGet$c = (obj, member, getter) => (__accessCheck$c(obj, member, "read from private field"), getter ? getter.call(obj) : member.get(obj));
+var __privateAdd$c = (obj, member, value) => member.has(obj) ? __typeError$e("Cannot add the same private member more than once") : member instanceof WeakSet ? member.add(obj) : member.set(obj, value);
+var __privateSet$c = (obj, member, value, setter) => (__accessCheck$c(obj, member, "write to private field"), setter ? setter.call(obj, value) : member.set(obj, value), value);
+var __privateMethod$b = (obj, member, method) => (__accessCheck$c(obj, member, "access private method"), method);
+var __handleConfirm_dec, __handleInfo_dec, __handleFail_dec, __handleSuccess_dec, __handleProgress_dec, __handleReady_dec, __handleLoading_dec, __handleClose_dec, __miniReady_dec, __loadingVariant_dec, __cancelable_dec, __referenceLabel_dec, __actions_dec, __confirmHtml_dec, __progress_dec, __details_dec, __message_dec, __title_dec, __status_dec, __open_dec, __miniLoaderElement_dec, __dialogElement_dec, _a$e, _NteFeedback_decorators, _init$e, __dialogElement, __miniLoaderElement, __open, __status, __title, __message, __details, __progress, __confirmHtml, __actions, __referenceLabel, __cancelable, __loadingVariant, __miniReady;
 const features$2 = { eventBinding: true };
 _NteFeedback_decorators = [t("nte-feedback")];
-class NteFeedback extends (_a$c = nextrap_element(features$2), __dialogElement_dec = [e("#dialog")], __miniLoaderElement_dec = [e("#mini-loader")], __open_dec = [r$1()], __status_dec = [r$1()], __title_dec = [r$1()], __message_dec = [r$1()], __details_dec = [r$1()], __progress_dec = [r$1()], __confirmHtml_dec = [r$1()], __actions_dec = [r$1()], __referenceLabel_dec = [r$1()], __cancelable_dec = [r$1()], __loadingVariant_dec = [r$1()], __miniReady_dec = [r$1()], __handleClose_dec = [wt("nextrap:feedback-close", { target: "window" })], __handleLoading_dec = [wt("nextrap:loading", { target: "window" })], __handleReady_dec = [wt("nextrap:ready", { target: "window" })], __handleProgress_dec = [wt("nextrap:progress", { target: "window" })], __handleSuccess_dec = [wt("nextrap:success", { target: "window" })], __handleFail_dec = [wt("nextrap:fail", { target: "window" })], __handleInfo_dec = [wt("nextrap:info", { target: "window" })], __handleConfirm_dec = [wt("nextrap:confirm", { target: "window" })], _a$c) {
+class NteFeedback extends (_a$e = nextrap_element(features$2), __dialogElement_dec = [e("#dialog")], __miniLoaderElement_dec = [e("#mini-loader")], __open_dec = [r$1()], __status_dec = [r$1()], __title_dec = [r$1()], __message_dec = [r$1()], __details_dec = [r$1()], __progress_dec = [r$1()], __confirmHtml_dec = [r$1()], __actions_dec = [r$1()], __referenceLabel_dec = [r$1()], __cancelable_dec = [r$1()], __loadingVariant_dec = [r$1()], __miniReady_dec = [r$1()], __handleClose_dec = [wt("nextrap:feedback-close", { target: "window" })], __handleLoading_dec = [wt("nextrap:loading", { target: "window" })], __handleReady_dec = [wt("nextrap:ready", { target: "window" })], __handleProgress_dec = [wt("nextrap:progress", { target: "window" })], __handleSuccess_dec = [wt("nextrap:success", { target: "window" })], __handleFail_dec = [wt("nextrap:fail", { target: "window" })], __handleInfo_dec = [wt("nextrap:info", { target: "window" })], __handleConfirm_dec = [wt("nextrap:confirm", { target: "window" })], _a$e) {
   constructor() {
     super(...arguments);
-    __runInitializers$c(_init$c, 5, this);
-    __privateAdd$a(this, __dialogElement, __runInitializers$c(_init$c, 8, this, null)), __runInitializers$c(_init$c, 11, this);
-    __privateAdd$a(this, __miniLoaderElement, __runInitializers$c(_init$c, 12, this, null)), __runInitializers$c(_init$c, 15, this);
-    __privateAdd$a(this, __open, __runInitializers$c(_init$c, 16, this, false)), __runInitializers$c(_init$c, 19, this);
-    __privateAdd$a(this, __status, __runInitializers$c(_init$c, 20, this, "idle")), __runInitializers$c(_init$c, 23, this);
-    __privateAdd$a(this, __title, __runInitializers$c(_init$c, 24, this, "")), __runInitializers$c(_init$c, 27, this);
-    __privateAdd$a(this, __message, __runInitializers$c(_init$c, 28, this, "")), __runInitializers$c(_init$c, 31, this);
-    __privateAdd$a(this, __details, __runInitializers$c(_init$c, 32, this, "")), __runInitializers$c(_init$c, 35, this);
-    __privateAdd$a(this, __progress, __runInitializers$c(_init$c, 36, this, 0)), __runInitializers$c(_init$c, 39, this);
-    __privateAdd$a(this, __confirmHtml, __runInitializers$c(_init$c, 40, this, "")), __runInitializers$c(_init$c, 43, this);
-    __privateAdd$a(this, __actions, __runInitializers$c(_init$c, 44, this, [])), __runInitializers$c(_init$c, 47, this);
-    __privateAdd$a(this, __referenceLabel, __runInitializers$c(_init$c, 48, this, "")), __runInitializers$c(_init$c, 51, this);
-    __privateAdd$a(this, __cancelable, __runInitializers$c(_init$c, 52, this, false)), __runInitializers$c(_init$c, 55, this);
-    __privateAdd$a(this, __loadingVariant, __runInitializers$c(_init$c, 56, this, "dialog")), __runInitializers$c(_init$c, 59, this);
-    __privateAdd$a(this, __miniReady, __runInitializers$c(_init$c, 60, this, false)), __runInitializers$c(_init$c, 63, this);
+    __runInitializers$e(_init$e, 5, this);
+    __privateAdd$c(this, __dialogElement, __runInitializers$e(_init$e, 8, this, null)), __runInitializers$e(_init$e, 11, this);
+    __privateAdd$c(this, __miniLoaderElement, __runInitializers$e(_init$e, 12, this, null)), __runInitializers$e(_init$e, 15, this);
+    __privateAdd$c(this, __open, __runInitializers$e(_init$e, 16, this, false)), __runInitializers$e(_init$e, 19, this);
+    __privateAdd$c(this, __status, __runInitializers$e(_init$e, 20, this, "idle")), __runInitializers$e(_init$e, 23, this);
+    __privateAdd$c(this, __title, __runInitializers$e(_init$e, 24, this, "")), __runInitializers$e(_init$e, 27, this);
+    __privateAdd$c(this, __message, __runInitializers$e(_init$e, 28, this, "")), __runInitializers$e(_init$e, 31, this);
+    __privateAdd$c(this, __details, __runInitializers$e(_init$e, 32, this, "")), __runInitializers$e(_init$e, 35, this);
+    __privateAdd$c(this, __progress, __runInitializers$e(_init$e, 36, this, 0)), __runInitializers$e(_init$e, 39, this);
+    __privateAdd$c(this, __confirmHtml, __runInitializers$e(_init$e, 40, this, "")), __runInitializers$e(_init$e, 43, this);
+    __privateAdd$c(this, __actions, __runInitializers$e(_init$e, 44, this, [])), __runInitializers$e(_init$e, 47, this);
+    __privateAdd$c(this, __referenceLabel, __runInitializers$e(_init$e, 48, this, "")), __runInitializers$e(_init$e, 51, this);
+    __privateAdd$c(this, __cancelable, __runInitializers$e(_init$e, 52, this, false)), __runInitializers$e(_init$e, 55, this);
+    __privateAdd$c(this, __loadingVariant, __runInitializers$e(_init$e, 56, this, "dialog")), __runInitializers$e(_init$e, 59, this);
+    __privateAdd$c(this, __miniReady, __runInitializers$e(_init$e, 60, this, false)), __runInitializers$e(_init$e, 63, this);
     this._miniLoadId = 0;
     this._abortCallback = void 0;
     this._infoConfirmCallback = void 0;
@@ -1861,7 +1861,7 @@ class NteFeedback extends (_a$c = nextrap_element(features$2), __dialogElement_d
     this.close();
   }
 }
-_init$c = __decoratorStart$c(_a$c);
+_init$e = __decoratorStart$e(_a$e);
 __dialogElement = /* @__PURE__ */ new WeakMap();
 __miniLoaderElement = /* @__PURE__ */ new WeakMap();
 __open = /* @__PURE__ */ new WeakMap();
@@ -1876,31 +1876,31 @@ __referenceLabel = /* @__PURE__ */ new WeakMap();
 __cancelable = /* @__PURE__ */ new WeakMap();
 __loadingVariant = /* @__PURE__ */ new WeakMap();
 __miniReady = /* @__PURE__ */ new WeakMap();
-__decorateElement$c(_init$c, 4, "_dialogElement", __dialogElement_dec, NteFeedback, __dialogElement);
-__decorateElement$c(_init$c, 4, "_miniLoaderElement", __miniLoaderElement_dec, NteFeedback, __miniLoaderElement);
-__decorateElement$c(_init$c, 4, "_open", __open_dec, NteFeedback, __open);
-__decorateElement$c(_init$c, 4, "_status", __status_dec, NteFeedback, __status);
-__decorateElement$c(_init$c, 4, "_title", __title_dec, NteFeedback, __title);
-__decorateElement$c(_init$c, 4, "_message", __message_dec, NteFeedback, __message);
-__decorateElement$c(_init$c, 4, "_details", __details_dec, NteFeedback, __details);
-__decorateElement$c(_init$c, 4, "_progress", __progress_dec, NteFeedback, __progress);
-__decorateElement$c(_init$c, 4, "_confirmHtml", __confirmHtml_dec, NteFeedback, __confirmHtml);
-__decorateElement$c(_init$c, 4, "_actions", __actions_dec, NteFeedback, __actions);
-__decorateElement$c(_init$c, 4, "_referenceLabel", __referenceLabel_dec, NteFeedback, __referenceLabel);
-__decorateElement$c(_init$c, 4, "_cancelable", __cancelable_dec, NteFeedback, __cancelable);
-__decorateElement$c(_init$c, 4, "_loadingVariant", __loadingVariant_dec, NteFeedback, __loadingVariant);
-__decorateElement$c(_init$c, 4, "_miniReady", __miniReady_dec, NteFeedback, __miniReady);
-__decorateElement$c(_init$c, 1, "_handleClose", __handleClose_dec, NteFeedback);
-__decorateElement$c(_init$c, 1, "_handleLoading", __handleLoading_dec, NteFeedback);
-__decorateElement$c(_init$c, 1, "_handleReady", __handleReady_dec, NteFeedback);
-__decorateElement$c(_init$c, 1, "_handleProgress", __handleProgress_dec, NteFeedback);
-__decorateElement$c(_init$c, 1, "_handleSuccess", __handleSuccess_dec, NteFeedback);
-__decorateElement$c(_init$c, 1, "_handleFail", __handleFail_dec, NteFeedback);
-__decorateElement$c(_init$c, 1, "_handleInfo", __handleInfo_dec, NteFeedback);
-__decorateElement$c(_init$c, 1, "_handleConfirm", __handleConfirm_dec, NteFeedback);
-NteFeedback = __decorateElement$c(_init$c, 0, "NteFeedback", _NteFeedback_decorators, NteFeedback);
-NteFeedback.styles = [r(style$l), r(resetStyle)];
-__runInitializers$c(_init$c, 1, NteFeedback);
+__decorateElement$e(_init$e, 4, "_dialogElement", __dialogElement_dec, NteFeedback, __dialogElement);
+__decorateElement$e(_init$e, 4, "_miniLoaderElement", __miniLoaderElement_dec, NteFeedback, __miniLoaderElement);
+__decorateElement$e(_init$e, 4, "_open", __open_dec, NteFeedback, __open);
+__decorateElement$e(_init$e, 4, "_status", __status_dec, NteFeedback, __status);
+__decorateElement$e(_init$e, 4, "_title", __title_dec, NteFeedback, __title);
+__decorateElement$e(_init$e, 4, "_message", __message_dec, NteFeedback, __message);
+__decorateElement$e(_init$e, 4, "_details", __details_dec, NteFeedback, __details);
+__decorateElement$e(_init$e, 4, "_progress", __progress_dec, NteFeedback, __progress);
+__decorateElement$e(_init$e, 4, "_confirmHtml", __confirmHtml_dec, NteFeedback, __confirmHtml);
+__decorateElement$e(_init$e, 4, "_actions", __actions_dec, NteFeedback, __actions);
+__decorateElement$e(_init$e, 4, "_referenceLabel", __referenceLabel_dec, NteFeedback, __referenceLabel);
+__decorateElement$e(_init$e, 4, "_cancelable", __cancelable_dec, NteFeedback, __cancelable);
+__decorateElement$e(_init$e, 4, "_loadingVariant", __loadingVariant_dec, NteFeedback, __loadingVariant);
+__decorateElement$e(_init$e, 4, "_miniReady", __miniReady_dec, NteFeedback, __miniReady);
+__decorateElement$e(_init$e, 1, "_handleClose", __handleClose_dec, NteFeedback);
+__decorateElement$e(_init$e, 1, "_handleLoading", __handleLoading_dec, NteFeedback);
+__decorateElement$e(_init$e, 1, "_handleReady", __handleReady_dec, NteFeedback);
+__decorateElement$e(_init$e, 1, "_handleProgress", __handleProgress_dec, NteFeedback);
+__decorateElement$e(_init$e, 1, "_handleSuccess", __handleSuccess_dec, NteFeedback);
+__decorateElement$e(_init$e, 1, "_handleFail", __handleFail_dec, NteFeedback);
+__decorateElement$e(_init$e, 1, "_handleInfo", __handleInfo_dec, NteFeedback);
+__decorateElement$e(_init$e, 1, "_handleConfirm", __handleConfirm_dec, NteFeedback);
+NteFeedback = __decorateElement$e(_init$e, 0, "NteFeedback", _NteFeedback_decorators, NteFeedback);
+NteFeedback.styles = [r(style$m), r(resetStyle)];
+__runInitializers$e(_init$e, 1, NteFeedback);
 function normalizeOption(option) {
   if (typeof option === "string") {
     return { value: option, label: option };
@@ -1965,58 +1965,58 @@ function serializeInputOptions(value) {
 }
 const NTE_INPUT_CONTROL_ID = "main-control";
 const NTE_INPUT_VALIDATION_ID = "validation-content";
-const style$k = ":host {\n  display: block;\n}\n\n:host(.inline) {\n  display: inline-block;\n}\n\n:where(#wrapper),\n:where(#field) {\n  display: grid;\n  gap: 0.5rem;\n}\n\n:where(#label) {\n  margin: 0;\n  font-weight: 600;\n}\n\n:where(#label-area[hidden]) {\n  display: none;\n}\n\n:where(#label[hidden]) {\n  display: none;\n}\n\n:where(#control-shell) {\n  display: flex;\n  align-items: stretch;\n  gap: 0.5rem;\n  min-height: 2.75rem;\n  border: 1px solid #ced4da;\n}\n\n:where(#control) {\n  display: flex;\n  flex: 1 1 auto;\n  align-items: stretch;\n  min-width: 0;\n  padding: 0.625rem 0.75rem;\n}\n\n:where(#control-input) {\n  display: flex;\n  flex: 1 1 auto;\n  align-items: stretch;\n  min-width: 0;\n}\n\n:where(#control-input) > * {\n  flex: 1 1 auto;\n  min-width: 0;\n}\n\n:where(#start),\n:where(#end) {\n  display: flex;\n  flex: 0 0 auto;\n  align-items: stretch;\n  align-self: stretch;\n}\n\n:where(#start.slot-empty),\n:where(#end.slot-empty) {\n  display: none;\n}\n\n:where(#start)::slotted(*),\n:where(#end)::slotted(*) {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  align-self: stretch;\n  box-sizing: border-box;\n  height: 100%;\n  max-height: 100%;\n}\n\n:where(#control-shell:focus-within) {\n  border-color: #0d6efd;\n}\n\n:where(#validation) {\n  display: none;\n  grid-template-rows: 1fr;\n  padding-top: 0.375rem;\n}\n\n:where(#validation slot) {\n  display: contents;\n}\n\n:where(#validation-inner) {\n  min-height: 0;\n  overflow: visible;\n}\n\n:where(#validation-bubble) {\n  position: relative;\n}\n\n:where(#validation-arrow) {\n  position: absolute;\n  top: 0;\n  left: 0.75rem;\n  display: block;\n  width: 0.625rem;\n  height: 0.625rem;\n  background: white;\n  border-top: 1px solid #dc3545;\n  border-left: 1px solid #dc3545;\n  transform: translateY(-50%) rotate(45deg);\n}\n\n:where(#validation-content) {\n  display: block;\n  border: 1px solid #dc3545;\n}\n\n:host([invalid]) :where(#validation:has(slot:not(.slot-empty))) {\n  display: grid;\n  padding-top: 0.175rem;\n}\n\n:where(#input-aid) {\n  display: none;\n  grid-template-rows: 0fr;\n}\n\n:where(#input-aid slot) {\n  display: contents;\n}\n\n:where(#input-aid-inner) {\n  min-height: 0;\n  overflow: visible;\n}\n\n:where(#input-aid-bubble) {\n  position: relative;\n  opacity: 0;\n}\n\n:where(#input-aid-arrow) {\n  position: absolute;\n  top: 0;\n  left: 0.75rem;\n  display: block;\n  width: 0.625rem;\n  height: 0.625rem;\n  background: white;\n  border-top: 1px solid #0d6efd;\n  border-left: 1px solid #0d6efd;\n  transform: translateY(-50%) rotate(45deg);\n}\n\n:where(#input-aid-content) {\n  display: block;\n  border: 1px solid #0d6efd;\n}\n\n:where(#input-aid:has(slot:not(.slot-empty))) {\n  display: grid;\n}\n\n:host(:focus-within) :where(#input-aid:has(slot:not(.slot-empty))) {\n  grid-template-rows: 1fr;\n  padding-top: 0.375rem;\n}\n\n:host(:focus-within) :where(#input-aid:has(slot:not(.slot-empty))) :where(#input-aid-bubble) {\n  opacity: 1;\n  transform: translateY(0);\n}\n\n:where(#label-area) {\n  min-width: 0;\n}\n\n:where(#description-trigger) {\n  border: 0;\n  padding: 0;\n  background: transparent;\n  color: inherit;\n  cursor: help;\n  anchor-name: --nte-input-description-anchor;\n}\n\n:where(#label-area:has(#description-slot.slot-empty) #description-trigger) {\n  display: none;\n}\n\n:where(#description-popover) {\n  position-anchor: --nte-input-description-anchor;\n  position-area: bottom center;\n  margin: 0.5rem 0 0;\n  box-sizing: border-box;\n  inline-size: max-content;\n  max-inline-size: min(400px, 50vw);\n  overflow-wrap: anywhere;\n  padding: 0.75rem 1rem;\n  border: 1px solid var(--nt-border-color, #ced4da);\n  border-radius: var(--nt-border-radius, 0.375rem);\n  color: var(--nt-text, #212529);\n  background: var(--nt-body, #fff);\n  box-shadow: 0 0.5rem 1rem color-mix(in srgb, var(--nt-text, #212529) 15%, transparent);\n}";
-var __create$b = Object.create;
-var __defProp$d = Object.defineProperty;
-var __getOwnPropDesc$f = Object.getOwnPropertyDescriptor;
-var __knownSymbol$b = (name, symbol) => (symbol = Symbol[name]) ? symbol : /* @__PURE__ */ Symbol.for("Symbol." + name);
-var __typeError$b = (msg) => {
+const style$l = ":host {\n  display: block;\n}\n\n:host(.inline) {\n  display: inline-block;\n}\n\n:where(#wrapper),\n:where(#field) {\n  display: grid;\n  gap: 0.5rem;\n}\n\n:where(#label) {\n  margin: 0;\n  font-weight: 600;\n}\n\n:where(#label-area[hidden]) {\n  display: none;\n}\n\n:where(#label[hidden]) {\n  display: none;\n}\n\n:where(#control-shell) {\n  display: flex;\n  align-items: stretch;\n  gap: 0.5rem;\n  min-height: 2.75rem;\n  border: 1px solid #ced4da;\n}\n\n:where(#control) {\n  display: flex;\n  flex: 1 1 auto;\n  align-items: stretch;\n  min-width: 0;\n  padding: 0.625rem 0.75rem;\n}\n\n:where(#control-input) {\n  display: flex;\n  flex: 1 1 auto;\n  align-items: stretch;\n  min-width: 0;\n}\n\n:where(#control-input) > * {\n  flex: 1 1 auto;\n  min-width: 0;\n}\n\n:where(#start),\n:where(#end) {\n  display: flex;\n  flex: 0 0 auto;\n  align-items: stretch;\n  align-self: stretch;\n}\n\n:where(#start.slot-empty),\n:where(#end.slot-empty) {\n  display: none;\n}\n\n:where(#start)::slotted(*),\n:where(#end)::slotted(*) {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  align-self: stretch;\n  box-sizing: border-box;\n  height: 100%;\n  max-height: 100%;\n}\n\n:where(#control-shell:focus-within) {\n  border-color: #0d6efd;\n}\n\n:where(#validation) {\n  display: none;\n  grid-template-rows: 1fr;\n  padding-top: 0.375rem;\n}\n\n:where(#validation slot) {\n  display: contents;\n}\n\n:where(#validation-inner) {\n  min-height: 0;\n  overflow: visible;\n}\n\n:where(#validation-bubble) {\n  position: relative;\n}\n\n:where(#validation-arrow) {\n  position: absolute;\n  top: 0;\n  left: 0.75rem;\n  display: block;\n  width: 0.625rem;\n  height: 0.625rem;\n  background: white;\n  border-top: 1px solid #dc3545;\n  border-left: 1px solid #dc3545;\n  transform: translateY(-50%) rotate(45deg);\n}\n\n:where(#validation-content) {\n  display: block;\n  border: 1px solid #dc3545;\n}\n\n:host([invalid]) :where(#validation:has(slot:not(.slot-empty))) {\n  display: grid;\n  padding-top: 0.175rem;\n}\n\n:where(#input-aid) {\n  display: none;\n  grid-template-rows: 0fr;\n}\n\n:where(#input-aid slot) {\n  display: contents;\n}\n\n:where(#input-aid-inner) {\n  min-height: 0;\n  overflow: visible;\n}\n\n:where(#input-aid-bubble) {\n  position: relative;\n  opacity: 0;\n}\n\n:where(#input-aid-arrow) {\n  position: absolute;\n  top: 0;\n  left: 0.75rem;\n  display: block;\n  width: 0.625rem;\n  height: 0.625rem;\n  background: white;\n  border-top: 1px solid #0d6efd;\n  border-left: 1px solid #0d6efd;\n  transform: translateY(-50%) rotate(45deg);\n}\n\n:where(#input-aid-content) {\n  display: block;\n  border: 1px solid #0d6efd;\n}\n\n:where(#input-aid:has(slot:not(.slot-empty))) {\n  display: grid;\n}\n\n:host(:focus-within) :where(#input-aid:has(slot:not(.slot-empty))) {\n  grid-template-rows: 1fr;\n  padding-top: 0.375rem;\n}\n\n:host(:focus-within) :where(#input-aid:has(slot:not(.slot-empty))) :where(#input-aid-bubble) {\n  opacity: 1;\n  transform: translateY(0);\n}\n\n:where(#label-area) {\n  min-width: 0;\n}\n\n:where(#description-trigger) {\n  border: 0;\n  padding: 0;\n  background: transparent;\n  color: inherit;\n  cursor: help;\n  anchor-name: --nte-input-description-anchor;\n}\n\n:where(#label-area:has(#description-slot.slot-empty) #description-trigger) {\n  display: none;\n}\n\n:where(#description-popover) {\n  position-anchor: --nte-input-description-anchor;\n  position-area: bottom center;\n  margin: 0.5rem 0 0;\n  box-sizing: border-box;\n  inline-size: max-content;\n  max-inline-size: min(400px, 50vw);\n  overflow-wrap: anywhere;\n  padding: 0.75rem 1rem;\n  border: 1px solid var(--nt-border-color, #ced4da);\n  border-radius: var(--nt-border-radius, 0.375rem);\n  color: var(--nt-text, #212529);\n  background: var(--nt-body, #fff);\n  box-shadow: 0 0.5rem 1rem color-mix(in srgb, var(--nt-text, #212529) 15%, transparent);\n}";
+var __create$d = Object.create;
+var __defProp$f = Object.defineProperty;
+var __getOwnPropDesc$h = Object.getOwnPropertyDescriptor;
+var __knownSymbol$d = (name, symbol) => (symbol = Symbol[name]) ? symbol : /* @__PURE__ */ Symbol.for("Symbol." + name);
+var __typeError$d = (msg) => {
   throw TypeError(msg);
 };
-var __defNormalProp$b = (obj, key, value) => key in obj ? __defProp$d(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
-var __name$b = (target, value) => __defProp$d(target, "name", { value, configurable: true });
-var __decoratorStart$b = (base) => [, , , __create$b(base?.[__knownSymbol$b("metadata")] ?? null)];
-var __decoratorStrings$b = ["class", "method", "getter", "setter", "accessor", "field", "value", "get", "set"];
-var __expectFn$b = (fn) => fn !== void 0 && typeof fn !== "function" ? __typeError$b("Function expected") : fn;
-var __decoratorContext$b = (kind, name, done, metadata, fns) => ({ kind: __decoratorStrings$b[kind], name, metadata, addInitializer: (fn) => done._ ? __typeError$b("Already initialized") : fns.push(__expectFn$b(fn || null)) });
-var __decoratorMetadata$b = (array, target) => __defNormalProp$b(target, __knownSymbol$b("metadata"), array[3]);
-var __runInitializers$b = (array, flags, self, value) => {
+var __defNormalProp$d = (obj, key, value) => key in obj ? __defProp$f(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
+var __name$c = (target, value) => __defProp$f(target, "name", { value, configurable: true });
+var __decoratorStart$d = (base) => [, , , __create$d(base?.[__knownSymbol$d("metadata")] ?? null)];
+var __decoratorStrings$d = ["class", "method", "getter", "setter", "accessor", "field", "value", "get", "set"];
+var __expectFn$d = (fn) => fn !== void 0 && typeof fn !== "function" ? __typeError$d("Function expected") : fn;
+var __decoratorContext$d = (kind, name, done, metadata, fns) => ({ kind: __decoratorStrings$d[kind], name, metadata, addInitializer: (fn) => done._ ? __typeError$d("Already initialized") : fns.push(__expectFn$d(fn || null)) });
+var __decoratorMetadata$d = (array, target) => __defNormalProp$d(target, __knownSymbol$d("metadata"), array[3]);
+var __runInitializers$d = (array, flags, self, value) => {
   for (var i2 = 0, fns = array[flags >> 1], n2 = fns && fns.length; i2 < n2; i2++) flags & 1 ? fns[i2].call(self) : value = fns[i2].call(self, value);
   return value;
 };
-var __decorateElement$b = (array, flags, name, decorators, target, extra) => {
+var __decorateElement$d = (array, flags, name, decorators, target, extra) => {
   var fn, it, done, ctx, access, k = flags & 7, s = !!(flags & 8), p = !!(flags & 16);
-  var j = k > 3 ? array.length + 1 : k ? s ? 1 : 2 : 0, key = __decoratorStrings$b[k + 5];
+  var j = k > 3 ? array.length + 1 : k ? s ? 1 : 2 : 0, key = __decoratorStrings$d[k + 5];
   var initializers = k > 3 && (array[j - 1] = []), extraInitializers = array[j] || (array[j] = []);
-  var desc = k && (!p && !s && (target = target.prototype), k < 5 && (k > 3 || !p) && __getOwnPropDesc$f(k < 4 ? target : { get [name]() {
-    return __privateGet$9(this, extra);
+  var desc = k && (!p && !s && (target = target.prototype), k < 5 && (k > 3 || !p) && __getOwnPropDesc$h(k < 4 ? target : { get [name]() {
+    return __privateGet$b(this, extra);
   }, set [name](x) {
-    return __privateSet$9(this, extra, x);
+    return __privateSet$b(this, extra, x);
   } }, name));
-  k ? p && k < 4 && __name$b(extra, (k > 2 ? "set " : k > 1 ? "get " : "") + name) : __name$b(target, name);
+  k ? p && k < 4 && __name$c(extra, (k > 2 ? "set " : k > 1 ? "get " : "") + name) : __name$c(target, name);
   for (var i2 = decorators.length - 1; i2 >= 0; i2--) {
-    ctx = __decoratorContext$b(k, name, done = {}, array[3], extraInitializers);
+    ctx = __decoratorContext$d(k, name, done = {}, array[3], extraInitializers);
     if (k) {
-      ctx.static = s, ctx.private = p, access = ctx.access = { has: p ? (x) => __privateIn$9(target, x) : (x) => name in x };
-      if (k ^ 3) access.get = p ? (x) => (k ^ 1 ? __privateGet$9 : __privateMethod$9)(x, target, k ^ 4 ? extra : desc.get) : (x) => x[name];
-      if (k > 2) access.set = p ? (x, y2) => __privateSet$9(x, target, y2, k ^ 4 ? extra : desc.set) : (x, y2) => x[name] = y2;
+      ctx.static = s, ctx.private = p, access = ctx.access = { has: p ? (x) => __privateIn$a(target, x) : (x) => name in x };
+      if (k ^ 3) access.get = p ? (x) => (k ^ 1 ? __privateGet$b : __privateMethod$a)(x, target, k ^ 4 ? extra : desc.get) : (x) => x[name];
+      if (k > 2) access.set = p ? (x, y2) => __privateSet$b(x, target, y2, k ^ 4 ? extra : desc.set) : (x, y2) => x[name] = y2;
     }
     it = (0, decorators[i2])(k ? k < 4 ? p ? extra : desc[key] : k > 4 ? void 0 : { get: desc.get, set: desc.set } : target, ctx), done._ = 1;
-    if (k ^ 4 || it === void 0) __expectFn$b(it) && (k > 4 ? initializers.unshift(it) : k ? p ? extra = it : desc[key] = it : target = it);
-    else if (typeof it !== "object" || it === null) __typeError$b("Object expected");
-    else __expectFn$b(fn = it.get) && (desc.get = fn), __expectFn$b(fn = it.set) && (desc.set = fn), __expectFn$b(fn = it.init) && initializers.unshift(fn);
+    if (k ^ 4 || it === void 0) __expectFn$d(it) && (k > 4 ? initializers.unshift(it) : k ? p ? extra = it : desc[key] = it : target = it);
+    else if (typeof it !== "object" || it === null) __typeError$d("Object expected");
+    else __expectFn$d(fn = it.get) && (desc.get = fn), __expectFn$d(fn = it.set) && (desc.set = fn), __expectFn$d(fn = it.init) && initializers.unshift(fn);
   }
-  return k || __decoratorMetadata$b(array, target), desc && __defProp$d(target, name, desc), p ? k ^ 4 ? extra : desc : target;
+  return k || __decoratorMetadata$d(array, target), desc && __defProp$f(target, name, desc), p ? k ^ 4 ? extra : desc : target;
 };
-var __accessCheck$9 = (obj, member, msg) => member.has(obj) || __typeError$b("Cannot " + msg);
-var __privateIn$9 = (member, obj) => Object(obj) !== obj ? __typeError$b('Cannot use the "in" operator on this value') : member.has(obj);
-var __privateGet$9 = (obj, member, getter) => (__accessCheck$9(obj, member, "read from private field"), getter ? getter.call(obj) : member.get(obj));
-var __privateAdd$9 = (obj, member, value) => member.has(obj) ? __typeError$b("Cannot add the same private member more than once") : member instanceof WeakSet ? member.add(obj) : member.set(obj, value);
-var __privateSet$9 = (obj, member, value, setter) => (__accessCheck$9(obj, member, "write to private field"), setter ? setter.call(obj, value) : member.set(obj, value), value);
-var __privateMethod$9 = (obj, member, method) => (__accessCheck$9(obj, member, "access private method"), method);
-var _onInput_dec, _onChange_dec, _onShadowChange_dec, _onClick_dec$1, _onMustRevalidateInternal_dec, __labelFor_dec, __value_dec, _hoverlabelActive_dec, _hasPlaceholder_dec, _hasValue_dec, _valid_dec, _invalid_dec, _validationMessage_dec, _readOnly_dec, _disabled_dec, _multiple_dec, _options_dec, _placeholder_dec, _offText_dec, _onText_dec, _label_dec, _type_dec, _a$b, _NteInput_decorators, _init$b, _type, _label, _onText, _offText, _placeholder, _options, _multiple, _disabled, _readOnly, _validationMessage, _invalid, _valid, _hasValue, _hasPlaceholder, _hoverlabelActive, __value, __labelFor, _plugin, _pluginStyleElement, _pluginConstructableStyleSheet, _internals, _NteInput_instances, syncFormValue_fn, willValidate_fn, applyPluginStyleSheet_fn, normalizedType_get;
+var __accessCheck$b = (obj, member, msg) => member.has(obj) || __typeError$d("Cannot " + msg);
+var __privateIn$a = (member, obj) => Object(obj) !== obj ? __typeError$d('Cannot use the "in" operator on this value') : member.has(obj);
+var __privateGet$b = (obj, member, getter) => (__accessCheck$b(obj, member, "read from private field"), getter ? getter.call(obj) : member.get(obj));
+var __privateAdd$b = (obj, member, value) => member.has(obj) ? __typeError$d("Cannot add the same private member more than once") : member instanceof WeakSet ? member.add(obj) : member.set(obj, value);
+var __privateSet$b = (obj, member, value, setter) => (__accessCheck$b(obj, member, "write to private field"), setter ? setter.call(obj, value) : member.set(obj, value), value);
+var __privateMethod$a = (obj, member, method) => (__accessCheck$b(obj, member, "access private method"), method);
+var _onInput_dec, _onChange_dec, _onShadowChange_dec, _onClick_dec$1, _onMustRevalidateInternal_dec, __labelFor_dec, __value_dec, _hoverlabelActive_dec, _hasPlaceholder_dec, _hasValue_dec, _valid_dec, _invalid_dec, _validationMessage_dec, _readOnly_dec, _disabled_dec, _multiple_dec, _options_dec, _placeholder_dec, _offText_dec, _onText_dec, _label_dec, _type_dec, _a$d, _NteInput_decorators, _init$d, _type, _label, _onText, _offText, _placeholder, _options, _multiple, _disabled, _readOnly, _validationMessage, _invalid, _valid, _hasValue, _hasPlaceholder, _hoverlabelActive, __value, __labelFor, _plugin, _pluginStyleElement, _pluginConstructableStyleSheet, _internals, _NteInput_instances, syncFormValue_fn, willValidate_fn, applyPluginStyleSheet_fn, normalizedType_get;
 _NteInput_decorators = [t("nte-input")];
-let _NteInput = class _NteInput2 extends (_a$b = nextrap_element({
+let _NteInput = class _NteInput2 extends (_a$d = nextrap_element({
   eventBinding: true,
   slotVisibility: true
   // This will add .slot-empty to empty slot elements. Rely on this to detect empty slots in css.
@@ -2026,34 +2026,34 @@ let _NteInput = class _NteInput2 extends (_a$b = nextrap_element({
     fromAttribute: (value) => parseInputOptions(value),
     toAttribute: (value) => serializeInputOptions(value)
   }
-})], _multiple_dec = [n({ type: Boolean })], _disabled_dec = [n({ type: Boolean, reflect: true })], _readOnly_dec = [n({ type: Boolean, attribute: "readonly", reflect: true })], _validationMessage_dec = [n({ type: String, attribute: "validation-message", reflect: true })], _invalid_dec = [n({ type: Boolean, reflect: true })], _valid_dec = [n({ type: Boolean, reflect: true })], _hasValue_dec = [n({ type: Boolean, reflect: true, attribute: "has-value" })], _hasPlaceholder_dec = [n({ type: Boolean, reflect: true, attribute: "has-placeholder" })], _hoverlabelActive_dec = [n({ type: Boolean, reflect: true, attribute: "hoverlabel-active" })], __value_dec = [r$1()], __labelFor_dec = [r$1()], _onMustRevalidateInternal_dec = [wt("input", { target: "host" }), wt("invalid", { target: "host" })], _onClick_dec$1 = [wt("click")], _onShadowChange_dec = [wt("change", { target: "shadowRoot" })], _onChange_dec = [wt("change")], _onInput_dec = [wt("input", { options: { capture: true } })], _a$b) {
+})], _multiple_dec = [n({ type: Boolean })], _disabled_dec = [n({ type: Boolean, reflect: true })], _readOnly_dec = [n({ type: Boolean, attribute: "readonly", reflect: true })], _validationMessage_dec = [n({ type: String, attribute: "validation-message", reflect: true })], _invalid_dec = [n({ type: Boolean, reflect: true })], _valid_dec = [n({ type: Boolean, reflect: true })], _hasValue_dec = [n({ type: Boolean, reflect: true, attribute: "has-value" })], _hasPlaceholder_dec = [n({ type: Boolean, reflect: true, attribute: "has-placeholder" })], _hoverlabelActive_dec = [n({ type: Boolean, reflect: true, attribute: "hoverlabel-active" })], __value_dec = [r$1()], __labelFor_dec = [r$1()], _onMustRevalidateInternal_dec = [wt("input", { target: "host" }), wt("invalid", { target: "host" })], _onClick_dec$1 = [wt("click")], _onShadowChange_dec = [wt("change", { target: "shadowRoot" })], _onChange_dec = [wt("change")], _onInput_dec = [wt("input", { options: { capture: true } })], _a$d) {
   constructor() {
     super();
-    __runInitializers$b(_init$b, 5, this);
-    __privateAdd$9(this, _NteInput_instances);
-    __privateAdd$9(this, _type, __runInitializers$b(_init$b, 8, this, "text")), __runInitializers$b(_init$b, 11, this);
-    __privateAdd$9(this, _label, __runInitializers$b(_init$b, 12, this, "")), __runInitializers$b(_init$b, 15, this);
-    __privateAdd$9(this, _onText, __runInitializers$b(_init$b, 16, this, "")), __runInitializers$b(_init$b, 19, this);
-    __privateAdd$9(this, _offText, __runInitializers$b(_init$b, 20, this, "")), __runInitializers$b(_init$b, 23, this);
-    __privateAdd$9(this, _placeholder, __runInitializers$b(_init$b, 24, this, "")), __runInitializers$b(_init$b, 27, this);
-    __privateAdd$9(this, _options, __runInitializers$b(_init$b, 28, this, null)), __runInitializers$b(_init$b, 31, this);
-    __privateAdd$9(this, _multiple, __runInitializers$b(_init$b, 32, this, false)), __runInitializers$b(_init$b, 35, this);
-    __privateAdd$9(this, _disabled, __runInitializers$b(_init$b, 36, this, false)), __runInitializers$b(_init$b, 39, this);
-    __privateAdd$9(this, _readOnly, __runInitializers$b(_init$b, 40, this, false)), __runInitializers$b(_init$b, 43, this);
-    __privateAdd$9(this, _validationMessage, __runInitializers$b(_init$b, 44, this, "")), __runInitializers$b(_init$b, 47, this);
-    __privateAdd$9(this, _invalid, __runInitializers$b(_init$b, 48, this, false)), __runInitializers$b(_init$b, 51, this);
-    __privateAdd$9(this, _valid, __runInitializers$b(_init$b, 52, this, false)), __runInitializers$b(_init$b, 55, this);
-    __privateAdd$9(this, _hasValue, __runInitializers$b(_init$b, 56, this, false)), __runInitializers$b(_init$b, 59, this);
-    __privateAdd$9(this, _hasPlaceholder, __runInitializers$b(_init$b, 60, this, false)), __runInitializers$b(_init$b, 63, this);
-    __privateAdd$9(this, _hoverlabelActive, __runInitializers$b(_init$b, 64, this, false)), __runInitializers$b(_init$b, 67, this);
-    __privateAdd$9(this, __value, __runInitializers$b(_init$b, 68, this)), __runInitializers$b(_init$b, 71, this);
-    __privateAdd$9(this, __labelFor, __runInitializers$b(_init$b, 72, this, NTE_INPUT_CONTROL_ID)), __runInitializers$b(_init$b, 75, this);
-    __privateAdd$9(this, _plugin);
-    __privateAdd$9(this, _pluginStyleElement);
-    __privateAdd$9(this, _pluginConstructableStyleSheet);
-    __privateAdd$9(this, _internals, null);
+    __runInitializers$d(_init$d, 5, this);
+    __privateAdd$b(this, _NteInput_instances);
+    __privateAdd$b(this, _type, __runInitializers$d(_init$d, 8, this, "text")), __runInitializers$d(_init$d, 11, this);
+    __privateAdd$b(this, _label, __runInitializers$d(_init$d, 12, this, "")), __runInitializers$d(_init$d, 15, this);
+    __privateAdd$b(this, _onText, __runInitializers$d(_init$d, 16, this, "")), __runInitializers$d(_init$d, 19, this);
+    __privateAdd$b(this, _offText, __runInitializers$d(_init$d, 20, this, "")), __runInitializers$d(_init$d, 23, this);
+    __privateAdd$b(this, _placeholder, __runInitializers$d(_init$d, 24, this, "")), __runInitializers$d(_init$d, 27, this);
+    __privateAdd$b(this, _options, __runInitializers$d(_init$d, 28, this, null)), __runInitializers$d(_init$d, 31, this);
+    __privateAdd$b(this, _multiple, __runInitializers$d(_init$d, 32, this, false)), __runInitializers$d(_init$d, 35, this);
+    __privateAdd$b(this, _disabled, __runInitializers$d(_init$d, 36, this, false)), __runInitializers$d(_init$d, 39, this);
+    __privateAdd$b(this, _readOnly, __runInitializers$d(_init$d, 40, this, false)), __runInitializers$d(_init$d, 43, this);
+    __privateAdd$b(this, _validationMessage, __runInitializers$d(_init$d, 44, this, "")), __runInitializers$d(_init$d, 47, this);
+    __privateAdd$b(this, _invalid, __runInitializers$d(_init$d, 48, this, false)), __runInitializers$d(_init$d, 51, this);
+    __privateAdd$b(this, _valid, __runInitializers$d(_init$d, 52, this, false)), __runInitializers$d(_init$d, 55, this);
+    __privateAdd$b(this, _hasValue, __runInitializers$d(_init$d, 56, this, false)), __runInitializers$d(_init$d, 59, this);
+    __privateAdd$b(this, _hasPlaceholder, __runInitializers$d(_init$d, 60, this, false)), __runInitializers$d(_init$d, 63, this);
+    __privateAdd$b(this, _hoverlabelActive, __runInitializers$d(_init$d, 64, this, false)), __runInitializers$d(_init$d, 67, this);
+    __privateAdd$b(this, __value, __runInitializers$d(_init$d, 68, this)), __runInitializers$d(_init$d, 71, this);
+    __privateAdd$b(this, __labelFor, __runInitializers$d(_init$d, 72, this, NTE_INPUT_CONTROL_ID)), __runInitializers$d(_init$d, 75, this);
+    __privateAdd$b(this, _plugin);
+    __privateAdd$b(this, _pluginStyleElement);
+    __privateAdd$b(this, _pluginConstructableStyleSheet);
+    __privateAdd$b(this, _internals, null);
     if (typeof this.attachInternals === "function") {
-      __privateSet$9(this, _internals, this.attachInternals());
+      __privateSet$b(this, _internals, this.attachInternals());
     }
   }
   static registerPlugin(pluginClass) {
@@ -2073,46 +2073,46 @@ let _NteInput = class _NteInput2 extends (_a$b = nextrap_element({
   }
   async connectedCallback() {
     await lt();
-    const pluginClass = _NteInput2.getPlugin(__privateGet$9(this, _NteInput_instances, normalizedType_get));
+    const pluginClass = _NteInput2.getPlugin(__privateGet$b(this, _NteInput_instances, normalizedType_get));
     if (!pluginClass) {
-      throw new Error(`No plugin for type ${__privateGet$9(this, _NteInput_instances, normalizedType_get)}`);
+      throw new Error(`No plugin for type ${__privateGet$b(this, _NteInput_instances, normalizedType_get)}`);
     }
-    __privateSet$9(this, _plugin, new pluginClass(this));
+    __privateSet$b(this, _plugin, new pluginClass(this));
     if (this._value === void 0) {
-      this._value = __privateGet$9(this, _plugin)?.getInitValue();
+      this._value = __privateGet$b(this, _plugin)?.getInitValue();
     }
-    if (__privateMethod$9(this, _NteInput_instances, willValidate_fn).call(this) && typeof __privateGet$9(this, _internals)?.setValidity === "function") {
-      __privateGet$9(this, _internals).setValidity({ customError: true, badInput: true }, "Invalid value");
+    if (__privateMethod$a(this, _NteInput_instances, willValidate_fn).call(this) && typeof __privateGet$b(this, _internals)?.setValidity === "function") {
+      __privateGet$b(this, _internals).setValidity({ customError: true, badInput: true }, "Invalid value");
     }
     super.connectedCallback();
-    __privateMethod$9(this, _NteInput_instances, applyPluginStyleSheet_fn).call(this, __privateGet$9(this, _plugin).getStyleSheet());
-    __privateGet$9(this, _plugin)?.connected();
+    __privateMethod$a(this, _NteInput_instances, applyPluginStyleSheet_fn).call(this, __privateGet$b(this, _plugin).getStyleSheet());
+    __privateGet$b(this, _plugin)?.connected();
   }
   disconnectedCallback() {
     super.disconnectedCallback();
-    __privateGet$9(this, _plugin)?.disconnected();
+    __privateGet$b(this, _plugin)?.disconnected();
   }
   // Exposes the form-associated validity contract so tj-form can validate this custom control before submit.
   checkValidity() {
     if (this.disabled || this.readOnly) return true;
-    return __privateGet$9(this, _internals)?.checkValidity() ?? __privateGet$9(this, _plugin)?.isValid() ?? true;
+    return __privateGet$b(this, _internals)?.checkValidity() ?? __privateGet$b(this, _plugin)?.isValid() ?? true;
   }
   // Reports the native validation state and lets the browser display the control's validation feedback.
   reportValidity() {
     if (this.disabled || this.readOnly) return true;
-    return __privateGet$9(this, _internals)?.reportValidity() ?? __privateGet$9(this, _plugin)?.isValid() ?? true;
+    return __privateGet$b(this, _internals)?.reportValidity() ?? __privateGet$b(this, _plugin)?.isValid() ?? true;
   }
   attributeChangedCallback(name, oldValue, newValue) {
     super.attributeChangedCallback(name, oldValue, newValue);
-    __privateGet$9(this, _plugin)?.onHostAttributeChange(name, oldValue, newValue);
+    __privateGet$b(this, _plugin)?.onHostAttributeChange(name, oldValue, newValue);
   }
   updated(changedProperties) {
     super.updated(changedProperties);
-    __privateGet$9(this, _plugin)?.updated(changedProperties);
+    __privateGet$b(this, _plugin)?.updated(changedProperties);
     this.syncPluginState();
     if (changedProperties.has("disabled") || changedProperties.has("readOnly")) {
       if (this.disabled || this.readOnly) {
-        __privateGet$9(this, _internals)?.setValidity?.({});
+        __privateGet$b(this, _internals)?.setValidity?.({});
         this.invalid = false;
         this.valid = false;
       } else if (changedProperties.get("disabled") === true || changedProperties.get("readOnly") === true) {
@@ -2121,7 +2121,7 @@ let _NteInput = class _NteInput2 extends (_a$b = nextrap_element({
     }
   }
   render() {
-    const plugin = __privateGet$9(this, _plugin);
+    const plugin = __privateGet$b(this, _plugin);
     const isHoverLabel = this.classList.contains("hoverlabel");
     const pluginHtml = plugin?.render(this.renderContext);
     const labelTemplate = b`
@@ -2204,11 +2204,11 @@ let _NteInput = class _NteInput2 extends (_a$b = nextrap_element({
   get renderContext() {
     return {
       element: this,
-      type: __privateGet$9(this, _NteInput_instances, normalizedType_get)
+      type: __privateGet$b(this, _NteInput_instances, normalizedType_get)
     };
   }
   get form() {
-    return __privateGet$9(this, _internals)?.form ?? null;
+    return __privateGet$b(this, _internals)?.form ?? null;
   }
   get name() {
     return this.getAttribute("name") ?? "";
@@ -2221,37 +2221,37 @@ let _NteInput = class _NteInput2 extends (_a$b = nextrap_element({
     this.syncPluginState();
   }
   get selectedOptions() {
-    return __privateGet$9(this, _plugin)?.getSelectedOptions() ?? [];
+    return __privateGet$b(this, _plugin)?.getSelectedOptions() ?? [];
   }
   syncPluginState() {
-    const plugin = __privateGet$9(this, _plugin);
+    const plugin = __privateGet$b(this, _plugin);
     this.hasValue = plugin?.hasValue() ?? false;
     this.hasPlaceholder = plugin?.hasPlaceholder() ?? this.hasAttribute("placeholder");
     this.hoverlabelActive = plugin?.isHoverlabelActive() ?? false;
     this._labelFor = plugin?.getLabelFor() ?? NTE_INPUT_CONTROL_ID;
-    __privateMethod$9(this, _NteInput_instances, syncFormValue_fn).call(this);
+    __privateMethod$a(this, _NteInput_instances, syncFormValue_fn).call(this);
   }
   formResetCallback() {
-    __privateGet$9(this, _plugin)?.formResetCallback();
+    __privateGet$b(this, _plugin)?.formResetCallback();
     this.syncPluginState();
   }
   formDisabledCallback(disabled) {
-    __privateGet$9(this, _plugin)?.formDisabledCallback(disabled);
+    __privateGet$b(this, _plugin)?.formDisabledCallback(disabled);
     this.syncPluginState();
   }
   onMustRevalidateInternal() {
-    if (!__privateMethod$9(this, _NteInput_instances, willValidate_fn).call(this)) {
+    if (!__privateMethod$a(this, _NteInput_instances, willValidate_fn).call(this)) {
       return;
     }
-    if (__privateGet$9(this, _plugin)?.isValid() === true) {
-      if (typeof __privateGet$9(this, _internals)?.setValidity === "function") {
-        __privateGet$9(this, _internals).setValidity({});
+    if (__privateGet$b(this, _plugin)?.isValid() === true) {
+      if (typeof __privateGet$b(this, _internals)?.setValidity === "function") {
+        __privateGet$b(this, _internals).setValidity({});
       }
       this.removeAttribute("invalid");
       this.setAttribute("valid", "");
     } else {
-      if (typeof __privateGet$9(this, _internals)?.setValidity === "function") {
-        __privateGet$9(this, _internals).setValidity({ customError: true, badInput: true }, "Invalid value");
+      if (typeof __privateGet$b(this, _internals)?.setValidity === "function") {
+        __privateGet$b(this, _internals).setValidity({ customError: true, badInput: true }, "Invalid value");
       }
       this.setAttribute("invalid", "");
       this.removeAttribute("valid");
@@ -2276,8 +2276,8 @@ let _NteInput = class _NteInput2 extends (_a$b = nextrap_element({
     if (this.hasAttribute("disabled")) {
       return;
     }
-    __privateGet$9(this, _plugin)?.onClick(e2);
-    __privateGet$9(this, _plugin)?.getFormElement()?.focus();
+    __privateGet$b(this, _plugin)?.onClick(e2);
+    __privateGet$b(this, _plugin)?.getFormElement()?.focus();
   }
   onShadowChange(e2) {
     if (e2.composed || this.disabled || this.readOnly) return;
@@ -2285,14 +2285,14 @@ let _NteInput = class _NteInput2 extends (_a$b = nextrap_element({
   }
   onChange(e2) {
     if (this.disabled || this.readOnly) return;
-    __privateGet$9(this, _plugin)?.onChange(e2);
+    __privateGet$b(this, _plugin)?.onChange(e2);
   }
   onInput(e2) {
     if (this.disabled || this.readOnly) return;
-    __privateGet$9(this, _plugin)?.onInput(e2);
+    __privateGet$b(this, _plugin)?.onInput(e2);
   }
 };
-_init$b = __decoratorStart$b(_a$b);
+_init$d = __decoratorStart$d(_a$d);
 _type = /* @__PURE__ */ new WeakMap();
 _label = /* @__PURE__ */ new WeakMap();
 _onText = /* @__PURE__ */ new WeakMap();
@@ -2316,14 +2316,14 @@ _pluginConstructableStyleSheet = /* @__PURE__ */ new WeakMap();
 _internals = /* @__PURE__ */ new WeakMap();
 _NteInput_instances = /* @__PURE__ */ new WeakSet();
 syncFormValue_fn = function() {
-  if (!__privateGet$9(this, _internals) || typeof __privateGet$9(this, _internals).setFormValue !== "function") {
+  if (!__privateGet$b(this, _internals) || typeof __privateGet$b(this, _internals).setFormValue !== "function") {
     return;
   }
   if (!this.name || this.hasAttribute("disabled")) {
-    __privateGet$9(this, _internals).setFormValue(null);
+    __privateGet$b(this, _internals).setFormValue(null);
     return;
   }
-  __privateGet$9(this, _internals).setFormValue(__privateGet$9(this, _plugin)?.getFormValue() ?? null);
+  __privateGet$b(this, _internals).setFormValue(__privateGet$b(this, _plugin)?.getFormValue() ?? null);
 };
 willValidate_fn = function() {
   if (this.hasAttribute("required") && !this.hasAttribute("disabled") && !this.hasAttribute("readonly")) {
@@ -2336,58 +2336,58 @@ applyPluginStyleSheet_fn = function(styleSheet) {
   if (!(renderRoot instanceof ShadowRoot)) {
     return;
   }
-  if (__privateGet$9(this, _pluginConstructableStyleSheet) && "adoptedStyleSheets" in renderRoot) {
+  if (__privateGet$b(this, _pluginConstructableStyleSheet) && "adoptedStyleSheets" in renderRoot) {
     renderRoot.adoptedStyleSheets = renderRoot.adoptedStyleSheets.filter(
-      (sheet) => sheet !== __privateGet$9(this, _pluginConstructableStyleSheet)
+      (sheet) => sheet !== __privateGet$b(this, _pluginConstructableStyleSheet)
     );
-    __privateSet$9(this, _pluginConstructableStyleSheet, void 0);
+    __privateSet$b(this, _pluginConstructableStyleSheet, void 0);
   }
-  __privateGet$9(this, _pluginStyleElement)?.remove();
-  __privateSet$9(this, _pluginStyleElement, void 0);
+  __privateGet$b(this, _pluginStyleElement)?.remove();
+  __privateSet$b(this, _pluginStyleElement, void 0);
   if (!styleSheet) {
     return;
   }
   if (typeof CSSStyleSheet !== "undefined" && styleSheet instanceof CSSStyleSheet && "adoptedStyleSheets" in renderRoot) {
     renderRoot.adoptedStyleSheets = [...renderRoot.adoptedStyleSheets, styleSheet];
-    __privateSet$9(this, _pluginConstructableStyleSheet, styleSheet);
+    __privateSet$b(this, _pluginConstructableStyleSheet, styleSheet);
     return;
   }
   const styleElement = document.createElement("style");
-  styleElement.setAttribute("data-plugin-style", __privateGet$9(this, _NteInput_instances, normalizedType_get));
+  styleElement.setAttribute("data-plugin-style", __privateGet$b(this, _NteInput_instances, normalizedType_get));
   styleElement.textContent = typeof styleSheet === "string" ? styleSheet : Array.from(styleSheet.cssRules, (rule) => rule.cssText).join("\n");
   renderRoot.append(styleElement);
-  __privateSet$9(this, _pluginStyleElement, styleElement);
+  __privateSet$b(this, _pluginStyleElement, styleElement);
 };
 normalizedType_get = function() {
   return this.type.trim().toLowerCase() || "text";
 };
-__decorateElement$b(_init$b, 4, "type", _type_dec, _NteInput, _type);
-__decorateElement$b(_init$b, 4, "label", _label_dec, _NteInput, _label);
-__decorateElement$b(_init$b, 4, "onText", _onText_dec, _NteInput, _onText);
-__decorateElement$b(_init$b, 4, "offText", _offText_dec, _NteInput, _offText);
-__decorateElement$b(_init$b, 4, "placeholder", _placeholder_dec, _NteInput, _placeholder);
-__decorateElement$b(_init$b, 4, "options", _options_dec, _NteInput, _options);
-__decorateElement$b(_init$b, 4, "multiple", _multiple_dec, _NteInput, _multiple);
-__decorateElement$b(_init$b, 4, "disabled", _disabled_dec, _NteInput, _disabled);
-__decorateElement$b(_init$b, 4, "readOnly", _readOnly_dec, _NteInput, _readOnly);
-__decorateElement$b(_init$b, 4, "validationMessage", _validationMessage_dec, _NteInput, _validationMessage);
-__decorateElement$b(_init$b, 4, "invalid", _invalid_dec, _NteInput, _invalid);
-__decorateElement$b(_init$b, 4, "valid", _valid_dec, _NteInput, _valid);
-__decorateElement$b(_init$b, 4, "hasValue", _hasValue_dec, _NteInput, _hasValue);
-__decorateElement$b(_init$b, 4, "hasPlaceholder", _hasPlaceholder_dec, _NteInput, _hasPlaceholder);
-__decorateElement$b(_init$b, 4, "hoverlabelActive", _hoverlabelActive_dec, _NteInput, _hoverlabelActive);
-__decorateElement$b(_init$b, 4, "_value", __value_dec, _NteInput, __value);
-__decorateElement$b(_init$b, 4, "_labelFor", __labelFor_dec, _NteInput, __labelFor);
-__decorateElement$b(_init$b, 1, "onMustRevalidateInternal", _onMustRevalidateInternal_dec, _NteInput);
-__decorateElement$b(_init$b, 1, "onClick", _onClick_dec$1, _NteInput);
-__decorateElement$b(_init$b, 1, "onShadowChange", _onShadowChange_dec, _NteInput);
-__decorateElement$b(_init$b, 1, "onChange", _onChange_dec, _NteInput);
-__decorateElement$b(_init$b, 1, "onInput", _onInput_dec, _NteInput);
-_NteInput = __decorateElement$b(_init$b, 0, "NteInput", _NteInput_decorators, _NteInput);
+__decorateElement$d(_init$d, 4, "type", _type_dec, _NteInput, _type);
+__decorateElement$d(_init$d, 4, "label", _label_dec, _NteInput, _label);
+__decorateElement$d(_init$d, 4, "onText", _onText_dec, _NteInput, _onText);
+__decorateElement$d(_init$d, 4, "offText", _offText_dec, _NteInput, _offText);
+__decorateElement$d(_init$d, 4, "placeholder", _placeholder_dec, _NteInput, _placeholder);
+__decorateElement$d(_init$d, 4, "options", _options_dec, _NteInput, _options);
+__decorateElement$d(_init$d, 4, "multiple", _multiple_dec, _NteInput, _multiple);
+__decorateElement$d(_init$d, 4, "disabled", _disabled_dec, _NteInput, _disabled);
+__decorateElement$d(_init$d, 4, "readOnly", _readOnly_dec, _NteInput, _readOnly);
+__decorateElement$d(_init$d, 4, "validationMessage", _validationMessage_dec, _NteInput, _validationMessage);
+__decorateElement$d(_init$d, 4, "invalid", _invalid_dec, _NteInput, _invalid);
+__decorateElement$d(_init$d, 4, "valid", _valid_dec, _NteInput, _valid);
+__decorateElement$d(_init$d, 4, "hasValue", _hasValue_dec, _NteInput, _hasValue);
+__decorateElement$d(_init$d, 4, "hasPlaceholder", _hasPlaceholder_dec, _NteInput, _hasPlaceholder);
+__decorateElement$d(_init$d, 4, "hoverlabelActive", _hoverlabelActive_dec, _NteInput, _hoverlabelActive);
+__decorateElement$d(_init$d, 4, "_value", __value_dec, _NteInput, __value);
+__decorateElement$d(_init$d, 4, "_labelFor", __labelFor_dec, _NteInput, __labelFor);
+__decorateElement$d(_init$d, 1, "onMustRevalidateInternal", _onMustRevalidateInternal_dec, _NteInput);
+__decorateElement$d(_init$d, 1, "onClick", _onClick_dec$1, _NteInput);
+__decorateElement$d(_init$d, 1, "onShadowChange", _onShadowChange_dec, _NteInput);
+__decorateElement$d(_init$d, 1, "onChange", _onChange_dec, _NteInput);
+__decorateElement$d(_init$d, 1, "onInput", _onInput_dec, _NteInput);
+_NteInput = __decorateElement$d(_init$d, 0, "NteInput", _NteInput_decorators, _NteInput);
 _NteInput.formAssociated = true;
-_NteInput.styles = [r(style$k), r(resetStyle)];
+_NteInput.styles = [r(style$l), r(resetStyle)];
 _NteInput.plugins = /* @__PURE__ */ new Map();
-__runInitializers$b(_init$b, 1, _NteInput);
+__runInitializers$d(_init$d, 1, _NteInput);
 let NteInput = _NteInput;
 class NteInputPluginInterface {
   constructor(host) {
@@ -2528,10 +2528,10 @@ class AbstractNteInputPlugin extends NteInputPluginInterface {
     return this.hasPlaceholder() || this.hasValue();
   }
 }
-const style$j = "/* checkbox styling is applied via light DOM mixins */";
+const style$k = "/* checkbox styling is applied via light DOM mixins */";
 const _DefaultCheckboxPlugin = class _DefaultCheckboxPlugin extends AbstractNteInputPlugin {
   getStyleSheet() {
-    return style$j;
+    return style$k;
   }
   get checkbox() {
     return this.query('input[type="checkbox"]');
@@ -2640,10 +2640,10 @@ function resolveSelectedInputOptions(element, selectedValues) {
   const valueSet = new Set(Array.from(selectedValues).map((value) => String(value)));
   return resolveInputOptions(element).filter((option) => valueSet.has(option.value));
 }
-const style$i = "select {\n  width: 100%;\n  min-width: 0;\n  color: inherit;\n  font: inherit;\n  background: transparent;\n  border: 0;\n  outline: 0;\n}\n\n:host(.inline) select {\n  width: auto;\n  min-width: max-content;\n}";
+const style$j = "select {\n  width: 100%;\n  min-width: 0;\n  color: inherit;\n  font: inherit;\n  background: transparent;\n  border: 0;\n  outline: 0;\n}\n\n:host(.inline) select {\n  width: auto;\n  min-width: max-content;\n}";
 const _DefaultSelectPlugin = class _DefaultSelectPlugin extends AbstractNteInputPlugin {
   getStyleSheet() {
-    return style$i;
+    return style$j;
   }
   get select() {
     return this.query("select");
@@ -2700,10 +2700,10 @@ const _DefaultSelectPlugin = class _DefaultSelectPlugin extends AbstractNteInput
 };
 _DefaultSelectPlugin.types = ["select"];
 let DefaultSelectPlugin = _DefaultSelectPlugin;
-const style$h = "[part~=option-list] {\n  width: 100%;\n}";
+const style$i = "[part~=option-list] {\n  width: 100%;\n}";
 const _DefaultSelectRadioPlugin = class _DefaultSelectRadioPlugin extends AbstractNteInputPlugin {
   getStyleSheet() {
-    return style$h;
+    return style$i;
   }
   get inputs() {
     return this.queryAll("#control input");
@@ -2785,10 +2785,10 @@ const _DefaultSelectRadioPlugin = class _DefaultSelectRadioPlugin extends Abstra
 };
 _DefaultSelectRadioPlugin.types = ["select-radio"];
 let DefaultSelectRadioPlugin = _DefaultSelectRadioPlugin;
-const style$g = '.switch {\n  --switch-width: 2.5rem;\n  --switch-height: 1.5rem;\n  --switch-thumb-size: calc(var(--switch-height) - (var(--switch-padding) * 2));\n  --switch-thumb-offset: var(--switch-padding);\n  --switch-thumb-translate: calc(var(--switch-width) - var(--switch-height));\n  --switch-padding: 0.1875rem;\n  --switch-gap: 0.625rem;\n  --switch-off-bg: var(--nt-gray-400, #adb5bd);\n  --switch-on-bg: var(--nt-primary, #0d6efd);\n  --switch-off-border: transparent;\n  --switch-on-border: transparent;\n  --switch-thumb-bg: #fff;\n  --switch-thumb-checked-bg: #fff;\n  --switch-radius: 999px;\n  --switch-thumb-radius: 50%;\n  --switch-focus-ring: var(--nt-focus-ring, rgba(13, 110, 253, 0.35));\n  position: relative;\n  display: inline-flex;\n  align-items: center;\n  gap: var(--switch-gap);\n  color: var(--nt-text, currentColor);\n  line-height: 1.25;\n  cursor: pointer;\n  -webkit-tap-highlight-color: transparent;\n}\n.switch:has(.switch-input:disabled) {\n  cursor: not-allowed;\n}\n.switch.switch-theme {\n  --switch-theme-icon-color: var(--nt-text-muted, #6c757d);\n  --switch-theme-icon-active-color: var(--nt-primary, #0d6efd);\n  --switch-theme-icon-inactive-opacity: 0.42;\n}\n.switch.switch-theme .switch-control {\n  order: 1;\n}\n.switch.switch-theme .switch-label {\n  order: 3;\n}\n.switch.switch-theme [data-switch-theme-icon] {\n  display: inline-grid;\n  place-items: center;\n  width: var(--switch-theme-icon-size, var(--switch-height));\n  height: var(--switch-theme-icon-size, var(--switch-height));\n  flex: 0 0 auto;\n  transition: color 160ms ease, opacity 160ms ease, transform 160ms ease;\n}\n.switch.switch-theme [data-switch-theme-icon] svg {\n  display: block;\n  width: 100%;\n  height: 100%;\n  fill: none;\n  stroke: currentColor;\n  stroke-width: 1.8;\n  stroke-linecap: round;\n  stroke-linejoin: round;\n}\n.switch.switch-theme [data-switch-theme-icon=light] {\n  order: 0;\n}\n.switch.switch-theme [data-switch-theme-icon=dark] {\n  order: 2;\n}\n.switch.switch-theme .switch-input:not(:checked) ~ [data-switch-theme-icon=light],\n.switch.switch-theme .switch-input:checked ~ [data-switch-theme-icon=dark] {\n  color: var(--switch-theme-icon-active-color);\n  opacity: 1;\n  transform: scale(1);\n}\n.switch.switch-theme .switch-input:checked ~ [data-switch-theme-icon=light],\n.switch.switch-theme .switch-input:not(:checked) ~ [data-switch-theme-icon=dark] {\n  color: var(--switch-theme-icon-color);\n  opacity: var(--switch-theme-icon-inactive-opacity);\n  transform: scale(0.9);\n}\n@media (prefers-reduced-motion: reduce) {\n  .switch.switch-theme [data-switch-theme-icon] {\n    transition-duration: 0.01ms;\n  }\n}\n@media (forced-colors: active) {\n  .switch.switch-theme .switch-input:not(:checked) ~ [data-switch-theme-icon=light],\n  .switch.switch-theme .switch-input:checked ~ [data-switch-theme-icon=dark] {\n    color: Highlight;\n  }\n  .switch.switch-theme .switch-input:checked ~ [data-switch-theme-icon=light],\n  .switch.switch-theme .switch-input:not(:checked) ~ [data-switch-theme-icon=dark] {\n    color: GrayText;\n  }\n}\n\n.switch-input {\n  position: absolute;\n  width: 1px;\n  height: 1px;\n  padding: 0;\n  margin: -1px;\n  overflow: hidden;\n  clip-path: inset(50%);\n  white-space: nowrap;\n  border: 0;\n}\n.switch-input:checked + .switch-control {\n  background-color: var(--switch-on-bg);\n  border-color: var(--switch-on-border);\n}\n.switch-input:checked + .switch-control::after {\n  background-color: var(--switch-thumb-checked-bg);\n  transform: translateX(var(--switch-thumb-translate));\n}\n.switch-input:focus-visible + .switch-control {\n  outline: 0;\n  box-shadow: 0 0 0 0.25rem var(--switch-focus-ring);\n}\n.switch-input:disabled + .switch-control, .switch-input:disabled ~ .switch-label {\n  opacity: 0.55;\n  cursor: not-allowed;\n}\n@media (forced-colors: active) {\n  .switch-input:focus-visible + .switch-control {\n    outline: 2px solid Highlight;\n    outline-offset: 2px;\n    box-shadow: none;\n  }\n  .switch-input:checked + .switch-control {\n    background-color: Highlight;\n    border-color: Highlight;\n  }\n}\n\n.switch-control {\n  position: relative;\n  flex: 0 0 auto;\n  width: var(--switch-width);\n  height: var(--switch-height);\n  box-sizing: border-box;\n  background-color: var(--switch-off-bg);\n  border: var(--nt-border-width, 1px) solid var(--switch-off-border);\n  border-radius: var(--switch-radius);\n  transition: background-color 160ms ease, border-color 160ms ease, box-shadow 160ms ease;\n}\n.switch-control::after {\n  content: "";\n  position: absolute;\n  top: var(--switch-thumb-offset);\n  left: var(--switch-thumb-offset);\n  width: var(--switch-thumb-size);\n  height: var(--switch-thumb-size);\n  box-sizing: border-box;\n  background-color: var(--switch-thumb-bg);\n  border-radius: var(--switch-thumb-radius);\n  box-shadow: var(--switch-thumb-shadow, 0 1px 2px rgba(0, 0, 0, 0.28));\n  transition: transform 160ms ease, background-color 160ms ease;\n}\n@media (prefers-reduced-motion: reduce) {\n  .switch-control, .switch-control::after {\n    transition-duration: 0.01ms;\n  }\n}\n@media (forced-colors: active) {\n  .switch-control {\n    border-color: ButtonText;\n  }\n  .switch-control::after {\n    background-color: ButtonText;\n    box-shadow: none;\n  }\n}\n\n.switch-label {\n  user-select: none;\n}';
+const style$h = '.switch {\n  --switch-width: 2.5rem;\n  --switch-height: 1.5rem;\n  --switch-thumb-size: calc(var(--switch-height) - (var(--switch-padding) * 2));\n  --switch-thumb-offset: var(--switch-padding);\n  --switch-thumb-translate: calc(var(--switch-width) - var(--switch-height));\n  --switch-padding: 0.1875rem;\n  --switch-gap: 0.625rem;\n  --switch-off-bg: var(--nt-gray-400, #adb5bd);\n  --switch-on-bg: var(--nt-primary, #0d6efd);\n  --switch-off-border: transparent;\n  --switch-on-border: transparent;\n  --switch-thumb-bg: #fff;\n  --switch-thumb-checked-bg: #fff;\n  --switch-radius: 999px;\n  --switch-thumb-radius: 50%;\n  --switch-focus-ring: var(--nt-focus-ring, rgba(13, 110, 253, 0.35));\n  position: relative;\n  display: inline-flex;\n  align-items: center;\n  gap: var(--switch-gap);\n  color: var(--nt-text, currentColor);\n  line-height: 1.25;\n  cursor: pointer;\n  -webkit-tap-highlight-color: transparent;\n}\n.switch:has(.switch-input:disabled) {\n  cursor: not-allowed;\n}\n.switch.switch-theme {\n  --switch-theme-icon-color: var(--nt-text-muted, #6c757d);\n  --switch-theme-icon-active-color: var(--nt-primary, #0d6efd);\n  --switch-theme-icon-inactive-opacity: 0.42;\n}\n.switch.switch-theme .switch-control {\n  order: 1;\n}\n.switch.switch-theme .switch-label {\n  order: 3;\n}\n.switch.switch-theme [data-switch-theme-icon] {\n  display: inline-grid;\n  place-items: center;\n  width: var(--switch-theme-icon-size, var(--switch-height));\n  height: var(--switch-theme-icon-size, var(--switch-height));\n  flex: 0 0 auto;\n  transition: color 160ms ease, opacity 160ms ease, transform 160ms ease;\n}\n.switch.switch-theme [data-switch-theme-icon] svg {\n  display: block;\n  width: 100%;\n  height: 100%;\n  fill: none;\n  stroke: currentColor;\n  stroke-width: 1.8;\n  stroke-linecap: round;\n  stroke-linejoin: round;\n}\n.switch.switch-theme [data-switch-theme-icon=light] {\n  order: 0;\n}\n.switch.switch-theme [data-switch-theme-icon=dark] {\n  order: 2;\n}\n.switch.switch-theme .switch-input:not(:checked) ~ [data-switch-theme-icon=light],\n.switch.switch-theme .switch-input:checked ~ [data-switch-theme-icon=dark] {\n  color: var(--switch-theme-icon-active-color);\n  opacity: 1;\n  transform: scale(1);\n}\n.switch.switch-theme .switch-input:checked ~ [data-switch-theme-icon=light],\n.switch.switch-theme .switch-input:not(:checked) ~ [data-switch-theme-icon=dark] {\n  color: var(--switch-theme-icon-color);\n  opacity: var(--switch-theme-icon-inactive-opacity);\n  transform: scale(0.9);\n}\n@media (prefers-reduced-motion: reduce) {\n  .switch.switch-theme [data-switch-theme-icon] {\n    transition-duration: 0.01ms;\n  }\n}\n@media (forced-colors: active) {\n  .switch.switch-theme .switch-input:not(:checked) ~ [data-switch-theme-icon=light],\n  .switch.switch-theme .switch-input:checked ~ [data-switch-theme-icon=dark] {\n    color: Highlight;\n  }\n  .switch.switch-theme .switch-input:checked ~ [data-switch-theme-icon=light],\n  .switch.switch-theme .switch-input:not(:checked) ~ [data-switch-theme-icon=dark] {\n    color: GrayText;\n  }\n}\n\n.switch-input {\n  position: absolute;\n  width: 1px;\n  height: 1px;\n  padding: 0;\n  margin: -1px;\n  overflow: hidden;\n  clip-path: inset(50%);\n  white-space: nowrap;\n  border: 0;\n}\n.switch-input:checked + .switch-control {\n  background-color: var(--switch-on-bg);\n  border-color: var(--switch-on-border);\n}\n.switch-input:checked + .switch-control::after {\n  background-color: var(--switch-thumb-checked-bg);\n  transform: translateX(var(--switch-thumb-translate));\n}\n.switch-input:focus-visible + .switch-control {\n  outline: 0;\n  box-shadow: 0 0 0 0.25rem var(--switch-focus-ring);\n}\n.switch-input:disabled + .switch-control, .switch-input:disabled ~ .switch-label {\n  opacity: 0.55;\n  cursor: not-allowed;\n}\n@media (forced-colors: active) {\n  .switch-input:focus-visible + .switch-control {\n    outline: 2px solid Highlight;\n    outline-offset: 2px;\n    box-shadow: none;\n  }\n  .switch-input:checked + .switch-control {\n    background-color: Highlight;\n    border-color: Highlight;\n  }\n}\n\n.switch-control {\n  position: relative;\n  flex: 0 0 auto;\n  width: var(--switch-width);\n  height: var(--switch-height);\n  box-sizing: border-box;\n  background-color: var(--switch-off-bg);\n  border: var(--nt-border-width, 1px) solid var(--switch-off-border);\n  border-radius: var(--switch-radius);\n  transition: background-color 160ms ease, border-color 160ms ease, box-shadow 160ms ease;\n}\n.switch-control::after {\n  content: "";\n  position: absolute;\n  top: var(--switch-thumb-offset);\n  left: var(--switch-thumb-offset);\n  width: var(--switch-thumb-size);\n  height: var(--switch-thumb-size);\n  box-sizing: border-box;\n  background-color: var(--switch-thumb-bg);\n  border-radius: var(--switch-thumb-radius);\n  box-shadow: var(--switch-thumb-shadow, 0 1px 2px rgba(0, 0, 0, 0.28));\n  transition: transform 160ms ease, background-color 160ms ease;\n}\n@media (prefers-reduced-motion: reduce) {\n  .switch-control, .switch-control::after {\n    transition-duration: 0.01ms;\n  }\n}\n@media (forced-colors: active) {\n  .switch-control {\n    border-color: ButtonText;\n  }\n  .switch-control::after {\n    background-color: ButtonText;\n    box-shadow: none;\n  }\n}\n\n.switch-label {\n  user-select: none;\n}';
 const _DefaultSwitchPlugin = class _DefaultSwitchPlugin extends DefaultCheckboxPlugin {
   getStyleSheet() {
-    return style$g;
+    return style$h;
   }
   isLabelHidden() {
     return false;
@@ -2820,10 +2820,10 @@ const _DefaultSwitchPlugin = class _DefaultSwitchPlugin extends DefaultCheckboxP
 };
 _DefaultSwitchPlugin.types = ["switch"];
 let DefaultSwitchPlugin = _DefaultSwitchPlugin;
-const style$f = "input {\n  width: 100%;\n  min-width: 0;\n  color: inherit;\n  font: inherit;\n  background: transparent;\n  border: 0;\n  outline: 0;\n}";
+const style$g = "input {\n  width: 100%;\n  min-width: 0;\n  color: inherit;\n  font: inherit;\n  background: transparent;\n  border: 0;\n  outline: 0;\n}";
 const _DefaultTextPlugin = class _DefaultTextPlugin extends AbstractNteInputPlugin {
   getStyleSheet() {
-    return style$f;
+    return style$g;
   }
   get input() {
     return this.query("input");
@@ -2865,10 +2865,10 @@ const _DefaultTextPlugin = class _DefaultTextPlugin extends AbstractNteInputPlug
 };
 _DefaultTextPlugin.types = ["text", "email", "password", "date"];
 let DefaultTextPlugin = _DefaultTextPlugin;
-const style$e = "textarea {\n  width: 100%;\n  min-width: 0;\n  color: inherit;\n  font: inherit;\n  background: transparent;\n  border: 0;\n  outline: 0;\n  overflow-y: hidden;\n  resize: none;\n}";
+const style$f = "textarea {\n  width: 100%;\n  min-width: 0;\n  color: inherit;\n  font: inherit;\n  background: transparent;\n  border: 0;\n  outline: 0;\n  overflow-y: hidden;\n  resize: none;\n}";
 const _DefaultTextareaPlugin = class _DefaultTextareaPlugin extends AbstractNteInputPlugin {
   getStyleSheet() {
-    return style$e;
+    return style$f;
   }
   get textarea() {
     return this.query("textarea");
@@ -2928,7 +2928,7 @@ const _DefaultTextareaPlugin = class _DefaultTextareaPlugin extends AbstractNteI
 };
 _DefaultTextareaPlugin.types = ["textarea"];
 let DefaultTextareaPlugin = _DefaultTextareaPlugin;
-const style$d = "[part~=token-list] {\n  display: flex;\n  flex-wrap: wrap;\n  width: 100%;\n}\n\n[part~=token-input] {\n  min-width: 0;\n  color: inherit;\n  font: inherit;\n  background: transparent;\n  border: 0;\n  border-radius: 0;\n  outline: 0;\n  box-shadow: none;\n}";
+const style$e = "[part~=token-list] {\n  display: flex;\n  flex-wrap: wrap;\n  width: 100%;\n}\n\n[part~=token-input] {\n  min-width: 0;\n  color: inherit;\n  font: inherit;\n  background: transparent;\n  border: 0;\n  border-radius: 0;\n  outline: 0;\n  box-shadow: none;\n}";
 const _DefaultTokenInputPlugin = class _DefaultTokenInputPlugin extends AbstractNteInputPlugin {
   constructor() {
     super(...arguments);
@@ -2955,7 +2955,7 @@ const _DefaultTokenInputPlugin = class _DefaultTokenInputPlugin extends Abstract
     };
   }
   getStyleSheet() {
-    return style$d;
+    return style$e;
   }
   get input() {
     return this.query('input[type="text"]');
@@ -3120,68 +3120,68 @@ NteInput.registerPlugin(DefaultSelectRadioPlugin);
 NteInput.registerPlugin(DefaultCheckboxPlugin);
 NteInput.registerPlugin(DefaultSwitchPlugin);
 NteInput.registerPlugin(DefaultTokenInputPlugin);
-const style$c = "/* The ShadowDOM Styles */\n:host {\n  --image-aspect-ratio: var(--aspect-ratio, 16 / 9);\n  display: block;\n}\n\n#wrapper {\n  box-sizing: border-box;\n  display: flex;\n  flex-direction: column;\n  width: 100%;\n}\n\n*:has(> .slot-empty) {\n  display: none !important;\n}\n\n#header {\n  order: 2;\n}\n\n#image {\n  aspect-ratio: var(--image-aspect-ratio);\n  width: 100%;\n  height: auto;\n  display: block;\n}\n#image slot::slotted(p) {\n  display: contents;\n}\n#image {\n  overflow: hidden;\n  order: 1;\n  z-index: 2;\n  isolation: isolate;\n  position: relative;\n}\n#image #gradient {\n  border-radius: inherit;\n  left: 0;\n  top: 0;\n  width: 100%;\n  height: 100%;\n  position: absolute;\n}\n\n#content {\n  z-index: 3;\n  order: 50;\n  flex-grow: 1;\n}\n\n#footer {\n  order: 999;\n}\n\n#wrapper {\n  --_nte-card-first-bleed: var(--_nte-card-bleed-image-start, 0);\n}\n\n#wrapper:has(#header > .slot-empty):has(#content > .slot-empty):has(#footer > .slot-empty) {\n  --_nte-card-last-bleed: var(--_nte-card-bleed-image-end, 0);\n}\n\n#wrapper:has(#image > .slot-empty) {\n  --_nte-card-first-bleed: var(--_nte-card-bleed-header-start, 0);\n}\n\n#wrapper:has(#content > .slot-empty):has(#footer > .slot-empty) {\n  --_nte-card-last-bleed: var(--_nte-card-bleed-header-end, 0);\n}\n\n#wrapper:has(#image > .slot-empty):has(#header > .slot-empty) {\n  --_nte-card-first-bleed: var(--_nte-card-bleed-content-start, 0);\n}\n\n#wrapper:has(#footer > .slot-empty) {\n  --_nte-card-last-bleed: var(--_nte-card-bleed-content-end, 0);\n}\n\n#wrapper:has(#image > .slot-empty):has(#header > .slot-empty):has(#content > .slot-empty) {\n  --_nte-card-first-bleed: var(--_nte-card-bleed-footer-start, 0);\n}\n\n#wrapper {\n  --_nte-card-last-bleed: var(--_nte-card-bleed-footer-end, 0);\n}\n\n#wrapper:has(#image > .slot-empty):has(#header > .slot-empty):has(#content > .slot-empty):has(#footer > .slot-empty) {\n  display: none !important;\n}";
-var __create$a = Object.create;
-var __defProp$c = Object.defineProperty;
-var __getOwnPropDesc$e = Object.getOwnPropertyDescriptor;
-var __knownSymbol$a = (name, symbol) => (symbol = Symbol[name]) ? symbol : /* @__PURE__ */ Symbol.for("Symbol." + name);
-var __typeError$a = (msg) => {
+const style$d = "/* The ShadowDOM Styles */\n:host {\n  --image-aspect-ratio: var(--aspect-ratio, 16 / 9);\n  display: block;\n}\n\n#wrapper {\n  box-sizing: border-box;\n  display: flex;\n  flex-direction: column;\n  width: 100%;\n}\n\n*:has(> .slot-empty) {\n  display: none !important;\n}\n\n#header {\n  order: 2;\n}\n\n#image {\n  aspect-ratio: var(--image-aspect-ratio);\n  width: 100%;\n  height: auto;\n  display: block;\n}\n#image slot::slotted(p) {\n  display: contents;\n}\n#image {\n  overflow: hidden;\n  order: 1;\n  z-index: 2;\n  isolation: isolate;\n  position: relative;\n}\n#image #gradient {\n  border-radius: inherit;\n  left: 0;\n  top: 0;\n  width: 100%;\n  height: 100%;\n  position: absolute;\n}\n\n#content {\n  z-index: 3;\n  order: 50;\n  flex-grow: 1;\n}\n\n#footer {\n  order: 999;\n}\n\n#wrapper {\n  --_nte-card-first-bleed: var(--_nte-card-bleed-image-start, 0);\n}\n\n#wrapper:has(#header > .slot-empty):has(#content > .slot-empty):has(#footer > .slot-empty) {\n  --_nte-card-last-bleed: var(--_nte-card-bleed-image-end, 0);\n}\n\n#wrapper:has(#image > .slot-empty) {\n  --_nte-card-first-bleed: var(--_nte-card-bleed-header-start, 0);\n}\n\n#wrapper:has(#content > .slot-empty):has(#footer > .slot-empty) {\n  --_nte-card-last-bleed: var(--_nte-card-bleed-header-end, 0);\n}\n\n#wrapper:has(#image > .slot-empty):has(#header > .slot-empty) {\n  --_nte-card-first-bleed: var(--_nte-card-bleed-content-start, 0);\n}\n\n#wrapper:has(#footer > .slot-empty) {\n  --_nte-card-last-bleed: var(--_nte-card-bleed-content-end, 0);\n}\n\n#wrapper:has(#image > .slot-empty):has(#header > .slot-empty):has(#content > .slot-empty) {\n  --_nte-card-first-bleed: var(--_nte-card-bleed-footer-start, 0);\n}\n\n#wrapper {\n  --_nte-card-last-bleed: var(--_nte-card-bleed-footer-end, 0);\n}\n\n#wrapper:has(#image > .slot-empty):has(#header > .slot-empty):has(#content > .slot-empty):has(#footer > .slot-empty) {\n  display: none !important;\n}";
+var __create$c = Object.create;
+var __defProp$e = Object.defineProperty;
+var __getOwnPropDesc$g = Object.getOwnPropertyDescriptor;
+var __knownSymbol$c = (name, symbol) => (symbol = Symbol[name]) ? symbol : /* @__PURE__ */ Symbol.for("Symbol." + name);
+var __typeError$c = (msg) => {
   throw TypeError(msg);
 };
-var __defNormalProp$a = (obj, key, value) => key in obj ? __defProp$c(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
-var __name$a = (target, value) => __defProp$c(target, "name", { value, configurable: true });
-var __decoratorStart$a = (base) => [, , , __create$a(base?.[__knownSymbol$a("metadata")] ?? null)];
-var __decoratorStrings$a = ["class", "method", "getter", "setter", "accessor", "field", "value", "get", "set"];
-var __expectFn$a = (fn) => fn !== void 0 && typeof fn !== "function" ? __typeError$a("Function expected") : fn;
-var __decoratorContext$a = (kind, name, done, metadata, fns) => ({ kind: __decoratorStrings$a[kind], name, metadata, addInitializer: (fn) => done._ ? __typeError$a("Already initialized") : fns.push(__expectFn$a(fn || null)) });
-var __decoratorMetadata$a = (array, target) => __defNormalProp$a(target, __knownSymbol$a("metadata"), array[3]);
-var __runInitializers$a = (array, flags, self, value) => {
+var __defNormalProp$c = (obj, key, value) => key in obj ? __defProp$e(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
+var __name$b = (target, value) => __defProp$e(target, "name", { value, configurable: true });
+var __decoratorStart$c = (base) => [, , , __create$c(base?.[__knownSymbol$c("metadata")] ?? null)];
+var __decoratorStrings$c = ["class", "method", "getter", "setter", "accessor", "field", "value", "get", "set"];
+var __expectFn$c = (fn) => fn !== void 0 && typeof fn !== "function" ? __typeError$c("Function expected") : fn;
+var __decoratorContext$c = (kind, name, done, metadata, fns) => ({ kind: __decoratorStrings$c[kind], name, metadata, addInitializer: (fn) => done._ ? __typeError$c("Already initialized") : fns.push(__expectFn$c(fn || null)) });
+var __decoratorMetadata$c = (array, target) => __defNormalProp$c(target, __knownSymbol$c("metadata"), array[3]);
+var __runInitializers$c = (array, flags, self, value) => {
   for (var i2 = 0, fns = array[flags >> 1], n2 = fns && fns.length; i2 < n2; i2++) flags & 1 ? fns[i2].call(self) : value = fns[i2].call(self, value);
   return value;
 };
-var __decorateElement$a = (array, flags, name, decorators, target, extra) => {
+var __decorateElement$c = (array, flags, name, decorators, target, extra) => {
   var fn, it, done, ctx, access, k = flags & 7, s = !!(flags & 8), p = !!(flags & 16);
-  var j = k > 3 ? array.length + 1 : k ? s ? 1 : 2 : 0, key = __decoratorStrings$a[k + 5];
+  var j = k > 3 ? array.length + 1 : k ? s ? 1 : 2 : 0, key = __decoratorStrings$c[k + 5];
   var initializers = k > 3 && (array[j - 1] = []), extraInitializers = array[j] || (array[j] = []);
-  var desc = k && (!p && !s && (target = target.prototype), k < 5 && (k > 3 || !p) && __getOwnPropDesc$e(k < 4 ? target : { get [name]() {
-    return __privateGet$8(this, extra);
+  var desc = k && (!p && !s && (target = target.prototype), k < 5 && (k > 3 || !p) && __getOwnPropDesc$g(k < 4 ? target : { get [name]() {
+    return __privateGet$a(this, extra);
   }, set [name](x) {
-    return __privateSet$8(this, extra, x);
+    return __privateSet$a(this, extra, x);
   } }, name));
-  k ? p && k < 4 && __name$a(extra, (k > 2 ? "set " : k > 1 ? "get " : "") + name) : __name$a(target, name);
+  k ? p && k < 4 && __name$b(extra, (k > 2 ? "set " : k > 1 ? "get " : "") + name) : __name$b(target, name);
   for (var i2 = decorators.length - 1; i2 >= 0; i2--) {
-    ctx = __decoratorContext$a(k, name, done = {}, array[3], extraInitializers);
+    ctx = __decoratorContext$c(k, name, done = {}, array[3], extraInitializers);
     if (k) {
-      ctx.static = s, ctx.private = p, access = ctx.access = { has: p ? (x) => __privateIn$8(target, x) : (x) => name in x };
-      if (k ^ 3) access.get = p ? (x) => (k ^ 1 ? __privateGet$8 : __privateMethod$8)(x, target, k ^ 4 ? extra : desc.get) : (x) => x[name];
-      if (k > 2) access.set = p ? (x, y2) => __privateSet$8(x, target, y2, k ^ 4 ? extra : desc.set) : (x, y2) => x[name] = y2;
+      ctx.static = s, ctx.private = p, access = ctx.access = { has: p ? (x) => __privateIn$9(target, x) : (x) => name in x };
+      if (k ^ 3) access.get = p ? (x) => (k ^ 1 ? __privateGet$a : __privateMethod$9)(x, target, k ^ 4 ? extra : desc.get) : (x) => x[name];
+      if (k > 2) access.set = p ? (x, y2) => __privateSet$a(x, target, y2, k ^ 4 ? extra : desc.set) : (x, y2) => x[name] = y2;
     }
     it = (0, decorators[i2])(k ? k < 4 ? p ? extra : desc[key] : k > 4 ? void 0 : { get: desc.get, set: desc.set } : target, ctx), done._ = 1;
-    if (k ^ 4 || it === void 0) __expectFn$a(it) && (k > 4 ? initializers.unshift(it) : k ? p ? extra = it : desc[key] = it : target = it);
-    else if (typeof it !== "object" || it === null) __typeError$a("Object expected");
-    else __expectFn$a(fn = it.get) && (desc.get = fn), __expectFn$a(fn = it.set) && (desc.set = fn), __expectFn$a(fn = it.init) && initializers.unshift(fn);
+    if (k ^ 4 || it === void 0) __expectFn$c(it) && (k > 4 ? initializers.unshift(it) : k ? p ? extra = it : desc[key] = it : target = it);
+    else if (typeof it !== "object" || it === null) __typeError$c("Object expected");
+    else __expectFn$c(fn = it.get) && (desc.get = fn), __expectFn$c(fn = it.set) && (desc.set = fn), __expectFn$c(fn = it.init) && initializers.unshift(fn);
   }
-  return k || __decoratorMetadata$a(array, target), desc && __defProp$c(target, name, desc), p ? k ^ 4 ? extra : desc : target;
+  return k || __decoratorMetadata$c(array, target), desc && __defProp$e(target, name, desc), p ? k ^ 4 ? extra : desc : target;
 };
-var __accessCheck$8 = (obj, member, msg) => member.has(obj) || __typeError$a("Cannot " + msg);
-var __privateIn$8 = (member, obj) => Object(obj) !== obj ? __typeError$a('Cannot use the "in" operator on this value') : member.has(obj);
-var __privateGet$8 = (obj, member, getter) => (__accessCheck$8(obj, member, "read from private field"), getter ? getter.call(obj) : member.get(obj));
-var __privateAdd$8 = (obj, member, value) => member.has(obj) ? __typeError$a("Cannot add the same private member more than once") : member instanceof WeakSet ? member.add(obj) : member.set(obj, value);
-var __privateSet$8 = (obj, member, value, setter) => (__accessCheck$8(obj, member, "write to private field"), setter ? setter.call(obj, value) : member.set(obj, value), value);
-var __privateMethod$8 = (obj, member, method) => (__accessCheck$8(obj, member, "access private method"), method);
-var _name_dec$3, __count_dec, _a$a, _NteCardElement_decorators, _init$a, __count, _name$3, __linkAnchor;
+var __accessCheck$a = (obj, member, msg) => member.has(obj) || __typeError$c("Cannot " + msg);
+var __privateIn$9 = (member, obj) => Object(obj) !== obj ? __typeError$c('Cannot use the "in" operator on this value') : member.has(obj);
+var __privateGet$a = (obj, member, getter) => (__accessCheck$a(obj, member, "read from private field"), getter ? getter.call(obj) : member.get(obj));
+var __privateAdd$a = (obj, member, value) => member.has(obj) ? __typeError$c("Cannot add the same private member more than once") : member instanceof WeakSet ? member.add(obj) : member.set(obj, value);
+var __privateSet$a = (obj, member, value, setter) => (__accessCheck$a(obj, member, "write to private field"), setter ? setter.call(obj, value) : member.set(obj, value), value);
+var __privateMethod$9 = (obj, member, method) => (__accessCheck$a(obj, member, "access private method"), method);
+var _name_dec$3, __count_dec, _a$c, _NteCardElement_decorators, _init$c, __count, _name$3, __linkAnchor;
 _NteCardElement_decorators = [t("nte-card")];
-class NteCardElement extends (_a$a = nextrap_element({
+class NteCardElement extends (_a$c = nextrap_element({
   breakpoints: true,
   eventBinding: true,
   slotVisibility: true,
   subLayoutApply: true
-}), __count_dec = [r$1()], _name_dec$3 = [n({ type: String, reflect: true })], _a$a) {
+}), __count_dec = [r$1()], _name_dec$3 = [n({ type: String, reflect: true })], _a$c) {
   constructor() {
     super(...arguments);
-    __privateAdd$8(this, __count, __runInitializers$a(_init$a, 8, this, 0)), __runInitializers$a(_init$a, 11, this);
-    __privateAdd$8(this, _name$3, __runInitializers$a(_init$a, 12, this, "nte-card")), __runInitializers$a(_init$a, 15, this);
-    __privateAdd$8(this, __linkAnchor, null);
+    __privateAdd$a(this, __count, __runInitializers$c(_init$c, 8, this, 0)), __runInitializers$c(_init$c, 11, this);
+    __privateAdd$a(this, _name$3, __runInitializers$c(_init$c, 12, this, "nte-card")), __runInitializers$c(_init$c, 15, this);
+    __privateAdd$a(this, __linkAnchor, null);
     this.onLinkSlotChange = (e2) => {
       this.updateClickableFromLinkSlot(e2.target);
     };
@@ -3192,10 +3192,10 @@ class NteCardElement extends (_a$a = nextrap_element({
     this.onRegionSlotChange = () => this.updateRegionState();
   }
   get _linkAnchor() {
-    return __privateGet$8(this, __linkAnchor);
+    return __privateGet$a(this, __linkAnchor);
   }
   set _linkAnchor(_) {
-    __privateSet$8(this, __linkAnchor, _);
+    __privateSet$a(this, __linkAnchor, _);
   }
   getImageSlot() {
     return this.shadowRoot?.querySelector('slot[name="image"]');
@@ -3281,15 +3281,15 @@ class NteCardElement extends (_a$a = nextrap_element({
     return wrapper;
   }
 }
-_init$a = __decoratorStart$a(_a$a);
+_init$c = __decoratorStart$c(_a$c);
 __count = /* @__PURE__ */ new WeakMap();
 _name$3 = /* @__PURE__ */ new WeakMap();
 __linkAnchor = /* @__PURE__ */ new WeakMap();
-__decorateElement$a(_init$a, 4, "_count", __count_dec, NteCardElement, __count);
-__decorateElement$a(_init$a, 4, "name", _name_dec$3, NteCardElement, _name$3);
-NteCardElement = __decorateElement$a(_init$a, 0, "NteCardElement", _NteCardElement_decorators, NteCardElement);
-NteCardElement.styles = [r(style$c), r(resetStyle)];
-__runInitializers$a(_init$a, 1, NteCardElement);
+__decorateElement$c(_init$c, 4, "_count", __count_dec, NteCardElement, __count);
+__decorateElement$c(_init$c, 4, "name", _name_dec$3, NteCardElement, _name$3);
+NteCardElement = __decorateElement$c(_init$c, 0, "NteCardElement", _NteCardElement_decorators, NteCardElement);
+NteCardElement.styles = [r(style$d), r(resetStyle)];
+__runInitializers$c(_init$c, 1, NteCardElement);
 const componentStyles = `/* The ShadowDOM Styles */
 /* Refer to README.md for style guidelines */
 :host {
@@ -4132,14 +4132,14 @@ const getFullsizeStyles = (imgSrc) => {
         ${fullsizeCloseButtonStyle}
     `;
 };
-var __defProp$b = Object.defineProperty;
-var __getOwnPropDesc$d = Object.getOwnPropertyDescriptor;
+var __defProp$d = Object.defineProperty;
+var __getOwnPropDesc$f = Object.getOwnPropertyDescriptor;
 var __decorateClass$3 = (decorators, target, key, kind) => {
-  var result = kind > 1 ? void 0 : kind ? __getOwnPropDesc$d(target, key) : target;
+  var result = kind > 1 ? void 0 : kind ? __getOwnPropDesc$f(target, key) : target;
   for (var i2 = decorators.length - 1, decorator; i2 >= 0; i2--)
     if (decorator = decorators[i2])
       result = (kind ? decorator(target, key, result) : decorator(result)) || result;
-  if (kind && result) __defProp$b(target, key, result);
+  if (kind && result) __defProp$d(target, key, result);
   return result;
 };
 let NteImage = class extends i {
@@ -4916,14 +4916,14 @@ __decorateClass$3([
 NteImage = __decorateClass$3([
   t("nte-image")
 ], NteImage);
-var __defProp$a = Object.defineProperty;
-var __getOwnPropDesc$c = Object.getOwnPropertyDescriptor;
+var __defProp$c = Object.defineProperty;
+var __getOwnPropDesc$e = Object.getOwnPropertyDescriptor;
 var __decorateClass$2 = (decorators, target, key, kind) => {
-  var result = kind > 1 ? void 0 : kind ? __getOwnPropDesc$c(target, key) : target;
+  var result = kind > 1 ? void 0 : kind ? __getOwnPropDesc$e(target, key) : target;
   for (var i2 = decorators.length - 1, decorator; i2 >= 0; i2--)
     if (decorator = decorators[i2])
       result = (kind ? decorator(target, key, result) : decorator(result)) || result;
-  if (kind && result) __defProp$a(target, key, result);
+  if (kind && result) __defProp$c(target, key, result);
   return result;
 };
 let ProgressBar = class extends i {
@@ -5110,6 +5110,852 @@ __decorateClass$2([
 ProgressBar = __decorateClass$2([
   t("progress-bar")
 ], ProgressBar);
+const DAY_OF_WEEK = [
+  "Sunday",
+  "Monday",
+  "Tuesday",
+  "Wednesday",
+  "Thursday",
+  "Friday",
+  "Saturday"
+];
+class OfficeHours {
+  constructor() {
+    this.openHours = /* @__PURE__ */ new Map();
+    this.announcements = [];
+  }
+  static convertToDateTime(input) {
+    if (input === null || input === void 0) return null;
+    if (input instanceof Date) return input;
+    if (typeof input === "string") return new Date(input);
+    return /* @__PURE__ */ new Date();
+  }
+  addOpenHour(dayOfWeek, from, till) {
+    const dayHours = this.openHours.get(dayOfWeek) || [];
+    dayHours.push({ from: from.padStart(5, "0"), till: till.padStart(5, "0") });
+    this.openHours.set(dayOfWeek, dayHours);
+  }
+  addVacation(fromDate, tillDate, title, text) {
+    this.addAnnouncement(fromDate, tillDate, title, text, {});
+  }
+  addAnnouncement(from, till, title, text, options) {
+    const fromDate = from === "" ? /* @__PURE__ */ new Date(-864e13) : new Date(from);
+    const tillDate = till === "" ? /* @__PURE__ */ new Date(864e13) : new Date(till);
+    if (!Number.isFinite(fromDate.getTime()) || !Number.isFinite(tillDate.getTime())) return;
+    if (till !== "") tillDate.setHours(23, 59, 59, 999);
+    const type = options.type ?? "vacation";
+    this.announcements.push({
+      fromDate,
+      tillDate,
+      title,
+      text,
+      type,
+      popup: options.popup ?? type === "vacation",
+      is_closed: type === "vacation" && (options.is_closed ?? options.type === void 0),
+      variant: options.variant ?? "info"
+    });
+  }
+  activeAt(announcement, date) {
+    return date >= announcement.fromDate && date <= announcement.tillDate;
+  }
+  getClosedVacation(date) {
+    return this.announcements.find(
+      (announcement) => announcement.type === "vacation" && announcement.is_closed && this.activeAt(announcement, date)
+    );
+  }
+  isVacation(date = null) {
+    const dateTime = OfficeHours.convertToDateTime(date ?? /* @__PURE__ */ new Date());
+    return dateTime !== null && this.announcements.some(
+      (announcement) => announcement.type === "vacation" && this.activeAt(announcement, dateTime)
+    );
+  }
+  getVacation(date = null) {
+    const dateTime = OfficeHours.convertToDateTime(date ?? /* @__PURE__ */ new Date());
+    if (dateTime === null) return null;
+    const vacation = this.announcements.find(
+      (current) => current.type === "vacation" && this.activeAt(current, dateTime)
+    );
+    return vacation ? { title: vacation.title, text: vacation.text } : null;
+  }
+  /**
+   * Meldungen für die Seitenbereiche: Urlaub auch im Voraus, andere Typen
+   * nur im aktiven Anzeigezeitraum. Ohne Typ werden alle Typen berücksichtigt.
+   * Beispiel: officeHours.getAnnouncements('info').
+   */
+  getAnnouncements(type = null, date = /* @__PURE__ */ new Date()) {
+    return this.announcements.filter(
+      (announcement) => (!type || announcement.type === type) && (announcement.type === "vacation" ? announcement.tillDate >= date : this.activeAt(announcement, date))
+    );
+  }
+  /** Alle aktiven Popups mit ihren Darstellungsvarianten in Dateireihenfolge. */
+  getActivePopups(date = /* @__PURE__ */ new Date()) {
+    return this.announcements.filter(
+      (announcement) => (announcement.type === "popup" || announcement.type === "vacation" && announcement.popup) && this.activeAt(announcement, date)
+    );
+  }
+  /** Erster aktiver Popup-Hinweis; bisheriges Rückgabeformat bleibt erhalten. */
+  getActivePopup(date = /* @__PURE__ */ new Date()) {
+    const popup = this.getActivePopups(date)[0];
+    return popup ? { title: popup.title, text: popup.text } : null;
+  }
+  /**
+   * Erstellt unabhängige Testdaten ohne Datumsgrenzen.
+   * Beispiel: officeHours.loadStruct(OfficeHours.getMockData('multi-msg') ?? {}).
+   */
+  static getMockData(mode, type = null) {
+    const lorem = "Lorem ipsum dolor sit amet, consectetur adipiscing elit.";
+    if (mode === "no-msg") return { vacation: [] };
+    if (mode === "close") {
+      return {
+        vacation: [{
+          title: "Announcement 1",
+          text: lorem,
+          type: "vacation",
+          popup: true,
+          is_closed: true,
+          variant: "warning"
+        }]
+      };
+    }
+    if (mode !== "single-msg" && mode !== "multi-msg") return void 0;
+    const types = ["info", "popup", "vacation"];
+    const variants2 = ["info", "warning", "danger", "success"];
+    const selectedType = types.find((value) => value === type);
+    return {
+      vacation: Array.from({ length: mode === "multi-msg" ? 10 : 1 }, (_, index) => {
+        const announcementType = selectedType ?? (mode === "single-msg" ? "popup" : types[index % types.length]);
+        return {
+          title: `Announcement ${index + 1}`,
+          text: index % 2 === 0 ? lorem : "",
+          type: announcementType,
+          popup: announcementType === "vacation",
+          is_closed: false,
+          variant: variants2[index % variants2.length]
+        };
+      })
+    };
+  }
+  getUpcomingVacation(interval = null) {
+    const currentDate = /* @__PURE__ */ new Date();
+    const endDate = new Date(currentDate);
+    const vacations = this.announcements.filter((announcement) => announcement.type === "vacation").map(({ fromDate, tillDate, title, text }) => ({ fromDate, tillDate, title, text }));
+    if (interval === null) {
+      return vacations.filter(
+        (vacation) => vacation.tillDate >= currentDate
+      );
+    }
+    if (interval.days) endDate.setDate(endDate.getDate() + interval.days);
+    if (interval.months) endDate.setMonth(endDate.getMonth() + interval.months);
+    return vacations.filter(
+      (vacation) => vacation.fromDate >= currentDate && vacation.fromDate <= endDate || vacation.tillDate >= currentDate && vacation.tillDate <= endDate || vacation.fromDate <= currentDate && vacation.tillDate >= endDate
+    );
+  }
+  isOpen(dateTime = null) {
+    const dateObject = OfficeHours.convertToDateTime(dateTime);
+    if (dateObject === null) return false;
+    return !this.getClosedVacation(dateObject) && this.getTodayOpenDates(dateObject).some((hour) => {
+      const currentTime = `${String(dateObject.getHours()).padStart(2, "0")}:${String(dateObject.getMinutes()).padStart(2, "0")}`;
+      return currentTime >= hour.from && currentTime <= hour.till;
+    });
+  }
+  getNextOpenDate(dateTime = null) {
+    const nextDate = OfficeHours.convertToDateTime(dateTime);
+    while (!this.isOpen(nextDate)) {
+      nextDate.setHours(0, 0, 0, 0);
+      nextDate.setDate(nextDate.getDate() + 1);
+    }
+    return nextDate;
+  }
+  getTodayOpenDates(dateTime = null) {
+    const dateObject = OfficeHours.convertToDateTime(dateTime);
+    const dayOfWeek = DAY_OF_WEEK[dateObject.getDay()];
+    return this.openHours.get(dayOfWeek) || [];
+  }
+  getHumanReadableOpenDates(dateTime = null) {
+    const dateObject = OfficeHours.convertToDateTime(dateTime);
+    const vacation = this.getClosedVacation(dateObject);
+    if (vacation) {
+      return `Closed due to vacation: ${vacation.title}. Next open date: ${DAY_OF_WEEK[this.getNextOpenDate(dateObject).getDay()]} ${this.getNextOpenDate(dateObject).toLocaleDateString()} at 9:00.`;
+    }
+    if (this.isOpen(dateObject)) {
+      const openHours = this.getTodayOpenDates(dateObject);
+      const currentOpenHour = openHours.find(
+        (hour) => `${String(dateObject.getHours()).padStart(2, "0")}:${String(dateObject.getMinutes()).padStart(2, "0")}` <= hour.till
+      );
+      return `Currently open till ${currentOpenHour?.till}. Next open date: ${DAY_OF_WEEK[this.getNextOpenDate(dateObject).getDay()]} at 9:00.`;
+    }
+    const nextOpenDate = this.getNextOpenDate(dateObject);
+    const nextOpenHours = this.getTodayOpenDates(nextOpenDate);
+    const nextOpenDay = DAY_OF_WEEK[nextOpenDate.getDay()];
+    const nextOpenDateString = nextOpenHours.map((hour) => `${hour.from} - ${hour.till}`).join(" and ");
+    return `Closed now. Open next: ${nextOpenDay} ${nextOpenDateString}.`;
+  }
+  loadStruct(inputData) {
+    this.openHours.clear();
+    this.announcements = [];
+    for (const hour of inputData.json ?? []) {
+      if (hour.status !== "open" && hour.status !== "Offen") continue;
+      const weekday = String(hour.dayOfWeek ?? "");
+      const day = /^[0-6]$/.test(weekday) ? DAY_OF_WEEK[Number(weekday)] : weekday;
+      const from = String(hour.from ?? "");
+      const till = String(hour.till ?? hour.to ?? "");
+      if (!day || !from || !till) continue;
+      this.addOpenHour(day, from, till);
+    }
+    for (const vacation of inputData.vacation ?? []) {
+      this.addAnnouncement(
+        vacation.from ?? "",
+        vacation.till ?? "",
+        vacation.title ?? "",
+        vacation.text ?? "",
+        vacation
+      );
+    }
+  }
+}
+function markdownToHtml(input) {
+  let html = input.replace(
+    /\*\*\*(.+?)\*\*\*/g,
+    "<strong><em>$1</em></strong>"
+  );
+  html = html.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+  html = html.replace(/\*(.+?)\*/g, "<em>$1</em>");
+  html = html.replace(/---/g, "<hr>");
+  return html;
+}
+function sleep(milliseconds) {
+  return new Promise((resolve) => window.setTimeout(resolve, milliseconds));
+}
+function domReady() {
+  if (document.readyState !== "loading") return Promise.resolve();
+  return new Promise((resolve) => {
+    document.addEventListener("DOMContentLoaded", () => resolve(), {
+      once: true
+    });
+  });
+}
+class LeuffenAnnouncements extends HTMLElement {
+  constructor() {
+    super(...arguments);
+    this.generatedContainer = null;
+  }
+  async connectedCallback() {
+    await domReady();
+    await sleep(100);
+    if (!this.isConnected) return;
+    const type = this.getAttribute("type");
+    const displayMode = this.getAttribute("display-mode");
+    const mockMode = this.getAttribute("mock-mode");
+    const data = OfficeHours.getMockData(mockMode, type) ?? window.openhours;
+    if (data === void 0) {
+      console.error("[leuffen-announcements] window.openhours not defined");
+      return;
+    }
+    const root = this.shadowRoot ?? this.attachShadow({ mode: "open" });
+    this.generatedContainer?.remove();
+    this.generatedContainer = null;
+    root.replaceChildren();
+    if (type !== null && data._features?.[type] === false) {
+      console.warn(`[leuffen-announcements] Announcement type "${type}" is disabled (window.openhours._features.${type} = false). Nothing will be displayed.`);
+      this.classList.add("no-announcements");
+      this.setAttribute("no-announcements", "");
+      return;
+    }
+    const openhours = new OfficeHours();
+    openhours.loadStruct(data);
+    const max = this.getAttribute("max-announcements");
+    const limit = max === null || max.trim() === "" ? NaN : Number(max);
+    const matching = openhours.getAnnouncements(type);
+    const messages = Number.isSafeInteger(limit) && limit >= 0 ? matching.slice(0, limit) : matching;
+    this.classList.toggle("no-announcements", messages.length === 0);
+    this.toggleAttribute("no-announcements", messages.length === 0);
+    const slot = document.createElement("slot");
+    root.append(slot);
+    if (messages.length === 0) return;
+    const announcements = document.createElement("div");
+    announcements.dataset["owner"] = "leuffen-announcements";
+    announcements.slot = "announcements";
+    slot.name = "announcements";
+    const dataClass = this.getAttribute("data-class");
+    if (dataClass !== null) announcements.className = dataClass;
+    for (const message of messages) {
+      const item = document.createElement("div");
+      item.dataset["owner"] = "leuffen-announcement";
+      item.classList.add(
+        "leuffen-announcement",
+        "announcement",
+        `announcement-${message.type}`,
+        `announcement-variant-${message.variant}`
+      );
+      item.setAttribute("type", message.type);
+      item.setAttribute("variant", message.variant);
+      if (message.type === "vacation" && message.popup) item.classList.add("has-popup");
+      if (message.is_closed) item.classList.add("is-closed");
+      const title = document.createElement("div");
+      title.className = "leuffen-announcement-title announcement-title";
+      title.innerHTML = markdownToHtml(message.title);
+      item.append(title);
+      const showBody = displayMode === "full" || displayMode !== "title" && message.type !== "vacation";
+      if (showBody && message.text) {
+        const body = document.createElement("div");
+        body.className = "leuffen-announcement-body announcement-text";
+        body.innerHTML = markdownToHtml(message.text.replace(/\n/g, "<br>"));
+        item.append(body);
+      }
+      announcements.append(item);
+    }
+    this.generatedContainer = announcements;
+    this.append(announcements);
+  }
+}
+if (!customElements.get("leuffen-announcements")) {
+  customElements.define("leuffen-announcements", LeuffenAnnouncements);
+}
+const style$c = '/* Functional Shadow DOM styles only. Visual variants are provided by public Sass mixins/classes. */\n:host {\n  display: contents;\n}\n\nslot[name=launcher].slot-empty {\n  display: none;\n}\n\ndialog {\n  width: var(--nte-dialog-width, min(90vw, 500px));\n  height: var(--nte-dialog-height, auto);\n  max-width: var(--nte-dialog-max-width, 90vw);\n  max-height: var(--nte-dialog-max-height, calc(100vh - 3.5rem));\n  margin: auto;\n  padding: 0;\n  border: var(--nte-dialog-border, 0);\n  border-radius: var(--nte-dialog-border-radius, var(--nt-border-radius, 0.5rem));\n  background: var(--nte-dialog-background, transparent);\n  color: var(--nte-dialog-color, inherit);\n  display: flex;\n  flex-direction: column;\n  box-shadow: var(--nte-dialog-box-shadow, 0 0.5rem 1rem rgba(0, 0, 0, 0.15), 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075));\n  overflow: hidden;\n  opacity: 0;\n  transform: translateY(-24px) scale(0.98);\n  transition: opacity var(--nte-dialog-transition-duration, 0.25s) var(--nte-dialog-transition-easing, ease), transform var(--nte-dialog-transition-duration, 0.25s) var(--nte-dialog-transition-easing, ease);\n}\n\ndialog:open {\n  opacity: 1;\n  transform: translateY(0) scale(1);\n}\n\n@starting-style {\n  dialog:open {\n    opacity: 0;\n    transform: translateY(-24px) scale(0.98);\n  }\n}\ndialog.closing {\n  opacity: 0;\n  transform: translateY(-24px) scale(0.98);\n}\n\ndialog.shake {\n  animation: dialogShake 0.35s ease;\n}\n\ndialog::backdrop {\n  background: var(--nte-dialog-backdrop-background-closed, rgba(0, 0, 0, 0));\n  backdrop-filter: blur(var(--nte-dialog-backdrop-blur-closed, 0));\n  transition: background var(--nte-dialog-transition-duration, 0.25s) var(--nte-dialog-transition-easing, ease), backdrop-filter var(--nte-dialog-transition-duration, 0.25s) var(--nte-dialog-transition-easing, ease);\n}\n\ndialog:open::backdrop {\n  background: var(--nte-dialog-backdrop-background, rgba(0, 0, 0, 0.5));\n  backdrop-filter: blur(var(--nte-dialog-backdrop-blur, 6px));\n}\n\n@starting-style {\n  dialog:open::backdrop {\n    background: var(--nte-dialog-backdrop-background-closed, rgba(0, 0, 0, 0));\n    backdrop-filter: blur(var(--nte-dialog-backdrop-blur-closed, 0));\n  }\n}\ndialog.closing::backdrop {\n  background: var(--nte-dialog-backdrop-background-closed, rgba(0, 0, 0, 0));\n  backdrop-filter: blur(var(--nte-dialog-backdrop-blur-closed, 0));\n}\n\n#header,\n#footer {\n  display: flex;\n  align-items: center;\n  padding: var(--nte-dialog-section-padding, 1rem);\n  background: var(--nte-dialog-section-background, var(--nte-dialog-background, transparent));\n}\n\n#header:has(slot[name=title].slot-empty) {\n  display: none;\n}\n\n#header:has(#close-button):has(slot[name=title].slot-empty) {\n  display: flex;\n  justify-content: flex-end;\n}\n\n#footer:has(slot[name=footer].slot-empty) {\n  display: none;\n}\n\n#header {\n  justify-content: space-between;\n  border-bottom: var(--nte-dialog-header-border, 1px solid #dee2e6);\n  font-size: 1.25rem;\n  font-weight: 500;\n  line-height: 1.5;\n}\n\n#content {\n  overflow: auto;\n  flex-grow: 1;\n}\n\n#footer {\n  justify-content: flex-end;\n  gap: 0.5rem;\n  border-top: var(--nte-dialog-footer-border, 1px solid #dee2e6);\n}\n\n#close-button {\n  appearance: none;\n  display: inline-grid;\n  place-items: center;\n  inline-size: var(--close-btn-size, 2.5rem);\n  block-size: var(--close-btn-size, 2.5rem);\n  padding: 0;\n  border: 0;\n  border-radius: var(--close-btn-border-radius, 999px);\n  background: var(--close-btn-background, transparent);\n  color: var(--close-btn-color, inherit);\n  cursor: pointer;\n  transition: background-color 0.15s ease, color 0.15s ease, opacity 0.15s ease;\n}\n#close-button::before {\n  content: "";\n  display: block;\n  inline-size: var(--close-btn-icon-size, 1.25rem);\n  block-size: var(--close-btn-icon-size, 1.25rem);\n  background-color: currentColor;\n  mask: var(--nt-icon-close) center/contain no-repeat;\n}\n#close-button:hover {\n  background: var(--close-btn-hover-background, color-mix(in srgb, currentColor 8%, transparent));\n}\n#close-button:focus-visible {\n  outline: 2px solid var(--nt-focus, currentColor);\n  outline-offset: 2px;\n}\n#close-button:disabled {\n  opacity: 0.5;\n  cursor: not-allowed;\n}\n#close-button {\n  margin-left: auto;\n}\n\n#close-button:has(slot:not(.slot-empty))::before {\n  display: none;\n}\n\n:host(.with-floating-header) dialog {\n  position: relative;\n}\n\n:host(.with-floating-header) #header {\n  position: absolute;\n  top: 0;\n  left: 0;\n  width: 100%;\n  z-index: 1;\n  transition: background 0.25s ease, backdrop-filter 0.25s ease;\n}\n\n:host(.with-floating-header) dialog:hover #header {\n  background: var(--nte-dialog-floating-header-background, rgba(255, 255, 255, 0.8));\n  backdrop-filter: blur(4px);\n}\n\n@media (prefers-reduced-motion: reduce) {\n  dialog,\n  dialog::backdrop {\n    transition-duration: 0s;\n  }\n}\n@media (max-width: 576px) {\n  dialog {\n    width: var(--nte-dialog-mobile-width, calc(100vw - 1rem));\n    max-height: var(--nte-dialog-mobile-max-height, calc(100vh - 1rem));\n  }\n}\n@keyframes dialogShake {\n  0%, 100% {\n    transform: translateY(0) translateX(0) scale(1);\n  }\n  15% {\n    transform: translateY(0) translateX(-10px) scale(1);\n  }\n  30% {\n    transform: translateY(0) translateX(10px) scale(1);\n  }\n  45% {\n    transform: translateY(0) translateX(-8px) scale(1);\n  }\n  60% {\n    transform: translateY(0) translateX(8px) scale(1);\n  }\n  75% {\n    transform: translateY(0) translateX(-4px) scale(1);\n  }\n}';
+var __create$b = Object.create;
+var __defProp$b = Object.defineProperty;
+var __getOwnPropDesc$d = Object.getOwnPropertyDescriptor;
+var __knownSymbol$b = (name, symbol) => (symbol = Symbol[name]) ? symbol : /* @__PURE__ */ Symbol.for("Symbol." + name);
+var __typeError$b = (msg) => {
+  throw TypeError(msg);
+};
+var __defNormalProp$b = (obj, key, value) => key in obj ? __defProp$b(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
+var __name$a = (target, value) => __defProp$b(target, "name", { value, configurable: true });
+var __decoratorStart$b = (base) => [, , , __create$b(base?.[__knownSymbol$b("metadata")] ?? null)];
+var __decoratorStrings$b = ["class", "method", "getter", "setter", "accessor", "field", "value", "get", "set"];
+var __expectFn$b = (fn) => fn !== void 0 && typeof fn !== "function" ? __typeError$b("Function expected") : fn;
+var __decoratorContext$b = (kind, name, done, metadata, fns) => ({ kind: __decoratorStrings$b[kind], name, metadata, addInitializer: (fn) => done._ ? __typeError$b("Already initialized") : fns.push(__expectFn$b(fn || null)) });
+var __decoratorMetadata$b = (array, target) => __defNormalProp$b(target, __knownSymbol$b("metadata"), array[3]);
+var __runInitializers$b = (array, flags, self, value) => {
+  for (var i2 = 0, fns = array[flags >> 1], n2 = fns && fns.length; i2 < n2; i2++) flags & 1 ? fns[i2].call(self) : value = fns[i2].call(self, value);
+  return value;
+};
+var __decorateElement$b = (array, flags, name, decorators, target, extra) => {
+  var fn, it, done, ctx, access, k = flags & 7, s = !!(flags & 8), p = !!(flags & 16);
+  var j = k > 3 ? array.length + 1 : k ? s ? 1 : 2 : 0, key = __decoratorStrings$b[k + 5];
+  var initializers = k > 3 && (array[j - 1] = []), extraInitializers = array[j] || (array[j] = []);
+  var desc = k && (!p && !s && (target = target.prototype), k < 5 && (k > 3 || !p) && __getOwnPropDesc$d(k < 4 ? target : { get [name]() {
+    return __privateGet$9(this, extra);
+  }, set [name](x) {
+    return __privateSet$9(this, extra, x);
+  } }, name));
+  k ? p && k < 4 && __name$a(extra, (k > 2 ? "set " : k > 1 ? "get " : "") + name) : __name$a(target, name);
+  for (var i2 = decorators.length - 1; i2 >= 0; i2--) {
+    ctx = __decoratorContext$b(k, name, done = {}, array[3], extraInitializers);
+    if (k) {
+      ctx.static = s, ctx.private = p, access = ctx.access = { has: p ? (x) => __privateIn$8(target, x) : (x) => name in x };
+      if (k ^ 3) access.get = p ? (x) => (k ^ 1 ? __privateGet$9 : __privateMethod$8)(x, target, k ^ 4 ? extra : desc.get) : (x) => x[name];
+      if (k > 2) access.set = p ? (x, y2) => __privateSet$9(x, target, y2, k ^ 4 ? extra : desc.set) : (x, y2) => x[name] = y2;
+    }
+    it = (0, decorators[i2])(k ? k < 4 ? p ? extra : desc[key] : k > 4 ? void 0 : { get: desc.get, set: desc.set } : target, ctx), done._ = 1;
+    if (k ^ 4 || it === void 0) __expectFn$b(it) && (k > 4 ? initializers.unshift(it) : k ? p ? extra = it : desc[key] = it : target = it);
+    else if (typeof it !== "object" || it === null) __typeError$b("Object expected");
+    else __expectFn$b(fn = it.get) && (desc.get = fn), __expectFn$b(fn = it.set) && (desc.set = fn), __expectFn$b(fn = it.init) && initializers.unshift(fn);
+  }
+  return k || __decoratorMetadata$b(array, target), desc && __defProp$b(target, name, desc), p ? k ^ 4 ? extra : desc : target;
+};
+var __accessCheck$9 = (obj, member, msg) => member.has(obj) || __typeError$b("Cannot " + msg);
+var __privateIn$8 = (member, obj) => Object(obj) !== obj ? __typeError$b('Cannot use the "in" operator on this value') : member.has(obj);
+var __privateGet$9 = (obj, member, getter) => (__accessCheck$9(obj, member, "read from private field"), getter ? getter.call(obj) : member.get(obj));
+var __privateAdd$9 = (obj, member, value) => member.has(obj) ? __typeError$b("Cannot add the same private member more than once") : member instanceof WeakSet ? member.add(obj) : member.set(obj, value);
+var __privateSet$9 = (obj, member, value, setter) => (__accessCheck$9(obj, member, "write to private field"), setter ? setter.call(obj, value) : member.set(obj, value), value);
+var __privateMethod$8 = (obj, member, method) => (__accessCheck$9(obj, member, "access private method"), method);
+var _backdropAction_dec, _noEscape_dec, _hideCloseButton_dec, _noDismiss_dec, _anchor_dec, _mode_dec, _dialogEl_dec, _a$b, _NteDialog_decorators, _init$b, _dialogEl, _mode, _anchor, _noDismiss, _hideCloseButton, _noEscape, _backdropAction;
+const anchorConverter = {
+  fromAttribute(value) {
+    if (value === null) return false;
+    if (value === "") return true;
+    return value;
+  },
+  toAttribute(value) {
+    if (value === false) return null;
+    if (value === true) return "";
+    return value;
+  }
+};
+_NteDialog_decorators = [t("nte-dialog")];
+let _NteDialog = class _NteDialog2 extends (_a$b = st(nextrap_element({ slotVisibility: true })), _dialogEl_dec = [e("dialog")], _mode_dec = [n({ type: String, reflect: true })], _anchor_dec = [n({ attribute: "anchor", reflect: true, converter: anchorConverter })], _noDismiss_dec = [n({ type: Boolean, attribute: "no-dismiss", reflect: true })], _hideCloseButton_dec = [n({ type: Boolean, attribute: "hide-close-button", reflect: true })], _noEscape_dec = [n({ type: Boolean, attribute: "no-escape", reflect: true })], _backdropAction_dec = [n({ type: String, attribute: "backdrop-action", reflect: true })], _a$b) {
+  constructor() {
+    super(...arguments);
+    __privateAdd$9(this, _dialogEl, __runInitializers$b(_init$b, 8, this, null)), __runInitializers$b(_init$b, 11, this);
+    __privateAdd$9(this, _mode, __runInitializers$b(_init$b, 12, this, "closed")), __runInitializers$b(_init$b, 15, this);
+    __privateAdd$9(this, _anchor, __runInitializers$b(_init$b, 16, this, false)), __runInitializers$b(_init$b, 19, this);
+    __privateAdd$9(this, _noDismiss, __runInitializers$b(_init$b, 20, this, false)), __runInitializers$b(_init$b, 23, this);
+    __privateAdd$9(this, _hideCloseButton, __runInitializers$b(_init$b, 24, this, false)), __runInitializers$b(_init$b, 27, this);
+    __privateAdd$9(this, _noEscape, __runInitializers$b(_init$b, 28, this, false)), __runInitializers$b(_init$b, 31, this);
+    __privateAdd$9(this, _backdropAction, __runInitializers$b(_init$b, 32, this, "shake")), __runInitializers$b(_init$b, 35, this);
+    this._isClosing = false;
+    this._openedByAnchor = false;
+    this._scrollLockActive = false;
+    this.onHashChange = () => void this.syncWithAnchor();
+  }
+  connectedCallback() {
+    super.connectedCallback();
+    window.addEventListener("hashchange", this.onHashChange);
+    void this.updateComplete.then(() => this.syncWithAnchor());
+  }
+  disconnectedCallback() {
+    window.removeEventListener("hashchange", this.onHashChange);
+    this.unlockBackgroundScroll();
+    super.disconnectedCallback();
+  }
+  updated(changedProperties) {
+    super.updated(changedProperties);
+    if (changedProperties.has("anchor") || changedProperties.has("id")) {
+      void this.syncWithAnchor();
+    }
+  }
+  render() {
+    const showCloseButton = !this.noDismiss && !this.hideCloseButton;
+    return b`
+      <slot
+        name="launcher"
+        data-query=":scope > .launcher | :scope > [data-dialog-launcher]"
+        @click=${this.onLauncherClick}
+      ></slot>
+
+      <dialog part="dialog" @cancel=${this.onDialogCancel} @close=${this.onDialogClose} @click=${this.onDialogClick}>
+        <div id="header" part="header">
+          <slot name="title" data-query=":scope > h1 | :scope > h2 | :scope > h3 | :scope > h4 | :scope > h5"></slot>
+          ${showCloseButton ? b`<button
+                  part="close-button"
+                  id="close-button"
+                  type="button"
+                  aria-label="Close"
+                  @click=${this.onCloseButtonClick}
+                >
+                  <slot name="closeButton"></slot>
+                </button>` : null}
+        </div>
+        <div id="content" part="content"><slot></slot></div>
+        <div id="footer" part="footer">
+          <slot name="footer" data-query=":scope > .footer | :scope > [data-dialog-footer]"></slot>
+        </div>
+      </dialog>
+    `;
+  }
+  show() {
+    this.dialogEl?.classList.remove("closing");
+    this.mode = "open";
+    this.dialogEl?.show();
+  }
+  showModal() {
+    const dialogEl = this.dialogEl;
+    if (!dialogEl) return;
+    if (dialogEl.open) return;
+    dialogEl.classList.remove("closing");
+    this.mode = "open";
+    dialogEl.showModal();
+    this.lockBackgroundScroll();
+  }
+  async close() {
+    if (this._isClosing) return;
+    this._isClosing = true;
+    const el = this.dialogEl;
+    if (!el) {
+      this.mode = "closed";
+      this.unlockBackgroundScroll();
+      this._isClosing = false;
+      return;
+    }
+    if (!el.open) {
+      this.mode = "closed";
+      el.classList.remove("closing");
+      this._isClosing = false;
+      return;
+    }
+    el.classList.add("closing");
+    await this.waitForCloseTransition(el);
+    if (el.open) el.close();
+    this._isClosing = false;
+  }
+  async waitForCloseTransition(el) {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const style2 = getComputedStyle(el);
+    const durations = style2.transitionDuration.split(",").map((value) => this.cssTimeToMs(value.trim()));
+    const delays = style2.transitionDelay.split(",").map((value) => this.cssTimeToMs(value.trim()));
+    const count = Math.max(durations.length, delays.length);
+    let maxTotal = 0;
+    for (let index = 0; index < count; index += 1) {
+      const duration = durations[index % durations.length] ?? 0;
+      const delay = delays[index % delays.length] ?? 0;
+      maxTotal = Math.max(maxTotal, duration + delay);
+    }
+    if (maxTotal <= 0) return;
+    await new Promise((resolve) => {
+      let settled = false;
+      const finish = () => {
+        if (settled) return;
+        settled = true;
+        el.removeEventListener("transitionend", onTransitionEnd);
+        el.removeEventListener("transitioncancel", finish);
+        window.clearTimeout(fallback);
+        resolve();
+      };
+      const onTransitionEnd = (event) => {
+        if (event.target === el && event.propertyName === "opacity") finish();
+      };
+      const fallback = window.setTimeout(finish, maxTotal + 50);
+      el.addEventListener("transitionend", onTransitionEnd);
+      el.addEventListener("transitioncancel", finish);
+    });
+  }
+  cssTimeToMs(value) {
+    if (value.endsWith("ms")) return Number.parseFloat(value) || 0;
+    if (value.endsWith("s")) return (Number.parseFloat(value) || 0) * 1e3;
+    return 0;
+  }
+  get anchorName() {
+    if (typeof this.anchor === "string" && this.anchor.length > 0) return this.anchor;
+    if (this.anchor === true) return this.id || null;
+    return null;
+  }
+  get anchorHash() {
+    const name = this.anchorName;
+    return name ? `#modal:${name}` : null;
+  }
+  async syncWithAnchor() {
+    const hash = this.anchorHash;
+    if (!hash) return;
+    await this.updateComplete;
+    const matches = window.location.hash === hash;
+    if (matches && this.mode !== "open") {
+      this._openedByAnchor = true;
+      this.showModal();
+      return;
+    }
+    if (!matches && this._openedByAnchor && this.mode === "open") {
+      this._openedByAnchor = false;
+      await this.close();
+    }
+  }
+  clearAnchorHash() {
+    const hash = this.anchorHash;
+    if (!hash || window.location.hash !== hash) return;
+    window.history.replaceState(window.history.state, "", `${window.location.pathname}${window.location.search}`);
+  }
+  onLauncherClick() {
+    const hash = this.anchorHash;
+    if (hash) {
+      if (window.location.hash === hash) {
+        void this.syncWithAnchor();
+      } else {
+        window.location.hash = hash;
+      }
+      return;
+    }
+    this.showModal();
+  }
+  onCloseButtonClick() {
+    this.requestDismiss("close-button");
+  }
+  onDialogCancel(e2) {
+    e2.preventDefault();
+    if (this.noDismiss || this.noEscape) {
+      this.shake();
+      return;
+    }
+    this.requestDismiss("escape");
+  }
+  onDialogClose() {
+    this.mode = "closed";
+    this.dialogEl?.classList.remove("closing");
+    this.unlockBackgroundScroll();
+    if (this._openedByAnchor || window.location.hash === this.anchorHash) {
+      this._openedByAnchor = false;
+      this.clearAnchorHash();
+    }
+    this.dispatchEvent(new CustomEvent("closed", { bubbles: true, composed: true }));
+  }
+  onDialogClick(e2) {
+    const el = this.dialogEl;
+    if (!el?.open) return;
+    const rect = el.getBoundingClientRect();
+    const clickedOutside = e2.clientX < rect.left || e2.clientX > rect.right || e2.clientY < rect.top || e2.clientY > rect.bottom;
+    if (!clickedOutside) return;
+    e2.preventDefault();
+    if (this.noDismiss || this.backdropAction === "shake") {
+      this.shake();
+      return;
+    }
+    if (this.backdropAction === "cancel" || this.backdropAction === "dismiss") {
+      this.requestDismiss("backdrop");
+    }
+  }
+  requestDismiss(reason) {
+    if (this.noDismiss) {
+      this.shake();
+      return;
+    }
+    const event = new CustomEvent("dismiss", {
+      detail: { reason },
+      bubbles: true,
+      composed: true,
+      cancelable: true
+    });
+    if (this.dispatchEvent(event)) void this.close();
+  }
+  shake() {
+    const el = this.dialogEl;
+    if (!el) return;
+    el.classList.remove("shake");
+    void el.offsetWidth;
+    el.classList.add("shake");
+    window.setTimeout(() => el.classList.remove("shake"), 350);
+  }
+  lockBackgroundScroll() {
+    if (this._scrollLockActive) return;
+    const { body, documentElement } = document;
+    if (_NteDialog2.modalScrollLockCount === 0) {
+      _NteDialog2.previousBodyOverflow = body.style.overflow;
+      _NteDialog2.previousDocumentOverflow = documentElement.style.overflow;
+      body.style.overflow = "hidden";
+      documentElement.style.overflow = "hidden";
+    }
+    _NteDialog2.modalScrollLockCount += 1;
+    this._scrollLockActive = true;
+  }
+  unlockBackgroundScroll() {
+    if (!this._scrollLockActive) return;
+    const { body, documentElement } = document;
+    _NteDialog2.modalScrollLockCount = Math.max(0, _NteDialog2.modalScrollLockCount - 1);
+    if (_NteDialog2.modalScrollLockCount === 0) {
+      body.style.overflow = _NteDialog2.previousBodyOverflow;
+      documentElement.style.overflow = _NteDialog2.previousDocumentOverflow;
+    }
+    this._scrollLockActive = false;
+  }
+};
+_init$b = __decoratorStart$b(_a$b);
+_dialogEl = /* @__PURE__ */ new WeakMap();
+_mode = /* @__PURE__ */ new WeakMap();
+_anchor = /* @__PURE__ */ new WeakMap();
+_noDismiss = /* @__PURE__ */ new WeakMap();
+_hideCloseButton = /* @__PURE__ */ new WeakMap();
+_noEscape = /* @__PURE__ */ new WeakMap();
+_backdropAction = /* @__PURE__ */ new WeakMap();
+__decorateElement$b(_init$b, 4, "dialogEl", _dialogEl_dec, _NteDialog, _dialogEl);
+__decorateElement$b(_init$b, 4, "mode", _mode_dec, _NteDialog, _mode);
+__decorateElement$b(_init$b, 4, "anchor", _anchor_dec, _NteDialog, _anchor);
+__decorateElement$b(_init$b, 4, "noDismiss", _noDismiss_dec, _NteDialog, _noDismiss);
+__decorateElement$b(_init$b, 4, "hideCloseButton", _hideCloseButton_dec, _NteDialog, _hideCloseButton);
+__decorateElement$b(_init$b, 4, "noEscape", _noEscape_dec, _NteDialog, _noEscape);
+__decorateElement$b(_init$b, 4, "backdropAction", _backdropAction_dec, _NteDialog, _backdropAction);
+_NteDialog = __decorateElement$b(_init$b, 0, "NteDialog", _NteDialog_decorators, _NteDialog);
+_NteDialog.styles = [r(style$c), r(resetStyle)];
+_NteDialog.modalScrollLockCount = 0;
+_NteDialog.previousBodyOverflow = "";
+_NteDialog.previousDocumentOverflow = "";
+__runInitializers$b(_init$b, 1, _NteDialog);
+var __create$a = Object.create;
+var __defProp$a = Object.defineProperty;
+var __getOwnPropDesc$c = Object.getOwnPropertyDescriptor;
+var __knownSymbol$a = (name, symbol) => (symbol = Symbol[name]) ? symbol : /* @__PURE__ */ Symbol.for("Symbol." + name);
+var __typeError$a = (msg) => {
+  throw TypeError(msg);
+};
+var __defNormalProp$a = (obj, key, value) => key in obj ? __defProp$a(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
+var __decoratorStart$a = (base) => [, , , __create$a(base?.[__knownSymbol$a("metadata")] ?? null)];
+var __decoratorStrings$a = ["class", "method", "getter", "setter", "accessor", "field", "value", "get", "set"];
+var __expectFn$a = (fn) => fn !== void 0 && typeof fn !== "function" ? __typeError$a("Function expected") : fn;
+var __decoratorContext$a = (kind, name, done, metadata, fns) => ({ kind: __decoratorStrings$a[kind], name, metadata, addInitializer: (fn) => done._ ? __typeError$a("Already initialized") : fns.push(__expectFn$a(fn || null)) });
+var __decoratorMetadata$a = (array, target) => __defNormalProp$a(target, __knownSymbol$a("metadata"), array[3]);
+var __runInitializers$a = (array, flags, self, value) => {
+  for (var i2 = 0, fns = array[flags >> 1], n2 = fns && fns.length; i2 < n2; i2++) flags & 1 ? fns[i2].call(self) : value = fns[i2].call(self, value);
+  return value;
+};
+var __decorateElement$a = (array, flags, name, decorators, target, extra) => {
+  var fn, it, done, ctx, access, k = flags & 7, s = false, p = false;
+  var j = array.length + 1, key = __decoratorStrings$a[k + 5];
+  var initializers = array[j - 1] = [], extraInitializers = array[j] || (array[j] = []);
+  var desc = (target = target.prototype, __getOwnPropDesc$c({ get [name]() {
+    return __privateGet$8(this, extra);
+  }, set [name](x) {
+    return __privateSet$8(this, extra, x);
+  } }, name));
+  for (var i2 = decorators.length - 1; i2 >= 0; i2--) {
+    ctx = __decoratorContext$a(k, name, done = {}, array[3], extraInitializers);
+    {
+      ctx.static = s, ctx.private = p, access = ctx.access = { has: (x) => name in x };
+      access.get = (x) => x[name];
+      access.set = (x, y2) => x[name] = y2;
+    }
+    it = (0, decorators[i2])({ get: desc.get, set: desc.set }, ctx), done._ = 1;
+    if (it === void 0) __expectFn$a(it) && (desc[key] = it);
+    else if (typeof it !== "object" || it === null) __typeError$a("Object expected");
+    else __expectFn$a(fn = it.get) && (desc.get = fn), __expectFn$a(fn = it.set) && (desc.set = fn), __expectFn$a(fn = it.init) && initializers.unshift(fn);
+  }
+  return desc && __defProp$a(target, name, desc), target;
+};
+var __accessCheck$8 = (obj, member, msg) => member.has(obj) || __typeError$a("Cannot " + msg);
+var __privateGet$8 = (obj, member, getter) => (__accessCheck$8(obj, member, "read from private field"), member.get(obj));
+var __privateAdd$8 = (obj, member, value) => member.has(obj) ? __typeError$a("Cannot add the same private member more than once") : member instanceof WeakSet ? member.add(obj) : member.set(obj, value);
+var __privateSet$8 = (obj, member, value, setter) => (__accessCheck$8(obj, member, "write to private field"), member.set(obj, value), value);
+var _dialog_dec, _a$a, _init$a, _dialog;
+class NteDialogComponent extends (_a$a = nextrap_element(), _dialog_dec = [e("nte-dialog")], _a$a) {
+  constructor() {
+    super(...arguments);
+    this.input = void 0;
+    this.dialogOptions = {};
+    __privateAdd$8(this, _dialog, __runInitializers$a(_init$a, 8, this, null)), __runInitializers$a(_init$a, 11, this);
+    this.resultResolver = null;
+    this.resultPromise = null;
+    this.settled = false;
+    this.onDismiss = (event) => {
+      event.preventDefault();
+      this.abort();
+    };
+    this.onClosed = () => {
+      if (!this.settled) this.abort();
+    };
+  }
+  createRenderRoot() {
+    return this;
+  }
+  static async show(...args) {
+    const modal = new this();
+    document.body.append(modal);
+    try {
+      return await modal.open(...args);
+    } finally {
+      modal.remove();
+    }
+  }
+  async open(...args) {
+    if (this.resultPromise) return this.resultPromise;
+    this.input = args[0];
+    this.settled = false;
+    this.resultPromise = new Promise((resolve) => {
+      this.resultResolver = resolve;
+    });
+    this.requestUpdate();
+    await this.updateComplete;
+    this.dialog?.showModal();
+    return this.resultPromise;
+  }
+  submit(...args) {
+    void this.finish({ submitted: true, data: args[0] });
+  }
+  abort() {
+    void this.finish({ submitted: false });
+  }
+  renderTitle() {
+    return null;
+  }
+  renderFooter() {
+    return null;
+  }
+  render() {
+    const options = this.dialogOptions;
+    const dismiss = options.dismiss === false ? false : options.dismiss ?? {};
+    const dialogClass = Array.isArray(options.dialogClass) ? options.dialogClass.join(" ") : options.dialogClass ?? "";
+    const title = this.renderTitle();
+    const footer = this.renderFooter();
+    return b`
+      <nte-dialog
+        class=${dialogClass}
+        ?no-dismiss=${dismiss === false}
+        ?hide-close-button=${dismiss !== false && dismiss.closeButton === false}
+        ?no-escape=${dismiss !== false && dismiss.escape === false}
+        backdrop-action=${dismiss === false ? "shake" : dismiss.backdrop ?? "shake"}
+        @dismiss=${this.onDismiss}
+        @closed=${this.onClosed}
+      >
+        ${title === null ? A : b`<div slot="title">${title}</div>`} ${this.renderDialog()}
+        ${footer === null ? A : b`<div slot="footer">${footer}</div>`}
+      </nte-dialog>
+    `;
+  }
+  async finish(result) {
+    if (this.settled || !this.resultResolver) return;
+    this.settled = true;
+    const resolve = this.resultResolver;
+    this.resultResolver = null;
+    await this.dialog?.close();
+    resolve(result);
+  }
+}
+_init$a = __decoratorStart$a(_a$a);
+_dialog = /* @__PURE__ */ new WeakMap();
+__decorateElement$a(_init$a, 4, "dialog", _dialog_dec, NteDialogComponent, _dialog);
+__decoratorMetadata$a(_init$a, NteDialogComponent);
+const variants = {
+  danger: { icon: "!", color: "#b02a37", label: "Kritisch" },
+  warning: { icon: "⚠", color: "#946200", label: "Warnung" },
+  info: { icon: "ℹ", color: "#087990", label: "Information" },
+  success: { icon: "✓", color: "#146c43", label: "Erfolg" }
+};
+class LeuffenVacationDialog extends NteDialogComponent {
+  constructor() {
+    super(...arguments);
+    this.dialogOptions = {
+      dismiss: {
+        closeButton: true,
+        escape: false,
+        backdrop: "shake"
+      }
+    };
+  }
+  renderTitle() {
+    const variant = this.input.variant ?? "info";
+    const marker = variants[variant] ?? variants.info;
+    return b`<span
+      class="leuffen-announcement-title announcement-variant-${variant}"
+      type=${this.input.type ?? "vacation"}
+      variant=${variant}
+      style=${`color: var(--nt-${variant}, ${marker.color})`}
+    ><span class="leuffen-announcement-icon" role="img" aria-label=${marker.label}>${marker.icon}</span>
+      ${o$1(markdownToHtml(this.input.title))}
+    </span>`;
+  }
+  renderDialog() {
+    const body = this.input.text.replace(/\n/g, "<br>");
+    return b`<div class="p-3 leuffen-announcement-body">${o$1(markdownToHtml(body))}</div>`;
+  }
+  renderFooter() {
+    return b`<button
+      type="button"
+      class="btn btn-secondary"
+      @click=${() => this.abort()}
+    >
+      Schließen
+    </button>`;
+  }
+}
+if (!customElements.get("leuffen-vacation-dialog")) {
+  customElements.define("leuffen-vacation-dialog", LeuffenVacationDialog);
+}
+class LeuffenVacationModal extends HTMLElement {
+  async connectedCallback() {
+    this.style.display = "none";
+    await domReady();
+    await sleep(100);
+    if (!this.isConnected) return;
+    const mockMode = this.getAttribute("mock-mode");
+    const data = OfficeHours.getMockData(mockMode, "popup") ?? window.openhours;
+    if (data === void 0) {
+      console.error("[leuffen-vacation-modal] window.openhours not defined");
+      return;
+    }
+    if (!Array.isArray(data.vacation)) return;
+    const openhours = new OfficeHours();
+    openhours.loadStruct(data);
+    console.log("[leuffen-vacation-modal] openhours loaded", openhours);
+    for (const popup of openhours.getActivePopups()) {
+      if (!this.isConnected) break;
+      console.log("[leuffen-vacation-modal] showing announcement modal");
+      await LeuffenVacationDialog.show({
+        title: popup.title,
+        text: popup.text,
+        type: popup.type,
+        variant: popup.variant
+      });
+    }
+  }
+}
+if (!customElements.get("leuffen-vacation-modal")) {
+  customElements.define("leuffen-vacation-modal", LeuffenVacationModal);
+}
 const style$b = ":host {\n  --gap: var(--nt-spacing-layout);\n  --container-width: var(--nt-container-width, 100%);\n  --inner-padding: var(--nt-space-3);\n  --section-bg: transparent;\n  --cols: 6;\n  --breakpoint: lg;\n  background: var(--section-bg);\n  display: block;\n}\n\n#container {\n  margin-left: var(--container-margin-left, auto);\n  margin-right: var(--container-margin-right, auto);\n  width: var(--container-render-width, var(--container-width));\n  box-sizing: border-box;\n}\n\n#wrapper {\n  box-sizing: border-box;\n  --aside-width: 100%;\n  display: flex;\n  flex-direction: column;\n  flex-wrap: wrap;\n  gap: var(--gap);\n  align-items: stretch;\n}\n\n#wrapper:has(#top > .slot-empty):has(#main > .slot-empty):has(#aside > .slot-empty):has(#bottom > .slot-empty) {\n  display: none !important;\n}\n\n#wrapper:has(#main > .slot-empty) #aside::after {\n  content: none !important;\n}\n\n*:has(> .slot-empty) {\n  display: none !important;\n}\n\n#header,\n#footer,\n#top,\n#bottom {\n  width: 100%;\n  box-sizing: border-box;\n}\n\n#top {\n  order: 0;\n  flex: 0 0 auto;\n}\n\n#main {\n  box-sizing: border-box;\n  order: 1;\n  min-width: 0;\n}\n\n#aside {\n  box-sizing: border-box;\n  order: 2;\n  min-width: 0;\n}\n\n#bottom {\n  order: 3;\n  flex: 0 0 auto;\n}\n\n:host([mode=mobile]) #container {\n  margin-left: 0;\n  margin-right: 0;\n  width: 100%;\n}\n:host([mode=mobile]) #main,\n:host([mode=mobile]) #aside {\n  width: 100%;\n  flex: 0 0 100%;\n}\n\n:host([mode=mobile].mobile-reverse) #aside {\n  order: 1;\n}\n:host([mode=mobile].mobile-reverse) #main {\n  order: 2;\n}\n\n:host([mode=desktop].desktop-reverse) #wrapper {\n  flex-direction: row-reverse;\n}\n\n:host([mode=desktop]) #wrapper {\n  flex-direction: row;\n  --main-width: calc(100% * var(--cols, 1) / 12);\n}\n:host([mode=desktop]) #wrapper:has(#aside > .slot-empty) {\n  flex-direction: column;\n}\n:host([mode=desktop]) #wrapper:has(#aside > .slot-empty) #main {\n  width: 100%;\n  flex-basis: 100%;\n}\n:host([mode=desktop]) #wrapper #main {\n  width: var(--main-width);\n  flex: 0 0 var(--main-width);\n  box-sizing: border-box;\n  display: flex;\n  flex-direction: column;\n  justify-content: flex-start;\n}\n:host([mode=desktop]) #wrapper #aside {\n  flex: 1 1 1px;\n  box-sizing: border-box;\n}\n:host([mode=desktop]) #aside {\n  width: auto;\n  min-width: 0;\n  flex: 1 1 1px;\n  box-sizing: border-box;\n}\n:host([mode=desktop]) #aside:has(.slot-empty) {\n  display: none;\n}";
 var __getOwnPropDesc$b = Object.getOwnPropertyDescriptor;
 var __decorateClass$1 = (decorators, target, key, kind) => {
