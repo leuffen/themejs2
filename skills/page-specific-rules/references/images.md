@@ -1,128 +1,81 @@
-# Bildregeln für alle Markdown-Seiten
+# Bildauswahl und Bestandsschutz
 
-Gilt für **jede** Markdown-Datei unter `docs/` und die daraus
-installierten Vorlagen aus `_tpl/`, insbesondere Startseite,
-Leistungs- und Teamseiten. Vor Anpassungen den Projektkontext und
-den [Katalog für generische Bilder](generic-image-catalog.md) lesen.
+Gilt für Markdown-Website-Seiten und ihre Bildwerte im Front Matter, etwa
+`hero_image`, sowie eingebettete Bildreferenzen. Lies den Projektkontext und
+bei fehlenden Bildern oder Stockersatz den
+[Bildkatalog im ThemeJS2-Root](../../../bildvorlagen-stockfotos.md).
 
-## Personenbilder strikt belegen
+## Ersetzbare Stockbilder erkennen
 
-Ein Porträt eines Arztes, einer Ärztin oder eines Mitarbeiters sowie
-ein tatsächliches Teamfoto darf **nur dann** als Darstellung dieser
-konkreten Person bzw. dieses konkreten Teams verwendet werden,
-wenn der Projektkontext das Bild **ausdrücklich** mit der Person
-bzw. dem Team verknüpft und den Namen in der zugehörigen
-Bildbeschreibung bzw. dem Alt-Attribut ausdrücklich nennt.
-Ein Name im Text, die Anzahl der Ärzte oder ein beliebiges
-Stockfoto ist **kein** Nachweis. Keine fremden Stockpersonen als
-reale Praxisangehörige ausgeben.
+Klassifiziere jede vorhandene Bildreferenz **vor** der Motivauswahl:
 
-Fehlt diese ausdrückliche Bildzuordnung, ein sachlich passendes,
-**nicht personenbezogenes** Platzhalter-/Symbol- oder generisches
-medizinisches Motiv aus dem Projektkontext beziehungsweise dem
-freigegebenen Katalog wählen. Keine echten Porträts oder erkennbaren
-Teamfotos als generischen Ersatz einsetzen. Neutrale Alt-Texte
-ohne erfundene Namen verwenden. Keine externen Bildadressen
-oder Dateipfade erfinden.
+| Merkmal der vorhandenen Referenz | Behandlung |
+| --- | --- |
+| URL-Pfad enthält das Verzeichnis `/leu-stock/` | Stockfoto oder freigegebener Platzhalter; bei Bedarf austauschbar |
+| Dateiname enthält `AdobeStock_`, auch unter einem anderen CDN-Präfix | Stockfoto; bei Bedarf austauschbar |
+| Anderer CDN-Präfix, lokales Bild oder keine eindeutige Stock-Kennung | Als Kundenbild behandeln und erhalten |
+| Fehlende Bildreferenz an einem vorgesehenen Bildplatz | Passendes Kundenbild oder Katalogmotiv auswählen |
 
-## Praxis- und leistungsbezogene Bildauswahl auf allen Seiten
+Der CDN-Host allein kennzeichnet kein Stockfoto. Prüfe das Pfadsegment oder
+den Dateinamen; erfinde keinen anderen Stock-Pfad.
 
-Prüfe bei jeder Website-Anpassung **sämtliche vorhandenen Bildpositionen
-auf allen Seiten** (insbesondere Hero-/Titelbilder, Leistungsbilder,
-allgemeine Anschauungsbilder, Team-/Profilbilder und Testimonials).
-Erschließe die bisherige Bildfunktion aus Alt-Text, Dateiname,
-Seiteninhalt und Position im Layout. Wähle dann anhand der im
-Projektkontext belegten Praxisart, Fachrichtung und konkreten Leistungen
-ein inhaltlich passendes Ersatzmotiv. Bevorzuge stets geeignete,
-praxisindividuelle Bilder aus dem Projektkontext vor generischen Motiven.
-Sind dort keine passenden individuellen Motive vorhanden, verwende
-freigegebene fachrichtungs- beziehungsweise leistungsspezifische Bilder
-aus dem Kontext oder dem kuratierten Bildkatalog. Ein Motiv darf nicht
-allein wegen ähnlicher Optik eingesetzt werden, wenn es eine andere
-Fachrichtung oder Leistung suggeriert. Tausche unpassende Template- und
-Demo-Motive an bestehenden Bildpositionen soweit möglich aus und erhalte
-dabei Bildfunktion, Seitenstruktur und geeignete Seitenverhältnisse.
-Fehlt eine verifizierbare passende Referenz, erfinde keinen Pfad und
-dokumentiere die offene Bildposition.
+Vorhandene Kundenbilder nicht ersetzen, entfernen oder durch Platzhalter
+überschreiben. Das gilt auch bei unpassend wirkendem Motiv, doppelten Bildern,
+fehlender Personenbeschreibung, Kontextwechsel und automatischem Adjust.
+Einen unklaren Bildbezug benennen, statt das Bild auszutauschen. Nur ein
+ausdrücklicher Auftrag zum konkreten Kundenbild erlaubt eine Änderung.
 
-## Porträtformate nach Seitenfunktion
+## Motiv auswählen
 
-Für Personenbilder gelten weiterhin die strikten Zuordnungs- und
-Platzhalterregeln oben. Wo ein Bild eine konkrete Person oder ein
-konkretes Team darstellen soll, aber keine ausdrücklich belegte
-Bildzuordnung existiert, verwende die bereits vorhandenen,
-freigegebenen Personenplatzhalter statt fremder Stockporträts. In
-Testimonial-Sections bevorzuge bei geeigneten und zulässigen
-Porträtbildern quadratische Varianten, insbesondere Dateien mit
-`1x1` im Dateinamen. Auf Über-uns-, Team- und Arztprofilseiten
-bevorzuge dagegen die normalen zugeordneten Profil- beziehungsweise
-Porträtaufnahmen; quadratische Testimonial-Crops sind dort nicht die
-Standardwahl. Formate nie über die verifizierte Personenidentität oder
-die Eignung des Bildmotivs stellen.
+1. Behalte ein passendes vorhandenes Bild. Optimiere nur freigegebene
+   Stockpositionen oder befülle fehlende Referenzen im beauftragten Umfang.
+2. Verwende dafür zuerst ein passendes, belegtes Kundenbild aus dem
+   Projektkontext. Fehlt es, wähle ein Motiv aus
+   `bildvorlagen-stockfotos.md`.
+3. Bewerte Katalogbeschreibung, Dateiname, Fachrichtung, tatsächliche Leistung,
+   Bildfunktion und Seitenverhältnis zusammen. Ein Motiv darf keine fremde
+   Leistung suggerieren. Bei widersprüchlicher Beschreibung das Motiv prüfen
+   oder ein eindeutiges anderes wählen.
+4. Übernimm die nachgewiesene URL unverändert. Keine Pfade, IDs, Zuschnitte oder
+   Dateinamen ableiten. Fehlt ein passendes Motiv, die Position offen benennen.
 
-## Keine doppelten echten Bilder auf derselben Seite
+Der Katalog ist eine Auswahl, keine Aufforderung, alle Bilder einzubauen.
+Bestehende Bildanzahl, Positionen, Sections, Slots und Layouts erhalten.
+Neue Bildpositionen nur auf Auftrag oder nach einer ausdrücklich passenden
+Seitentyp-Regel ergänzen.
 
-Verwende dasselbe echte Bildmotiv innerhalb einer einzelnen Markdown-Seite
-nur einmal. Pruefe vor dem Schreiben alle Bildpositionen der jeweiligen
-Seite auf doppelte Bild-URLs und inhaltlich identische Motive, auch wenn
-verschiedene Zuschnitte oder Dateinamen vorliegen. Waehle an weiteren
-Bildpositionen nach Moeglichkeit andere passende, freigegebene Bilder
-aus dem Projektkontext. Ist kein weiteres geeignetes Bild vorhanden,
-verwende dort einen dafuer zugelassenen Platzhalter anstelle der
-Wiederholung. Platzhalter duerfen auf derselben Seite mehrfach
-vorkommen. Bildpositionen und Layoutstruktur bleiben dabei erhalten;
-keine unpassenden Bilder erfinden oder echte Motive duplizieren.
-Die Wiederverwendung desselben Bildes auf unterschiedlichen Seiten
-bleibt nach den Regeln zur konsistenten Bildzuordnung zulaessig.
+## Personen und Platzhalter
 
-## Keine mehrfachen Arztporträts auf derselben Seite
+Ein neu ausgewähltes Porträt oder Teamfoto nur einer konkreten Person oder
+Praxis zuordnen, wenn der Projektkontext diese Zuordnung belegt. Keine
+Stockperson als tatsächlichen Arzt, Mitarbeiter oder Patienten ausgeben;
+Alt-Texte dürfen keine Identitäten erfinden.
 
-Zeige dieselbe Ärztin oder denselben Arzt auf einer Seite grundsätzlich
-nur einmal als Porträt, selbst wenn unterschiedliche Fotos, Perspektiven
-oder Zuschnitte vorliegen. Prüfe besonders die Startseite: Steht dort
-bereits ein Arztporträt, ersetze ein weiteres Porträt derselben Person
-in einer allgemeinen Bild-Section vorzugsweise durch ein belegtes,
-passendes Team- oder Praxisfoto aus dem Kundenkontext. Ein Teamfoto darf
-nur als tatsächliches Praxisteam bezeichnet werden, wenn die Zuordnung
-im Kontext belegt ist; andernfalls ein neutrales Praxisbild oder ein
-freigegebenes nicht personenbezogenes Motiv verwenden.
+Fehlt bei einem vorgesehenen Personenbild ein belegtes Porträt, verwende die
+im Root-Katalog aufgeführten Platzhalter `default-person-female.webp` oder
+`default-person-male.webp`, soweit die Zuordnung aus dem Kontext hervorgeht.
+Deren vollständige URLs aus dem Katalog übernehmen. Ist kein passender
+Personenplatzhalter bestimmbar, einen geeigneten neutralen Platzhalter wählen
+und die fehlende Zuordnung benennen. Ein geschütztes vorhandenes Kundenfoto
+wird dadurch nicht zum austauschbaren Bild.
 
-**Ausnahme für ausdrücklich als Porträt vorgesehenen Bildplätze:**
-Arztprofile, personenbezogene Vorstellungsblöcke und vergleichbare
-explizite Porträt-Slots behalten ihr zugeordnetes Porträt; ersetze
-diese nicht durch ein unpassendes Praxis- oder Teamfoto. Wenn die
-Doppelung dadurch nicht ohne Veränderung eines geschützten Porträt-Slots
-vermieden werden kann, melde den Konflikt statt die Struktur zu ändern.
-Andere Bildpositionen dürfen in der vorhandenen Section durch passende
-Motive ersetzt werden, ohne Überschriften, Section-Zweck, Layout,
-Bildanzahl oder Bildposition zu verändern. Fehlt ein passendes Motiv,
-einen zugelassenen Platzhalter wählen. Die allgemeinen Regeln zur
-belegten Personen- und Bildzuordnung gelten weiter.
+Für neu ausgewählte Testimonial-Bilder passende quadratische Formate
+bevorzugen; Team- und Arztprofile behalten ihr passendes Porträtformat.
+Identität und Motiv haben Vorrang vor dem Zuschnitt.
 
-## Identische Themen, identische Bildreferenz
+## Wiederverwendung und Abschlussprüfung
 
-Bevor Bilder bearbeitet werden, gleiche den vorhandenen Bildbestand
-der Startseite und aller thematisch passenden Unterseiten ab.
-Für denselben Leistungsbereich, etwa IGeL-Leistungen, **nach
-Möglichkeit dieselbe konkrete Bild-URL/-Referenz** auf Start- und
-Leistungsseite verwenden, sofern Motiv, Kontext und Format passen.
-Eine bestehende konsistente Zuordnung beibehalten, nicht bei jedem
-AI-Adjust-Lauf neu mischen. Die Zuordnung in der Bildliste des
-Projektkontexts pflegen, damit sie auch für weitere Dateien gilt.
-Abweichungen nur begründet, z. B. bei ungeeignetem Bildformat.
+- Bei neuen oder austauschbaren Bildpositionen doppelte echte Motive und
+  mehrere Porträts derselben Person auf einer Seite vermeiden. Platzhalter
+  dürfen sich wiederholen. Vorhandene Kundenbilder dafür nicht austauschen.
+- Für dasselbe Thema auf mehreren Seiten nach Möglichkeit dieselbe passende
+  Referenz verwenden. Eine bereits stimmige Zuordnung erhalten; keine Bilder
+  allein für Vereinheitlichung oder bei jedem Adjust neu mischen.
+- Nur betroffene Seiten ändern. Andere Seiten dürfen zur Zuordnung gelesen
+  werden; daraus entsteht kein Auftrag zur websiteweiten Bildbereinigung.
+- Im Diff prüfen, dass jede ersetzte bestehende Referenz eine der Stock-Kennungen
+  trägt oder ausdrücklich zum Austausch beauftragt war und die Seitenstruktur
+  erhalten blieb.
 
-## Bestandsschutz und Vorlagen
-
-Nur ausdrücklich erlaubte Bildreferenzen an **vorhandenen**
-Bildpositionen austauschen. Bestehende Sections, Testimonials,
-Image-Slots, Liquid, Markdown, HTML und Layouts vollständig erhalten.
-Ein Bildwechsel berechtigt nicht zu neuen HTML-Elementen,
-Team-Grids oder neuen Sections.
-
-In `_tpl/` enthaltene echte oder scheinbar echte
-Arztporträts und Teamfotos sind beim gezielten Vorlagenabgleich
-durch freigegebene **unpersönliche generische Motive** zu ersetzen,
-ohne die Section oder deren Struktur zu ändern. Wenn keine
-passende, verifizierte generische Bildreferenz vorliegt, den
-Bildwechsel **nicht erfinden**; die Fundstelle dokumentieren
-und bis zur Lieferung des Bildkatalogs offen lassen.
+Weitere Seitentyp-References dürfen den Schutz vorhandener Kundenbilder nicht
+durch allgemeine Hero-, Team-, Qualitäts- oder Duplikatregeln aufheben.

@@ -1,65 +1,59 @@
 # Startseite: Einordnung, Leistungen und nächste Schritte
 
-Diese Anleitung gilt für die Startseite `index.md` im Document Root.
-Bei normaler KI-Anpassung die vorhandenen Sections, Layoutvarianten und
-Reihenfolge erhalten und nur belegte Inhalte ersetzen. Die folgende
-Gliederung ist ein Gestaltungsangebot für einen ausdrücklich gewünschten
-Neuaufbau, keine Aufforderung zum automatischen Umbau.
+Gilt für die tatsächliche Homepage des Kundenprojekts. Bei Textupdates
+Sections, Layouts und Reihenfolge erhalten. Zusätzlich die
+[Startseitenregeln](../../page-specific-rules/references/index.md) laden.
 
-## CTA bei neu generierten Seiten
+## Beauftragter Neuaufbau
 
-Wenn die Startseite neu generiert oder ausdrücklich vollständig neu aufgebaut
-wird, endet sie mit einer vorhandenen CTA-Section des gewählten Themes,
-sofern eine passende Variante existiert. Nutze dafür einen belegten Termin-
-oder Kontaktlink. Bei normaler Übernahme einer vorhandenen Startseite dürfen
-die Sections nicht nur für diese Regel umsortiert oder ergänzt werden.
+Wähle anhand belegter Inhalte und des Auftrags passende Abschnitte:
 
-## Inhaltliche Reihenfolge
+1. Fachliche Einordnung und reale Hauptaktion im Hero.
+2. Orientierung zu Leistungen und Zielgruppen.
+3. Belegte Team-, Qualifikations- oder Erreichbarkeitsinformationen.
+4. Leistungsübersicht mit Links auf tatsächliche Detailseiten.
+5. Bei Bedarf Ablauf, FAQ oder aktuelle Hinweise.
+6. Eine freigegebene CTA mit belegtem Ziel als letztes Inhaltslayout.
 
-1. Hero mit verständlicher Aussage, Schwerpunkt und einer realen
-   Hauptaktion, optional einem vorhandenen Bild.
-2. Kompakte Orientierung zu wesentlichen Leistungen und Zielgruppen.
-3. Fachliche Positionierung und Vertrauenssignale ohne unbelegte
-   Qualitäts- oder Erfolgsversprechen.
-4. Übersicht mit wenigen Hauptleistungen und Links zu Detailseiten.
-5. Optional Ablauf, FAQ, aktuelle Hinweise und echte Team-Informationen.
-6. Kontakt- beziehungsweise Termin-CTA und gegebenenfalls Anfahrt.
+Das ist eine Auswahl, keine Mindestzahl von Sections. Die
+[allgemeinen Seitenregeln](../../page-specific-rules/references/all-sites.md)
+begrenzen zusätzliche CTAs und Kontaktdaten. Keine Ergänzung allein wegen
+eines redaktionellen Musters vornehmen.
 
-Wähle Sections nach vorhandenen Inhalten und angebotenen Komponenten,
-nicht nach einer erzwungenen Mindestzahl. Wiederhole Kontaktdaten nur dort,
-wo dies der Benutzerführung dient.
+## Hero und nachfolgende Karten
 
-## Variante A: Raven-artiger Einstieg
-
-Die Raven-Demo verwendet ein bildorientiertes Zweispalten-Hero und
-anschließend Fach-/Leistungssections sowie einen Kontakt-CTA:
+Die [Raven-Startseite](../../../docs/themes/raven/raven-start.md) zeigt
+einen Zweispalten-Hero:
 
 ```markdown
 # Fachlicher Schwerpunkt
 {: layout="ntl-2col.style-hero" section-style="--cols: 6;" }
 
-Kurzbeschreibung mit konkretem Nutzen.
-
-[Kontakt](/kontakt){: .btn .btn-primary }
-
-![Passendes Bestandsbild](/assets/hero.webp)
+Belegte Kurzbeschreibung des Angebots.
 
 ## Unsere Leistungen
-{: layout="ntl-card-row.style-default" section-style="--cols: 3;" }
+{: layout="ntl-card-row" section-style="--cols: 6;" }
 
 ### Bereich A
 
-Kurztext und weiterführender Link.
+Belegter Kurztext.
+
+### Bereich B
+
+Belegter Kurztext.
 ```
 
-## Variante B: Osman-artiger Einstieg
+Der vorhandene Seitenrahmen und das Front Matter bestimmen, ob bereits ein
+Seitentitel gerendert wird. Bei einem eigenen Hero in einer neuen Seite die
+dokumentierte Einstellung `show_title: false` prüfen, statt den Titel doppelt
+auszugeben. Bei reinen Textupdates vorhandene Einstellungen erhalten.
 
-Bei einem Theme mit ntl-hero kann zuerst eine breite Bild-Section
-folgen, anschließend ntl-card-row für Öffnungszeiten, Hinweise und
-Leistungslinks. Nur vorhandene Layout-Styles und echte Angaben nutzen;
-nicht beide Hero-Varianten gleichzeitig erzwingen.
+Die [Osman-Startseite](../../../docs/themes/osman/osman-start.md) zeigt
+alternativ `ntl-hero` mit anschließender Kartenreihe. Nicht mehrere Hero-Muster
+kombinieren, nur weil sie verfügbar sind. Auswahl und Syntax der
+[Ärzte-Vorlagen](../../../docs/content/aerzte/__INDEX.md) prüfen.
 
-Die Überschriftenhierarchie und direkt folgende Kramdown-Attribute
-sind Bestandteil der Renderstruktur. Quelle:
-leuffen/themejs2/docs/pages/theme-raven/raven-start.md sowie
-docs/pages/theme-osman/osman-start.md.
+Für Hero-, Team- und Leistungsbilder gelten die
+[Bildregeln](../../page-specific-rules/references/images.md):
+vorhandene Kundenbilder erhalten, fehlende Bilder und ersetzbare
+Stockmotive anhand des Root-Katalogs auswählen.

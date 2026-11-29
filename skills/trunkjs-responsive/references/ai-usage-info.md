@@ -47,10 +47,10 @@ Supported utility groups are sizing, spacing, typography, positioning, selected 
 
 Arbitrary values are an exception. Apply this order:
 
-1. Reuse an existing semantic or utility class.
-2. Use the responsive breakpoint syntax with that class.
-3. Use `style-{bp}` when a suitable class does not exist and the value is genuinely element-specific.
-4. Use a bracket utility only for a rare, deliberate one-off value where class syntax is materially clearer.
+1. Reuse an existing semantic or utility class, with breakpoint syntax when needed.
+2. Use a documented `--nt-*` token via `style` or `style-{bp}` when no class covers the change.
+3. Use direct element-specific properties via `style-{bp}` only when no suitable token exists.
+4. Use a bracket utility only for a rare one-off value where class syntax is clearer.
 
 Do not use bracket utilities to establish a recurring spacing, typography or layout scale. Create or request a shared design token or utility for recurring values.
 

@@ -27,7 +27,7 @@ Kramdown-Klassen gehören ohne Leerzeile direkt zum vorhergehenden Block:
 ```markdown
 - Erstes Leistungsmerkmal
 - Zweites Leistungsmerkmal
-{: .features-list .-md:compact .xl:desktop }
+{: .d-block .xl:d-flex }
 ```
 
 Ein HTML-Element kann Klassen und breakpoint-spezifische Styles
@@ -56,9 +56,9 @@ Leerzeichen in Werten als Unterstriche schreiben, zum Beispiel
 width-[calc(100%_-_2rem)]. URLs und frei erfundene CSS-Property-Namen
 in Klammer-Utilities sind nicht unterstützt.
 
-Reihenfolge der Auswahl: bestehende Klasse, bestehende Klasse mit
-Breakpoint, nur bei echtem Einzelwert style-{breakpoint}, erst zuletzt
-eine seltene Arbitrary-Value-Klasse. Für wiederkehrende Werte Theme-Token
-oder gemeinsame Utility vorziehen. Die bestehenden ThemeJS2-Komponenten
-mit eigenem mode-Attribut nicht durch zusätzliche Responsive-Klassen
-intern nachbauen.
+Zuerst vorhandene Klassen und deren Breakpoint-Syntax verwenden. Reichen
+sie nicht aus, dokumentierte `--nt-*`-Tokens über `style` oder
+`style-{breakpoint}` setzen. Direkte Einzelwerte folgen erst danach,
+Arbitrary-Value-Klassen bleiben die letzte Ausnahme. Wiederkehrende Werte
+gehören in vorhandene Tokens oder gemeinsame Utilities. Die interne
+Responsive-API bestehender Komponenten nicht nachbauen.

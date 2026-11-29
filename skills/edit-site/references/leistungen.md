@@ -1,62 +1,58 @@
-# Leistungsseiten: Übersicht und fachliche Details
+# Leistungsseiten: Übersicht und Details
 
-Dieser Leitfaden gilt für Leistungsübersichten und Leistungsdetails,
-beispielsweise unter `leistungen/` inklusive `leistungen/index.md` oder
-unter einem entsprechenden projektbezogenen Seitenpfad. Bei normaler KI-Anpassung Section-Struktur, Links
-und Layoutvarianten erhalten. Nur bei ausdrücklich gewünschtem neuen
-Seitenaufbau die folgenden Vorlagen als Auswahlmuster verwenden.
+Verwende die tatsächlichen Leistungsseiten des Kundenprojekts. Die
+[seitenspezifischen Regeln](../../page-specific-rules/references/leistungen.md)
+klären eine eventuell getrennte Übersicht und Zusammenfassung. Ein
+bestimmter Dateiname oder zusätzlicher Index wird nicht vorausgesetzt.
 
-## Leistungsübersicht
+Bei Inhaltsupdates Sections, Links und Layouts erhalten. Die folgenden
+Muster gelten für beauftragten Neuaufbau oder Layoutwechsel.
 
-Der Einstieg erklärt das Leistungsspektrum in Alltagssprache. Für eine
-Übersicht mit mehreren verlinkten Angeboten ein ntl-card-row-Raster nutzen,
-sofern die gewählte Theme-Variante vorhanden ist. Jede Karte erhält eine
-aussagekräftige Überschrift, einen eigenständigen Kurztext und den
-zutreffenden Detail-Link; keine Leistungen aus anderen Demos übernehmen.
+## Übersicht
+
+Erkläre das belegte Leistungsspektrum kurz. `ntl-card-row` eignet sich für
+eine Auswahl mit Überschrift, eigenständigem Kurztext und geprüftem
+Detail-Link je Karte. Keine Leistungen aus Demos als Kundenangebot übernehmen.
 
 ```markdown
-# Leistungen
-{: layout="ntl-2col.style-subpage-lead" section-style="--cols: 6;" }
-
-Was wir anbieten und für wen es geeignet ist.
-
 ## Schwerpunkte
-{: layout="ntl-card-row.style-default" section-style="--cols: 3;" }
+{: layout="ntl-card-row" section-style="--cols: 6;" }
 
-### Leistung A
+### Beratung
 
-Kurzbeschreibung.
+Belegte Beschreibung der Beratung.
 
-[Mehr erfahren](/leistungen/leistung-a){: .btn .btn-primary }
+### Untersuchung
+
+Belegte Beschreibung der Untersuchung.
 ```
 
-## Einzelne Leistungsseite
+## Details
 
-1. Klare H1 und kurze fachliche Einordnung.
-2. Nutzen, Einsatzbereich und gegebenenfalls Voraussetzungen sachlich
-   erläutern; keine pauschalen Erfolgs-, Heilungs- oder Preiszusagen.
-3. Längere Erklärtexte lesbar in ntl-2col, falls Bild/Aside geeignet ist.
-4. Wiederkehrende Detailfragen als nte-accordion mit echten H3-Fragen.
-5. Ein klarer Weg zur zugehörigen Leistung oder Kontaktmöglichkeit.
-
-Für aufeinanderfolgende Text/Bild-Abschnitte kann eine dokumentierte
-reverse-desktop-Variante Abwechslung schaffen; nicht durch zufällige
-Responsive-Klassen ersetzen. Tabellen für echte strukturierte Daten
-verwenden, Karten eher für Auswahl und Navigation.
+Ordne Leistung, Zielgruppe, Voraussetzungen, Ablauf und Grenzen verständlich
+ein. Keine unbelegten Erfolgs-, Heilungs- oder Preiszusagen. Nutze für Text
+und Bild `ntl-2col`, für strukturierte Daten eine Tabelle und für
+wiederkehrende Fragen ein Accordion:
 
 ```markdown
-## So läuft die Leistung ab
-{: layout="ntl-2col.with-justify-top.surface-white" }
+## Ablauf
+{: layout="ntl-2col" }
 
 Belegte Beschreibung der einzelnen Schritte.
 
 ---
-{: layout="nte-accordion.style-default[exclusive]" }
+{: layout="nte-accordion[exclusive]" }
 
 ### Häufige Frage
 
-Konkrete Antwort.
+Konkrete, belegte Antwort.
 ```
 
-Als Muster dienen leuffen/themejs2/docs/pages/theme-raven/raven-subpage.md
-und docs/pages/theme-osman/osman-elements.md.
+Bei einem Layoutwechsel nur dokumentierte Modifier wie `reverse-desktop`
+verwenden. Bilder nach den [Bildregeln](../../page-specific-rules/references/images.md)
+behandeln. CTAs nur nach den geltenden Seitenregeln ergänzen.
+
+Vorlagen und Tabellen: [Ärzte-Katalog](../../../docs/content/aerzte/__INDEX.md).
+Konkrete Seiten:
+[Raven-Leistungen](../../../docs/themes/raven/raven-leistungen.md) und
+[Ärzte-Leistungen](../../../docs/content/aerzte/leistungen.md).

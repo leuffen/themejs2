@@ -7,7 +7,7 @@ heading describe the same section:
 
 ```markdown
 ## Products
-{: layout="page-section#products.wide"}
+{: layout="div#products.container"}
 
 Introductory text.
 
@@ -56,7 +56,7 @@ sections and cannot be derived from one heading:
 
 ```markdown
 ---
-{: layout="1;page-background"}
+{: layout="1;div"}
 
 ## Intro
 
@@ -83,12 +83,12 @@ attributes with `section-` when they belong to the generated section:
 
 ```markdown
 ## Feature
-{: layout="feature-card#primary.highlighted[data-kind=product]" section-class="wide" section-aria-label="Primary feature"}
+{: layout="div#primary.container[data-kind=product]" section-class="py-4" section-aria-label="Primary feature"}
 
 Feature content.
 ```
 
-This creates the selected layout element and moves `class="wide"` and
+This creates the selected layout element and moves `class="py-4"` and
 `aria-label="Primary feature"` to its generated section.
 
 ## Tables and other attributed blocks
@@ -96,34 +96,14 @@ This creates the selected layout element and moves `class="wide"` and
 Kramdown attributes always follow the block directly, including tables:
 
 ```markdown
-| Name | Status |
+| Tag | Sprechzeit |
 | --- | --- |
-| Alpha | Active |
-{: layout="data-table" }
+| Montag | 08:00–12:00 |
+{: .style-open-hours }
 ```
 
 Never insert a blank line before the attribute, because Kramdown would no
 longer associate it with the intended block.
-
-## Demo Viewer
-
-Import Content Pane and wrap the rendered Markdown explicitly:
-
-```ts
-import '@trunkjs/content-pane';
-import { defineDemo } from '@trunkjs/demo-viewer';
-import markdown from './example.md?raw';
-
-export default defineDemo({
-  title: 'Content Pane example',
-  description: 'Heading-derived layout rendered from Markdown',
-  markdown,
-  wrapper_html: '<tj-content-pane>{{content}}</tj-content-pane>',
-});
-```
-
-Without the wrapper, Demo Viewer renders ordinary Markdown but does not apply
-Content Pane's section tree and layout transformation.
 
 ## Jekyll and website content
 
@@ -134,11 +114,11 @@ their blocks:
 ```markdown
 ---
 title: Products
-layout: default
+layout: website-default
 ---
 
 ## Products
-{: layout="page-section.products"}
+{: layout="div.container"}
 
 Product overview.
 ```

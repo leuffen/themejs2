@@ -1,21 +1,43 @@
 # Allgemeine Inhaltsregeln für alle Seiten
 
-Diese Reference gilt als **Fallback für jede Website-Seite** unter `docs/` sowie für installierte Seiten und die entsprechenden `_tpl/`-Vorlagen. Vor jeder Anpassung zusätzlich passende seitenspezifische References laden. **Spezifische Regeln haben Vorrang, wenn sie ausdrücklich abweichen** (insbesondere bei Impressum und Datenschutz); für alle übrigen Punkte gelten diese allgemeinen Regeln weiter. Reine Konfigurations- und Datendateien sind keine Website-Seiten.
+Diese Reference gilt für Website-Seiten in der Dokumentwurzel und für
+Inhaltsvorlagen unter `docs/content/`. Spezifische References dürfen nur ihre
+ausdrücklich benannten Ausnahmen ergänzen. Daten- und Konfigurationsdateien
+sind keine Website-Seiten.
 
 ## Inhalte anpassen, Sections erhalten
 
-Bei Übernahme, Kontextwechsel oder redaktioneller Anpassung bestehender Seiten sämtliche sichtbaren Texte, Überschrifteninhalte und bereits vorhandene Beschreibungen auf die tatsächlichen, belegten Daten und den konkreten Seitenzweck abstimmen. **Keine vorhandene Section entfernen, verschieben, hinzufügen oder umstrukturieren** und keine zusätzlichen Elemente, Bilder, Akkordeons oder Überschriften erzeugen. Reihenfolge und Hierarchie der Sections, Markdown-/HTML-Struktur, Kramdown-Attribute `{: ... }`, `#[...]`-Shortcuts, Liquid, Styles, Layouts, Formulare und Front Matter unverändert lassen. Nur ausdrücklich beauftragte oder in einer spezielleren Seitentyp-Reference konkret erlaubte Strukturausnahmen sind zulässig.
+Stimme sichtbare Texte und vorhandene Beschreibungen auf belegte Kundendaten
+und den Seitenzweck ab. Es gelten der
+[Strukturschutz und die Abschlussprüfung](../../edit-site/SKILL.md#bestehende-seiten-struktur-erhalten).
+Ein Textauftrag erlaubt keine neuen oder entfernten Sections, Bilder,
+Überschriften, Formulare oder Layouts.
 
-**Beispiel Stellenanzeige:** Wird eine vorhandene Jobseite auf eine andere Stelle angepasst, die bestehende Gliederung beibehalten. Stellentitel, Einleitung, Aufgaben, Anforderungen, angebotene Leistungen und allgemeine Arbeitgebertexte innerhalb der bestehenden Blöcke auf die neue, belegte Stelle umformulieren. Weder eine zusätzliche Stellen-Section noch einen neuen Bewerbungsbereich anlegen und keine bestehende Section löschen, nur weil sie inhaltlich angepasst werden muss. Wo der neue Inhalt mit der geschützten Struktur unvereinbar ist, den Konflikt melden statt die Struktur umzubauen. Keine Arbeitsbedingungen, Qualifikationen oder Benefits erfinden.
+Bei einer Stellenanzeige etwa Titel, Aufgaben, Anforderungen und Leistungen
+in den vorhandenen Blöcken anpassen; keine zweite Stellen-Section oder einen
+neuen Bewerbungsbereich anlegen. Arbeitsbedingungen und Benefits müssen
+belegt sein. Passt der Inhalt nicht zur geschützten Struktur, den Konflikt
+benennen.
 
-## Zentrale Stammdaten nicht unnötig wiederholen
+## Zentrale Stammdaten
 
-Praxis-/Unternehmensname, Anschrift, Telefonnummer, E-Mail, Öffnungszeiten und ähnliche globale Daten werden üblicherweise bereits über Layout, Header, Footer oder zentrale Website-Daten dargestellt. Sie **nicht erneut in einzelnen Seiten ergänzen**, sofern dies nicht ausdrücklich gewünscht ist oder eine spezifische Seitenregel die Angabe verlangt. Vorhandene Pflicht- und Kontaktinhalte, insbesondere auf Kontakt- und Rechtsseiten, bleiben erhalten; dort ausschließlich verifizierte Angaben verwenden. Eine fehlende Wiederholung globaler Daten ist kein Anlass für eine neue Section.
+Praxisname, Anschrift, Telefon, E-Mail und Öffnungszeiten nicht ungefragt in
+einzelnen Seiten wiederholen, wenn Layout oder zentrale Daten sie bereits
+ausgeben. Bestehende Kontakt- und Pflichtangaben erhalten und nur mit
+verifizierten Werten aktualisieren. Eine fehlende Wiederholung begründet
+keine neue Section.
 
-## Keine ungefragten Handlungsaufforderungen
+## Handlungsaufforderungen
 
-**Keine neuen Buttons, Terminvereinbarungs-CTAs, Kontaktblöcke, Buchungslinks oder andere Handlungsaufforderungen** einfügen, sofern sie nicht ausdrücklich verlangt oder durch eine konkretere Seitentyp-Reference ausdrücklich zugelassen sind. Dies gilt auch bei neu generierten Seiten; eine allgemeine CTA-Empfehlung aus `edit-site` ist keine solche ausdrückliche Freigabe. Vorhandene Buttons und CTA-Sections beim reinen Textupdate strukturell erhalten und nur belegte, zum Inhalt passende Texte bzw. ausdrücklich freigegebene Linkziele anpassen. Bei einem unpassenden bestehenden Link dessen Klärung melden, statt ein Ziel zu erfinden.
+Neue Buttons, Kontaktblöcke, Buchungslinks und CTAs nur bei entsprechendem
+Auftrag oder nach einer konkreten Seitentyp-Ausnahme ergänzen. Das gilt auch
+für neue Seiten; eine allgemeine redaktionelle CTA-Empfehlung allein ist
+keine Freigabe. Vorhandene CTAs beim Textupdate strukturell erhalten und nur
+belegte Texte sowie freigegebene Linkziele ändern. Ungeklärte Ziele melden.
 
-## Redaktionelle Endprüfung
+## Bilder und Endprüfung
 
-Überschrift, Kicker und direkten Folgetext auf Wiederholungen prüfen; `data-kicker` dient nur als visuelle Vorzeile, nicht als SEO-Träger. Aussagen sachlich, fachlich passend und ohne erfundene Leistungen oder Versprechen formulieren. Für vorhandene Bildpositionen zusätzlich `images.md` beachten; nicht belegte Porträts und doppelte echte Bildmotive vermeiden. Abschließend Ausgangsdatei gegen Ergebnis prüfen: Außer den erlaubten sichtbaren Text- und Datenwerten darf sich keine geschützte Struktur geändert haben.
+Für jede Bildposition gelten [Bildauswahl und Bestandsschutz](images.md).
+Geschützte Kundenbilder bleiben auch bei Motiv- und Duplikatoptimierung
+erhalten. Vor Abschluss Texte auf Wiederholungen und unbelegte Aussagen,
+den Diff auf unbeauftragte Änderungen prüfen.

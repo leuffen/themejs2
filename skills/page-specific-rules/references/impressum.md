@@ -1,10 +1,14 @@
 # Impressum: Vorlage und Individualisierung
 
-Verbindliche Vorlage ist `_tpl/_root/docs/legal/impressum.de.md`.
-Überschriften, Reihenfolge, Front Matter, Layout und sonstige
-Vorlagentexte unverändert beibehalten. Keine Abschnitte, Adressen,
-Kontaktangaben oder Style-Elemente ergänzen; die Anzeige solcher Daten
-wird bereits vom Style übernommen.
+Verwende das vorhandene Impressum oder eine ausdrücklich bereitgestellte
+vollständige Vorlage des Kundenprojekts. Die
+[ThemeJS2-Demoseite](../../../docs/pages/legal/impressum.md) enthält nur
+Front Matter. Fehlt eine vollständige Quelle, melde die Lücke; erzeuge
+keinen vermeintlich fertigen Rechtstext aus der leeren Demo.
+
+Erhalte Überschriften, Reihenfolge, Front Matter, Layout und Vorlagentexte.
+Die folgenden Individualisierungen gelten für bestehende Felder; ergänze
+keine Abschnitte oder Style-Elemente.
 
 Nur belegte Angaben austauschen: Namen der Verantwortlichen und Ärzte,
 gesetzliche Berufsbezeichnungen, zuständige Kammern und

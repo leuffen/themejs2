@@ -51,10 +51,13 @@ sich nicht zulasten der Fakten oder der Zielgruppe optimieren.
   Praxis-SEO und spezifische Patientenfragen ausschliesslich aus dem
   autoritativen Shiller-Kundenkontext uebernehmen; nicht erneut herleiten.
 
-Bei ThemeJS2-Dateioperationen den bestehenden
-`skills/edit-site/SKILL.md` und passende Referenzen
-lesen. Bestehende Front Matter, `schiller`, Layouts und Includes
-erhalten. Keine ungefragten Aenderungen an weiteren Dateien.
+Für Änderungen an ThemeJS2-Seiten zusätzlich
+[Seiten bearbeiten](../edit-site/SKILL.md) und
+[Seitenspezifische Regeln](../page-specific-rules/SKILL.md) laden.
+Deren Struktur- und Bildschutzregeln begrenzen die redaktionellen
+Empfehlungen dieses Skills. CTA-, FAQ- und Gliederungsmuster erlauben
+keine eigenmächtige Erweiterung vorhandener Seiten. Keine ungefragten
+Änderungen an weiteren Dateien.
 
 ## Workflow
 

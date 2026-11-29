@@ -1,10 +1,12 @@
-## Bilder
+# Bildvorlagen und Stockfotos
 
-[Alle Bilder mit URL hier einfügen - immer alle Bilder und Titelbilder verwenden, die im Context angegeben sind.]
+Dieser Katalog enthält Stockmotive und Personenplatzhalter für fehlende Bilder
+oder den gezielten Austausch vorhandener Stockfotos. Wähle nur die zum Inhalt
+passenden Motive anhand ihrer Beschreibung und übernimm die vollständige URL.
 
-Folgende Bilder stehen zur Verfügung (alle generischen Bilder und Titelbilder immer mit drin stehen lassen):
-
-
+Für Stock-Kennungen (`/leu-stock/` oder `AdobeStock_`), Personenbezug und den
+Schutz vorhandener Kundenbilder gelten die
+[Bildregeln](skills/page-specific-rules/references/images.md).
 
 Titelbilder für Startseite:
 ![Generisch Titelbild für Ärzte](https://cdn.leuffen.de//leu-stock/v2/212/125-58_gfedcba/AdobeStock_437404171.webp)

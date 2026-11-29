@@ -86,6 +86,10 @@ Keine fiktiven Patientengeschichten als tatsächliche Erfahrungen darstellen.
 
 ## Startseiten
 
+Die [Seitenregeln](../../page-specific-rules/SKILL.md) haben Vorrang vor
+den folgenden Gestaltungsempfehlungen. Neue CTAs, Textlinks, FAQs und
+Sections nur im dort erlaubten oder ausdrücklich beauftragten Umfang ergänzen.
+
 Bei bestehenden Seiten Layout, Sections und Reihenfolge erhalten, soweit kein
 Neuaufbau beauftragt ist. Für einen Neuaufbau dieses inhaltliche Muster mit den
 vorhandenen ThemeJS2-Elementen umsetzen, ohne eine Mindestzahl zu erzwingen:

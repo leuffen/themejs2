@@ -1,68 +1,56 @@
-# Markdown-Seiten mit vorhandenen ThemeJS2-Elementen bearbeiten
+# Markdown mit vorhandenen ThemeJS2-Elementen
 
-Dieser Leitfaden gilt für gewöhnliche Website-Inhalte im Document Root.
-Technisches Layout und Jekyll-Front-Matter bei normaler Content-Anpassung
-erhalten; Texte, Bilder, Links und Metadaten nur anhand des Projektkontexts
-aktualisieren. Keine erfundenen Kontaktdaten, Qualifikationen, Leistungen,
-Testimonials oder URLs einsetzen.
+Bei reinen Inhaltsänderungen Struktur nach [edit-site](../SKILL.md) erhalten.
+Bildwechsel richten sich nach den
+[Bildregeln](../../page-specific-rules/references/images.md).
 
-## Markdown zuerst, Layouts gezielt
+## Syntax
 
-- Headings, Absätze, Links, Bilder, Listen und Tabellen normal in Markdown.
-- Kramdown-Attribute sofort unter das Element setzen; mit layout am
-  Heading oder am HR werden Content-Pane-Sections erzeugt.
-- Herkömmliche Fließtexte nicht nur der Optik wegen in HTML umschreiben.
-- IDs, Slots, CSS- und Layout-Klassen nur verwenden, wenn das aktive Theme
-  und die Komponente sie tatsächlich anbieten.
-- Theme-spezifische Klassen nicht als universelle CSS-API voraussetzen.
-- HTML-Shortcuts #[...] nur verwenden, wenn text-block aktiviert ist.
-- Ein bestehendes Formular oder einen vorhandenen Consent-Blocker nicht
-  durch ein optisch ähnliches, aber funktionsloses Markup ersetzen.
+- Texte, Bilder, Listen und Tabellen in Standard-Markdown schreiben.
+- Kramdown-Attribute ohne Leerzeile direkt unter ihren Block setzen.
+  `layout` am Heading oder HR steuert eine Content-Pane-Section.
+- Für Ebenen und Section-Grenzen
+  [Content Pane Layout](../../content-pane-layout/SKILL.md) lesen.
+- `#[...]` nur bei aktivem `text-block` verwenden; jeder Shortcut steht
+  allein auf einer vollständigen Zeile, niemals inline.
+- Pro Element höchstens eine `style-*`-Klasse wählen; den automatischen
+  Default bei NTL/NTE weglassen. Nur dokumentierte Modifier ergänzen.
+- IDs, Slots und Klassen nach Komponentenvertrag verwenden. Ein Formular
+  oder einen Consent-Blocker nicht durch funktionsloses Markup ersetzen.
 
-## Komponenten-Muster aus den bestehenden ThemeJS2-Demos
+## Bausteine auswählen
 
-- ntl-2col: Text/Bild, Aufmacher, Profil, Kontakt und Detailartikel;
-  reverse oder reverse-desktop nur, wenn die Variante aktiv vorhanden ist.
-- ntl-card-row: Leistungs- oder Themenübersichten als Kartenraster; H3
-  beschreibt einzelne Cards, ggf. mit Bild, Kurztext und Link.
-- ntl-hero: visueller Startseiten-Einstieg, wenn das gewählte Theme dieses
-  Hero-Layout verwendet; keine Hero-Grafiken erfinden.
-- nte-accordion: FAQ, Erläuterungen, schrittweise Inhalte. Eine HR-Section
-  umfasst mehrere nachfolgende H3-Fragen.
-- nte-image: nur für die im Theme unterstützte Medienkomposition.
-- nte-consent-blocker: externe Karten/Inhalte erst nach Einwilligung;
-  bestehende Datenschutz- und Consent-Struktur erhalten.
-- tj-form und nte-input: nur bei bestehender funktionsfähiger Formular-
-  Integration, nicht als bloße Dekoration.
+Der [Ärzte-Katalog](../../../docs/content/aerzte/__INDEX.md) verlinkt
+Vorlagen, Tabellen, Includes und die aktuelle Usage jedes Bausteins.
 
-Beispiel einer Kartenübersicht aus der Layout-Sprache von Osman und Raven:
+| Aufgabe | Vorhandener Baustein |
+| --- | --- |
+| Text und Bild, Profil, Kontakt | `ntl-2col` |
+| Karten und verlinkte Leistungen | `ntl-card-row` |
+| Hero | `ntl-hero` oder `ntl-2col.style-hero` |
+| FAQ und längere Erläuterungen | `nte-accordion` |
+| Externe Inhalte nach Zustimmung | `nte-consent-blocker` |
+| Angebundenes Formular | `tj-form` und `nte-input` |
+
+Neue Kompositionen nur im beauftragten Umfang verwenden:
 
 ```markdown
 ## Leistungen
-{: layout="ntl-card-row.style-default" section-style="--cols: 3;" }
+{: layout="ntl-card-row" section-style="--cols: 6;" }
 
-Unsere Schwerpunkte im Überblick.
-{: .header }
+### Beratung
 
-### Diagnostik
+Belegte Beschreibung des Angebots.
 
-Abklärung und Untersuchung.
+### Untersuchung
 
-[Details](/leistungen/diagnostik){: .btn .btn-primary }
-
-### Therapie
-
-Individuelle Behandlung.
-
-[Details](/leistungen/therapie){: .btn .btn-primary }
+Belegte Beschreibung des Angebots.
 ```
 
-Variationen aus ThemeJS2-Demos nicht blind mischen: Die Raven-Startseite
-zeigt etwa ntl-2col.style-hero, style-card und Akkordeons, Osman nutzt
-ntl-hero sowie ntl-card-row; die verfügbare konkrete Theme-Variante
-bestimmt die Auswahl. Unterseiten stärker auf Lesbarkeit und fachliche
-Details ausrichten, Startseiten auf Orientierung und Navigation.
+Die Überschriften bilden hier die Karten. `--cols` gibt ihre Breite im
+Zwölfspaltenraster an, nicht die Anzahl der Karten.
 
-Quellen: leuffen/themejs2/docs/pages/theme-raven/raven-start.md,
-raven-subpage.md, docs/pages/theme-osman/osman-start.md und
-osman-elements.md sowie docs/pages/theme-unify/unify-services.md.
+Weitere Beispiele: [Raven-Start](../../../docs/themes/raven/raven-start.md),
+[Raven-Leistungen](../../../docs/themes/raven/raven-leistungen.md),
+[Osman-Start](../../../docs/themes/osman/osman-start.md) und
+[Unify-Services](../../../docs/themes/unify/unify-services.md).
