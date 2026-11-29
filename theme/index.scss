@@ -132,7 +132,9 @@
     @include meta.load-css("./misc/content/_profile-quote");
     @include meta.load-css("./misc/content/_text-strong");
     @include meta.load-css("./misc/content/_warning");
-    @include meta.load-css("./dommer/index");
+    // Lädt die Topbar-Struktur und die Inhaltskompositionen unabhängig vom Farbprofil.
+    @include meta.load-css("./misc/dommer/content");
+    @include meta.load-css("./elements/topbar/topbar");
     @include meta.load-css("./misc/feature-media/_feature-media");
     @include meta.load-css("./misc/hero-arrows/_hero-arrows");
     @include meta.load-css("./misc/hero-form/_hero-form");

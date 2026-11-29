@@ -30,7 +30,6 @@
       background: var(--announcement-header-background, var(--nt-info));
       color: var(--announcement-header-color, var(--nt-text-on-info));
       font-size: 1.25em;
-      font-weight: var(--nt-font-weight-bold);
 
       // Ergänzt das dekorative Statussymbol vor dem Titel.
       &::before {

@@ -55,6 +55,30 @@ ntl-columns.style-default.dommer-intro {
 }
 
 // Bündelt Kontakttexte auf der semantischen Akzentfläche der gewählten Palette.
+// Lässt den Intro-Button auch in schmalen Spalten umbrechen.
+.dommer-frame-landing ntl-columns.dommer-intro > section:not([slot]) .btn-accent {
+  max-inline-size: 100%;
+  min-block-size: 46px;
+  padding: 10px 20px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+// Reserviert Platz für das angehobene Porträt und verhindert überlaufende Spalten.
+ntl-columns.dommer-services > ntl-2col.style-testimonial {
+  margin-block-end: var(--nt-spacing-layout);
+
+  &[mode="desktop"] {
+    margin-block-start: var(--nt-spacing-layout);
+    --cols: 8;
+    --testimonial-image-size: min(100%, 10rem);
+
+    &::part(aside), &::part(main) { min-inline-size: 0; }
+    > p[slot="aside"].auto { height: auto; }
+  }
+}
+
+// Formatiert das Kontaktpanel im Inhaltsbereich.
 .dommer-contact-panel {
   box-sizing: border-box;
   inline-size: 100%;

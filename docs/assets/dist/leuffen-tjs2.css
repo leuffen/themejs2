@@ -707,6 +707,9 @@
     --nt-font-family-header: "BioRhyme", serif;
     --nt-text-on-accent: var(--nt-text);
     --nt-text-on-warning: var(--nt-white);
+    --topbar-overlay-background: color-mix(in srgb, var(--nt-primary) 90%, transparent);
+    --topbar-active-link-background: color-mix(in srgb, var(--nt-primary) 82%, white);
+    --topbar-active-link-color: var(--nt-white, white);
   }
 }
 @layer themes.base {
@@ -2182,16 +2185,12 @@
   :where(:root) leuffen-announcements.style-default .leuffen-announcement + .leuffen-announcement {
     margin-block-start: var(--nt-spacing-text);
   }
-  :where(:root) leuffen-announcements.style-default .leuffen-announcement-title {
-    font-weight: var(--nt-font-weight-bold);
-  }
   :where(:root) leuffen-announcements.style-banner {
     display: block;
     padding: var(--nt-spacing-control) var(--nt-spacing-text);
     background: var(--nt-accent);
     color: var(--nt-text-on-accent);
     text-align: center;
-    font-weight: var(--nt-font-weight-bold);
     line-height: var(--nt-line-height);
     overflow-wrap: anywhere;
   }
@@ -2205,7 +2204,6 @@
     flex: 1;
     min-inline-size: 0;
     text-align: start;
-    font-weight: var(--nt-font-weight-bold);
     overflow-wrap: anywhere;
   }
   :where(:root) leuffen-announcements.style-single-line .leuffen-announcement,
@@ -2278,7 +2276,6 @@
     background: var(--announcement-header-background, var(--nt-info));
     color: var(--announcement-header-color, var(--nt-text-on-info));
     font-size: 1.25em;
-    font-weight: var(--nt-font-weight-bold);
   }
   :where(:root) leuffen-announcements.style-full-output-box .leuffen-announcement-title::before {
     content: "";
@@ -12140,6 +12137,135 @@
   :where(:root) ntl-hero.style-campaign[mode=desktop] .hero-form {
     width: 65%;
   }
+  :where(:root) ntl-hero.style-dommer {
+    --bg-color: var(--nt-primary);
+    --container-width: var(--nt-container-width, 100%);
+    --min-height: 600px;
+    --max-height: 1800px;
+    --top-offset: 0px;
+  }
+  :where(:root) ntl-hero.style-dommer::part(root) {
+    min-height: var(--min-height);
+    height: calc(100vh - var(--height-offset, 0px));
+    max-height: var(--max-height);
+  }
+  :where(:root) ntl-hero.style-dommer::part(wrapper) {
+    width: var(--container-width);
+    margin: 0 auto;
+    padding-top: var(--top-offset);
+    align-items: center;
+  }
+  :where(:root) ntl-hero.style-dommer::part(top-title), :where(:root) ntl-hero.style-dommer::part(title), :where(:root) ntl-hero.style-dommer::part(content), :where(:root) ntl-hero.style-dommer::part(footer) {
+    align-items: center;
+  }
+  :where(:root) ntl-hero.style-dommer::part(top-title), :where(:root) ntl-hero.style-dommer::part(title) {
+    text-align: center;
+  }
+  :where(:root) ntl-hero.style-dommer::part(title), :where(:root) ntl-hero.style-dommer::part(content) {
+    flex-grow: 1;
+    justify-content: center;
+  }
+  :where(:root) ntl-hero.style-dommer::part(background) {
+    background-color: var(--bg-color);
+  }
+  :where(:root) ntl-hero.style-dommer > p[slot=bg] {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+  :where(:root) ntl-hero.style-dommer > p[slot=bg] > img {
+    width: 100%;
+    height: 100%;
+    object-position: center;
+    object-fit: cover;
+  }
+  :where(:root) ntl-hero.style-dommer {
+    --min-height: 25rem;
+    --max-height: none;
+    --container-width: 100%;
+    display: block;
+  }
+  :where(:root) ntl-hero.style-dommer::part(root) {
+    position: relative;
+    display: block;
+    height: auto;
+    min-height: 0;
+    max-height: none;
+    overflow: visible;
+    background: transparent;
+  }
+  :where(:root) ntl-hero.style-dommer::part(background) {
+    position: absolute;
+    inset: 0 0 auto;
+    height: 25rem;
+  }
+  :where(:root) ntl-hero.style-dommer::part(wrapper) {
+    position: relative;
+    display: block;
+    min-height: 25rem;
+    padding: 11.5rem 0 2.5rem;
+    box-sizing: border-box;
+  }
+  :where(:root) ntl-hero.style-dommer::part(content) {
+    display: block;
+    width: 100%;
+    padding: 0;
+  }
+  :where(:root) ntl-hero.style-dommer > [slot=bg] {
+    display: block;
+    height: 100%;
+    margin: 0;
+  }
+  :where(:root) ntl-hero.style-dommer > [slot=bg] img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  :where(:root) ntl-hero.style-dommer > .box {
+    box-sizing: border-box;
+    inline-size: min(44rem, 75%);
+    margin-inline-start: 17%;
+    padding: clamp(1.875rem, 3.125vw, 2.5rem);
+    background: var(--nt-primary);
+    background: color-mix(in srgb, var(--nt-primary) 93%, transparent);
+    color: var(--nt-text-on-primary, #fff);
+  }
+  :where(:root) ntl-hero.style-dommer h1 {
+    margin: 0;
+    color: var(--nt-text-on-primary, #fff);
+    font-family: var(--nt-font-family-header);
+    font-size: clamp(1.5rem, 2.35vw, 1.875rem);
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+  :where(:root) ntl-hero.style-dommer.dommer-home:not([mode=mobile], [mode=tablet])::part(wrapper) {
+    padding-block-start: 8rem;
+  }
+  :where(:root) ntl-hero.style-dommer.dommer-home:not([mode=mobile], [mode=tablet]) > .box {
+    margin-inline-start: 14%;
+  }
+  :where(:root) ntl-hero.style-dommer.dommer-inner::part(wrapper) {
+    padding-block: 20rem 0;
+  }
+  :where(:root) ntl-hero.style-dommer.dommer-inner > .box {
+    margin-inline-start: 20%;
+    min-block-size: 9rem;
+    background: linear-gradient(to bottom, color-mix(in srgb, var(--nt-primary) 93%, transparent) 5rem, var(--nt-primary) 5rem);
+  }
+  :where(:root) ntl-hero.style-dommer:is([mode=mobile], [mode=tablet])::part(background) {
+    height: 25rem;
+  }
+  :where(:root) ntl-hero.style-dommer:is([mode=mobile], [mode=tablet])::part(wrapper) {
+    padding: 19.375rem 0 0;
+    min-height: 0;
+  }
+  :where(:root) ntl-hero.style-dommer:is([mode=mobile], [mode=tablet]) > .box {
+    inline-size: 100%;
+    margin: 0;
+    min-block-size: 11.75rem;
+    background: linear-gradient(to bottom, color-mix(in srgb, var(--nt-primary) 93%, transparent) 5.625rem, var(--nt-primary) 5.625rem);
+  }
   :where(:root) tj-content-pane:where(:not([class*=style-]), .style-default) {
     display: block;
   }
@@ -12501,6 +12627,27 @@
   :where(:root) ntl-columns.style-default.dommer-intro:not(.mobile):is(.desktop, [mode=desktop])::part(wrapper) {
     align-items: start;
   }
+  :where(:root) .dommer-frame-landing ntl-columns.dommer-intro > section:not([slot]) .btn-accent {
+    max-inline-size: 100%;
+    min-block-size: 46px;
+    padding: 10px 20px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  :where(:root) ntl-columns.dommer-services > ntl-2col.style-testimonial {
+    margin-block-end: var(--nt-spacing-layout);
+  }
+  :where(:root) ntl-columns.dommer-services > ntl-2col.style-testimonial[mode=desktop] {
+    margin-block-start: var(--nt-spacing-layout);
+    --cols: 8;
+    --testimonial-image-size: min(100%, 10rem);
+  }
+  :where(:root) ntl-columns.dommer-services > ntl-2col.style-testimonial[mode=desktop]::part(aside), :where(:root) ntl-columns.dommer-services > ntl-2col.style-testimonial[mode=desktop]::part(main) {
+    min-inline-size: 0;
+  }
+  :where(:root) ntl-columns.dommer-services > ntl-2col.style-testimonial[mode=desktop] > p[slot=aside].auto {
+    height: auto;
+  }
   :where(:root) .dommer-contact-panel {
     box-sizing: border-box;
     inline-size: 100%;
@@ -12530,169 +12677,31 @@
     display: inline-block;
     max-inline-size: 100%;
   }
-  :where(:root) ntl-hero.style-dommer {
-    --bg-color: var(--nt-primary);
-    --container-width: var(--nt-container-width, 100%);
-    --min-height: 600px;
-    --max-height: 1800px;
-    --top-offset: 0px;
-  }
-  :where(:root) ntl-hero.style-dommer::part(root) {
-    min-height: var(--min-height);
-    height: calc(100vh - var(--height-offset, 0px));
-    max-height: var(--max-height);
-  }
-  :where(:root) ntl-hero.style-dommer::part(wrapper) {
-    width: var(--container-width);
-    margin: 0 auto;
-    padding-top: var(--top-offset);
-    align-items: center;
-  }
-  :where(:root) ntl-hero.style-dommer::part(top-title), :where(:root) ntl-hero.style-dommer::part(title), :where(:root) ntl-hero.style-dommer::part(content), :where(:root) ntl-hero.style-dommer::part(footer) {
-    align-items: center;
-  }
-  :where(:root) ntl-hero.style-dommer::part(top-title), :where(:root) ntl-hero.style-dommer::part(title) {
-    text-align: center;
-  }
-  :where(:root) ntl-hero.style-dommer::part(title), :where(:root) ntl-hero.style-dommer::part(content) {
-    flex-grow: 1;
-    justify-content: center;
-  }
-  :where(:root) ntl-hero.style-dommer::part(background) {
-    background-color: var(--bg-color);
-  }
-  :where(:root) ntl-hero.style-dommer > p[slot=bg] {
-    width: 100%;
-    height: 100%;
-    display: block;
-  }
-  :where(:root) ntl-hero.style-dommer > p[slot=bg] > img {
-    width: 100%;
-    height: 100%;
-    object-position: center;
-    object-fit: cover;
-  }
-  :where(:root) ntl-hero.style-dommer {
-    --min-height: 25rem;
-    --max-height: none;
-    --container-width: 100%;
-    display: block;
-  }
-  :where(:root) ntl-hero.style-dommer::part(root) {
-    position: relative;
-    display: block;
-    height: auto;
-    min-height: 0;
-    max-height: none;
-    overflow: visible;
-    background: transparent;
-  }
-  :where(:root) ntl-hero.style-dommer::part(background) {
-    position: absolute;
-    inset: 0 0 auto;
-    height: 25rem;
-  }
-  :where(:root) ntl-hero.style-dommer::part(wrapper) {
-    position: relative;
-    display: block;
-    min-height: 25rem;
-    padding: 11.5rem 0 2.5rem;
-    box-sizing: border-box;
-  }
-  :where(:root) ntl-hero.style-dommer::part(content) {
-    display: block;
-    width: 100%;
-    padding: 0;
-  }
-  :where(:root) ntl-hero.style-dommer > [slot=bg] {
-    display: block;
-    height: 100%;
-    margin: 0;
-  }
-  :where(:root) ntl-hero.style-dommer > [slot=bg] img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-  :where(:root) ntl-hero.style-dommer > .box {
-    box-sizing: border-box;
-    inline-size: min(44rem, 75%);
-    margin-inline-start: 17%;
-    padding: clamp(1.875rem, 3.125vw, 2.5rem);
-    background: var(--nt-primary);
-    background: color-mix(in srgb, var(--nt-primary) 93%, transparent);
-    color: var(--nt-text-on-primary, #fff);
-  }
-  :where(:root) ntl-hero.style-dommer h1 {
-    margin: 0;
-    color: var(--nt-text-on-primary, #fff);
-    font-family: var(--nt-font-family-header);
-    font-size: clamp(1.5rem, 2.35vw, 1.875rem);
-    line-height: 1.5;
-    overflow-wrap: anywhere;
-  }
-  :where(:root) ntl-hero.style-dommer.dommer-home:not([mode=mobile], [mode=tablet])::part(wrapper) {
-    padding-block-start: 8rem;
-  }
-  :where(:root) ntl-hero.style-dommer.dommer-home:not([mode=mobile], [mode=tablet]) > .box {
-    margin-inline-start: 14%;
-  }
-  :where(:root) ntl-hero.style-dommer.dommer-inner::part(wrapper) {
-    padding-block: 20rem 0;
-  }
-  :where(:root) ntl-hero.style-dommer.dommer-inner > .box {
-    margin-inline-start: 20%;
-    min-block-size: 9rem;
-    background: linear-gradient(to bottom, color-mix(in srgb, var(--nt-primary) 93%, transparent) 5rem, var(--nt-primary) 5rem);
-  }
-  :where(:root) ntl-hero.style-dommer:is([mode=mobile], [mode=tablet])::part(background) {
-    height: 25rem;
-  }
-  :where(:root) ntl-hero.style-dommer:is([mode=mobile], [mode=tablet])::part(wrapper) {
-    padding: 19.375rem 0 0;
-    min-height: 0;
-  }
-  :where(:root) ntl-hero.style-dommer:is([mode=mobile], [mode=tablet]) > .box {
-    inline-size: 100%;
-    margin: 0;
-    min-block-size: 11.75rem;
-    background: linear-gradient(to bottom, color-mix(in srgb, var(--nt-primary) 93%, transparent) 5.625rem, var(--nt-primary) 5.625rem);
-  }
-  :where(:root) .variant-dommer #navbar #nav-horizontal > nte-nav-item::part(link) {
-    min-block-size: var(--height, 100px);
-    border-radius: 0;
-  }
-  :where(:root) .variant-dommer #navbar #nav-horizontal > nte-nav-item[current=page]::part(link),
-  :where(:root) .variant-dommer #navbar #nav-horizontal > nte-nav-item::part(link):hover,
-  :where(:root) .variant-dommer #navbar #nav-horizontal > nte-nav-item::part(link):focus-visible {
-    background: color-mix(in srgb, var(--nt-primary) 82%, white);
-    color: var(--nt-white, white);
-  }
-  :where(:root) .variant-dommer .dommer-frame > .dommer-topbar {
+  :where(:root) .topbar {
     position: sticky;
     inset-block-start: 0;
     z-index: 3;
     display: flow-root;
   }
-  :where(:root) .variant-dommer .dommer-topbar:has(~ main tj-content-pane > ntl-hero.style-dommer:first-child):not(:has(~ #header)) > #navbar {
+  :where(:root) .topbar > #navbar #nav-horizontal > nte-nav-item::part(link) {
+    min-block-size: var(--height, 100px);
+    border-radius: 0;
+  }
+  :where(:root) .topbar > #navbar #nav-horizontal > nte-nav-item:is([current=page], :hover, :focus-visible)::part(link) {
+    background: var(--topbar-active-link-background, var(--nt-primary));
+    color: var(--topbar-active-link-color, var(--nt-white, white));
+  }
+  :where(:root) .topbar:has(~ main tj-content-pane > ntl-hero.style-dommer:first-child):not(:has(~ #header)) > #navbar {
     position: relative;
     z-index: 2;
     margin-block-end: calc(-1 * var(--brand-height, 75px));
     --nte-navbar-background: transparent;
     --nte-navbar-background-at-top: transparent;
   }
-  :where(:root) .variant-dommer .dommer-topbar:has(~ main tj-content-pane > ntl-hero.style-dommer:first-child):not(:has(~ #header)) > #navbar > nte-navbar-line {
-    --background: color-mix(in srgb, var(--nt-primary) 90%, transparent);
+  :where(:root) .topbar:has(~ main tj-content-pane > ntl-hero.style-dommer:first-child):not(:has(~ #header)) > #navbar > nte-navbar-line {
+    --background: var(--topbar-overlay-background, var(--nt-primary));
   }
-  :where(:root) .variant-dommer .dommer-frame-landing ntl-columns.dommer-intro > section:not([slot]) .btn-accent {
-    max-inline-size: 100%;
-    min-block-size: 46px;
-    padding: 10px 20px;
-    white-space: normal;
-    overflow-wrap: anywhere;
-  }
-  :where(:root) .variant-dommer .dommer-topbar > .dommer-topline {
+  :where(:root) .topbar > .dommer-topline {
     background: var(--nt-warning);
     color: var(--nt-text-on-warning);
     padding-block: 0.625rem;
@@ -12701,25 +12710,11 @@
     text-align: center;
     overflow-wrap: anywhere;
   }
-  :where(:root) .variant-dommer .dommer-topbar > .dommer-topline.no-announcements {
-    display: none;
+  :where(:root) .topbar > .dommer-topline .leuffen-announcement-title {
+    font-weight: var(--nt-font-weight-bold);
   }
-  :where(:root) .variant-dommer .dommer-topbar > .dommer-topline a {
+  :where(:root) .topbar > .dommer-topline a {
     color: inherit;
-  }
-  :where(:root) .variant-dommer ntl-columns.dommer-services > ntl-2col.style-testimonial {
-    margin-block-end: var(--nt-spacing-layout);
-  }
-  :where(:root) .variant-dommer ntl-columns.dommer-services > ntl-2col.style-testimonial[mode=desktop] {
-    margin-block-start: var(--nt-spacing-layout);
-    --cols: 8;
-    --testimonial-image-size: min(100%, 10rem);
-  }
-  :where(:root) .variant-dommer ntl-columns.dommer-services > ntl-2col.style-testimonial[mode=desktop]::part(aside), :where(:root) .variant-dommer ntl-columns.dommer-services > ntl-2col.style-testimonial[mode=desktop]::part(main) {
-    min-inline-size: 0;
-  }
-  :where(:root) .variant-dommer ntl-columns.dommer-services > ntl-2col.style-testimonial[mode=desktop] > p[slot=aside].auto {
-    height: auto;
   }
   :where(:root) .feature-media {
     position: relative;

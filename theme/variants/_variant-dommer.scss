@@ -17,5 +17,10 @@
     --nt-font-family-header: "BioRhyme", serif;
     --nt-text-on-accent: var(--nt-text);
     --nt-text-on-warning: var(--nt-white);
+
+    // Legt die Farben der überlagernden Topbar und ihrer aktiven Links fest.
+    --topbar-overlay-background: color-mix(in srgb, var(--nt-primary) 90%, transparent);
+    --topbar-active-link-background: color-mix(in srgb, var(--nt-primary) 82%, white);
+    --topbar-active-link-color: var(--nt-white, white);
   }
 }

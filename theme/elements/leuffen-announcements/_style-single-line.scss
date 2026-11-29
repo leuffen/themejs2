@@ -1,10 +1,9 @@
-// Reiht fett gesetzte Meldungstitel mit Trennpunkten aneinander und erlaubt Umbruch auf schmalen Displays.
+// Reiht Meldungstitel mit Trennpunkten aneinander und erlaubt Umbruch auf schmalen Displays.
 @mixin style-single-line() {
   leuffen-announcements.style-single-line {
     flex: 1;
     min-inline-size: 0;
     text-align: start;
-    font-weight: var(--nt-font-weight-bold);
     overflow-wrap: anywhere;
 
     .leuffen-announcement,

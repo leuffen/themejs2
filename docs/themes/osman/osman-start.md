@@ -50,12 +50,17 @@ Hinweis - Spezielle Makulauntersuchung für Privatpatienten und Selbstzahler.
 
 ### Aktuelle Meldungen
 
-<leuffen-announcements>Momentan keine Meldungen.</leuffen-announcements>
+<leuffen-announcements class="style-single-line" type="vacation" display-mode="title"></leuffen-announcements>
 
 <p class="text-strong pt-5">Ihre Meinung ist uns wichtig!</p>
 
 [Online bewerten](https://g.page/r/CYxj2x5Bp8TsEBM/review){: .btn .btn-primary .w-100 target="_blank" rel="noopener"}
 {: .footer .content-footer }
+
+---
+{: layout="/2;"}
+
+<leuffen-announcements class="container style-full-output-box" type="info" display-mode="full"></leuffen-announcements>
 
 ## Herzlich Willkommen in der Augenpraxis Osman
 {: layout="ntl-2col"}

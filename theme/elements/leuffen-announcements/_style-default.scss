@@ -1,4 +1,4 @@
-// Stellt vollständige Meldungen untereinander mit hervorgehobenen Titeln dar.
+// Stellt vollständige Meldungen untereinander dar.
 @mixin style-default() {
   leuffen-announcements.style-default {
     display: block;
@@ -6,10 +6,6 @@
 
     .leuffen-announcement + .leuffen-announcement {
       margin-block-start: var(--nt-spacing-text);
-    }
-
-    .leuffen-announcement-title {
-      font-weight: var(--nt-font-weight-bold);
     }
   }
 }

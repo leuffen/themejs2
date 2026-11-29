@@ -2,9 +2,11 @@
 @use "style-image-text" as s-image-text;
 @use "style-editorial" as s-editorial;
 @use "style-campaign" as s-campaign;
+@use "style-dommer" as s-dommer;
 
 // Gibt alle dokumentierten Styles dieses Elements gemeinsam aus.
 @include s-default.style-default();
 @include s-image-text.style-image-text();
 @include s-editorial.style-editorial();
 @include s-campaign.style-campaign();
+@include s-dommer.style-dommer();

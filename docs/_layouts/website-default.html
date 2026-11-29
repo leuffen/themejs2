@@ -9,6 +9,14 @@ layout: blank
 <!-- Der Frame bleibt unabhängig von der am Body gewählten Variant. -->
 <div>
 {% unless page.show_navbar == false %}
+<!-- Hält Urlaubsmeldungen und Navigation in der gemeinsamen Topbar zusammen. -->
+<div class="topbar">
+  <div class="announcement-line dommer-topline">
+    <div class="container announcement-line-content">
+      <leuffen-announcements class="style-single-line" type="vacation" display-mode="title"></leuffen-announcements>
+      <button type="button" class="close-btn" aria-label="Meldungen schließen" onclick="this.closest('.announcement-line').hidden = true"></button>
+    </div>
+  </div>
 <!-- Verwendet dieselben Navigationsziele für Desktop und mobiles Menü. -->
 <nte-navbar id="navbar" class="style-default {{ page.navbar_classes | default: '-default-dark -default-overlay' | escape }}" style="--brand-height: 75px" style-xl="--brand-height: 100px">
   <nte-navbar-line class="navbar-line" style="--height: 75px" style-xl="--height: 100px">
@@ -21,6 +29,7 @@ layout: blank
     <nte-burger slot="end" aria-label="Navigation öffnen" aria-controls="navigation-sidebar" static-state onclick="document.getElementById('navigation-sidebar')?.toggle()" style="display: block" style-xl="display: none"></nte-burger>
   </nte-navbar-line>
 </nte-navbar>
+</div>
 
 <!-- Verschiebt die vorhandenen Links unterhalb von XL in das mobile Menü. -->
 <nte-offcanvas id="navigation-sidebar" aria-label="Mobile Hauptnavigation">
@@ -36,11 +45,6 @@ layout: blank
   <img class="img-fluid" src="{{ page.hero_image | relative_url | escape }}" alt="{{ page.hero_image_alt | escape }}">
   {% endif %}
   <h1>{{ page.title | escape }}</h1>
-  <!-- Zeigt aktive Meldungstitel; Schließen blendet die Zeile bis zum nächsten Seitenaufruf aus. -->
-  <div class="announcement-line">
-    <leuffen-announcements class="style-single-line" display-mode="title"></leuffen-announcements>
-    <button type="button" class="close-btn" aria-label="Meldungen schließen" onclick="this.parentElement.hidden = true"></button>
-  </div>
   {% if page.description and page.description != empty %}
   <p>{{ page.description | escape }}</p>
   {% endif %}

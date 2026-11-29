@@ -32,7 +32,7 @@ show_title: false
 
 ### Aktuelles
 
-<leuffen-announcements>Momentan keine Meldungen.</leuffen-announcements>
+<leuffen-announcements class="style-single-line" type="vacation" display-mode="title"></leuffen-announcements>
 
 ### Notfall?
 
@@ -41,6 +41,11 @@ Außerhalb der Öffnungszeiten erreichen Sie den Notdienst unter [112](tel:112).
 ### Unsere Sprechzeiten
 
 {% include components/site/opening-hours.html class="table style-open-hours open-hours-compact mueller-start-hours" %}
+
+---
+{: layout="/2;"}
+
+<leuffen-announcements class="container style-full-output-box" type="info" display-mode="full"></leuffen-announcements>
 
 ## Ein Herz für Sie und Ihre Gesundheit
 {: layout="ntl-2col.default-framed" data-kicker="Arztpraxis Dr. med. Elmar Scheche in Norden" }
