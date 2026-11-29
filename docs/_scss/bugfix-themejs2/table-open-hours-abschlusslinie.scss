@@ -1,0 +1,9 @@
+// Fehlerart: Elementspezifischer Fehler.
+// Die .table-Regel in docs/assets/dist/leuffen-tjs2.css
+// (.table > :not(caption) > * > *) setzt auch unter die letzte Zeile
+// der Sprechzeitentabelle eine Linie. Die Zuordnung zur SCSS-Quelle ist offen.
+// Dieser Patch entfernt sie nur bei der markierten Tabelle; die übrigen
+// Trennlinien bleiben erhalten.
+.mueller-start-hours > tbody > tr:last-child > * {
+  border-bottom-width: 0;
+}

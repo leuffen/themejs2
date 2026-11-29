@@ -1,0 +1,15 @@
+// Fehlerart: Element-Pairing-Fehler.
+// In der mittleren Spalte des Dommer-Startseitenlayouts folgen Bild, Einleitung
+// und FAQ zu dicht aufeinander. Der Reset in docs/assets/dist/leuffen-tjs2.css
+// (:where(:root) *) setzt die Außenabstände auf null; das Dommer-Columns-Pattern
+// in theme/misc/dommer/_content.scss ergänzt keinen Abstand zwischen diesen
+// Sections. Der Patch trennt die Bereiche und schafft nach den FAQ mehr Raum,
+// ohne die Abstände der einzelnen Accordion-Fragen zu verändern.
+ntl-columns.dommer-start-content > section:not([slot]) + section:not([slot]) {
+  margin-block-start: var(--nt-spacing-layout);
+}
+
+// Trennt die FAQ vom folgenden Bereich beziehungsweise vom Footer.
+ntl-columns.dommer-start-content > section:has(> nte-accordion.dommer-faq) {
+  padding-block-end: var(--nt-spacing-layout);
+}

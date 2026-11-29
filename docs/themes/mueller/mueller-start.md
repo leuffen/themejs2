@@ -40,7 +40,7 @@ Außerhalb der Öffnungszeiten erreichen Sie den Notdienst unter [112](tel:112).
 
 ### Unsere Sprechzeiten
 
-{% include components/site/opening-hours.html class="table style-open-hours open-hours-compact" %}
+{% include components/site/opening-hours.html class="table style-open-hours open-hours-compact mueller-start-hours" %}
 
 ## Ein Herz für Sie und Ihre Gesundheit
 {: layout="ntl-2col.default-framed" data-kicker="Arztpraxis Dr. med. Elmar Scheche in Norden" }

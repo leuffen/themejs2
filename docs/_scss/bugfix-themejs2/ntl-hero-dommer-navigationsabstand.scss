@@ -1,0 +1,9 @@
+// Fehlerart: Element-Pairing-Fehler.
+// Auf die Dommer-Overlay-Navigation folgt der Startseiten-Hero; dessen Textbox
+// steht am Desktop zu dicht unter der Navigation. In
+// theme/elements/ntl-hero/_style-dommer.scss setzt der Block .dommer-home
+// den oberen Wrapper-Abstand auf 8rem. Der Patch vergrößert ihn auf 10rem;
+// Mobil- und Tablet-Darstellung sowie der innere Hero bleiben unverändert.
+ntl-hero.style-dommer.dommer-home[mode="desktop"]::part(wrapper) {
+  padding-block-start: 10rem;
+}

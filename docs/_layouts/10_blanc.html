@@ -2,7 +2,8 @@
 layout: null
 ---
 <!DOCTYPE html>
-<html data-nt-scheme="auto"  lang="{{ page.lang | default: 'de' }}">
+{% comment %}Das Dommer-Layout bleibt unabhängig vom Gerätemodus hell; andere Layouts folgen der Systemeinstellung.{% endcomment %}
+<html data-nt-scheme="{% if page.layout == 'website-dommer' %}light{% else %}auto{% endif %}"  lang="{{ page.lang | default: 'de' }}">
 <head>
     <base href="{% if site.baseurl == '' or site.baseurl == null %}/{% else %}{{ site.baseurl }}{% endif %}">
 

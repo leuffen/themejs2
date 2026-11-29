@@ -28,7 +28,7 @@ shiller:
 {: .section-h3 layout="3" .sec-box .sec-slide}
 
 ---
-{: layout="1.5;ntl-columns.dommer-intro" section-class="md:desktop xl:preserve-empty" section-style="--start-cols: 2.5; --center-cols: 6; --end-cols: 2.25;"}
+{: layout="1.5;ntl-columns.dommer-intro.dommer-start-content" section-class="md:desktop xl:preserve-empty" section-style="--start-cols: 2.5; --center-cols: 6; --end-cols: 2.25;"}
 
 ---
 {: layout="2;section.dommer-intro-main"}
@@ -43,6 +43,40 @@ In unserer Zahnarztpraxis am Lieneschweg 57 liegen die Schwerpunkte auf Zahnersa
 
 [Sprechzeiten und Termine](#sprechstundenzeiten){: .btn .btn-accent .rounded-pill}
 
+## Häufig gestellte Fragen
+
+---
+{: layout="nte-accordion.dommer-faq[initial-open-index='-1'][marker-position='start'][marker-icon='plus']" }
+
+### Wie kann ich einen Termin vereinbaren?
+
+Bitte rufen Sie für eine Terminvereinbarung an oder nutzen Sie Doctolib, um
+einen Termin online zu buchen.
+
+### Was passiert bei einer zahnärztlichen Untersuchung?
+
+Bei der Untersuchung werden Zähne und Mundraum beurteilt. Auf Grundlage des
+Befunds besprechen wir mit Ihnen, ob eine Behandlung sinnvoll ist.
+
+### Wie oft ist eine professionelle Zahnreinigung sinnvoll?
+
+Das passende Intervall hängt unter anderem vom Zustand Ihrer Zähne und Ihres
+Zahnfleisches sowie von Ihrer Mundhygiene ab. Wir besprechen mit Ihnen, was für
+Sie sinnvoll ist.
+
+### Welche Möglichkeiten gibt es bei fehlenden Zähnen?
+
+Je nach Befund kommen zum Beispiel Brücken oder herausnehmbare Prothesen
+infrage. Auch Zahnersatz auf Implantaten ist möglich. Welche Versorgung zu Ihnen
+passt, klären wir nach einer Untersuchung.
+
+### Was sollte ich bei Fragen zu Behandlung und Kosten tun?
+
+Sprechen Sie uns vor der Behandlung auf Ihre Fragen an. Welche Kosten entstehen
+und welche Leistungen Ihre Krankenkasse übernimmt, hängt von der geplanten
+Versorgung und Ihrem Versicherungsschutz ab. Fragen Sie gegebenenfalls auch
+bei Ihrer Krankenkasse nach.
+
 ---
 {: layout="2;section.dommer-contact-panel" section-slot="end"}
 
@@ -50,13 +84,3 @@ In unserer Zahnarztpraxis am Lieneschweg 57 liegen die Schwerpunkte auf Zahnersa
 
 ---
 {: layout="/1.5;"}
-
-## Häufig gestellte Fragen
-{: layout="ntl-2col.style-faq" }
-
----
-{: layout="nte-accordion[initial-open-index='-1'][marker-position='start'][marker-icon='plus']" }
-
-### Wie kann ich einen Termin vereinbaren?
-
-Bitte rufen Sie für eine Terminvereinbarung an oder nutzen Sie Doctolib, um einen Termin online zu buchen.

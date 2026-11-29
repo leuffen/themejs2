@@ -1,0 +1,11 @@
+// Fehlerart: Elementspezifischer Fehler.
+// Das Standard-Accordion in der schmalen Dommer-FAQ-Spalte rückt die Fragen
+// zu weit ein und setzt zu große Abstände. Die Vorgaben stammen aus
+// theme/elements/nte-accordion/_style-default.scss, Mixin style-default
+// (summary-padding, content-padding und item-gap). Dieser lokale Patch setzt
+// die vorhandenen Variablen nur für die markierte FAQ-Liste kompakter.
+nte-accordion.dommer-faq {
+  --item-gap: 0px;
+  --summary-padding: var(--nt-space-3) 0;
+  --content-padding: 0 0 var(--nt-space-3) calc(1.25rem + var(--nt-space-4));
+}

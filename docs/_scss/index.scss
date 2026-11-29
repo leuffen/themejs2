@@ -5,6 +5,18 @@
 // Bindet die lokale Korrektur für den Übergang vom Glas-Hero zum Ribbon ein.
 @use "./bugfix-themejs2/tj-content-pane-hero-ribbon-abstand";
 
+// Vergrößert den Abstand der Dommer-Startseitenbox zur Overlay-Navigation.
+@use "./bugfix-themejs2/ntl-hero-dommer-navigationsabstand";
+
+// Trennt die Inhaltsbereiche der Dommer-Startseite deutlicher voneinander.
+@use "./bugfix-themejs2/ntl-columns-dommer-bereichsabstand";
+
+// Richtet die Dommer-FAQ kompakt innerhalb der mittleren Spalte aus.
+@use "./bugfix-themejs2/nte-accordion-dommer-faq-abstand";
+
+// Entfernt die Abschlusslinie der Sprechzeitentabelle auf der Müller-Startseite.
+@use "./bugfix-themejs2/table-open-hours-abschlusslinie";
+
 :root {
   --nt-primary: red;
 
