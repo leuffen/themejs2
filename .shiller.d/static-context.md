@@ -53,17 +53,6 @@ Positionierung aus vergleichbaren bestehenden Seiten unverändert. Ändere
 bei einer reinen Textbearbeitung nur die Texte und Überschriften, nicht
 die Attribute, Überschriftenebenen oder Layout-Strukturen.
 
-### Kicker und sichtbare Überschrift
-
-Steht direkt unter einer Markdown-Überschrift ein Blockquote (`>`), zeigt
-das Theme den Text der Markdown-Überschrift klein als Kicker an und den
-Text des Blockquotes als eigentliche sichtbare Überschrift. Erhalte dieses
-Muster einschließlich der Überschriftenebene und der direkten Zuordnung.
-
-Wenn kein Kicker gewünscht ist, schreibe die sichtbare Überschrift direkt
-in das H-Element und entferne das zugehörige Blockquote. Verwende ansonsten
-das bestehende Kicker-Muster.
-
 ### Jekyll, Liquid und zentrale Daten
 
 Beachte Jekyll- und Liquid-Anweisungen wie `{{ ... }}` und `{% ... %}`.
@@ -100,8 +89,8 @@ Inhalte an. Erfinde keine neuen Layout-Attribute oder Shortcuts.
 
 ### Design und Entwicklung
 
-CSS und SCSS dürfen nur in docs/_scss geändert und angelegt werden. Diese überscheiben die themejs2 default styles.
-
+CSS und SCSS dürfen nur in docs/_scss geändert und angelegt werden. Diese 
+überscheiben die themejs2 default styles.
 
 Vermeide umfangreiche HTML-Blöcke, Inline-Styles, Style-Tags, Scripts oder
 andere technische Workarounds in Markdown-Dateien. Nutze die vorhandenen
