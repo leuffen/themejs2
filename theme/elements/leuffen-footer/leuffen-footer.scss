@@ -1,5 +1,6 @@
 // Platziert Leuffen-Logo und PageBuilder-Link gemeinsam unter dem Seitenfooter.
 .leuffen-footer {
+  container-type: inline-size;
   padding-block: var(--nt-spacing-control);
   background: var(--leuffen-footer-background);
   color: var(--leuffen-footer-color);
@@ -27,6 +28,16 @@
   &__copyright {
     text-align: left;
     overflow-wrap: anywhere;
+  }
+
+  @container (max-width: 36rem) {
+    .leuffen-footer__copyright {
+      grid-column: 1 / -1;
+      text-align: center;
+    }
+
+    .leuffen-footer__brand { grid-column: 2; }
+    .leuffen-footer__edit { grid-column: 3; }
   }
 
   // Hält das Stift-Icon dezent und hebt es bei Hover oder Tastaturfokus hervor.

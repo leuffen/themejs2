@@ -6,8 +6,8 @@
     @include twoCol.default-style(
       $innerPadding: var(--nt-spacing-text),
       $gap: var(--nt-spacing-layout),
-      $background: transparent,
-      $border: 0,
+      $background: var(--nt-standard-surface-background, transparent),
+      $border: var(--nt-standard-surface-border, 0),
       $border-radius: var(--nt-border-radius),
       $objectFit: cover,
       $justify: none
@@ -30,6 +30,8 @@
     // Rahmenlose Inhalte benötigen keinen zusätzlichen Innenrand.
     &.default-open {
       --inner-padding: 0px;
+      --background: transparent;
+      --border: 0;
     }
 
     // Rahmen und Hervorhebung teilen dieselbe Geometrie und lassen alle Slots sichtbar.

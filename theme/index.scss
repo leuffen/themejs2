@@ -18,7 +18,7 @@
   @at-root {
     @layer reset, schemes, themes, website;
     @layer themes {
-      @layer tokens, base, typography, elements, components, patterns, utilities;
+      @layer tokens, base, typography, elements, components, patterns, utilities, variants;
     }
   }
 
@@ -32,43 +32,6 @@
 
   @layer themes.tokens {
     @include base.runtime-theme-scoped();
-    --nt-primary: #365c72;
-    --nt-accent: #47677a;
-    --nt-neutral: #6f6f6f;
-    --nt-secondary: #4c4c4c;
-    --nt-font-family: system-ui, sans-serif;
-    --nt-font-family-header: var(--nt-font-family);
-    --nt-font-size: 1rem;
-    --nt-font-size-header: 2rem;
-    --nt-line-height: 1.4;
-    --nt-radius: .5rem;
-    --nt-container-max: 1320px;
-    --nt-text: var(--nt-secondary);
-
-    // Berechnet abgeleitete Tokens dort neu, wo eine Variant ihre Eingaben setzt.
-    // Die öffentlichen Variant-Klassen werden auf body oder einen Nachfahren gesetzt.
-    :where(.variant-mueller, .variant-raven, .variant-unify, .variant-epraxis, .variant-osman, .variant-dommer) {
-      @include base.runtime-theme-scoped();
-      --nt-primary: #365c72;
-      --nt-accent: #47677a;
-      --nt-neutral: #6f6f6f;
-      --nt-secondary: #4c4c4c;
-      --nt-font-family: system-ui, sans-serif;
-      --nt-font-family-header: var(--nt-font-family);
-      --nt-font-size: 1rem;
-      --nt-font-size-header: 2rem;
-      --nt-line-height: 1.4;
-      --nt-radius: .5rem;
-      --nt-container-max: 1320px;
-      --nt-text: var(--nt-secondary);
-    }
-
-    @include mueller.variant-mueller();
-    @include raven.variant-raven();
-    @include unify.variant-unify();
-    @include epraxis.variant-epraxis();
-    @include osman.variant-osman();
-    @include dommer.variant-dommer();
   }
 
   @layer themes.base {
@@ -144,6 +107,15 @@
 
   @layer themes.utilities {
     @include utils.style-utils();
+  }
+
+  @layer themes.variants {
+    @include mueller.variant-mueller();
+    @include raven.variant-raven();
+    @include unify.variant-unify();
+    @include epraxis.variant-epraxis();
+    @include osman.variant-osman();
+    @include dommer.variant-dommer();
   }
 
   // Optionale Website-Deklarationen behalten ihren dokumentierten Override-Layer.

@@ -1,0 +1,17 @@
+ntl-hero:has(.hero-box)::part(content) {
+  inline-size: 100%;
+}
+
+ntl-hero .hero-box {
+  inline-size: min(100%, 66.67%);
+  margin-inline-end: auto;
+  padding: clamp(var(--nt-space-4), 2.5vw, var(--nt-space-6));
+  border-radius: var(--nt-border-radius);
+  background: rgb(255 255 255 / .2);
+  box-shadow: 0 4px 30px rgb(0 0 0 / .1);
+  backdrop-filter: blur(40px);
+}
+
+ntl-hero[mode="mobile"] .hero-box {
+  inline-size: 100%;
+}

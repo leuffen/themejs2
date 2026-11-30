@@ -6,8 +6,8 @@
     @include card.default-style(
       $innerPadding: var(--nt-spacing-component),
       $gap: var(--nt-spacing-text),
-      $background-color: var(--nt-surface-raised),
-      $border: var(--nt-border-width) solid var(--nt-border),
+      $background-color: var(--nt-standard-surface-background, var(--nt-surface-raised)),
+      $border: var(--nt-standard-surface-border, var(--nt-border-width) solid var(--nt-border)),
       $border-radius: var(--nt-radius)
     );
     @include card.with-region-bleed(image);

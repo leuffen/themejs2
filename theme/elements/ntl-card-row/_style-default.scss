@@ -11,8 +11,8 @@
       $cols: 4,
       $gap: var(--nt-spacing-layout),
       $inner-padding: 0,
-      $container-background: transparent,
-      $container-border: 0,
+      $container-background: var(--nt-standard-surface-background, transparent),
+      $container-border: var(--nt-standard-surface-border, 0),
       $container-border-radius: 0
     );
 
@@ -31,8 +31,8 @@
     > nte-card {
       @include card.default-style(
         $innerPadding: var(--nt-spacing-component),
-        $border: var(--nt-border-width) solid var(--nt-border),
-        $background-color: var(--nt-surface-raised),
+        $border: var(--nt-standard-surface-border, var(--nt-border-width) solid var(--nt-border)),
+        $background-color: var(--nt-standard-surface-background, var(--nt-surface-raised)),
         $border-radius: var(--nt-radius),
         $image-aspect-ratio: string.unquote("16 / 9"),
         $gap: var(--nt-spacing-text)

@@ -197,7 +197,9 @@ und Footer bleiben ohne Override sichtbar.
 
 `docs/_config.yml` enthält die Jekyll-Konfiguration. Setze gemeinsame Werte
 wie `layout` je Theme-Verzeichnis unter `defaults` mit passendem Path-Scope.
-Seiten können sie im Front Matter überschreiben. Bundle-Defaults dürfen
+Verwende in `_config.yml` keine Path-Scopes oder Regeln für einzelne
+Dateien. Dateispezifische Einstellungen, etwa ein abweichendes Layout,
+stehen direkt im Front Matter der jeweiligen Seite. Bundle-Defaults dürfen
 andere Demos nicht unbeabsichtigt beeinflussen.
 
 `navigation_root` bleibt im Front Matter der Demo-Seiten (§ 3.7.2).

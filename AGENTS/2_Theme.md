@@ -6,7 +6,8 @@ theme/
 |-- elements/
 |   |-- <tag-name>/                         (z. B. ntl-hero, nte-navbar, table)
 |   |   |-- _style-<style-name>.scss         (Klasse: style-<style-name>)
-|   |   `-- _style-<style-name>.usage.md           (Usage-Datei)
+|   |   |-- _style-<style-name>.usage.md     (Usage-Datei)
+|   |   `-- classes/                       (gemeinsame Unterklassen)
 |   `-- id_<id>/                            (z. B. id_footer)
 |       |-- _style-<style-name>.scss
 |       `-- _style-<style-name>.usage.md
@@ -53,6 +54,17 @@ betreffenden Element gewählt. Die zugehörigen SCSS-Regeln liegen unter
 `theme/elements/<element-name>/_style-<style-name>.scss`.
 Bei einem HTML-Tag oder einer Web Component entspricht `<element-name>`
 dem Tag-Namen.
+
+Definiere gemeinsame Unterklassen im Verzeichnis `classes/` direkt unter
+dem Elternelement und binde sie über dessen Hauptdatei
+(`<element-name>.scss`) ein, unabhängig von `style-*`. Begrenze ihre
+Selektoren auf das Elternelement. Der Klassenname beginnt mit dem Namen des
+Elternelements ohne dessen Komponentenpräfix: Für `ntl-hero` gehören
+`.hero-box` und `.hero-button-bar` nach `ntl-hero/classes/`.
+Halte `classes/` flach: Lege darin keine Unterverzeichnisse an und vermeide
+weitere Selektorverschachtelung.
+Regeln, die nur für einen bestimmten Style gelten, bleiben in dessen
+`_style-*.scss`.
 
 | SCSS-Datei | Verwendung im Markup |
 | --- | --- |

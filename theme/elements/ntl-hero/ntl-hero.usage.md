@@ -10,6 +10,14 @@ Wird von `theme/index.scss` geladen. Consumer verwenden ausschließlich
 - [style-editorial](_style-editorial.usage.md)
 - [style-campaign](_style-campaign.usage.md)
 
+## Gemeinsame Unterelemente
+
+`.hero-box` gehört an den Inhaltskasten innerhalb von `ntl-hero` und
+legt eine halbtransparente Fläche hinter den Inhalt. `.hero-button-bar`
+gehört an den Container der Button-Gruppe. Links mit `.btn` werden in
+Absätzen gruppiert und brechen bei wenig Platz um. Beide Klassen sind
+unabhängig von `style-*`.
+
 ## Beispiel
 
 Voraussetzung sind die gemeinsame Theme-Basis, das registrierte

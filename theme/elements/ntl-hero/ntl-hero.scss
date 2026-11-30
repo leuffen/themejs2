@@ -1,3 +1,4 @@
+@use "sass:meta";
 @use "style-default" as s-default;
 @use "style-image-text" as s-image-text;
 @use "style-editorial" as s-editorial;
@@ -10,3 +11,6 @@
 @include s-editorial.style-editorial();
 @include s-campaign.style-campaign();
 @include s-dommer.style-dommer();
+
+@include meta.load-css("classes/hero-box");
+@include meta.load-css("classes/hero-button-bar");

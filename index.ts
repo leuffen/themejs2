@@ -15,6 +15,7 @@ import "@trunkjs/form";
 import "@nextrap/nte-input";
 import "@nextrap/nte-card";
 import "@nextrap/nte-image";
+import "@nextrap/nte-icon";
 
 // Registriert projektspezifische Custom Elements für den zentralen Theme-Entry.
 import "./src/elements/progress-bar";

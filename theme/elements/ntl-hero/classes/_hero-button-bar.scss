@@ -1,0 +1,26 @@
+ntl-hero .hero-button-bar {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, max(9rem, (100% - 2 * var(--nt-space-3)) / 3)), 1fr));
+  grid-auto-rows: 1fr;
+  gap: var(--nt-space-3);
+}
+
+ntl-hero .hero-button-bar > p {
+  display: contents;
+}
+
+ntl-hero .hero-button-bar > p > .btn {
+  display: block;
+  align-content: center;
+  --nt-btn-padding-y: var(--nt-space-3);
+  text-align: center;
+  white-space: normal;
+}
+
+ntl-hero .hero-button-bar nte-icon {
+  display: block;
+  inline-size: fit-content;
+  margin-inline: auto;
+  margin-block-end: var(--nt-space-2);
+  --nte-icon-size: 1.8rem;
+}
