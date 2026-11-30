@@ -67,7 +67,8 @@ Identität und Motiv haben Vorrang vor dem Zuschnitt.
 
 - Verwende bei vorgeschlagenen oder ausgeführten Bildänderungen dasselbe Bild
   oder Motiv auf einer Seite höchstens einmal, einschließlich Hero-Bild,
-  eingebetteter Bilder und Platzhalter. Prüfe alle vorhandenen und geplanten
+  eingebetteter Bilder und Platzhalter. Vermeide weiterhin mehrere Porträts
+  derselben Person auf einer Seite. Prüfe alle vorhandenen und geplanten
   Bildpositionen der Seite; andere URLs oder Zuschnitte desselben Bildes
   zählen nicht als anderes Motiv. Wähle bei einer Doppelung ein anderes
   passendes, belegtes Bild oder belasse ein vorhandenes Stockfoto, sofern es
