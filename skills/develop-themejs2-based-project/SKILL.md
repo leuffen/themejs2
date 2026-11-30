@@ -17,6 +17,10 @@ Paragraphen an; interne Framework-Entwicklungs-, Demo- und Release-Regeln
 gelten für das Produkt nicht pauschal. Für reine Inhaltsarbeit verwende
 [Edit Site](../edit-site/SKILL.md) und die dort referenzierten Content-Skills.
 
+### § 1.1 Hierarchische AGENTS.md-Regeln
+
+Ermittle vor jeder Bearbeitung oder Neuanlage einer Datei die vollständige Verzeichniskette von der Wurzel des betroffenen Repositories bis einschließlich des Zielverzeichnisses. Prüfe auf jeder Ebene, auch in Zwischenverzeichnissen, ob eine `AGENTS.md` vorhanden ist, und lies jede gefundene Datei vollständig in der Reihenfolge von der Repository-Wurzel zum Zielverzeichnis, unabhängig davon, ob dein Agent diese Dateien automatisch lädt. Wende alle für die Zieldatei geltenden Regeln kumulativ an; bei Widersprüchen hat die näher am Zielverzeichnis liegende `AGENTS.md` gegenüber einer übergeordneten `AGENTS.md` Vorrang, soweit höherrangige Vorgaben und die verbindlichen Regeln dieses Skills gewahrt bleiben. Wiederhole die Prüfung für jede neu betroffene Verzeichniskette und bei einem Wechsel des Repositories; dateispezifische Sidecars nach Framework § 0.5 sind zusätzlich zu beachten.
+
 ## § 2 Workspace als Source of Truth
 
 Prüfe zuerst, ob im Workspace-Verzeichnis (typischerweise
