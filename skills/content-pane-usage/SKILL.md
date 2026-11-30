@@ -25,7 +25,9 @@ Umgestaltung bestehender Seiten.
 
 Schreibe Attribute direkt unter den zugehörigen Block, ohne Leerzeile.
 Das gilt auch für Tabellen, Bilder, Links und horizontale Linien.
-Erhalte vorhandenes Jekyll-Front Matter.
+Erhalte vorhandenes Jekyll-Front Matter. Ist Content Pane Bestandteil der
+Website, behandle Markdown standardmäßig als Content-Pane-Eingabe, sofern
+kein anderer Rendering-Pfad dokumentiert ist.
 
 ```markdown
 ## Kontakt
@@ -68,16 +70,15 @@ Shortcuts nicht inline in Überschriften, Links oder Fließtext schreiben
 und nicht als Markdown-Links behandeln. Für verschachtelte Strukturen,
 die sich nicht mit Markdown, Attributen oder einem einzelnen Shortcut
 ausdrücken lassen, gezielt HTML verwenden. Inneren HTML-Inhalt nur aus
-vertrauenswürdigen Quellen übernehmen.
+vertrauenswürdigen Quellen übernehmen; den Pre-Parser nicht für nicht
+vertrauenswürdigen HTML-Inhalt aktivieren.
 
 Fehlerhafte Shortcuts bleiben stehen und können eine Warnung erzeugen;
 prüfe die Ausgabe statt jedes `#[...]` als erfolgreich gerendert anzusehen.
 
 ## Referenzen
 
-- [Layout-Beispiele](references/best-practices.md): Sections, HR-Wrapper,
-  Attribute und Tabellen.
-- [ThemeJS2-Markdown](references/themejs2-markdown-layouts.md): konkrete
-  Kramdown- und Shortcut-Muster.
+- [Anwendungsbeispiele](references/best-practices.md): Sections, HR-Wrapper,
+  Kramdown, Tabellen, Jekyll und Shortcuts.
 - [Responsive Content](../trunkjs-responsive/SKILL.md): vorhandene
   Breakpoint-Klassen und `style-{breakpoint}`.

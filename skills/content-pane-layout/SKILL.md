@@ -34,4 +34,4 @@ For authoring Markdown, Kramdown, demos, or Jekyll, also use
 
 For complete ThemeJS2 Markdown authoring examples, including explicit and
 inferred layout levels and HR controls, read
-[ThemeJS2 Markdown layout examples](../content-pane-usage/references/themejs2-markdown-layouts.md).
+[ThemeJS2 Markdown layout examples](../content-pane-usage/references/best-practices.md).
