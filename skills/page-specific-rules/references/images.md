@@ -1,6 +1,6 @@
 # Bildauswahl und Bestandsschutz
 
-Gilt für Markdown-Website-Seiten und ihre Bildwerte im Front Matter, etwa
+Gilt für Website-Seiten und ihre Bildwerte im Front Matter, etwa
 `hero_image`, sowie eingebettete Bildreferenzen. Lies den Projektkontext und
 bei fehlenden Bildern oder Stockersatz den
 [Bildkatalog im ThemeJS2-Root](../../../bildvorlagen-stockfotos.md).
@@ -65,9 +65,14 @@ Identität und Motiv haben Vorrang vor dem Zuschnitt.
 
 ## Wiederverwendung und Abschlussprüfung
 
-- Bei neuen oder austauschbaren Bildpositionen doppelte echte Motive und
-  mehrere Porträts derselben Person auf einer Seite vermeiden. Platzhalter
-  dürfen sich wiederholen. Vorhandene Kundenbilder dafür nicht austauschen.
+- Verwende bei vorgeschlagenen oder ausgeführten Bildänderungen dasselbe Bild
+  oder Motiv auf einer Seite höchstens einmal, einschließlich Hero-Bild,
+  eingebetteter Bilder und Platzhalter. Prüfe alle vorhandenen und geplanten
+  Bildpositionen der Seite; andere URLs oder Zuschnitte desselben Bildes
+  zählen nicht als anderes Motiv. Wähle bei einer Doppelung ein anderes
+  passendes, belegtes Bild oder belasse ein vorhandenes Stockfoto, sofern es
+  keine neue Doppelung verursacht. Geschützte vorhandene Kundenbilder nicht
+  ungefragt ändern; bereits bestehende, nicht freigegebene Doppelungen melden.
 - Für dasselbe Thema auf mehreren Seiten nach Möglichkeit dieselbe passende
   Referenz verwenden. Eine bereits stimmige Zuordnung erhalten; keine Bilder
   allein für Vereinheitlichung oder bei jedem Adjust neu mischen.
@@ -76,6 +81,14 @@ Identität und Motiv haben Vorrang vor dem Zuschnitt.
 - Im Diff prüfen, dass jede ersetzte bestehende Referenz eine der Stock-Kennungen
   trägt oder ausdrücklich zum Austausch beauftragt war und die Seitenstruktur
   erhalten blieb.
+- Füge bei jedem Vorschlag für Bildänderungen und nach deren Umsetzung der
+  abschließenden Zusammenfassung eine vollständige Bildübersicht hinzu: Nenne
+  für jedes in Betracht gezogene Bild Dateiname, Pfad oder URL, die konkrete
+  Zielseite und Position (z. B. Hero oder Abschnittsüberschrift) und den Status
+  (vorgeschlagen, eingesetzt, unverändert belassen oder nicht verwendet).
+  Führe auch nicht verwendete Bilder mit kurzer Begründung und bewusst
+  beibehaltene Stockfotos auf. Unterscheide Vorschläge klar von tatsächlich
+  ausgeführten Änderungen; bei der Umsetzung die Zuordnungen am Ergebnis prüfen.
 
 Weitere Seitentyp-References dürfen den Schutz vorhandener Kundenbilder nicht
 durch allgemeine Hero-, Team-, Qualitäts- oder Duplikatregeln aufheben.
