@@ -2926,6 +2926,7 @@
     --nte-input-scale-label: 1;
     --nte-input-scale-input: 1;
     --nte-input-control-padding-x: var(--nt-spacing-control);
+    --nte-input-control-padding-y: calc(0.75rem * var(--nte-input-scale-padding, var(--nte-input-scale-spacing, 1)));
     --nte-input-hoverlabel-background: #fff;
   }
   :where(:root) nte-input.style-default[label]:not(.compact):not(.hoverlabel):not([type=checkbox])::part(field) {
@@ -2955,6 +2956,22 @@
   }
   :where(:root) nte-input.style-default::part(wrapper), :where(:root) nte-input.style-default::part(field) {
     gap: calc(0.25rem * var(--nte-input-scale-spacing, 1));
+  }
+  :where(:root) nte-input.style-default::part(length-indicators) {
+    gap: calc(0.25rem * var(--nte-input-scale-spacing, 1));
+  }
+  :where(:root) nte-input.style-default::part(length-min), :where(:root) nte-input.style-default::part(length-max) {
+    font-size: 0.8em;
+    color: var(--nt-text, #161616);
+  }
+  :where(:root) nte-input.style-default::part(length-min) {
+    color: var(--nt-danger, #da1e28);
+  }
+  :where(:root) nte-input.style-default::part(length-min-met), :where(:root) nte-input.style-default::part(length-max) {
+    color: var(--nt-success, #198754);
+  }
+  :where(:root) nte-input.style-default::part(length-max-reached) {
+    color: var(--nt-danger, #da1e28);
   }
   :where(:root) nte-input.style-default::part(label) {
     margin: 0;
@@ -3019,9 +3036,15 @@
     font: inherit;
     font-size: calc(1em * var(--nte-input-scale-input, 1));
   }
-  :where(:root) nte-input.style-default::part(textarea) {
-    min-height: calc(6rem * var(--nte-input-scale-input, 1));
-    max-height: calc(16rem * var(--nte-input-scale-input, 1));
+  :where(:root) nte-input.style-default[type=textarea] {
+    --_nte-input-textarea-min-height: calc(6rem * var(--nte-input-scale-input, 1));
+    --_nte-input-textarea-max-height: calc(16rem * var(--nte-input-scale-input, 1));
+  }
+  :where(:root) nte-input.style-default[type=textarea][label]:not(.compact):not(.hoverlabel)::part(field) {
+    grid-template-rows: minmax(0, 1fr);
+  }
+  :where(:root) nte-input.style-default[type=textarea]::part(control) {
+    min-height: 0;
   }
   :where(:root) nte-input.style-default::part(input-aid) {
     grid-template-rows: 0fr;
@@ -3171,6 +3194,15 @@
     transform: translateY(-50%);
     transform-origin: left center;
     transition: inset-block-start 0.18s ease, transform 0.18s ease, color 0.18s ease, opacity 0.18s ease;
+  }
+  :where(:root) nte-input.style-default.hoverlabel[type=textarea]::part(label) {
+    inset-block-start: calc(var(--nte-input-control-padding-y, 0.625rem) + 0.6em);
+  }
+  :where(:root) nte-input.style-default.hoverlabel:is(:not([type]), [type=text], [type=email], [type=password], [type=textarea])::part(label) {
+    pointer-events: none;
+  }
+  :where(:root) nte-input.style-default.hoverlabel:is(:not([type]), [type=text], [type=email], [type=password], [type=textarea]):not([disabled])::part(control-inner) {
+    cursor: text;
   }
   :where(:root) nte-input.style-default.hoverlabel:focus-within::part(label), :where(:root) nte-input.style-default.hoverlabel[has-value]::part(label), :where(:root) nte-input.style-default.hoverlabel[placeholder]::part(label), :where(:root) nte-input.style-default.hoverlabel[has-placeholder]::part(label), :where(:root) nte-input.style-default.hoverlabel[hoverlabel-active]::part(label) {
     inset-block-start: 0;

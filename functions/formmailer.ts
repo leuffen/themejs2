@@ -43,6 +43,26 @@ function showFormmailerProgress(): () => void {
 
 // Registriert die optionale Micx-Übermittlung für alle tj-form-Formulare der einbindenden Website.
 registerFormPreset({
+  // Zeigt pro ungültigem Absendeversuch eine Meldung mit den betroffenen Feldern.
+  onInvalidSubmit({ invalidElements }) {
+    const fieldNames = (controls: HTMLElement[]) => [...new Set(controls.map((control) =>
+      control.getAttribute("label")?.trim()
+      || control.getAttribute("aria-label")?.trim()
+      || control.getAttribute("name")
+      || "Pflichtfeld"
+    ))].join(", ");
+    const missing = invalidElements.filter((control: HTMLElement & { validity?: ValidityState; value?: unknown }) => {
+      if (control.validity) return control.validity.valueMissing;
+      const { value } = control;
+      return control.hasAttribute("required") && (value == null || value === "" || value === false
+        || (Array.isArray(value) && value.length === 0));
+    });
+    const incorrect = invalidElements.filter((control) => !missing.includes(control));
+    const messages = [];
+    if (missing.length) messages.push(`Sie haben nicht alle erforderlichen Felder ausgefüllt. Es fehlen: ${fieldNames(missing)}.`);
+    if (incorrect.length) messages.push(`Bitte prüfen Sie folgende Felder: ${fieldNames(incorrect)}.`);
+    return Feedback.alert({ title: "Bitte prüfen Sie Ihre Eingaben", message: messages.join(" ") });
+  },
   async onSubmit(formContext) {
     let cancelProgress: (() => void) | undefined;
 

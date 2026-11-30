@@ -20,17 +20,21 @@ Mit unserem Online-Rezeptformular können Sie bequem von zu Hause aus ein neues 
 
 
 
-> Der Online-Versand ist nicht verfügbar.
+---
+{: layout="tj-form" }
 
 #[input type="hidden" name="type" value="Rezept"]
 #[nte-input.hoverlabel type="text" name="name" label="Name" required]
 #[nte-input.hoverlabel type="text" name="geburtsdatum" label="Geburtsdatum" required]
 #[nte-input.hoverlabel type="email" name="email" label="E-Mail" required]
 #[nte-input.hoverlabel type="tel" name="telefon" label="Telefon" required]
-#[nte-input.hoverlabel type="textarea" name="medikament" label="Medikament mit Dosierung" required]
-#[nte-input.hoverlabel type="textarea" name="nachricht" label="Ihre Nachricht (optional)" style="height: 120px;"]
-#[nte-input type="checkbox" name="datenschutz" label="Ich akzeptiere die Datenschutzbestimmungen" required]
-<button type="button" class="btn btn-primary" disabled>Absenden</button>
+#[nte-input.hoverlabel type="textarea" maxlength="250" name="medikament" label="Medikament mit Dosierung" required]
+#[nte-input.hoverlabel type="textarea" maxlength="250" name="nachricht" label="Ihre Nachricht (optional)" style="height: 120px;"]
+#[nte-input type="checkbox" name="datenschutz" label="Ich willige ausdrücklich ein, dass die Praxis meine Angaben einschließlich Gesundheitsdaten zur Bearbeitung meiner Anfrage verarbeitet. Ich kann die Einwilligung jederzeit mit Wirkung für die Zukunft bei der Praxis widerrufen." required]
+
+#[button.btn.btn-primary type="submit" > <nte-icon class="bi bi-send me-2" aria-hidden="true"></nte-icon> Absenden]
+
+
 ## Fragen? Wir sind für Sie da!
 {: layout="ntl-2col.style-cta"}
 

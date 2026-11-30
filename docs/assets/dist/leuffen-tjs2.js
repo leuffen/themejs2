@@ -1,4 +1,1620 @@
-import { b as bt, p as pt, E as Et, g as gt, y as yt, s as st, i, r, a as b, t, o, n, c as r$1, A, d as y, e as n$1, w as wt, f as dt, h as i$1, j as o$1, k as e, l as lt, m as i$2, q as o$2, Z } from "./assets/vendor-BrlR3vZs.js";
+import { r, b, i, n, c as create_element, s as session_storage, E as EventBindingsMixin, L as LoggingMixin, a as LoaderMixin, S as Stopwatch, w as waitForDomContentLoaded, y, t, g as getBreakpointMinWidth, d as breakpoints$1, D as Debouncer$1, e as getCurrentBreakpoint, f as breakpointMap, h as Listen, j as SlotVisibilityMixin, B as BreakPointMixin, o, k as r$1, A, l as n$1, m as waitForReady, p as i$1, q as o$1, u as e, F as FormDataAccessor, v as waitForPreVisual, x as i$2, z as o$2, C as sleep$2, G as i$3 } from "./assets/vendor-BRcVz69Z.js";
+const tj_loader_state_internal = {
+  state: "loading"
+};
+async function sleep$1(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+const startTime = Date.now();
+class LoaderElement extends HTMLElement {
+  #elementMap = /* @__PURE__ */ new Map();
+  #startTime = startTime;
+  #interval = null;
+  #onAfterLoad = false;
+  #readyStarted = false;
+  connectedCallback() {
+    tj_loader_state_internal.state = "loading";
+    window.addEventListener("init:child-waitreq", (e2) => this.#handleChildWaitReq(e2));
+    window.addEventListener("init:child-ready", (e2) => this.#handleChildReady(e2));
+    this.#interval = window.setInterval(this.#checkReadyState, 2e3);
+    const onDomContentLoaded = () => {
+      this.#onAfterLoad = true;
+      this.#debug(`DOMContentLoaded received after ${Date.now() - this.#startTime}ms`);
+      this.#checkReadyState();
+    };
+    if (document.readyState === "loading") {
+      window.addEventListener("DOMContentLoaded", onDomContentLoaded, { once: true });
+    } else {
+      onDomContentLoaded();
+    }
+  }
+  #debug(...args) {
+    if (this.hasAttribute("debug")) {
+      console.debug(...args);
+    }
+  }
+  #checkReadyState = async () => {
+    if (this.#readyStarted) return;
+    const now = Date.now();
+    for (const [element, info] of this.#elementMap.entries()) {
+      if (now - info.waitStart > 4e3) {
+        console.error(
+          `Element ${element} has been waiting for more than 4 seconds. Removing from loader (Check callbacks!).`,
+          element
+        );
+        this.#elementMap.delete(element);
+      }
+    }
+    if (!this.#onAfterLoad) {
+      return;
+    }
+    if (this.#elementMap.size === 0) {
+      this.#readyStarted = true;
+      window.clearInterval(this.#interval);
+      this.classList.add("ready");
+      await sleep$1(1);
+      tj_loader_state_internal.state = "ready";
+      this.dispatchEvent(
+        new CustomEvent("loader:ready", {
+          bubbles: true,
+          composed: true
+        })
+      );
+      this.#debug(`Loader ready after ${Date.now() - this.#startTime}ms`);
+      await sleep$1(10);
+      tj_loader_state_internal.state = "pre-visual";
+      this.classList.add("pre-visual");
+      this.dispatchEvent(
+        new CustomEvent("loader:pre-visual", {
+          bubbles: true,
+          composed: true
+        })
+      );
+      this.#debug(`Loader pre-visual after ${Date.now() - this.#startTime}ms`);
+      await sleep$1(150);
+      tj_loader_state_internal.state = "visual";
+      this.classList.add("visual");
+      await sleep$1(1);
+      this.dispatchEvent(
+        new CustomEvent("loader:visual", {
+          bubbles: true,
+          composed: true
+        })
+      );
+      this.#debug(`Loader visual after ${Date.now() - this.#startTime}ms`);
+      await sleep$1(500);
+      this.classList.add("after-visual");
+    }
+  };
+  #handleChildWaitReq = (event) => {
+    const { element, state } = event.detail;
+    this.#elementMap.set(element, { waitStart: Date.now() });
+  };
+  #handleChildReady = (event) => {
+    const { element, state } = event.detail;
+    const info = this.#elementMap.get(element);
+    if (!info) {
+      console.warn(`Received ready event for element that did not send waitreq:`, element);
+      return;
+    }
+    this.#elementMap.delete(element);
+    this.#debug(`Element ready:`, element, `Waited for ${Date.now() - info.waitStart}ms`);
+    this.#checkReadyState();
+  };
+}
+if (customElements.get("tj-loader")) {
+  console.error("tj-loader is already defined. Please check for duplicate imports or custom element definitions.");
+} else {
+  customElements.define("tj-loader", LoaderElement);
+}
+class ScrollHandler {
+  constructor(scrollElement = window, scrollId = "scroll-position1", debug = () => void 0) {
+    this.scrollElement = scrollElement;
+    this.scrollId = scrollId;
+    this.debug = debug;
+  }
+  scrollElement;
+  scrollId;
+  debug;
+  #saveTimer;
+  #positionRestored = false;
+  #connected = false;
+  #readPosition() {
+    try {
+      const value = sessionStorage.getItem(this.scrollId);
+      if (!value) return null;
+      const position = JSON.parse(value);
+      if (typeof position === "object" && position !== null && "url" in position && typeof position.url === "string" && "scrollTop" in position && typeof position.scrollTop === "number" && Number.isFinite(position.scrollTop)) return position;
+    } catch {
+    }
+    return null;
+  }
+  #savePosition = () => {
+    if (!this.#positionRestored || !this.#connected) return;
+    window.clearTimeout(this.#saveTimer);
+    this.#saveTimer = void 0;
+    try {
+      const scrollTop = this.scrollElement === window ? window.scrollY : this.scrollElement.scrollTop;
+      sessionStorage.setItem(this.scrollId, JSON.stringify({ url: location.href, scrollTop }));
+      this.debug("Saved scroll position", location.href, scrollTop);
+    } catch {
+    }
+  };
+  #handleScroll = () => {
+    if (!this.#positionRestored) return;
+    window.clearTimeout(this.#saveTimer);
+    this.#saveTimer = window.setTimeout(this.#savePosition, 100);
+  };
+  restoreScrollPosition() {
+    const saved = this.#readPosition();
+    if (saved?.url === location.href) {
+      this.debug("Restoring saved position", saved.scrollTop, location.href);
+      this.scrollElement.scrollTo({ top: saved.scrollTop, left: 0, behavior: "instant" });
+    } else if (!this.scrollToHash()) {
+      this.debug("Scrolling to top", location.href);
+      this.scrollElement.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    }
+    this.#positionRestored = true;
+  }
+  #getHashTarget(hash) {
+    if (!hash) return null;
+    let id;
+    try {
+      id = decodeURIComponent(hash.slice(1));
+    } catch {
+      id = hash.slice(1);
+    }
+    return document.getElementById(id) || document.getElementsByName(id)[0] || null;
+  }
+  scrollToHash(behavior = "instant") {
+    const target = this.#getHashTarget(location.hash);
+    if (!target) return false;
+    this.debug("Scrolling to anchor", location.hash, behavior);
+    target.scrollIntoView({ behavior, block: "start" });
+    return true;
+  }
+  connectEventListener() {
+    if (this.#connected) return;
+    this.#connected = true;
+    this.scrollElement.addEventListener("scroll", this.#handleScroll, { passive: true });
+    window.addEventListener("pagehide", this.#savePosition);
+  }
+  disconnectEventListener() {
+    this.#connected = false;
+    window.clearTimeout(this.#saveTimer);
+    this.scrollElement.removeEventListener("scroll", this.#handleScroll);
+    window.removeEventListener("pagehide", this.#savePosition);
+  }
+}
+class LoaderScrollRestoreElement extends HTMLElement {
+  #controller = null;
+  #handler = null;
+  #debug(...args) {
+    if (this.hasAttribute("debug")) console.debug("tj-loader-scroll-restore:", ...args);
+  }
+  connectedCallback() {
+    if (this.#controller) return;
+    this.#controller = new AbortController();
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+    void this.#start(this.#controller);
+  }
+  disconnectedCallback() {
+    this.#controller?.abort();
+    this.#controller = null;
+    window.removeEventListener("hashchange", this.#onHashChange);
+    this.#handler?.disconnectEventListener();
+    this.#handler = null;
+  }
+  #waitFor(target, name, signal) {
+    return new Promise((resolve) => {
+      target.addEventListener(name, () => resolve(), { once: true, signal });
+      signal.addEventListener("abort", () => resolve(), { once: true });
+    });
+  }
+  #onHashChange = () => {
+    this.#handler?.scrollToHash("auto");
+  };
+  async #start(controller) {
+    const { signal } = controller;
+    if (document.readyState === "loading") {
+      this.#debug("Waiting for DOMContentLoaded");
+      await this.#waitFor(document, "DOMContentLoaded", signal);
+    }
+    if (signal.aborted) return;
+    const loader = document.querySelector("tj-loader");
+    if (loader) {
+      if (window.tj_loader_state !== "visual") {
+        this.#debug("Waiting for loader:visual");
+        await this.#waitFor(loader, "loader:visual", signal);
+      }
+    } else if (document.readyState !== "complete") {
+      this.#debug("Waiting for window load (no tj-loader found)");
+      await this.#waitFor(window, "load", signal);
+    }
+    if (signal.aborted) return;
+    await new Promise((resolve) => requestAnimationFrame(() => resolve()));
+    if (signal.aborted) return;
+    const selector = this.getAttribute("observe-scroll-element");
+    const scrollElement = selector ? document.querySelector(selector) : window;
+    if (!scrollElement) {
+      console.warn(`tj-loader-scroll-restore: '${selector}' did not match a scroll element.`);
+      return;
+    }
+    this.#debug("Restoring scroll position", selector || "window");
+    this.#handler = new ScrollHandler(scrollElement, "scroll-position1", (...args) => this.#debug(...args));
+    this.#handler.restoreScrollPosition();
+    this.#handler.connectEventListener();
+    window.addEventListener("hashchange", this.#onHashChange);
+  }
+}
+if (customElements.get("tj-loader-scroll-restore")) {
+  console.error("tj-loader-scroll-restore is already defined. Please check for duplicate imports.");
+} else {
+  customElements.define("tj-loader-scroll-restore", LoaderScrollRestoreElement);
+}
+Object.defineProperty(window, "tj_loader_state", {
+  configurable: true,
+  enumerable: true,
+  get() {
+    return tj_loader_state_internal.state;
+  },
+  set() {
+    throw new Error(`Cannot set tj_loader_state directly.`);
+  }
+});
+const style$w = ":host {\n  --border-color: red;\n  --background-color: lightgray;\n  font-family: Arial, sans-serif;\n}\n\n#error-fixed-indicator {\n  position: fixed;\n  top: 10px;\n  right: 10px;\n  cursor: pointer;\n  z-index: 100000;\n  padding: 5px 10px;\n  width: auto;\n  max-width: 90vw;\n  min-width: 100px;\n  height: auto;\n  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);\n  border: 5px solid white;\n  color: white;\n  background-color: red;\n  animation: blink 1s infinite;\n  border-radius: 15px;\n  font-size: 20px;\n  font-weight: bold;\n  font-family: Arial, sans-serif;\n}\n\n@keyframes blink {\n  0%, 100% {\n    background-color: black;\n  }\n  50% {\n    background-color: red;\n  }\n}\n#error {\n  background-color: var(--background-color);\n  border: 3px solid var(--border-color);\n  padding: 10px;\n  margin: 10px;\n  border-radius: 5px;\n}\n\nh1 {\n  color: red;\n  font-size: 24px;\n  margin: 0;\n}\n\n.error-details {\n  font-size: 14px;\n  max-height: 200px;\n  overflow: auto;\n}";
+var __create$o = Object.create;
+var __defProp$q = Object.defineProperty;
+var __getOwnPropDesc$s = Object.getOwnPropertyDescriptor;
+var __knownSymbol$o = (name, symbol) => (symbol = Symbol[name]) ? symbol : /* @__PURE__ */ Symbol.for("Symbol." + name);
+var __typeError$o = (msg) => {
+  throw TypeError(msg);
+};
+var __defNormalProp$o = (obj, key, value) => key in obj ? __defProp$q(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
+var __decoratorStart$o = (base) => [, , , __create$o(base?.[__knownSymbol$o("metadata")] ?? null)];
+var __decoratorStrings$o = ["class", "method", "getter", "setter", "accessor", "field", "value", "get", "set"];
+var __expectFn$o = (fn) => fn !== void 0 && typeof fn !== "function" ? __typeError$o("Function expected") : fn;
+var __decoratorContext$o = (kind, name, done, metadata, fns) => ({ kind: __decoratorStrings$o[kind], name, metadata, addInitializer: (fn) => done._ ? __typeError$o("Already initialized") : fns.push(__expectFn$o(fn || null)) });
+var __decoratorMetadata$o = (array, target) => __defNormalProp$o(target, __knownSymbol$o("metadata"), array[3]);
+var __runInitializers$o = (array, flags, self, value) => {
+  for (var i2 = 0, fns = array[flags >> 1], n2 = fns && fns.length; i2 < n2; i2++) flags & 1 ? fns[i2].call(self) : value = fns[i2].call(self, value);
+  return value;
+};
+var __decorateElement$o = (array, flags, name, decorators, target, extra) => {
+  var fn, it, done, ctx, access, k = flags & 7, s = false, p = false;
+  var j = array.length + 1, key = __decoratorStrings$o[k + 5];
+  var initializers = array[j - 1] = [], extraInitializers = array[j] || (array[j] = []);
+  var desc = (target = target.prototype, __getOwnPropDesc$s({ get [name]() {
+    return __privateGet$k(this, extra);
+  }, set [name](x) {
+    return __privateSet$k(this, extra, x);
+  } }, name));
+  for (var i2 = decorators.length - 1; i2 >= 0; i2--) {
+    ctx = __decoratorContext$o(k, name, done = {}, array[3], extraInitializers);
+    {
+      ctx.static = s, ctx.private = p, access = ctx.access = { has: (x) => name in x };
+      access.get = (x) => x[name];
+      access.set = (x, y2) => x[name] = y2;
+    }
+    it = (0, decorators[i2])({ get: desc.get, set: desc.set }, ctx), done._ = 1;
+    if (it === void 0) __expectFn$o(it) && (desc[key] = it);
+    else if (typeof it !== "object" || it === null) __typeError$o("Object expected");
+    else __expectFn$o(fn = it.get) && (desc.get = fn), __expectFn$o(fn = it.set) && (desc.set = fn), __expectFn$o(fn = it.init) && initializers.unshift(fn);
+  }
+  return desc && __defProp$q(target, name, desc), target;
+};
+var __accessCheck$k = (obj, member, msg) => member.has(obj) || __typeError$o("Cannot " + msg);
+var __privateGet$k = (obj, member, getter) => (__accessCheck$k(obj, member, "read from private field"), member.get(obj));
+var __privateAdd$k = (obj, member, value) => member.has(obj) ? __typeError$o("Cannot add the same private member more than once") : member instanceof WeakSet ? member.add(obj) : member.set(obj, value);
+var __privateSet$k = (obj, member, value, setter) => (__accessCheck$k(obj, member, "write to private field"), member.set(obj, value), value);
+var _message_dec, _a$o, _init$o, _message;
+class TjErrorElement extends (_a$o = i, _message_dec = [n({ type: String, reflect: true })], _a$o) {
+  constructor(message = "An error occurred", originalCode) {
+    super();
+    this.originalCode = void 0;
+    __privateAdd$k(this, _message, __runInitializers$o(_init$o, 8, this)), __runInitializers$o(_init$o, 11, this);
+    this.message = message;
+    this.originalCode = originalCode;
+  }
+  static get is() {
+    return "tj-error-element";
+  }
+  render() {
+    return b`
+      <div id="error-fixed-indicator" @click=${() => this.scrollIntoView({ behavior: "smooth" })}>
+        Err: ${this.message}
+      </div>
+      <div id="error">
+        <h1>Error: ${this.message}</h1>
+        <pre class="error-details">
+          ${this.originalCode ? this.originalCode : "No code provided."}
+        </pre
+        >
+
+        <slot></slot>
+      </div>
+    `;
+  }
+}
+_init$o = __decoratorStart$o(_a$o);
+_message = /* @__PURE__ */ new WeakMap();
+__decorateElement$o(_init$o, 4, "message", _message_dec, TjErrorElement, _message);
+__decoratorMetadata$o(_init$o, TjErrorElement);
+TjErrorElement.styles = [r(style$w)];
+if (!customElements.get(TjErrorElement.is)) {
+  customElements.define(TjErrorElement.is, TjErrorElement);
+}
+function parseSelector(sel, { allowAttributes = true, ignoreGaps = true } = {}) {
+  let tag = "div", id = null, classes = [], attrs = [], attrsMap = {};
+  const regex = /(^[a-z][\w-]*)|#[\w-]+|\.[\w:-]+|\[\s*([\w-]+)(?:\s*=\s*(['"]?)(.*?)\3)?\s*\]/gi;
+  let i2 = 0;
+  while (true) {
+    const m = regex.exec(sel);
+    if (!m || m.index !== i2) {
+      if (!ignoreGaps && m && m.index > i2)
+        break;
+      else break;
+    }
+    const s = m[0];
+    if (s[0] === "#") id = s.slice(1);
+    else if (s[0] === ".") classes.push(s.slice(1));
+    else if (s[0] === "[") {
+      if (!allowAttributes) throw new Error(`Attributes not allowed: '${s}'`);
+      const name = m[2];
+      const value = m[4] || void 0;
+      attrs.push({ name, value });
+      attrsMap[name] = value;
+    } else tag = s;
+    i2 += s.length;
+  }
+  return { tag, id, classes, attrs, attrsMap, length: i2, rest: sel.slice(i2) };
+}
+function isManualBeforeLayoutElement(element) {
+  return typeof element.beforeLayoutCallback === "function";
+}
+function applyLayoutToElement(element, options, layoutOrig) {
+  const regex = /^(=|\+|!|-|\/|)([0-9]+(?:\.[0-9]+)?|);?/;
+  const layout = layoutOrig.replace(regex, "");
+  const elementDef = parseSelector(layout);
+  const origAttrs = Array.from(element.attributes).reduce(
+    (acc, attr) => {
+      acc[attr.name] = attr.value;
+      return acc;
+    },
+    {}
+  );
+  const newElementAttrs = { ...origAttrs };
+  delete newElementAttrs["layout"];
+  if (elementDef.classes.length > 0) {
+    const classNames = [
+      ...newElementAttrs["class"]?.split(/\s+/).filter(Boolean) ?? [],
+      ...elementDef.classes
+    ];
+    newElementAttrs["class"] = Array.from(new Set(classNames)).join(" ");
+  }
+  if (elementDef.id) newElementAttrs["id"] = elementDef.id;
+  const tag = elementDef.tag || "section";
+  let skipChildren = false;
+  let replacementElement = create_element(tag, { ...newElementAttrs, layoutOrig });
+  if (tag.includes("-") && !customElements.get(tag)) {
+    console.warn(`Custom element <${tag}> is not registered.`);
+    replacementElement = new TjErrorElement(`Custom element <${tag}> is not registered.`, element.outerHTML);
+    element.replaceWith(replacementElement);
+    replacementElement.append(element);
+    skipChildren = true;
+  } else {
+    const children = Array.from(element.children);
+    if (isManualBeforeLayoutElement(replacementElement)) {
+      skipChildren = replacementElement.beforeLayoutCallback(element, replacementElement, children) === false;
+    }
+    replacementElement.__ORIG_ELEMENT__ = element;
+    replacementElement.append(...Array.from(element.children));
+    element.replaceWith(replacementElement);
+  }
+  return { replacementElement, skipChildren };
+}
+function applyLayout(element, options = {}) {
+  const { recursive = true } = options;
+  const ret = [];
+  if (Array.isArray(element)) {
+    element.forEach((el) => ret.push(...applyLayout(el, options)));
+    return ret;
+  } else if (!(element instanceof HTMLElement)) {
+    return [];
+  }
+  const layoutOrig = element.getAttribute("layout");
+  let skipChildren = false;
+  let replacementElement = element;
+  if (layoutOrig) ({ replacementElement, skipChildren } = applyLayoutToElement(element, options, layoutOrig));
+  if (recursive && !skipChildren) {
+    Array.from(replacementElement.children).forEach((child) => ret.push(...applyLayout(child, options)));
+  }
+  return ret;
+}
+const layoutPrefixRegex = /^(=|\+|!|-|\/|)([0-9]+(?:\.[0-9]+)?|)(;|$)/;
+class SectionTreeBuilder {
+  constructor(rootNode, debug = false) {
+    this.debug = debug;
+    this.currentContainerNode = null;
+    this.containerPath = [];
+    this.containerIndex = [0];
+    this.controlLayoutIndex = [];
+    this.lastFixedI = 20;
+    this.currentContainerNode = this.rootNode = rootNode;
+    this.containerPath.push(this.rootNode);
+  }
+  getI(element) {
+    const tagname = element.tagName;
+    const layout = element.getAttribute("layout");
+    const ret = { i: -99, variant: "new", tag: "hr", hi: null };
+    if (layout) {
+      const matches = layout.match(layoutPrefixRegex);
+      if (matches) {
+        const op = matches[1];
+        ret.variant = op === "=" || op === "+" ? "append" : op === "!" || op === "-" ? "skip" : op === "/" ? "close" : "new";
+        if (matches[2] !== "") ret.i = parseFloat(matches[2]) * 10;
+      }
+    }
+    if (tagname === "HR" && layout === null) return null;
+    if (ret.variant === "close") {
+      if (tagname !== "HR") throw new Error("layout close syntax (/i;) is only supported on HR control elements");
+      if (ret.i === -99) {
+        const currentControlI = this.controlLayoutIndex[this.controlLayoutIndex.length - 1];
+        if (currentControlI === void 0) throw new Error("Cannot close current layout level: no open HR layout wrapper");
+        ret.i = currentControlI;
+      }
+      return ret;
+    }
+    if (tagname === "HR") {
+      if (ret.i === -99) ret.i = this.lastFixedI + 5;
+      else this.lastFixedI = ret.i;
+      return ret;
+    }
+    if (tagname.startsWith("H") && tagname.length === 2) {
+      let val = tagname.substring(1);
+      ret.tag = "h";
+      ret.hi = parseInt(val);
+      if (val === "1") val = "2";
+      if (ret.i === -99) ret.i = parseInt(val) * 10;
+      this.lastFixedI = ret.i;
+      return ret;
+    }
+    return null;
+  }
+  stripControlOnlyLayout(element) {
+    const layout = element.getAttribute("layout");
+    if (!layout) return;
+    const match = layout.match(layoutPrefixRegex);
+    if (match && layout.slice(match[0].length).trim() === "") element.removeAttribute("layout");
+  }
+  getAttributeRecords(originalNode, isHR = false) {
+    const attributes = {};
+    const layout = originalNode.getAttribute("layout");
+    let parsedLayout = null;
+    if (layout) {
+      const layoutWithoutI = layout.replace(layoutPrefixRegex, "").trim();
+      if (layoutWithoutI !== "") parsedLayout = parseSelector(layoutWithoutI);
+    }
+    for (const attr of Array.from(originalNode.attributes)) {
+      if (attr.name.startsWith("section-")) {
+        attributes[attr.name.replace(/^section-/, "")] = attr.value;
+      } else if (attr.name.startsWith("layout")) {
+        attributes[attr.name] = attr.value;
+        originalNode.removeAttribute(attr.name);
+      } else if (isHR) {
+        attributes[attr.name] = attr.value;
+        originalNode.removeAttribute(attr.name);
+      }
+    }
+    if (!isHR) {
+      Array.from(originalNode.classList).forEach((className) => {
+        if (className.startsWith("section-")) {
+          attributes["class"] = (attributes["class"] ? attributes["class"] + " " : "") + className.replace(/^section-/, "");
+          originalNode.classList.remove(className);
+        }
+      });
+    }
+    if (parsedLayout) {
+      parsedLayout.classes.forEach((className) => {
+        attributes["class"] = (attributes["class"] ? attributes["class"] + " " : "") + className + " ";
+      });
+      parsedLayout.attrs.forEach((attr) => {
+        attributes[attr.name] = attr.value ?? "";
+      });
+      parsedLayout.id && (attributes["id"] = parsedLayout.id);
+    }
+    return attributes;
+  }
+  createNewContainerNode(originalNode, it) {
+    const attributes = this.getAttributeRecords(originalNode, originalNode.tagName === "HR");
+    const newContainerNode = create_element("section", attributes);
+    newContainerNode.__IT = it;
+    return newContainerNode;
+  }
+  arrangeSingleNode(node, it) {
+    let j = 0;
+    for (j = 0; j < this.containerIndex.length; j++) {
+      if (this.containerIndex[j] >= it.i) break;
+    }
+    let containerNode;
+    if (it.variant === "append") {
+      const existing = this.containerPath[j];
+      if (!existing || this.containerIndex[j] !== it.i) {
+        throw new Error(`Cannot append to layout level ${it.i / 10}: no existing section at this level`);
+      }
+      containerNode = existing;
+      this.stripControlOnlyLayout(node);
+    } else {
+      containerNode = this.createNewContainerNode(node, it);
+    }
+    const curContainer = this.containerPath[j - 1];
+    if (!curContainer) throw new Error(`Cannot create layout level ${it.i / 10}: no parent container`);
+    this.containerPath.length = j;
+    this.containerIndex.length = j;
+    if (node.tagName === "HR") {
+      node.setAttribute("aria-hidden", "true");
+      node.setAttribute("hidden", "hidden");
+    }
+    containerNode.appendChild(node);
+    curContainer.appendChild(containerNode);
+    this.containerPath.push(containerNode);
+    this.containerIndex.push(it.i);
+    this.currentContainerNode = containerNode;
+    if (node.tagName === "HR" && it.variant === "new") this.controlLayoutIndex.push(it.i);
+  }
+  closeLevel(i2) {
+    while (this.containerIndex.length > 1 && this.containerIndex[this.containerIndex.length - 1] >= i2) {
+      this.containerIndex.pop();
+      this.containerPath.pop();
+    }
+    while (this.controlLayoutIndex.length && this.controlLayoutIndex[this.controlLayoutIndex.length - 1] >= i2) {
+      this.controlLayoutIndex.pop();
+    }
+    this.currentContainerNode = this.containerPath[this.containerPath.length - 1] ?? this.rootNode;
+  }
+  appendToCurrentContainer(node) {
+    if (this.currentContainerNode === null) throw new Error("No current container node set");
+    this.currentContainerNode.appendChild(node);
+  }
+  arrange(nodes) {
+    for (const curNode of nodes) {
+      if (curNode.nodeType !== Node.ELEMENT_NODE) {
+        this.appendToCurrentContainer(curNode);
+        continue;
+      }
+      const element = curNode;
+      const it = this.getI(element);
+      if (!it) {
+        this.appendToCurrentContainer(curNode);
+        continue;
+      }
+      if (it.variant === "close") {
+        if (element.parentNode) element.parentNode.removeChild(element);
+        this.closeLevel(it.i);
+        continue;
+      }
+      if (it.variant === "skip") {
+        this.stripControlOnlyLayout(element);
+        this.appendToCurrentContainer(curNode);
+        continue;
+      }
+      this.arrangeSingleNode(element, it);
+    }
+  }
+}
+const voidElements = /* @__PURE__ */ new Set([
+  "area",
+  "base",
+  "br",
+  "col",
+  "embed",
+  "hr",
+  "img",
+  "input",
+  "link",
+  "meta",
+  "param",
+  "source",
+  "track",
+  "wbr"
+]);
+const textNodeType = 3;
+const showText = 4;
+class TextBlockPreParser {
+  constructor() {
+    this.name = "text-block";
+  }
+  parse(root) {
+    const elements = Array.from(root.querySelectorAll("*")).reverse();
+    for (const element of elements) {
+      if (!element.innerHTML.includes("#[")) continue;
+      const replacement = this.parseLine(element.innerHTML, root.ownerDocument);
+      if (replacement) element.replaceWith(replacement);
+    }
+    const walker = root.ownerDocument.createTreeWalker(root, showText);
+    const textNodes = [];
+    while (walker.nextNode()) {
+      const node = walker.currentNode;
+      if (node.nodeType === textNodeType && node.textContent?.includes("#[")) textNodes.push(node);
+    }
+    for (const textNode of textNodes) this.parseTextNode(textNode);
+  }
+  parseTextNode(textNode) {
+    const text = textNode.data;
+    const parts = text.split(/(\r?\n)/);
+    const fragment = textNode.ownerDocument.createDocumentFragment();
+    let changed = false;
+    for (const part of parts) {
+      if (/^\r?\n$/.test(part)) {
+        fragment.append(part);
+        continue;
+      }
+      const replacement = this.parseLine(part, textNode.ownerDocument);
+      if (replacement) {
+        fragment.append(replacement);
+        changed = true;
+      } else {
+        fragment.append(part);
+      }
+    }
+    if (changed) textNode.replaceWith(fragment);
+  }
+  parseLine(line, document2) {
+    const match = line.match(/^\s*#\[(.*)\]\s*$/);
+    if (!match || match[1].includes("#[")) return null;
+    const source = match[1].replaceAll("&quot;", '"').replaceAll("&#39;", "'").replaceAll("&#x27;", "'").replaceAll("“", '"').replaceAll("”", '"').replaceAll("‘", "'").replaceAll("’", "'");
+    try {
+      return this.createElement(source, document2);
+    } catch (error) {
+      console.warn("[tj-content-pane] Unable to parse text block:", line, error);
+      return null;
+    }
+  }
+  createElement(source, document2) {
+    const { definition, content } = this.splitContent(source);
+    if (!/^[a-z][\w-]*/i.test(definition)) throw new Error("The text block must start with an element name.");
+    const selector = parseSelector(definition, { allowAttributes: true });
+    const attributeSource = selector.rest.trim();
+    const element = document2.createElement(selector.tag);
+    if (selector.id) element.id = selector.id;
+    element.classList.add(...selector.classes);
+    for (const attribute of selector.attrs) this.applyAttribute(element, attribute);
+    for (const attribute of this.parseAttributes(attributeSource)) this.applyAttribute(element, attribute);
+    if (content !== void 0) {
+      if (voidElements.has(selector.tag.toLowerCase())) {
+        throw new Error(`The void element <${selector.tag}> cannot have content.`);
+      }
+      element.innerHTML = content.trim();
+    }
+    return element;
+  }
+  splitContent(source) {
+    let quote = null;
+    for (let index = 0; index < source.length; index++) {
+      const character = source[index];
+      if (quote) {
+        if (character === quote) quote = null;
+        continue;
+      }
+      if (character === '"' || character === "'") {
+        quote = character;
+        continue;
+      }
+      if (character === ">") {
+        return { definition: source.slice(0, index).trim(), content: source.slice(index + 1) };
+      }
+      if (source.startsWith("&gt;", index)) {
+        return { definition: source.slice(0, index).trim(), content: source.slice(index + 4) };
+      }
+    }
+    return { definition: source.trim() };
+  }
+  parseAttributes(source) {
+    if (!source) return [];
+    const attributes = [];
+    const attributePattern = /([^\s"'<>\/=]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>`]+)))?/gy;
+    let index = 0;
+    while (index < source.length) {
+      while (/\s/.test(source[index] ?? "")) index++;
+      if (index >= source.length) break;
+      attributePattern.lastIndex = index;
+      const match = attributePattern.exec(source);
+      if (!match || match.index !== index) throw new Error(`Invalid attribute syntax near '${source.slice(index)}'.`);
+      const hasValue = match[0].includes("=");
+      attributes.push({ name: match[1], value: hasValue ? match[2] ?? match[3] ?? match[4] ?? "" : void 0 });
+      index = attributePattern.lastIndex;
+    }
+    return attributes;
+  }
+  applyAttribute(element, attribute) {
+    if (attribute.name.toLowerCase() === "class" && attribute.value) {
+      element.classList.add(...attribute.value.split(/\s+/).filter(Boolean));
+      return;
+    }
+    element.setAttribute(attribute.name, attribute.value ?? "");
+  }
+}
+var __create$n = Object.create;
+var __defProp$p = Object.defineProperty;
+var __getOwnPropDesc$r = Object.getOwnPropertyDescriptor;
+var __knownSymbol$n = (name, symbol) => (symbol = Symbol[name]) ? symbol : /* @__PURE__ */ Symbol.for("Symbol." + name);
+var __typeError$n = (msg) => {
+  throw TypeError(msg);
+};
+var __defNormalProp$n = (obj, key, value) => key in obj ? __defProp$p(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
+var __name$l = (target, value) => __defProp$p(target, "name", { value, configurable: true });
+var __decoratorStart$n = (base) => [, , , __create$n(base?.[__knownSymbol$n("metadata")] ?? null)];
+var __decoratorStrings$n = ["class", "method", "getter", "setter", "accessor", "field", "value", "get", "set"];
+var __expectFn$n = (fn) => fn !== void 0 && typeof fn !== "function" ? __typeError$n("Function expected") : fn;
+var __decoratorContext$n = (kind, name, done, metadata, fns) => ({ kind: __decoratorStrings$n[kind], name, metadata, addInitializer: (fn) => done._ ? __typeError$n("Already initialized") : fns.push(__expectFn$n(fn || null)) });
+var __decoratorMetadata$n = (array, target) => __defNormalProp$n(target, __knownSymbol$n("metadata"), array[3]);
+var __runInitializers$n = (array, flags, self, value) => {
+  for (var i2 = 0, fns = array[flags >> 1], n2 = fns && fns.length; i2 < n2; i2++) flags & 1 ? fns[i2].call(self) : value = fns[i2].call(self, value);
+  return value;
+};
+var __decorateElement$n = (array, flags, name, decorators, target, extra) => {
+  var fn, it, done, ctx, access, k = flags & 7, s = !!(flags & 8), p = !!(flags & 16);
+  var j = k > 3 ? array.length + 1 : k ? s ? 1 : 2 : 0, key = __decoratorStrings$n[k + 5];
+  var initializers = k > 3 && (array[j - 1] = []), extraInitializers = array[j] || (array[j] = []);
+  var desc = k && (!p && !s && (target = target.prototype), k < 5 && (k > 3 || !p) && __getOwnPropDesc$r(k < 4 ? target : { get [name]() {
+    return __privateGet$j(this, extra);
+  }, set [name](x) {
+    return __privateSet$j(this, extra, x);
+  } }, name));
+  k ? p && k < 4 && __name$l(extra, (k > 2 ? "set " : k > 1 ? "get " : "") + name) : __name$l(target, name);
+  for (var i2 = decorators.length - 1; i2 >= 0; i2--) {
+    ctx = __decoratorContext$n(k, name, done = {}, array[3], extraInitializers);
+    if (k) {
+      ctx.static = s, ctx.private = p, access = ctx.access = { has: p ? (x) => __privateIn$h(target, x) : (x) => name in x };
+      if (k ^ 3) access.get = p ? (x) => (k ^ 1 ? __privateGet$j : __privateMethod$h)(x, target, k ^ 4 ? extra : desc.get) : (x) => x[name];
+      if (k > 2) access.set = p ? (x, y2) => __privateSet$j(x, target, y2, k ^ 4 ? extra : desc.set) : (x, y2) => x[name] = y2;
+    }
+    it = (0, decorators[i2])(k ? k < 4 ? p ? extra : desc[key] : k > 4 ? void 0 : { get: desc.get, set: desc.set } : target, ctx), done._ = 1;
+    if (k ^ 4 || it === void 0) __expectFn$n(it) && (k > 4 ? initializers.unshift(it) : k ? p ? extra = it : desc[key] = it : target = it);
+    else if (typeof it !== "object" || it === null) __typeError$n("Object expected");
+    else __expectFn$n(fn = it.get) && (desc.get = fn), __expectFn$n(fn = it.set) && (desc.set = fn), __expectFn$n(fn = it.init) && initializers.unshift(fn);
+  }
+  return k || __decoratorMetadata$n(array, target), desc && __defProp$p(target, name, desc), p ? k ^ 4 ? extra : desc : target;
+};
+var __accessCheck$j = (obj, member, msg) => member.has(obj) || __typeError$n("Cannot " + msg);
+var __privateIn$h = (member, obj) => Object(obj) !== obj ? __typeError$n('Cannot use the "in" operator on this value') : member.has(obj);
+var __privateGet$j = (obj, member, getter) => (__accessCheck$j(obj, member, "read from private field"), getter ? getter.call(obj) : member.get(obj));
+var __privateAdd$j = (obj, member, value) => member.has(obj) ? __typeError$n("Cannot add the same private member more than once") : member instanceof WeakSet ? member.add(obj) : member.set(obj, value);
+var __privateSet$j = (obj, member, value, setter) => (__accessCheck$j(obj, member, "write to private field"), setter ? setter.call(obj, value) : member.set(obj, value), value);
+var __privateMethod$h = (obj, member, method) => (__accessCheck$j(obj, member, "access private method"), method);
+var _preParser_dec, _skipLayout_dec, _a$n, _ContentAreaElement2_decorators, _init$n, _skipLayout, _preParser;
+session_storage("tj_sess_state", {
+  lhref: "",
+  // The last Page that was loaded
+  scrollpos: 0,
+  sessstart: Date.now(),
+  pages: 0
+});
+const preParsers = /* @__PURE__ */ new Map();
+const textBlockPreParser = new TextBlockPreParser();
+preParsers.set(textBlockPreParser.name, textBlockPreParser);
+_ContentAreaElement2_decorators = [t("tj-content-pane")];
+class ContentAreaElement2 extends (_a$n = EventBindingsMixin(LoggingMixin(LoaderMixin(y))), _skipLayout_dec = [n({ type: Boolean, reflect: true, attribute: "skip-layout" })], _preParser_dec = [n({ type: String, reflect: true, attribute: "pre-parser" })], _a$n) {
+  constructor() {
+    super();
+    __privateAdd$j(this, _skipLayout, __runInitializers$n(_init$n, 8, this, false)), __runInitializers$n(_init$n, 11, this);
+    __privateAdd$j(this, _preParser, __runInitializers$n(_init$n, 12, this, "")), __runInitializers$n(_init$n, 15, this);
+  }
+  static get is() {
+    return "tj-content-pane";
+  }
+  createRenderRoot() {
+    return this;
+  }
+  arrange() {
+    const sw = new Stopwatch("SectionTreeBuilder");
+    this.debug("arrange() called");
+    this.applyPreParsers();
+    const sectionTreeBuilder = new SectionTreeBuilder(this);
+    const children = Array.from(this.children);
+    sectionTreeBuilder.arrange(children);
+    this.debug("Firing afterArrange event");
+    this.dispatchEvent(
+      new CustomEvent("afterArrange", { detail: { target: this }, bubbles: true })
+    );
+    if (this.skipLayout) {
+      this.warn("Skipping layout as per skipLayout property.");
+      return;
+    }
+    applyLayout(Array.from(this.children), { recursive: true });
+    sw.lap("after arrange");
+  }
+  applyPreParsers() {
+    for (const name of this.preParser.split(/\s+/).filter(Boolean)) {
+      const preParser = preParsers.get(name);
+      if (!preParser) {
+        this.warn(`Unknown pre-parser '${name}'.`);
+        continue;
+      }
+      preParser.parse(this);
+    }
+  }
+  async connectedCallback() {
+    await waitForDomContentLoaded();
+    super.connectedCallback();
+    this.arrange();
+  }
+}
+_init$n = __decoratorStart$n(_a$n);
+_skipLayout = /* @__PURE__ */ new WeakMap();
+_preParser = /* @__PURE__ */ new WeakMap();
+__decorateElement$n(_init$n, 4, "skipLayout", _skipLayout_dec, ContentAreaElement2, _skipLayout);
+__decorateElement$n(_init$n, 4, "preParser", _preParser_dec, ContentAreaElement2, _preParser);
+ContentAreaElement2 = __decorateElement$n(_init$n, 0, "ContentAreaElement2", _ContentAreaElement2_decorators, ContentAreaElement2);
+__runInitializers$n(_init$n, 1, ContentAreaElement2);
+const variableExpression = /^@var\(\s*(--[a-zA-Z0-9_-]+)\s*\)$/;
+function parseAlternative(query, part, index) {
+  const alternative = part.trim();
+  if (!alternative) {
+    throw new Error(`Empty selector alternative at position ${index + 1} in data-query "${query}".`);
+  }
+  if (!alternative.startsWith("@var")) {
+    return { type: "selector", selector: alternative };
+  }
+  const match = alternative.match(variableExpression);
+  if (!match) {
+    throw new Error(
+      `Invalid CSS variable selector "${alternative}" in data-query "${query}". Expected @var(--custom-property).`
+    );
+  }
+  return { type: "variable", name: match[1], expression: alternative };
+}
+function selectAll(selector, element, context) {
+  try {
+    return Array.from(element.querySelectorAll(selector));
+  } catch (error) {
+    const reason = error instanceof Error ? error.message : String(error);
+    throw new Error(`Invalid CSS selector "${selector}" ${context}: ${reason}`);
+  }
+}
+function reportSelectorError(error, element) {
+  console.error(error instanceof Error ? error : new Error(String(error)), element);
+}
+function resolveMultiQuerySelectAll(query, element) {
+  let computedStyle;
+  for (const [index, part] of query.split("|").entries()) {
+    try {
+      const alternative = parseAlternative(query, part, index);
+      if (alternative.type === "selector") {
+        const elements2 = selectAll(alternative.selector, element, `in data-query "${query}"`);
+        if (elements2.length > 0) return { elements: elements2, source: "selector" };
+        continue;
+      }
+      computedStyle ??= getComputedStyle(element);
+      const selector = computedStyle.getPropertyValue(alternative.name).trim();
+      if (!selector) continue;
+      const elements = selectAll(selector, element, `resolved from ${alternative.expression}`);
+      if (elements.length > 0) return { elements, source: "variable" };
+    } catch (error) {
+      reportSelectorError(error, element);
+    }
+  }
+  return { elements: [], source: null };
+}
+function applySlotAssignment({ slotElement, slotName, elements }, automaticallyAssignedElements) {
+  elements.forEach((matchedElement) => {
+    if (matchedElement.hasAttribute("slot") && !automaticallyAssignedElements.has(matchedElement)) return;
+    slotElement.getAttributeNames().filter((attrName) => attrName.startsWith("data-set-attribute-")).forEach((attrName) => {
+      const newName = attrName.replace(/^data-set-attribute-/, "");
+      if (!matchedElement.hasAttribute(newName)) {
+        const value = slotElement.getAttribute(attrName);
+        if (value !== null) matchedElement.setAttribute(newName, value);
+      }
+    });
+    if (slotName !== "") {
+      matchedElement.setAttribute("slot", slotName);
+      automaticallyAssignedElements.add(matchedElement);
+    }
+  });
+}
+function SubLayoutApplyMixin(Base) {
+  class SubLayoutApply extends Base {
+    beforeLayoutCallback(element, replacementElement, children) {
+      return false;
+    }
+    firstUpdated(changedProperties) {
+      super.firstUpdated?.(changedProperties);
+      const queryElements = this.shadowRoot?.querySelectorAll("slot[data-query]") ?? [];
+      const variableAssignments = [];
+      const automaticallyAssignedElements = /* @__PURE__ */ new WeakSet();
+      for (const slotElement of Array.from(queryElements)) {
+        if (!(slotElement instanceof HTMLSlotElement)) continue;
+        const slotName = slotElement.getAttribute("name") ?? "";
+        if (slotName !== "") {
+          const assignedElements = slotElement.assignedElements({ flatten: true });
+          if (assignedElements.length > 0) continue;
+        }
+        const query = slotElement.getAttribute("data-query");
+        if (!query) continue;
+        try {
+          const result = resolveMultiQuerySelectAll(query, this);
+          const assignment = { slotElement, slotName, elements: result.elements };
+          if (result.source === "variable") variableAssignments.push(assignment);
+          else applySlotAssignment(assignment, automaticallyAssignedElements);
+        } catch (error) {
+          const reason = error instanceof Error ? error.message : String(error);
+          console.error(
+            new Error(`Failed to process data-query "${query}" for slot "${slotName}": ${reason}`),
+            slotElement
+          );
+        }
+      }
+      variableAssignments.forEach(
+        (assignment) => applySlotAssignment(assignment, automaticallyAssignedElements)
+      );
+      applyLayout(Array.from(this.children), { recursive: true });
+    }
+  }
+  return SubLayoutApply;
+}
+function tokenizeClassToken(value, delimiter) {
+  if (!value.includes("[") && !value.includes("]")) {
+    return { parts: value.split(delimiter), errors: [] };
+  }
+  const parts = [];
+  const errors = [];
+  const openingBrackets = [];
+  let start = 0;
+  let escaped = false;
+  for (let index = 0; index < value.length; index++) {
+    const char = value[index];
+    if (escaped) {
+      escaped = false;
+      continue;
+    }
+    if (char === "\\") {
+      escaped = true;
+      continue;
+    }
+    if (char === "[") {
+      openingBrackets.push(index);
+      continue;
+    }
+    if (char === "]") {
+      const openingIndex = openingBrackets.pop();
+      if (openingIndex === void 0) {
+        errors.push({
+          code: "unexpected-closing-bracket",
+          index,
+          message: `Unexpected closing square bracket at index ${index}.`
+        });
+      } else if (index === openingIndex + 1) {
+        errors.push({
+          code: "empty-bracket-value",
+          index: openingIndex,
+          message: `Empty square-bracket value at index ${openingIndex}.`
+        });
+      }
+      continue;
+    }
+    if (char === delimiter && openingBrackets.length === 0) {
+      parts.push(value.slice(start, index));
+      start = index + 1;
+    }
+  }
+  if (escaped) {
+    errors.push({
+      code: "dangling-escape",
+      index: value.length - 1,
+      message: `Dangling escape character at index ${value.length - 1}.`
+    });
+  }
+  for (const index of openingBrackets) {
+    errors.push({
+      code: "unclosed-opening-bracket",
+      index,
+      message: `Opening square bracket at index ${index} is not closed. Use underscores instead of whitespace inside arbitrary values.`
+    });
+  }
+  parts.push(value.slice(start));
+  return { parts, errors };
+}
+function splitClassToken(value, delimiter) {
+  return tokenizeClassToken(value, delimiter).parts;
+}
+function getClassTokenErrors(value) {
+  return tokenizeClassToken(value, ":").errors;
+}
+function splitResponsiveClassNames(value) {
+  return splitClassToken(value, ".").filter(Boolean);
+}
+function getClassNamesFromToken(token) {
+  const segments = splitClassToken(token, ":");
+  if (segments.length === 1) {
+    return splitResponsiveClassNames(segments[0]);
+  }
+  if (segments.length === 2) {
+    return splitResponsiveClassNames(segments[1]);
+  }
+  const classNames = [];
+  for (let index = 0; index < segments.length; index += 2) {
+    classNames.push(...splitResponsiveClassNames(segments[index]));
+  }
+  return classNames;
+}
+const utilityProperties = {
+  width: "width",
+  "min-width": "min-width",
+  "max-width": "max-width",
+  height: "height",
+  "min-height": "min-height",
+  "max-height": "max-height",
+  "aspect-ratio": "aspect-ratio",
+  margin: "margin",
+  "margin-top": "margin-top",
+  "margin-right": "margin-right",
+  "margin-bottom": "margin-bottom",
+  "margin-left": "margin-left",
+  padding: "padding",
+  "padding-top": "padding-top",
+  "padding-right": "padding-right",
+  "padding-bottom": "padding-bottom",
+  "padding-left": "padding-left",
+  gap: "gap",
+  "row-gap": "row-gap",
+  "column-gap": "column-gap",
+  "font-size": "font-size",
+  "text-size": "font-size",
+  "line-height": "line-height",
+  "letter-spacing": "letter-spacing",
+  top: "top",
+  right: "right",
+  bottom: "bottom",
+  left: "left",
+  inset: "inset",
+  "flex-basis": "flex-basis",
+  "grid-template-columns": "grid-template-columns",
+  "grid-template-rows": "grid-template-rows",
+  "border-radius": "border-radius",
+  "border-width": "border-width",
+  opacity: "opacity",
+  "z-index": "z-index"
+};
+const registries = /* @__PURE__ */ new WeakMap();
+function isValidCssLayerName(layer) {
+  return /^[A-Za-z_][A-Za-z0-9_-]*(?:\.[A-Za-z_][A-Za-z0-9_-]*)*$/.test(layer);
+}
+function parseArbitraryUtilityClass(className) {
+  const valueStart = className.indexOf("-[");
+  if (valueStart <= 0 || !className.endsWith("]")) {
+    return null;
+  }
+  const utilityName = className.slice(0, valueStart);
+  const property = utilityProperties[utilityName];
+  if (!property) {
+    return null;
+  }
+  const rawValue = className.slice(valueStart + 2, -1);
+  if (!rawValue || /[;{}\u0000-\u001f\u007f]/.test(rawValue)) {
+    return null;
+  }
+  const value = rawValue.split("_").join(" ");
+  if (/\b(?:url|image-set)\s*\(/i.test(value)) {
+    return null;
+  }
+  return { className, property, value };
+}
+class RuntimeUtilityRegistry {
+  constructor(document2, layer) {
+    this.declarations = /* @__PURE__ */ new Map();
+    this.styleElement = null;
+    this.document = document2;
+    const normalizedLayer = layer?.trim() || null;
+    if (normalizedLayer && !isValidCssLayerName(normalizedLayer)) {
+      throw new Error(`Invalid CSS layer name: "${normalizedLayer}"`);
+    }
+    this.layer = normalizedLayer;
+  }
+  register(className) {
+    if (this.declarations.has(className)) {
+      return false;
+    }
+    const declaration = parseArbitraryUtilityClass(className);
+    if (!declaration || !this.supports(declaration.property, declaration.value)) {
+      return false;
+    }
+    this.declarations.set(className, declaration);
+    this.render();
+    return true;
+  }
+  supports(property, value) {
+    const css = this.document.defaultView?.CSS;
+    if (css && typeof css.supports === "function") {
+      return css.supports(property, value);
+    }
+    const probe = this.document.createElement("span").style;
+    probe.setProperty(property, value);
+    return probe.getPropertyValue(property) !== "";
+  }
+  render() {
+    if (!this.styleElement) {
+      this.styleElement = this.document.createElement("style");
+      this.styleElement.setAttribute("data-trunkjs-responsive-utilities", "");
+      if (this.layer) {
+        this.styleElement.setAttribute("data-layer", this.layer);
+      }
+      this.document.head.appendChild(this.styleElement);
+    }
+    const rules = Array.from(this.declarations.values()).map(
+      ({ className, property, value }) => `[class~="${escapeCssString(className)}"] { ${property}: ${value}; }`
+    );
+    this.styleElement.textContent = this.layer ? `@layer ${this.layer} {
+  ${rules.join("\n  ")}
+}` : rules.join("\n");
+  }
+}
+function registerElementArbitraryUtilities(element, layer, logger) {
+  const classValue = element.getAttribute("class") || "";
+  if (!classValue.includes("[") && !classValue.includes("]")) {
+    return 0;
+  }
+  let registry;
+  try {
+    registry = getRegistry(element.ownerDocument, layer);
+  } catch (error) {
+    logger.warn(error instanceof Error ? error.message : String(error), element);
+    return 0;
+  }
+  let registered2 = 0;
+  for (const token of classValue.split(/\s+/)) {
+    if (!token.includes("[") && !token.includes("]")) {
+      continue;
+    }
+    const tokenErrors = getClassTokenErrors(token);
+    if (tokenErrors.length > 0) {
+      for (const error of tokenErrors) {
+        logger.warn(`Invalid arbitrary utility token "${token}": ${error.message}`, element);
+      }
+      continue;
+    }
+    for (const className of getClassNamesFromToken(token)) {
+      if (registry.register(className)) {
+        registered2++;
+      }
+    }
+  }
+  return registered2;
+}
+function getRegistry(document2, layer) {
+  const normalizedLayer = layer?.trim() || "";
+  if (normalizedLayer && !isValidCssLayerName(normalizedLayer)) {
+    throw new Error(`Invalid CSS layer name: "${normalizedLayer}"`);
+  }
+  let documentRegistries = registries.get(document2);
+  if (!documentRegistries) {
+    documentRegistries = /* @__PURE__ */ new Map();
+    registries.set(document2, documentRegistries);
+  }
+  let registry = documentRegistries.get(normalizedLayer);
+  if (!registry) {
+    registry = new RuntimeUtilityRegistry(document2, normalizedLayer);
+    documentRegistries.set(normalizedLayer, registry);
+  }
+  return registry;
+}
+function escapeCssString(value) {
+  return value.replace(/\\/g, "\\\\").replace(/"/g, '\\"').replace(/\n/g, "\\a ");
+}
+function parseBreakpointRange(spec) {
+  const s = spec.trim();
+  if (!s) return { from: 0, till: Infinity };
+  if (s.startsWith("-")) {
+    const right = s.slice(1).trim();
+    return { from: 0, till: getBreakpointMinWidth(right) };
+  }
+  if (s.endsWith("-")) {
+    const left = s.slice(0, -1).trim();
+    return { from: getBreakpointMinWidth(left), till: Infinity };
+  }
+  const dashIdx = s.indexOf("-");
+  if (dashIdx >= 0) {
+    const left = s.slice(0, dashIdx).trim();
+    const right = s.slice(dashIdx + 1).trim();
+    const from = getBreakpointMinWidth(left);
+    const till = right ? getBreakpointMinWidth(right) : Infinity;
+    return { from, till };
+  }
+  return { from: getBreakpointMinWidth(s), till: Infinity };
+}
+function getObservedClasses(input) {
+  const observedClassNames = /* @__PURE__ */ new Set();
+  const retArr = [];
+  const addClasses = (from, till, classNames) => {
+    const classes = classNames.includes("[") ? splitResponsiveClassNames(classNames) : classNames.split(".");
+    for (const className of classes) {
+      observedClassNames.add(className);
+      retArr.push({ from, till, className });
+    }
+  };
+  for (const part of input) {
+    if (!part.includes(":")) {
+      continue;
+    }
+    const hasBracketSyntax = part.includes("[") || part.includes("]");
+    if (hasBracketSyntax && getClassTokenErrors(part).length > 0) {
+      continue;
+    }
+    const segments = hasBracketSyntax ? splitClassToken(part, ":") : part.split(":");
+    if (segments.length === 1) {
+      continue;
+    }
+    if (segments.length === 2) {
+      const [bp, className] = segments;
+      if (!bp || !className) {
+        continue;
+      }
+      const def = parseBreakpointRange(bp);
+      addClasses(def.from, def.till, className);
+      continue;
+    }
+    const partWithLeadingBp = part.startsWith(":") ? part : "::" + part;
+    const segmentsWithLeadingBp = hasBracketSyntax ? splitClassToken(partWithLeadingBp, ":") : partWithLeadingBp.split(":");
+    let lastBp = segmentsWithLeadingBp[1]?.trim();
+    let lastClass = segmentsWithLeadingBp[2]?.trim();
+    for (let i2 = 3; i2 + 1 < segmentsWithLeadingBp.length; i2 += 2) {
+      const bp = segmentsWithLeadingBp[i2]?.trim();
+      let className = segmentsWithLeadingBp[i2 + 1]?.trim();
+      if (bp && !className) {
+        className = "";
+      }
+      try {
+        const def = parseBreakpointRange(`${lastBp}-${bp}`);
+        addClasses(def.from, def.till, lastClass);
+      } catch (e2) {
+        throw new Error(
+          `Error parsing breakpoint range "${bp}" in part "${part}": ${e2 instanceof Error ? e2.message : String(e2)}`
+        );
+      }
+      lastBp = bp;
+      lastClass = className;
+    }
+    try {
+      const def = parseBreakpointRange(`${lastBp}`);
+      addClasses(def.from, def.till, lastClass);
+    } catch (e2) {
+      throw new Error(
+        `Error parsing breakpoint range "${lastBp}" in part "${part}": ${e2 instanceof Error ? e2.message : String(e2)}`
+      );
+    }
+  }
+  return { data: retArr, observedClassNames };
+}
+function getAdjustetClassString(input, breakpoint) {
+  if (!input.includes(":")) return input;
+  const minWidth = getBreakpointMinWidth(breakpoint);
+  let splitClasses = new Set(input.split(" "));
+  const observedClasses = getObservedClasses(splitClasses);
+  for (const cls of observedClasses.observedClassNames) {
+    splitClasses.delete(cls);
+  }
+  for (const observed of observedClasses.data) {
+    if (minWidth >= observed.from && minWidth < observed.till) {
+      splitClasses.add(observed.className);
+    }
+  }
+  return Array.from(splitClasses).join(" ");
+}
+function adjustElementClasses(element, breakpoint, logger) {
+  const origClasses = element.getAttribute("class") || "";
+  if (origClasses.indexOf(":") === -1) {
+    return;
+  }
+  if (!element.isConnected) {
+    logger.warn("Element is no longer connected to the DOM, skipping class adjustment:", element);
+    return;
+  }
+  logger.debug("Adujsted class for element:", element);
+  const newClasses = getAdjustetClassString(origClasses, breakpoint);
+  if (newClasses !== origClasses) {
+    element.setAttribute("class", newClasses);
+  }
+}
+class StyleParseError extends Error {
+  constructor(message, context) {
+    super(message);
+    this.context = context;
+    this.name = "StyleParseError";
+  }
+}
+class StyleDeclarationError extends StyleParseError {
+  constructor(message, context) {
+    super(message, context);
+    this.name = "StyleDeclarationError";
+  }
+}
+function getStyleEntryAsString(entry) {
+  if (entry.length === 0) return "";
+  if (Array.isArray(entry[0])) {
+    return entry.map((e2) => getStyleEntryAsString(e2)).filter((s) => s).join("; ");
+  } else {
+    const [prop, value, priority] = entry;
+    return `${prop}: ${value}${priority ? " !" + priority : ""}`;
+  }
+}
+function getSTyleEntryValueAsString(entry) {
+  return entry[1] + (entry[2] ? " !" + entry[2] : "");
+}
+function parseStyleAttribute(styleText, opts) {
+  const throwIf = (condition, err) => {
+    return condition;
+  };
+  const out = [];
+  let buf = "";
+  const decls = [];
+  let q = null, depth = 0;
+  let idx = 0;
+  for (const ch of styleText) {
+    if (q) {
+      if (ch === q) q = null;
+      buf += ch;
+    } else {
+      if (ch === "'" || ch === '"') {
+        q = ch;
+        buf += ch;
+      } else if (ch === "(") {
+        depth++;
+        buf += ch;
+      } else if (ch === ")") {
+        if (throwIf(depth === 0, new StyleParseError("Unmatched closing parenthesis )", withCtx(idx, styleText)))) ;
+        depth = Math.max(0, depth - 1);
+        buf += ch;
+      } else if (ch === ";" && depth === 0) {
+        decls.push(buf);
+        buf = "";
+      } else buf += ch;
+    }
+    idx++;
+  }
+  if (throwIf(q !== null, new StyleParseError("Unclosed quote", withCtx(idx - 1, styleText)))) ;
+  if (throwIf(depth > 0, new StyleParseError("Unbalanced parentheses: missing )", withCtx(idx - 1, styleText)))) ;
+  if (buf.trim()) decls.push(buf);
+  for (const raw of decls) {
+    const s = raw.trim();
+    if (!s) continue;
+    let i2 = -1;
+    q = null;
+    depth = 0;
+    for (let k = 0; k < s.length; k++) {
+      const ch = s[k];
+      if (q) {
+        if (ch === q) q = null;
+      } else {
+        if (ch === "'" || ch === '"') q = ch;
+        else if (ch === "(") depth++;
+        else if (ch === ")") {
+          if (throwIf(
+            depth === 0,
+            new StyleDeclarationError("Unmatched closing parenthesis ) in declaration", { declaration: s })
+          )) ;
+          depth = Math.max(0, depth - 1);
+        } else if (ch === ":" && depth === 0) {
+          i2 = k;
+          break;
+        }
+      }
+    }
+    if (throwIf(i2 < 1, new StyleDeclarationError("Missing colon (:) in declaration", { declaration: s }))) {
+      if (i2 < 1) continue;
+    }
+    if (i2 < 1) continue;
+    const prop = s.slice(0, i2).trim();
+    let value = s.slice(i2 + 1).trim();
+    let priority;
+    if (/\s*!important\s*$/i.test(value)) {
+      value = value.replace(/\s*!important\s*$/i, "").trim();
+      priority = "important";
+    }
+    if (prop) out.push([prop, value, priority]);
+  }
+  return out;
+}
+function withCtx(index, input) {
+  const start = Math.max(0, index - 15);
+  const end = Math.min(input.length, index + 15);
+  return {
+    index,
+    input,
+    near: input.slice(start, end)
+  };
+}
+function adjustElementStyle(element, curWidth) {
+  const styleAttributes = Array.from(element.attributes).filter((attr) => attr.name.startsWith("style-"));
+  const styleBpMap = {};
+  let hasResponsiveStyles = false;
+  const observedStyles = /* @__PURE__ */ new Set();
+  for (const attr of styleAttributes) {
+    const bp = attr.name.substring("style-".length);
+    const stylesEntries = styleBpMap[bp] = parseStyleAttribute(attr.value || "");
+    hasResponsiveStyles = true;
+    for (const entry of stylesEntries) {
+      observedStyles.add(entry[0]);
+      if (!element.style[entry[0]]) {
+        element.style.setProperty(entry[0], "unset");
+      }
+    }
+  }
+  if (!hasResponsiveStyles) return;
+  if (!styleBpMap["xs"]) {
+    const initialValues = [];
+    for (const prop of observedStyles) {
+      const value = element.style.getPropertyValue(prop) || "";
+      const priority = element.style.getPropertyPriority(prop) === "important" ? "important" : void 0;
+      initialValues.push([prop, value, priority]);
+    }
+    styleBpMap["xs"] = initialValues;
+    element.setAttribute("style-xs", getStyleEntryAsString(initialValues));
+  }
+  const styleResult = /* @__PURE__ */ new Map();
+  for (const bp of breakpoints$1) {
+    if (curWidth >= bp.minWidth) {
+      if (styleBpMap[bp.name]) {
+        const styles = styleBpMap[bp.name];
+        for (const entry of styles) {
+          styleResult.set(entry[0], getSTyleEntryValueAsString(entry));
+        }
+      }
+    }
+  }
+  for (const [prop, value] of styleResult) {
+    element.style.setProperty(prop, value);
+  }
+}
+class ElementObserver {
+  constructor(logger) {
+    this.logger = logger;
+    this.observer = null;
+    this.changedElements = /* @__PURE__ */ new Set();
+    this.debouncer = new Debouncer$1(10, 100);
+    this.breakpoint = getCurrentBreakpoint();
+    this.utilityLayer = null;
+  }
+  async processChanges() {
+    for (const el of this.changedElements) {
+      registerElementArbitraryUtilities(el, this.utilityLayer, this.logger);
+      adjustElementClasses(el, this.breakpoint, this.logger);
+      adjustElementStyle(el, breakpointMap[this.breakpoint] || 0);
+      this.changedElements.delete(el);
+    }
+  }
+  async spoolElement(element) {
+    if (this.changedElements.has(element)) {
+      return;
+    }
+    this.changedElements.add(element);
+    await this.debouncer.wait();
+    this.processChanges();
+  }
+  onChange(mutations) {
+    for (const mutation of mutations) {
+      if (mutation.type === "childList") {
+        for (const addedNode of Array.from(mutation.addedNodes || [])) {
+          if (addedNode instanceof HTMLElement) {
+            this.queueAll(addedNode);
+          }
+        }
+      } else if (mutation.type === "attributes") {
+        if (!(mutation.target instanceof HTMLElement)) {
+          continue;
+        }
+        if (!(mutation.attributeName === "class" || mutation.attributeName?.startsWith("style"))) {
+          continue;
+        }
+        this.spoolElement(mutation.target);
+      }
+    }
+  }
+  /**
+   * Queue all all elements (or those under root) that have class or style-* attributes
+   *
+   * @param root
+   */
+  queueAll(root = null) {
+    if (root === null) {
+      root = document.body;
+    }
+    if (root.hasAttribute("class") || root.getAttributeNames().some((a) => a.startsWith("style-"))) {
+      this.spoolElement(root);
+    }
+    root.querySelectorAll("[class]").forEach((e2) => this.spoolElement(e2));
+    Array.from(root.getElementsByTagName("*")).filter((el) => [...el.getAttributeNames()].some((a) => a.startsWith("style-"))).forEach((e2) => this.spoolElement(e2));
+  }
+  startObserving(target) {
+    this.observer = new MutationObserver(this.onChange.bind(this));
+    this.observer.observe(target, { attributes: true, childList: true, subtree: true });
+  }
+  stopObserving() {
+    this.observer?.disconnect();
+  }
+}
+var __create$m = Object.create;
+var __defProp$o = Object.defineProperty;
+var __getOwnPropDesc$q = Object.getOwnPropertyDescriptor;
+var __knownSymbol$m = (name, symbol) => (symbol = Symbol[name]) ? symbol : /* @__PURE__ */ Symbol.for("Symbol." + name);
+var __typeError$m = (msg) => {
+  throw TypeError(msg);
+};
+var __defNormalProp$m = (obj, key, value) => key in obj ? __defProp$o(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
+var __decoratorStart$m = (base) => [, , , __create$m(base?.[__knownSymbol$m("metadata")] ?? null)];
+var __decoratorStrings$m = ["class", "method", "getter", "setter", "accessor", "field", "value", "get", "set"];
+var __expectFn$m = (fn) => fn !== void 0 && typeof fn !== "function" ? __typeError$m("Function expected") : fn;
+var __decoratorContext$m = (kind, name, done, metadata, fns) => ({ kind: __decoratorStrings$m[kind], name, metadata, addInitializer: (fn) => done._ ? __typeError$m("Already initialized") : fns.push(__expectFn$m(fn || null)) });
+var __decoratorMetadata$m = (array, target) => __defNormalProp$m(target, __knownSymbol$m("metadata"), array[3]);
+var __runInitializers$m = (array, flags, self, value) => {
+  for (var i2 = 0, fns = array[flags >> 1], n2 = fns && fns.length; i2 < n2; i2++) fns[i2].call(self);
+  return value;
+};
+var __decorateElement$m = (array, flags, name, decorators, target, extra) => {
+  var it, done, ctx, access, k = flags & 7, s = false, p = false;
+  var j = 2, key = __decoratorStrings$m[k + 5];
+  var extraInitializers = array[j] || (array[j] = []);
+  var desc = (target = target.prototype, __getOwnPropDesc$q(target, name));
+  for (var i2 = decorators.length - 1; i2 >= 0; i2--) {
+    ctx = __decoratorContext$m(k, name, done = {}, array[3], extraInitializers);
+    {
+      ctx.static = s, ctx.private = p, access = ctx.access = { has: (x) => name in x };
+      access.get = (x) => x[name];
+    }
+    it = (0, decorators[i2])(desc[key], ctx), done._ = 1;
+    __expectFn$m(it) && (desc[key] = it);
+  }
+  return desc && __defProp$o(target, name, desc), target;
+};
+var __accessCheck$i = (obj, member, msg) => member.has(obj) || __typeError$m("Cannot " + msg);
+var __privateGet$i = (obj, member, getter) => (__accessCheck$i(obj, member, "read from private field"), member.get(obj));
+var __privateAdd$i = (obj, member, value) => member.has(obj) ? __typeError$m("Cannot add the same private member more than once") : member instanceof WeakSet ? member.add(obj) : member.set(obj, value);
+var __privateSet$i = (obj, member, value, setter) => (__accessCheck$i(obj, member, "write to private field"), member.set(obj, value), value);
+var _onResize_dec, _a$m, _breakpoint, _elementObserver, _init$m;
+class TjResponsiveElement extends (_a$m = EventBindingsMixin(LoggingMixin(HTMLElement)), _onResize_dec = [Listen("resize", { target: "window" })], _a$m) {
+  constructor() {
+    super();
+    __runInitializers$m(_init$m, 5, this);
+    this.resizeDebouncer = new Debouncer$1(50, 1500);
+    __privateAdd$i(this, _breakpoint, getCurrentBreakpoint());
+    __privateAdd$i(this, _elementObserver, new ElementObserver(this.getLogger("observer")));
+  }
+  static get observedAttributes() {
+    return ["width", "height", "orientation"];
+  }
+  async onResize(ev) {
+    await this.resizeDebouncer.wait();
+    const newBreakpoint = getCurrentBreakpoint();
+    if (newBreakpoint !== __privateGet$i(this, _breakpoint)) {
+      __privateSet$i(this, _breakpoint, newBreakpoint);
+      this.log(`Breakpoint changed to ${__privateGet$i(this, _breakpoint)}, adjusting layout.`);
+      __privateGet$i(this, _elementObserver).breakpoint = __privateGet$i(this, _breakpoint);
+      __privateGet$i(this, _elementObserver).queueAll();
+    }
+  }
+  attributeChangedCallback(_name2, oldValue, newValue) {
+  }
+  async connectedCallback() {
+    super.connectedCallback?.();
+    __privateSet$i(this, _breakpoint, getCurrentBreakpoint());
+    __privateGet$i(this, _elementObserver).breakpoint = __privateGet$i(this, _breakpoint);
+    __privateGet$i(this, _elementObserver).utilityLayer = this.getAttribute("layer");
+    this.debug("Initializing ElementObserver for responsive adjustments.", __privateGet$i(this, _breakpoint));
+    __privateGet$i(this, _elementObserver).startObserving(this);
+    __privateGet$i(this, _elementObserver).queueAll();
+  }
+  disconnectedCallback() {
+    super.disconnectedCallback?.();
+    this.debug("TjResponsiveElement disconnected from the DOM.");
+    __privateGet$i(this, _elementObserver).stopObserving();
+  }
+}
+_init$m = __decoratorStart$m(_a$m);
+_breakpoint = /* @__PURE__ */ new WeakMap();
+_elementObserver = /* @__PURE__ */ new WeakMap();
+__decorateElement$m(_init$m, 1, "onResize", _onResize_dec, TjResponsiveElement);
+__decoratorMetadata$m(_init$m, TjResponsiveElement);
+if (!customElements.get("tj-responsive")) {
+  customElements.define("tj-responsive", TjResponsiveElement);
+}
 function SetDefaultStyleMixin(Base) {
   class SetDefaultStyleMixinClass extends Base {
     #styleClassObserver;
@@ -42,24 +1658,24 @@ const defaultNteFeatures = {
 function nextrap_element(features2 = {}) {
   const mergedFeatures = { ...defaultNteFeatures, ...features2 };
   let constructor = i;
-  constructor = bt(constructor);
+  constructor = LoaderMixin(constructor);
   if (mergedFeatures.setDefaultStyle) {
     constructor = SetDefaultStyleMixin(constructor);
   }
   if (mergedFeatures.logging) {
-    constructor = pt(constructor);
+    constructor = LoggingMixin(constructor);
   }
   if (mergedFeatures.slotVisibility) {
-    constructor = Et(constructor);
+    constructor = SlotVisibilityMixin(constructor);
   }
   if (mergedFeatures.breakpoints) {
-    constructor = gt(constructor);
+    constructor = BreakPointMixin(constructor);
   }
   if (mergedFeatures.eventBinding) {
-    constructor = yt(constructor);
+    constructor = EventBindingsMixin(constructor);
   }
   if (mergedFeatures.subLayoutApply) {
-    constructor = st(constructor);
+    constructor = SubLayoutApplyMixin(constructor);
   }
   return constructor;
 }
@@ -688,7 +2304,7 @@ var _listenEvents_dec, _dataGroupName_dec, _disabled_dec$1, _controls_dec, _acce
 _NteBurger_decorators = [t("nte-burger")];
 class NteBurger extends (_a$h = nextrap_element({
   eventBinding: true
-}), _open_dec$1 = [n({ type: Boolean, attribute: "open", reflect: true })], _staticState_dec = [n({ type: Boolean, attribute: "static-state", reflect: true })], _text_dec = [n({ type: String, reflect: true })], _accessibleLabel_dec = [n({ type: String, attribute: "aria-label" })], _controls_dec = [n({ type: String, attribute: "aria-controls" })], _disabled_dec$1 = [n({ type: Boolean, reflect: true })], _dataGroupName_dec = [n({ type: String, reflect: false, attribute: "data-group-name" })], _listenEvents_dec = [wt(EVENT_NAME_GROUP_OPEN_CLOSE, { target: "document" })], _a$h) {
+}), _open_dec$1 = [n({ type: Boolean, attribute: "open", reflect: true })], _staticState_dec = [n({ type: Boolean, attribute: "static-state", reflect: true })], _text_dec = [n({ type: String, reflect: true })], _accessibleLabel_dec = [n({ type: String, attribute: "aria-label" })], _controls_dec = [n({ type: String, attribute: "aria-controls" })], _disabled_dec$1 = [n({ type: Boolean, reflect: true })], _dataGroupName_dec = [n({ type: String, reflect: false, attribute: "data-group-name" })], _listenEvents_dec = [Listen(EVENT_NAME_GROUP_OPEN_CLOSE, { target: "document" })], _a$h) {
   constructor() {
     super(...arguments);
     __runInitializers$h(_init$h, 5, this);
@@ -821,7 +2437,7 @@ _NteOffcanvas_decorators = [t("nte-offcanvas")];
 let _NteOffcanvas = class _NteOffcanvas2 extends (_a$g = nextrap_element({
   eventBinding: true,
   slotVisibility: true
-}), _backdrop_dec = [n({ type: Boolean, reflect: true })], _opened_dec = [n({ type: Boolean, reflect: true })], _openGroup_dec = [n({ type: String, attribute: "open-group" })], _layoutGroup_dec$1 = [n({ type: String, attribute: "layout-group" })], _legacyGroupName_dec = [n({ type: String, attribute: "data-group-name" })], _lifecycle_dec = [r$1()], _visualState_dec = [r$1()], _programmaticContent_dec = [r$1()], _onOtherOpening_dec = [wt(NTE_OFFCANVAS_EVENTS.opening, { target: "window" })], _onHostClick_dec = [wt("click", { target: "host" })], _a$g) {
+}), _backdrop_dec = [n({ type: Boolean, reflect: true })], _opened_dec = [n({ type: Boolean, reflect: true })], _openGroup_dec = [n({ type: String, attribute: "open-group" })], _layoutGroup_dec$1 = [n({ type: String, attribute: "layout-group" })], _legacyGroupName_dec = [n({ type: String, attribute: "data-group-name" })], _lifecycle_dec = [r$1()], _visualState_dec = [r$1()], _programmaticContent_dec = [r$1()], _onOtherOpening_dec = [Listen(NTE_OFFCANVAS_EVENTS.opening, { target: "window" })], _onHostClick_dec = [Listen("click", { target: "host" })], _a$g) {
   constructor(options = {}) {
     super();
     __runInitializers$g(_init$g, 5, this);
@@ -889,7 +2505,7 @@ let _NteOffcanvas = class _NteOffcanvas2 extends (_a$g = nextrap_element({
     super.firstUpdated(changedProperties);
     this.presentation = this.readPresentation();
     this.requestUpdate();
-    await dt();
+    await waitForReady();
     this.ready = true;
     if (this.opened) {
       await this.open();
@@ -1258,7 +2874,7 @@ var __privateSet$d = (obj, member, value, setter) => (__accessCheck$d(obj, membe
 var __privateMethod$c = (obj, member, method) => (__accessCheck$d(obj, member, "access private method"), method);
 var _onOffcanvasClosed_dec, _onOffcanvasActive_dec, _layoutGroup_dec, _a$f, _NteOffcanvasPane_decorators, _init$f, _layoutGroup;
 _NteOffcanvasPane_decorators = [t("nte-offcanvas-pane")];
-class NteOffcanvasPane extends (_a$f = nextrap_element({ eventBinding: true }), _layoutGroup_dec = [n({ type: String, attribute: "layout-group" })], _onOffcanvasActive_dec = [wt(NTE_OFFCANVAS_EVENTS.opening, { target: "window" }), wt(NTE_OFFCANVAS_EVENTS.opened, { target: "window" })], _onOffcanvasClosed_dec = [wt(NTE_OFFCANVAS_EVENTS.closed, { target: "window" })], _a$f) {
+class NteOffcanvasPane extends (_a$f = nextrap_element({ eventBinding: true }), _layoutGroup_dec = [n({ type: String, attribute: "layout-group" })], _onOffcanvasActive_dec = [Listen(NTE_OFFCANVAS_EVENTS.opening, { target: "window" }), Listen(NTE_OFFCANVAS_EVENTS.opened, { target: "window" })], _onOffcanvasClosed_dec = [Listen(NTE_OFFCANVAS_EVENTS.closed, { target: "window" })], _a$f) {
   constructor() {
     super(...arguments);
     __runInitializers$f(_init$f, 5, this);
@@ -1414,7 +3030,7 @@ var __privateMethod$b = (obj, member, method) => (__accessCheck$c(obj, member, "
 var __handleConfirm_dec, __handleInfo_dec, __handleFail_dec, __handleSuccess_dec, __handleProgress_dec, __handleReady_dec, __handleLoading_dec, __handleClose_dec, __miniReady_dec, __loadingVariant_dec, __cancelable_dec, __referenceLabel_dec, __actions_dec, __confirmHtml_dec, __progress_dec, __details_dec, __message_dec, __title_dec, __status_dec, __open_dec, __miniLoaderElement_dec, __dialogElement_dec, _a$e, _NteFeedback_decorators, _init$e, __dialogElement, __miniLoaderElement, __open, __status, __title, __message, __details, __progress, __confirmHtml, __actions, __referenceLabel, __cancelable, __loadingVariant, __miniReady;
 const features$2 = { eventBinding: true };
 _NteFeedback_decorators = [t("nte-feedback")];
-class NteFeedback extends (_a$e = nextrap_element(features$2), __dialogElement_dec = [e("#dialog")], __miniLoaderElement_dec = [e("#mini-loader")], __open_dec = [r$1()], __status_dec = [r$1()], __title_dec = [r$1()], __message_dec = [r$1()], __details_dec = [r$1()], __progress_dec = [r$1()], __confirmHtml_dec = [r$1()], __actions_dec = [r$1()], __referenceLabel_dec = [r$1()], __cancelable_dec = [r$1()], __loadingVariant_dec = [r$1()], __miniReady_dec = [r$1()], __handleClose_dec = [wt("nextrap:feedback-close", { target: "window" })], __handleLoading_dec = [wt("nextrap:loading", { target: "window" })], __handleReady_dec = [wt("nextrap:ready", { target: "window" })], __handleProgress_dec = [wt("nextrap:progress", { target: "window" })], __handleSuccess_dec = [wt("nextrap:success", { target: "window" })], __handleFail_dec = [wt("nextrap:fail", { target: "window" })], __handleInfo_dec = [wt("nextrap:info", { target: "window" })], __handleConfirm_dec = [wt("nextrap:confirm", { target: "window" })], _a$e) {
+class NteFeedback extends (_a$e = nextrap_element(features$2), __dialogElement_dec = [e("#dialog")], __miniLoaderElement_dec = [e("#mini-loader")], __open_dec = [r$1()], __status_dec = [r$1()], __title_dec = [r$1()], __message_dec = [r$1()], __details_dec = [r$1()], __progress_dec = [r$1()], __confirmHtml_dec = [r$1()], __actions_dec = [r$1()], __referenceLabel_dec = [r$1()], __cancelable_dec = [r$1()], __loadingVariant_dec = [r$1()], __miniReady_dec = [r$1()], __handleClose_dec = [Listen("nextrap:feedback-close", { target: "window" })], __handleLoading_dec = [Listen("nextrap:loading", { target: "window" })], __handleReady_dec = [Listen("nextrap:ready", { target: "window" })], __handleProgress_dec = [Listen("nextrap:progress", { target: "window" })], __handleSuccess_dec = [Listen("nextrap:success", { target: "window" })], __handleFail_dec = [Listen("nextrap:fail", { target: "window" })], __handleInfo_dec = [Listen("nextrap:info", { target: "window" })], __handleConfirm_dec = [Listen("nextrap:confirm", { target: "window" })], _a$e) {
   constructor() {
     super(...arguments);
     __runInitializers$e(_init$e, 5, this);
@@ -1901,6 +3517,428 @@ __decorateElement$e(_init$e, 1, "_handleConfirm", __handleConfirm_dec, NteFeedba
 NteFeedback = __decorateElement$e(_init$e, 0, "NteFeedback", _NteFeedback_decorators, NteFeedback);
 NteFeedback.styles = [r(style$m), r(resetStyle)];
 __runInitializers$e(_init$e, 1, NteFeedback);
+const CLOSED_EVENT = "nextrap:feedback-closed";
+const CLOSE_EVENT = "nextrap:feedback-close";
+const withMessage = (input) => typeof input === "string" ? { message: input } : input;
+class Feedback {
+  static open(kind, detail) {
+    Feedback.close();
+    return new Promise((resolve) => {
+      window.addEventListener(CLOSED_EVENT, () => resolve(), { once: true });
+      window.dispatchEvent(new CustomEvent(`nextrap:${kind}`, { detail }));
+    });
+  }
+  static close() {
+    window.dispatchEvent(new CustomEvent(CLOSE_EVENT));
+  }
+  /** Schließt Loading ab; der Mini-Loader läuft vor dem Ausblenden bis zum Ende. */
+  static ready() {
+    window.dispatchEvent(new CustomEvent("nextrap:ready"));
+  }
+  static loading(input = {}) {
+    return Feedback.open("loading", withMessage(input));
+  }
+  static progress(progressOrDetail, detail = {}) {
+    const progressDetail = typeof progressOrDetail === "number" ? { ...detail, progress: progressOrDetail } : progressOrDetail;
+    return Feedback.open("progress", progressDetail);
+  }
+  static success(input = {}) {
+    return Feedback.open("success", withMessage(input));
+  }
+  static error(input = {}) {
+    return Feedback.open("fail", withMessage(input));
+  }
+  static fail(input = {}) {
+    return Feedback.error(input);
+  }
+  static info(input = {}) {
+    return Feedback.open("info", withMessage(input));
+  }
+  static alert(input) {
+    Feedback.close();
+    const detail = withMessage(input);
+    return new Promise((resolve) => {
+      window.addEventListener(CLOSED_EVENT, () => resolve(), { once: true });
+      window.dispatchEvent(
+        new CustomEvent("nextrap:info", {
+          detail: {
+            ...detail,
+            cancelable: false,
+            onConfirm: () => void 0
+          }
+        })
+      );
+    });
+  }
+  static confirm(input) {
+    Feedback.close();
+    const options = typeof input === "string" ? { message: input } : input;
+    let confirmed = false;
+    return new Promise((resolve) => {
+      window.addEventListener(CLOSED_EVENT, () => resolve(confirmed), { once: true });
+      window.dispatchEvent(
+        new CustomEvent("nextrap:confirm", {
+          detail: {
+            title: options.title,
+            message: options.message,
+            html: options.html,
+            cancelable: false,
+            actions: [
+              {
+                label: options.confirmLabel ?? "OK",
+                variant: options.confirmVariant ?? "primary",
+                callback: () => {
+                  confirmed = true;
+                }
+              },
+              {
+                label: options.cancelLabel ?? "Abbrechen",
+                variant: options.cancelVariant ?? "secondary"
+              }
+            ]
+          }
+        })
+      );
+    });
+  }
+}
+const RELOCATE_CLASS = "relocate";
+const WARNING_MESSAGE = "<tj-element-relocator> warning";
+class TjElementRelocatorElement extends HTMLElement {
+  constructor() {
+    super(...arguments);
+    this.sourceElement = null;
+    this.targetElement = null;
+    this.sourceObserver = null;
+  }
+  static get observedAttributes() {
+    return ["class", "source", "target"];
+  }
+  async connectedCallback() {
+    await waitForReady();
+    this.sync();
+  }
+  disconnectedCallback() {
+    this.restore();
+    this.sourceElement = null;
+    this.targetElement = null;
+  }
+  async attributeChangedCallback() {
+    await waitForReady();
+    if (!this.isConnected) return;
+    this.sync();
+  }
+  sync() {
+    this.warnAboutUnsupportedClasses();
+    const sourceSelector = this.getAttribute("source")?.trim();
+    const targetSelector = this.getAttribute("target")?.trim();
+    if (!sourceSelector || !targetSelector) {
+      this.warn(`Missing ${!sourceSelector ? '"source"' : '"target"'} selector.`);
+      return;
+    }
+    const source = this.querySelectorInDocument(sourceSelector, "source");
+    const target = this.querySelectorInDocument(targetSelector, "target");
+    if (!source || !target) return;
+    if (source === target || source.contains(target) || target.contains(source)) {
+      this.warn("Source and target must be different elements and must not contain each other.");
+      return;
+    }
+    if (source !== this.sourceElement || target !== this.targetElement) {
+      this.restore();
+      this.sourceElement = source;
+      this.targetElement = target;
+    }
+    if (this.classList.contains(RELOCATE_CLASS)) {
+      this.observeSource();
+      this.moveSourceItems();
+    } else {
+      this.restore();
+    }
+  }
+  querySelectorInDocument(selector, name) {
+    try {
+      const element = this.ownerDocument.querySelector(selector);
+      if (!element) this.warn(`${name} not found: "${selector}".`);
+      return element;
+    } catch {
+      this.warn(`Invalid "${name}" selector: "${selector}".`);
+      return null;
+    }
+  }
+  observeSource() {
+    if (this.sourceObserver || !this.sourceElement) return;
+    this.sourceObserver = new MutationObserver(() => this.moveSourceItems());
+    this.sourceObserver.observe(this.sourceElement, { childList: true });
+  }
+  moveSourceItems() {
+    if (!this.sourceElement || !this.targetElement || !this.classList.contains(RELOCATE_CLASS)) return;
+    while (this.sourceElement.firstElementChild) {
+      this.targetElement.append(this.sourceElement.firstElementChild);
+    }
+  }
+  restore() {
+    this.disconnectSourceObserver();
+    if (!this.sourceElement || !this.targetElement) return;
+    while (this.targetElement.firstElementChild) {
+      this.sourceElement.append(this.targetElement.firstElementChild);
+    }
+  }
+  disconnectSourceObserver() {
+    this.sourceObserver?.disconnect();
+    this.sourceObserver = null;
+  }
+  warn(reason) {
+    console.warn(WARNING_MESSAGE, { reason, element: this });
+  }
+  warnAboutUnsupportedClasses() {
+    const unsupported = Array.from(this.classList).filter(
+      (className) => className !== RELOCATE_CLASS && !className.includes(":")
+    );
+    if (unsupported.length) {
+      this.warn(`Unsupported classes: ${unsupported.join(", ")}.`);
+    }
+  }
+}
+if (!customElements.get("tj-element-relocator")) {
+  customElements.define("tj-element-relocator", TjElementRelocatorElement);
+}
+const DEFAULT_FORM_PRESET = "default";
+class TjFormRegistry {
+  constructor() {
+    this.presets = /* @__PURE__ */ new Map();
+    this.listeners = /* @__PURE__ */ new Map();
+  }
+  register(name, preset) {
+    const normalizedName = this.normalizeName(name);
+    this.presets.set(normalizedName, preset);
+    this.notify(normalizedName, preset);
+    return this;
+  }
+  unregister(name) {
+    const normalizedName = name.trim();
+    const removed = this.presets.delete(normalizedName);
+    if (removed) {
+      this.notify(normalizedName, void 0);
+    }
+    return removed;
+  }
+  get(name) {
+    return name ? this.presets.get(name.trim()) : void 0;
+  }
+  has(name) {
+    return this.presets.has(name.trim());
+  }
+  subscribe(name, listener) {
+    const normalizedName = this.normalizeName(name);
+    const listeners = this.listeners.get(normalizedName) ?? /* @__PURE__ */ new Set();
+    listeners.add(listener);
+    this.listeners.set(normalizedName, listeners);
+    return () => {
+      listeners.delete(listener);
+      if (listeners.size === 0) {
+        this.listeners.delete(normalizedName);
+      }
+    };
+  }
+  normalizeName(name) {
+    const normalizedName = name.trim();
+    if (!normalizedName) {
+      throw new Error("A form preset name must not be empty.");
+    }
+    return normalizedName;
+  }
+  notify(name, preset) {
+    for (const listener of this.listeners.get(name) ?? []) {
+      listener(preset);
+    }
+  }
+}
+const tjFormRegistry = globalThis.__trunkjsFormRegistry ??= new TjFormRegistry();
+function registerFormPreset(nameOrPreset, preset) {
+  if (typeof nameOrPreset === "string") {
+    {
+      throw new Error("A named form preset requires a preset definition.");
+    }
+  }
+  return tjFormRegistry.register(DEFAULT_FORM_PRESET, nameOrPreset);
+}
+class TjForm extends HTMLElement {
+  constructor(registry = tjFormRegistry) {
+    super();
+    this.registry = registry;
+    this.dataAccessor = new FormDataAccessor(this);
+    this.boundValue = {};
+    this.unsubscribeRegistry = null;
+    this.pluginCleanups = [];
+    this.handleValueChange = () => {
+      this.syncValue();
+      this.dispatchEvent(new CustomEvent("update", {
+        detail: { value: this.boundValue }
+      }));
+    };
+    this.handleClick = (event) => {
+      const target = event.target instanceof Element ? event.target : null;
+      const submitter = target?.closest('button, input, [type="submit"]');
+      if (!submitter || submitter.closest("tj-form") !== this || !this.isSubmitter(submitter)) {
+        return;
+      }
+      event.preventDefault();
+      void this.requestSubmit(submitter, event);
+    };
+  }
+  static get observedAttributes() {
+    return ["preset"];
+  }
+  connectedCallback() {
+    this.addEventListener("click", this.handleClick);
+    this.addEventListener("input", this.handleValueChange);
+    this.addEventListener("change", this.handleValueChange);
+    this.watchPreset();
+  }
+  disconnectedCallback() {
+    this.removeEventListener("click", this.handleClick);
+    this.removeEventListener("input", this.handleValueChange);
+    this.removeEventListener("change", this.handleValueChange);
+    this.unsubscribeRegistry?.();
+    this.unsubscribeRegistry = null;
+    this.disconnectPlugins();
+  }
+  attributeChangedCallback() {
+    if (this.isConnected) {
+      this.watchPreset();
+    }
+  }
+  get name() {
+    return this.getAttribute("name") ?? "";
+  }
+  set name(value) {
+    if (value) {
+      this.setAttribute("name", value);
+    } else {
+      this.removeAttribute("name");
+    }
+  }
+  get preset() {
+    return this.getAttribute("preset")?.trim() || DEFAULT_FORM_PRESET;
+  }
+  set preset(value) {
+    if (value && value !== DEFAULT_FORM_PRESET) {
+      this.setAttribute("preset", value);
+    } else {
+      this.removeAttribute("preset");
+    }
+  }
+  /** Liefert dieselbe Objektreferenz und erfasst auch programmatisch geänderte Controls. */
+  get value() {
+    this.syncValue();
+    return this.boundValue;
+  }
+  /** Behält die Referenz; nicht dargestellte Properties bleiben beim Rückschreiben erhalten. */
+  set value(value) {
+    this.boundValue = value;
+    this.dataAccessor.data = value;
+  }
+  // Verschachtelte Forms liefern über ihren Getter bereits synchronisierte Teilobjekte.
+  syncValue() {
+    Object.assign(this.boundValue, this.dataAccessor.data);
+  }
+  get entries() {
+    return this.dataAccessor.entries;
+  }
+  getElements() {
+    return this.entries.map(({ element }) => element);
+  }
+  async requestSubmit(submitter = null, sourceEvent = null) {
+    const invalidElements = this.validateControls();
+    if (invalidElements.length > 0) {
+      return this.activePreset?.onInvalidSubmit?.(this.createContext(submitter, sourceEvent, invalidElements));
+    }
+    const context = this.createContext(submitter, sourceEvent, invalidElements);
+    const proceed = this.dispatchEvent(
+      new CustomEvent("tj-form-submit", {
+        bubbles: true,
+        cancelable: true,
+        detail: context
+      })
+    );
+    if (!proceed) {
+      return void 0;
+    }
+    return this.activePreset?.onSubmit?.(context);
+  }
+  isSubmitter(element) {
+    if (element instanceof HTMLButtonElement) {
+      return (element.getAttribute("type") ?? "submit").toLowerCase() === "submit";
+    }
+    if (element instanceof HTMLInputElement) {
+      return ["submit", "image"].includes(element.type.toLowerCase());
+    }
+    return element.getAttribute("type")?.toLowerCase() === "submit";
+  }
+  // Validates native and form-associated custom controls before dispatching the submit event.
+  validateControls() {
+    const invalidControls = [];
+    for (const element of this.getElements()) {
+      const control = element;
+      if (!this.isVisibleControl(control) || typeof control.checkValidity !== "function" || control.checkValidity()) {
+        continue;
+      }
+      invalidControls.push(control);
+    }
+    invalidControls.forEach((control) => control.reportValidity?.());
+    invalidControls[0]?.focus?.();
+    return invalidControls;
+  }
+  // Uses the browser visibility API where available and falls back to the relevant HTML visibility states.
+  isVisibleControl(control) {
+    if (control.hidden || control.closest("[hidden]")) {
+      return false;
+    }
+    if (typeof control.checkVisibility === "function") {
+      return control.checkVisibility({ checkOpacity: false, checkVisibilityCSS: true });
+    }
+    const style2 = window.getComputedStyle(control);
+    return style2.display !== "none" && style2.visibility !== "hidden";
+  }
+  createContext(submitter, sourceEvent, invalidElements) {
+    return {
+      form: this,
+      submitter,
+      sourceEvent,
+      value: this.value,
+      valid: invalidElements.length === 0,
+      invalidElements,
+      getElements: () => this.getElements()
+    };
+  }
+  watchPreset() {
+    this.unsubscribeRegistry?.();
+    this.unsubscribeRegistry = this.registry.subscribe(this.preset, (preset) => this.activatePreset(preset));
+    this.activatePreset(this.registry.get(this.preset));
+  }
+  activatePreset(preset) {
+    this.disconnectPlugins();
+    this.activePreset = preset;
+    if (!preset) {
+      return;
+    }
+    if (preset.value) {
+      this.value = preset.value;
+    }
+    for (const plugin of preset.plugins ?? []) {
+      const cleanup = plugin.connect(this);
+      if (cleanup) {
+        this.pluginCleanups.push(cleanup);
+      }
+    }
+  }
+  disconnectPlugins() {
+    this.pluginCleanups.splice(0).forEach((cleanup) => cleanup());
+  }
+}
+if (typeof customElements !== "undefined" && !customElements.get("tj-form")) {
+  customElements.define("tj-form", TjForm);
+}
 function normalizeOption(option) {
   if (typeof option === "string") {
     return { value: option, label: option };
@@ -1965,7 +4003,7 @@ function serializeInputOptions(value) {
 }
 const NTE_INPUT_CONTROL_ID = "main-control";
 const NTE_INPUT_VALIDATION_ID = "validation-content";
-const style$l = ":host {\n  display: block;\n}\n\n:host(.inline) {\n  display: inline-block;\n}\n\n:where(#wrapper),\n:where(#field) {\n  display: grid;\n  gap: 0.5rem;\n}\n\n:where(#label) {\n  margin: 0;\n  font-weight: 600;\n}\n\n:where(#label-area[hidden]) {\n  display: none;\n}\n\n:where(#label[hidden]) {\n  display: none;\n}\n\n:where(#control-shell) {\n  display: flex;\n  align-items: stretch;\n  gap: 0.5rem;\n  min-height: 2.75rem;\n  border: 1px solid #ced4da;\n}\n\n:where(#control) {\n  display: flex;\n  flex: 1 1 auto;\n  align-items: stretch;\n  min-width: 0;\n  padding: 0.625rem 0.75rem;\n}\n\n:where(#control-input) {\n  display: flex;\n  flex: 1 1 auto;\n  align-items: stretch;\n  min-width: 0;\n}\n\n:where(#control-input) > * {\n  flex: 1 1 auto;\n  min-width: 0;\n}\n\n:where(#start),\n:where(#end) {\n  display: flex;\n  flex: 0 0 auto;\n  align-items: stretch;\n  align-self: stretch;\n}\n\n:where(#start.slot-empty),\n:where(#end.slot-empty) {\n  display: none;\n}\n\n:where(#start)::slotted(*),\n:where(#end)::slotted(*) {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  align-self: stretch;\n  box-sizing: border-box;\n  height: 100%;\n  max-height: 100%;\n}\n\n:where(#control-shell:focus-within) {\n  border-color: #0d6efd;\n}\n\n:where(#validation) {\n  display: none;\n  grid-template-rows: 1fr;\n  padding-top: 0.375rem;\n}\n\n:where(#validation slot) {\n  display: contents;\n}\n\n:where(#validation-inner) {\n  min-height: 0;\n  overflow: visible;\n}\n\n:where(#validation-bubble) {\n  position: relative;\n}\n\n:where(#validation-arrow) {\n  position: absolute;\n  top: 0;\n  left: 0.75rem;\n  display: block;\n  width: 0.625rem;\n  height: 0.625rem;\n  background: white;\n  border-top: 1px solid #dc3545;\n  border-left: 1px solid #dc3545;\n  transform: translateY(-50%) rotate(45deg);\n}\n\n:where(#validation-content) {\n  display: block;\n  border: 1px solid #dc3545;\n}\n\n:host([invalid]) :where(#validation:has(slot:not(.slot-empty))) {\n  display: grid;\n  padding-top: 0.175rem;\n}\n\n:where(#input-aid) {\n  display: none;\n  grid-template-rows: 0fr;\n}\n\n:where(#input-aid slot) {\n  display: contents;\n}\n\n:where(#input-aid-inner) {\n  min-height: 0;\n  overflow: visible;\n}\n\n:where(#input-aid-bubble) {\n  position: relative;\n  opacity: 0;\n}\n\n:where(#input-aid-arrow) {\n  position: absolute;\n  top: 0;\n  left: 0.75rem;\n  display: block;\n  width: 0.625rem;\n  height: 0.625rem;\n  background: white;\n  border-top: 1px solid #0d6efd;\n  border-left: 1px solid #0d6efd;\n  transform: translateY(-50%) rotate(45deg);\n}\n\n:where(#input-aid-content) {\n  display: block;\n  border: 1px solid #0d6efd;\n}\n\n:where(#input-aid:has(slot:not(.slot-empty))) {\n  display: grid;\n}\n\n:host(:focus-within) :where(#input-aid:has(slot:not(.slot-empty))) {\n  grid-template-rows: 1fr;\n  padding-top: 0.375rem;\n}\n\n:host(:focus-within) :where(#input-aid:has(slot:not(.slot-empty))) :where(#input-aid-bubble) {\n  opacity: 1;\n  transform: translateY(0);\n}\n\n:where(#label-area) {\n  min-width: 0;\n}\n\n:where(#description-trigger) {\n  border: 0;\n  padding: 0;\n  background: transparent;\n  color: inherit;\n  cursor: help;\n  anchor-name: --nte-input-description-anchor;\n}\n\n:where(#label-area:has(#description-slot.slot-empty) #description-trigger) {\n  display: none;\n}\n\n:where(#description-popover) {\n  position-anchor: --nte-input-description-anchor;\n  position-area: bottom center;\n  margin: 0.5rem 0 0;\n  box-sizing: border-box;\n  inline-size: max-content;\n  max-inline-size: min(400px, 50vw);\n  overflow-wrap: anywhere;\n  padding: 0.75rem 1rem;\n  border: 1px solid var(--nt-border-color, #ced4da);\n  border-radius: var(--nt-border-radius, 0.375rem);\n  color: var(--nt-text, #212529);\n  background: var(--nt-body, #fff);\n  box-shadow: 0 0.5rem 1rem color-mix(in srgb, var(--nt-text, #212529) 15%, transparent);\n}";
+const style$l = '@charset "UTF-8";\n:host {\n  display: block;\n}\n\n:host(.inline) {\n  display: inline-block;\n}\n\n:where(#wrapper),\n:where(#field) {\n  display: grid;\n  gap: 0.5rem;\n}\n\n:where(#label) {\n  margin: 0;\n  font-weight: 600;\n}\n\n:where(#label-area[hidden]) {\n  display: none;\n}\n\n:where(#label[hidden]) {\n  display: none;\n}\n\n:where(#control-shell) {\n  display: flex;\n  align-items: stretch;\n  gap: 0.5rem;\n  min-height: 2.75rem;\n  border: 1px solid #ced4da;\n}\n\n:where(#control) {\n  display: flex;\n  flex: 1 1 auto;\n  align-items: stretch;\n  min-width: 0;\n  padding: 0.625rem 0.75rem;\n}\n\n:where(#control-input) {\n  display: flex;\n  flex: 1 1 auto;\n  align-items: stretch;\n  min-width: 0;\n}\n\n:where(#control-input) > * {\n  flex: 1 1 auto;\n  min-width: 0;\n}\n\n:where(#start),\n:where(#end) {\n  display: flex;\n  flex: 0 0 auto;\n  align-items: stretch;\n  align-self: stretch;\n}\n\n:where(#start.slot-empty),\n:where(#end.slot-empty) {\n  display: none;\n}\n\n:where(#start)::slotted(*),\n:where(#end)::slotted(*) {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  align-self: stretch;\n  box-sizing: border-box;\n  height: 100%;\n  max-height: 100%;\n}\n\n:where(#control-shell:focus-within) {\n  border-color: #0d6efd;\n}\n\n:where(#length-indicators) {\n  display: flex;\n  flex: 0 0 auto;\n  flex-wrap: wrap;\n  align-items: baseline;\n  justify-content: flex-end;\n  font-weight: normal;\n}\n\n:where(#length-indicators:has(> #length-min:not([part~=length-min-met]), > #length-max[part~=length-max-reached])) {\n  font-weight: bold;\n}\n\n:where(#length-indicators:has(> #length-min + #length-max))::after {\n  content: "·";\n  font-size: 0.8em;\n}\n\n:where(#length-max) {\n  order: 1;\n}\n\n:where(#validation) {\n  display: none;\n  grid-template-rows: 1fr;\n  padding-top: 0.375rem;\n}\n\n:where(#validation slot) {\n  display: contents;\n}\n\n:where(#validation-inner) {\n  min-height: 0;\n  overflow: visible;\n}\n\n:where(#validation-bubble) {\n  position: relative;\n}\n\n:where(#validation-arrow) {\n  position: absolute;\n  top: 0;\n  left: 0.75rem;\n  display: block;\n  width: 0.625rem;\n  height: 0.625rem;\n  background: white;\n  border-top: 1px solid #dc3545;\n  border-left: 1px solid #dc3545;\n  transform: translateY(-50%) rotate(45deg);\n}\n\n:where(#validation-content) {\n  display: block;\n  border: 1px solid #dc3545;\n}\n\n:host([invalid]) :where(#validation:has(slot:not(.slot-empty))) {\n  display: grid;\n  padding-top: 0.175rem;\n}\n\n:where(#input-aid) {\n  display: none;\n  grid-template-rows: 0fr;\n}\n\n:where(#input-aid slot) {\n  display: contents;\n}\n\n:where(#input-aid-inner) {\n  min-height: 0;\n  overflow: visible;\n}\n\n:where(#input-aid-bubble) {\n  position: relative;\n  opacity: 0;\n}\n\n:where(#input-aid-arrow) {\n  position: absolute;\n  top: 0;\n  left: 0.75rem;\n  display: block;\n  width: 0.625rem;\n  height: 0.625rem;\n  background: white;\n  border-top: 1px solid #0d6efd;\n  border-left: 1px solid #0d6efd;\n  transform: translateY(-50%) rotate(45deg);\n}\n\n:where(#input-aid-content) {\n  display: block;\n  border: 1px solid #0d6efd;\n}\n\n:where(#input-aid:has(slot:not(.slot-empty))) {\n  display: grid;\n}\n\n:host(:focus-within) :where(#input-aid:has(slot:not(.slot-empty))) {\n  grid-template-rows: 1fr;\n  padding-top: 0.375rem;\n}\n\n:host(:focus-within) :where(#input-aid:has(slot:not(.slot-empty))) :where(#input-aid-bubble) {\n  opacity: 1;\n  transform: translateY(0);\n}\n\n:where(#label-area) {\n  min-width: 0;\n}\n\n:where(#description-trigger) {\n  border: 0;\n  padding: 0;\n  background: transparent;\n  color: inherit;\n  cursor: help;\n  anchor-name: --nte-input-description-anchor;\n}\n\n:where(#label-area:has(#description-slot.slot-empty) #description-trigger) {\n  display: none;\n}\n\n:where(#description-popover) {\n  position-anchor: --nte-input-description-anchor;\n  position-area: bottom center;\n  margin: 0.5rem 0 0;\n  box-sizing: border-box;\n  inline-size: max-content;\n  max-inline-size: min(400px, 50vw);\n  overflow-wrap: anywhere;\n  padding: 0.75rem 1rem;\n  border: 1px solid var(--nt-border-color, #ced4da);\n  border-radius: var(--nt-border-radius, 0.375rem);\n  color: var(--nt-text, #212529);\n  background: var(--nt-body, #fff);\n  box-shadow: 0 0.5rem 1rem color-mix(in srgb, var(--nt-text, #212529) 15%, transparent);\n}';
 var __create$d = Object.create;
 var __defProp$f = Object.defineProperty;
 var __getOwnPropDesc$h = Object.getOwnPropertyDescriptor;
@@ -2014,19 +4052,19 @@ var __privateGet$b = (obj, member, getter) => (__accessCheck$b(obj, member, "rea
 var __privateAdd$b = (obj, member, value) => member.has(obj) ? __typeError$d("Cannot add the same private member more than once") : member instanceof WeakSet ? member.add(obj) : member.set(obj, value);
 var __privateSet$b = (obj, member, value, setter) => (__accessCheck$b(obj, member, "write to private field"), setter ? setter.call(obj, value) : member.set(obj, value), value);
 var __privateMethod$a = (obj, member, method) => (__accessCheck$b(obj, member, "access private method"), method);
-var _onInput_dec, _onChange_dec, _onShadowChange_dec, _onClick_dec$1, _onMustRevalidateInternal_dec, __labelFor_dec, __value_dec, _hoverlabelActive_dec, _hasPlaceholder_dec, _hasValue_dec, _valid_dec, _invalid_dec, _validationMessage_dec, _readOnly_dec, _disabled_dec, _multiple_dec, _options_dec, _placeholder_dec, _offText_dec, _onText_dec, _label_dec, _type_dec, _a$d, _NteInput_decorators, _init$d, _type, _label, _onText, _offText, _placeholder, _options, _multiple, _disabled, _readOnly, _validationMessage, _invalid, _valid, _hasValue, _hasPlaceholder, _hoverlabelActive, __value, __labelFor, _plugin, _pluginStyleElement, _pluginConstructableStyleSheet, _internals, _NteInput_instances, syncFormValue_fn, willValidate_fn, applyPluginStyleSheet_fn, normalizedType_get;
+var _onInput_dec, _onChange_dec, _onShadowChange_dec, _onClick_dec$1, _onMustRevalidateInternal_dec, __lengthIndicators_dec, __labelFor_dec, __value_dec, _hoverlabelActive_dec, _hasPlaceholder_dec, _hasValue_dec, _valid_dec, _invalid_dec, _validationMessage_dec, _readOnly_dec, _disabled_dec, _multiple_dec, _options_dec, __maxLength_dec, __minLength_dec, _placeholder_dec, _offText_dec, _onText_dec, _label_dec, _type_dec, _a$d, _NteInput_decorators, _init$d, _type, _label, _onText, _offText, _placeholder, __minLength, __maxLength, _options, _multiple, _disabled, _readOnly, _validationMessage, _invalid, _valid, _hasValue, _hasPlaceholder, _hoverlabelActive, __value, __labelFor, __lengthIndicators, _plugin, _pluginStyleElement, _pluginConstructableStyleSheet, _internals, _NteInput_instances, readLengthIndicators_fn, syncLengthIndicators_fn, getLengthError_fn, renderLengthIndicators_fn, syncFormValue_fn, willValidate_fn, applyPluginStyleSheet_fn, normalizedType_get;
 _NteInput_decorators = [t("nte-input")];
 let _NteInput = class _NteInput2 extends (_a$d = nextrap_element({
   eventBinding: true,
   slotVisibility: true
   // This will add .slot-empty to empty slot elements. Rely on this to detect empty slots in css.
-}), _type_dec = [n({ type: String, reflect: true })], _label_dec = [n({ type: String, reflect: true, useDefault: true })], _onText_dec = [n({ type: String, attribute: "on-text" })], _offText_dec = [n({ type: String, attribute: "off-text" })], _placeholder_dec = [n({ type: String })], _options_dec = [n({
+}), _type_dec = [n({ type: String, reflect: true })], _label_dec = [n({ type: String, reflect: true, useDefault: true })], _onText_dec = [n({ type: String, attribute: "on-text" })], _offText_dec = [n({ type: String, attribute: "off-text" })], _placeholder_dec = [n({ type: String })], __minLength_dec = [n({ type: String, attribute: "minlength" })], __maxLength_dec = [n({ type: String, attribute: "maxlength" })], _options_dec = [n({
   attribute: "data-options",
   converter: {
     fromAttribute: (value) => parseInputOptions(value),
     toAttribute: (value) => serializeInputOptions(value)
   }
-})], _multiple_dec = [n({ type: Boolean })], _disabled_dec = [n({ type: Boolean, reflect: true })], _readOnly_dec = [n({ type: Boolean, attribute: "readonly", reflect: true })], _validationMessage_dec = [n({ type: String, attribute: "validation-message", reflect: true })], _invalid_dec = [n({ type: Boolean, reflect: true })], _valid_dec = [n({ type: Boolean, reflect: true })], _hasValue_dec = [n({ type: Boolean, reflect: true, attribute: "has-value" })], _hasPlaceholder_dec = [n({ type: Boolean, reflect: true, attribute: "has-placeholder" })], _hoverlabelActive_dec = [n({ type: Boolean, reflect: true, attribute: "hoverlabel-active" })], __value_dec = [r$1()], __labelFor_dec = [r$1()], _onMustRevalidateInternal_dec = [wt("input", { target: "host" }), wt("invalid", { target: "host" })], _onClick_dec$1 = [wt("click")], _onShadowChange_dec = [wt("change", { target: "shadowRoot" })], _onChange_dec = [wt("change")], _onInput_dec = [wt("input", { options: { capture: true } })], _a$d) {
+})], _multiple_dec = [n({ type: Boolean })], _disabled_dec = [n({ type: Boolean, reflect: true })], _readOnly_dec = [n({ type: Boolean, attribute: "readonly", reflect: true })], _validationMessage_dec = [n({ type: String, attribute: "validation-message", reflect: true })], _invalid_dec = [n({ type: Boolean, reflect: true })], _valid_dec = [n({ type: Boolean, reflect: true })], _hasValue_dec = [n({ type: Boolean, reflect: true, attribute: "has-value" })], _hasPlaceholder_dec = [n({ type: Boolean, reflect: true, attribute: "has-placeholder" })], _hoverlabelActive_dec = [n({ type: Boolean, reflect: true, attribute: "hoverlabel-active" })], __value_dec = [r$1()], __labelFor_dec = [r$1()], __lengthIndicators_dec = [r$1()], _onMustRevalidateInternal_dec = [Listen("input", { target: "host" }), Listen("invalid", { target: "host" })], _onClick_dec$1 = [Listen("click")], _onShadowChange_dec = [Listen("change", { target: "shadowRoot" })], _onChange_dec = [Listen("change")], _onInput_dec = [Listen("input", { options: { capture: true } })], _a$d) {
   constructor() {
     super();
     __runInitializers$d(_init$d, 5, this);
@@ -2036,18 +4074,21 @@ let _NteInput = class _NteInput2 extends (_a$d = nextrap_element({
     __privateAdd$b(this, _onText, __runInitializers$d(_init$d, 16, this, "")), __runInitializers$d(_init$d, 19, this);
     __privateAdd$b(this, _offText, __runInitializers$d(_init$d, 20, this, "")), __runInitializers$d(_init$d, 23, this);
     __privateAdd$b(this, _placeholder, __runInitializers$d(_init$d, 24, this, "")), __runInitializers$d(_init$d, 27, this);
-    __privateAdd$b(this, _options, __runInitializers$d(_init$d, 28, this, null)), __runInitializers$d(_init$d, 31, this);
-    __privateAdd$b(this, _multiple, __runInitializers$d(_init$d, 32, this, false)), __runInitializers$d(_init$d, 35, this);
-    __privateAdd$b(this, _disabled, __runInitializers$d(_init$d, 36, this, false)), __runInitializers$d(_init$d, 39, this);
-    __privateAdd$b(this, _readOnly, __runInitializers$d(_init$d, 40, this, false)), __runInitializers$d(_init$d, 43, this);
-    __privateAdd$b(this, _validationMessage, __runInitializers$d(_init$d, 44, this, "")), __runInitializers$d(_init$d, 47, this);
-    __privateAdd$b(this, _invalid, __runInitializers$d(_init$d, 48, this, false)), __runInitializers$d(_init$d, 51, this);
-    __privateAdd$b(this, _valid, __runInitializers$d(_init$d, 52, this, false)), __runInitializers$d(_init$d, 55, this);
-    __privateAdd$b(this, _hasValue, __runInitializers$d(_init$d, 56, this, false)), __runInitializers$d(_init$d, 59, this);
-    __privateAdd$b(this, _hasPlaceholder, __runInitializers$d(_init$d, 60, this, false)), __runInitializers$d(_init$d, 63, this);
-    __privateAdd$b(this, _hoverlabelActive, __runInitializers$d(_init$d, 64, this, false)), __runInitializers$d(_init$d, 67, this);
-    __privateAdd$b(this, __value, __runInitializers$d(_init$d, 68, this)), __runInitializers$d(_init$d, 71, this);
-    __privateAdd$b(this, __labelFor, __runInitializers$d(_init$d, 72, this, NTE_INPUT_CONTROL_ID)), __runInitializers$d(_init$d, 75, this);
+    __privateAdd$b(this, __minLength, __runInitializers$d(_init$d, 28, this, null)), __runInitializers$d(_init$d, 31, this);
+    __privateAdd$b(this, __maxLength, __runInitializers$d(_init$d, 32, this, null)), __runInitializers$d(_init$d, 35, this);
+    __privateAdd$b(this, _options, __runInitializers$d(_init$d, 36, this, null)), __runInitializers$d(_init$d, 39, this);
+    __privateAdd$b(this, _multiple, __runInitializers$d(_init$d, 40, this, false)), __runInitializers$d(_init$d, 43, this);
+    __privateAdd$b(this, _disabled, __runInitializers$d(_init$d, 44, this, false)), __runInitializers$d(_init$d, 47, this);
+    __privateAdd$b(this, _readOnly, __runInitializers$d(_init$d, 48, this, false)), __runInitializers$d(_init$d, 51, this);
+    __privateAdd$b(this, _validationMessage, __runInitializers$d(_init$d, 52, this, "")), __runInitializers$d(_init$d, 55, this);
+    __privateAdd$b(this, _invalid, __runInitializers$d(_init$d, 56, this, false)), __runInitializers$d(_init$d, 59, this);
+    __privateAdd$b(this, _valid, __runInitializers$d(_init$d, 60, this, false)), __runInitializers$d(_init$d, 63, this);
+    __privateAdd$b(this, _hasValue, __runInitializers$d(_init$d, 64, this, false)), __runInitializers$d(_init$d, 67, this);
+    __privateAdd$b(this, _hasPlaceholder, __runInitializers$d(_init$d, 68, this, false)), __runInitializers$d(_init$d, 71, this);
+    __privateAdd$b(this, _hoverlabelActive, __runInitializers$d(_init$d, 72, this, false)), __runInitializers$d(_init$d, 75, this);
+    __privateAdd$b(this, __value, __runInitializers$d(_init$d, 76, this)), __runInitializers$d(_init$d, 79, this);
+    __privateAdd$b(this, __labelFor, __runInitializers$d(_init$d, 80, this, NTE_INPUT_CONTROL_ID)), __runInitializers$d(_init$d, 83, this);
+    __privateAdd$b(this, __lengthIndicators, __runInitializers$d(_init$d, 84, this, null)), __runInitializers$d(_init$d, 87, this);
     __privateAdd$b(this, _plugin);
     __privateAdd$b(this, _pluginStyleElement);
     __privateAdd$b(this, _pluginConstructableStyleSheet);
@@ -2072,7 +4113,7 @@ let _NteInput = class _NteInput2 extends (_a$d = nextrap_element({
     return this.plugins.get(type.trim().toLowerCase());
   }
   async connectedCallback() {
-    await lt();
+    await waitForPreVisual();
     const pluginClass = _NteInput2.getPlugin(__privateGet$b(this, _NteInput_instances, normalizedType_get));
     if (!pluginClass) {
       throw new Error(`No plugin for type ${__privateGet$b(this, _NteInput_instances, normalizedType_get)}`);
@@ -2095,12 +4136,12 @@ let _NteInput = class _NteInput2 extends (_a$d = nextrap_element({
   // Exposes the form-associated validity contract so tj-form can validate this custom control before submit.
   checkValidity() {
     if (this.disabled || this.readOnly) return true;
-    return __privateGet$b(this, _internals)?.checkValidity() ?? __privateGet$b(this, _plugin)?.isValid() ?? true;
+    return __privateGet$b(this, _internals)?.checkValidity() ?? (__privateMethod$a(this, _NteInput_instances, getLengthError_fn).call(this) === null && (__privateGet$b(this, _plugin)?.isValid() ?? true));
   }
   // Reports the native validation state and lets the browser display the control's validation feedback.
   reportValidity() {
     if (this.disabled || this.readOnly) return true;
-    return __privateGet$b(this, _internals)?.reportValidity() ?? __privateGet$b(this, _plugin)?.isValid() ?? true;
+    return __privateGet$b(this, _internals)?.reportValidity() ?? (__privateMethod$a(this, _NteInput_instances, getLengthError_fn).call(this) === null && (__privateGet$b(this, _plugin)?.isValid() ?? true));
   }
   attributeChangedCallback(name, oldValue, newValue) {
     super.attributeChangedCallback(name, oldValue, newValue);
@@ -2110,6 +4151,7 @@ let _NteInput = class _NteInput2 extends (_a$d = nextrap_element({
     super.updated(changedProperties);
     __privateGet$b(this, _plugin)?.updated(changedProperties);
     this.syncPluginState();
+    __privateMethod$a(this, _NteInput_instances, syncLengthIndicators_fn).call(this);
     if (changedProperties.has("disabled") || changedProperties.has("readOnly")) {
       if (this.disabled || this.readOnly) {
         __privateGet$b(this, _internals)?.setValidity?.({});
@@ -2167,6 +4209,8 @@ let _NteInput = class _NteInput2 extends (_a$d = nextrap_element({
             <slot id="end" name="end" part="end"></slot>
           </div>
         </div>
+
+        ${__privateMethod$a(this, _NteInput_instances, renderLengthIndicators_fn).call(this)}
 
         <div id="validation" part="validation" aria-live="polite">
           <div id="validation-inner" part="validation-inner">
@@ -2240,7 +4284,15 @@ let _NteInput = class _NteInput2 extends (_a$d = nextrap_element({
     this.syncPluginState();
   }
   onMustRevalidateInternal() {
-    if (!__privateMethod$a(this, _NteInput_instances, willValidate_fn).call(this)) {
+    const limits = __privateMethod$a(this, _NteInput_instances, readLengthIndicators_fn).call(this);
+    if (!__privateMethod$a(this, _NteInput_instances, willValidate_fn).call(this, limits)) {
+      return;
+    }
+    const lengthError = __privateMethod$a(this, _NteInput_instances, getLengthError_fn).call(this, limits);
+    if (lengthError) {
+      __privateGet$b(this, _internals)?.setValidity?.(lengthError.flags, lengthError.message);
+      this.setAttribute("invalid", "");
+      this.removeAttribute("valid");
       return;
     }
     if (__privateGet$b(this, _plugin)?.isValid() === true) {
@@ -2298,6 +4350,8 @@ _label = /* @__PURE__ */ new WeakMap();
 _onText = /* @__PURE__ */ new WeakMap();
 _offText = /* @__PURE__ */ new WeakMap();
 _placeholder = /* @__PURE__ */ new WeakMap();
+__minLength = /* @__PURE__ */ new WeakMap();
+__maxLength = /* @__PURE__ */ new WeakMap();
 _options = /* @__PURE__ */ new WeakMap();
 _multiple = /* @__PURE__ */ new WeakMap();
 _disabled = /* @__PURE__ */ new WeakMap();
@@ -2310,11 +4364,66 @@ _hasPlaceholder = /* @__PURE__ */ new WeakMap();
 _hoverlabelActive = /* @__PURE__ */ new WeakMap();
 __value = /* @__PURE__ */ new WeakMap();
 __labelFor = /* @__PURE__ */ new WeakMap();
+__lengthIndicators = /* @__PURE__ */ new WeakMap();
 _plugin = /* @__PURE__ */ new WeakMap();
 _pluginStyleElement = /* @__PURE__ */ new WeakMap();
 _pluginConstructableStyleSheet = /* @__PURE__ */ new WeakMap();
 _internals = /* @__PURE__ */ new WeakMap();
 _NteInput_instances = /* @__PURE__ */ new WeakSet();
+readLengthIndicators_fn = function() {
+  if (this._minLength === null && this._maxLength === null) return null;
+  const control = __privateGet$b(this, _plugin)?.getFormElement();
+  if (!(control instanceof HTMLTextAreaElement || control instanceof HTMLInputElement && ["text", "search", "url", "tel", "email", "password"].includes(control.type))) {
+    return null;
+  }
+  const min = control.hasAttribute("minlength") ? control.minLength : -1;
+  const max = control.hasAttribute("maxlength") ? control.maxLength : -1;
+  if (min < 0 && max < 0) return null;
+  return { length: control.value.length, min, max };
+};
+syncLengthIndicators_fn = function() {
+  const previous = this._lengthIndicators;
+  const next = __privateMethod$a(this, _NteInput_instances, readLengthIndicators_fn).call(this);
+  if (previous?.length === next?.length && previous?.min === next?.min && previous?.max === next?.max) return;
+  this._lengthIndicators = next;
+  if (this.disabled || this.readOnly) return;
+  if (next !== null) {
+    this.onMustRevalidateInternal();
+  } else if (previous !== null) {
+    if (__privateMethod$a(this, _NteInput_instances, willValidate_fn).call(this, next)) {
+      this.onMustRevalidateInternal();
+    } else {
+      __privateGet$b(this, _internals)?.setValidity?.({});
+      this.invalid = false;
+      this.valid = false;
+    }
+  }
+};
+getLengthError_fn = function(limits = __privateMethod$a(this, _NteInput_instances, readLengthIndicators_fn).call(this)) {
+  if (!limits) return null;
+  if (limits.min >= 0 && limits.length < limits.min) {
+    return { flags: { tooShort: true }, message: `Minimum length: ${limits.min} characters.` };
+  }
+  if (limits.max >= 0 && limits.length > limits.max) {
+    return { flags: { tooLong: true }, message: `Maximum length: ${limits.max} characters.` };
+  }
+  return null;
+};
+renderLengthIndicators_fn = function() {
+  const limits = this._lengthIndicators;
+  if (!limits) return A;
+  const { length, min, max } = limits;
+  return b`
+      <div id="length-indicators" part="length-indicators">
+        ${min >= 0 ? b`
+          <small id="length-min" part=${length >= min ? "length-min length-min-met" : "length-min"}>min. ${min}</small>
+        ` : A}
+        ${max >= 0 ? b`
+          <small id="length-max" part=${length >= max ? "length-max length-max-reached" : "length-max"}>${length}/${max}</small>
+        ` : A}
+      </div>
+    `;
+};
 syncFormValue_fn = function() {
   if (!__privateGet$b(this, _internals) || typeof __privateGet$b(this, _internals).setFormValue !== "function") {
     return;
@@ -2325,11 +4434,8 @@ syncFormValue_fn = function() {
   }
   __privateGet$b(this, _internals).setFormValue(__privateGet$b(this, _plugin)?.getFormValue() ?? null);
 };
-willValidate_fn = function() {
-  if (this.hasAttribute("required") && !this.hasAttribute("disabled") && !this.hasAttribute("readonly")) {
-    return true;
-  }
-  return false;
+willValidate_fn = function(limits = __privateMethod$a(this, _NteInput_instances, readLengthIndicators_fn).call(this)) {
+  return !this.disabled && !this.readOnly && !this.hasAttribute("disabled") && !this.hasAttribute("readonly") && (this.hasAttribute("required") || limits !== null);
 };
 applyPluginStyleSheet_fn = function(styleSheet) {
   const renderRoot = this.renderRoot;
@@ -2366,6 +4472,8 @@ __decorateElement$d(_init$d, 4, "label", _label_dec, _NteInput, _label);
 __decorateElement$d(_init$d, 4, "onText", _onText_dec, _NteInput, _onText);
 __decorateElement$d(_init$d, 4, "offText", _offText_dec, _NteInput, _offText);
 __decorateElement$d(_init$d, 4, "placeholder", _placeholder_dec, _NteInput, _placeholder);
+__decorateElement$d(_init$d, 4, "_minLength", __minLength_dec, _NteInput, __minLength);
+__decorateElement$d(_init$d, 4, "_maxLength", __maxLength_dec, _NteInput, __maxLength);
 __decorateElement$d(_init$d, 4, "options", _options_dec, _NteInput, _options);
 __decorateElement$d(_init$d, 4, "multiple", _multiple_dec, _NteInput, _multiple);
 __decorateElement$d(_init$d, 4, "disabled", _disabled_dec, _NteInput, _disabled);
@@ -2378,6 +4486,7 @@ __decorateElement$d(_init$d, 4, "hasPlaceholder", _hasPlaceholder_dec, _NteInput
 __decorateElement$d(_init$d, 4, "hoverlabelActive", _hoverlabelActive_dec, _NteInput, _hoverlabelActive);
 __decorateElement$d(_init$d, 4, "_value", __value_dec, _NteInput, __value);
 __decorateElement$d(_init$d, 4, "_labelFor", __labelFor_dec, _NteInput, __labelFor);
+__decorateElement$d(_init$d, 4, "_lengthIndicators", __lengthIndicators_dec, _NteInput, __lengthIndicators);
 __decorateElement$d(_init$d, 1, "onMustRevalidateInternal", _onMustRevalidateInternal_dec, _NteInput);
 __decorateElement$d(_init$d, 1, "onClick", _onClick_dec$1, _NteInput);
 __decorateElement$d(_init$d, 1, "onShadowChange", _onShadowChange_dec, _NteInput);
@@ -2863,9 +4972,9 @@ const _DefaultTextPlugin = class _DefaultTextPlugin extends AbstractNteInputPlug
     return this.input?.value;
   }
 };
-_DefaultTextPlugin.types = ["text", "email", "password", "date"];
+_DefaultTextPlugin.types = ["text", "email", "password", "date", "tel"];
 let DefaultTextPlugin = _DefaultTextPlugin;
-const style$f = "textarea {\n  width: 100%;\n  min-width: 0;\n  color: inherit;\n  font: inherit;\n  background: transparent;\n  border: 0;\n  outline: 0;\n  overflow-y: hidden;\n  resize: none;\n}";
+const style$f = ':host {\n  display: flex;\n  flex-direction: column;\n  height: auto;\n  min-height: 0;\n  max-height: none;\n}\n\n:host(.inline) {\n  display: inline-flex;\n}\n\n:where(#wrapper) {\n  display: flex;\n  flex-direction: column;\n  flex: 1 1 auto;\n  box-sizing: border-box;\n  height: inherit;\n  min-height: inherit;\n  max-height: inherit;\n}\n\n:where(#field) {\n  flex: 1 1 auto;\n  min-height: 0;\n  grid-template-rows: minmax(0, 1fr);\n}\n\n:where(#field:has(> #label-area:not([hidden]))) {\n  grid-template-rows: auto minmax(0, 1fr);\n}\n\n:host(.compact[label=""]) :where(#field) {\n  grid-template-rows: minmax(0, 1fr);\n}\n\n:where(#control-shell) {\n  min-height: 0;\n  align-self: stretch;\n}\n\n:where(#control-input) {\n  align-self: stretch;\n  flex-direction: column;\n}\n\ntextarea {\n  box-sizing: border-box;\n  width: 100%;\n  min-width: 0;\n  min-height: 0;\n  field-sizing: content;\n  color: inherit;\n  font: inherit;\n  background: transparent;\n  border: 0;\n  outline: 0;\n  overflow-y: auto;\n  resize: none;\n}\n\n@supports (field-sizing: content) and (flex-basis: calc-size(auto, size)) {\n  textarea {\n    flex-basis: calc-size(auto, max(var(--_nte-input-textarea-min-height, 3lh), min(size, var(--_nte-input-textarea-max-height, size))));\n  }\n}';
 const _DefaultTextareaPlugin = class _DefaultTextareaPlugin extends AbstractNteInputPlugin {
   getStyleSheet() {
     return style$f;
@@ -2908,18 +5017,40 @@ const _DefaultTextareaPlugin = class _DefaultTextareaPlugin extends AbstractNteI
   isValid() {
     return this.textarea?.checkValidity() ?? null;
   }
+  // Nur Browser ohne native intrinsische Größenberechnung benötigen eine bevorzugte Höhe aus JavaScript.
   clampHeight() {
     const textarea = this.textarea;
     if (!textarea) {
       return;
     }
-    textarea.style.height = "auto";
+    const supportsFieldSizing = globalThis.CSS?.supports?.("field-sizing", "content");
+    if (supportsFieldSizing && globalThis.CSS.supports("flex-basis", "calc-size(auto, size)")) {
+      return;
+    }
     const styles = getComputedStyle(textarea);
-    const minHeight = this.parsePixelValue(textarea.style.minHeight || styles.minHeight) ?? 0;
-    const maxHeight = this.parsePixelValue(textarea.style.maxHeight || styles.maxHeight) ?? Number.POSITIVE_INFINITY;
-    const targetHeight = Math.min(Math.max(textarea.scrollHeight, minHeight), maxHeight);
+    if (supportsFieldSizing && styles.getPropertyValue("field-sizing") === "fixed") {
+      textarea.style.removeProperty("height");
+      return;
+    }
+    const { flex, minHeight, maxHeight } = textarea.style;
+    if (!minHeight && (!styles.minHeight || styles.minHeight === "0px")) {
+      textarea.style.minHeight = "var(--_nte-input-textarea-min-height, 3lh)";
+    }
+    if (!maxHeight && (!styles.maxHeight || styles.maxHeight === "none")) {
+      textarea.style.maxHeight = "var(--_nte-input-textarea-max-height, none)";
+    }
+    textarea.style.flex = "0 0 auto";
+    textarea.style.height = "0px";
+    textarea.style.overflowY = "hidden";
+    const measuredStyles = getComputedStyle(textarea);
+    const preferredMin = this.parsePixelValue(measuredStyles.minHeight || minHeight) ?? 0;
+    const preferredMax = this.parsePixelValue(measuredStyles.maxHeight || maxHeight) ?? Number.POSITIVE_INFINITY;
+    const targetHeight = Math.max(preferredMin, Math.min(textarea.scrollHeight, preferredMax));
+    textarea.style.minHeight = minHeight;
+    textarea.style.maxHeight = maxHeight;
+    textarea.style.flex = flex;
     textarea.style.height = `${targetHeight}px`;
-    textarea.style.overflowY = textarea.scrollHeight > maxHeight ? "auto" : "hidden";
+    textarea.style.overflowY = "auto";
   }
   parsePixelValue(value) {
     const parsed = Number.parseFloat(value);
@@ -5474,7 +7605,7 @@ const anchorConverter = {
   }
 };
 _NteDialog_decorators = [t("nte-dialog")];
-let _NteDialog = class _NteDialog2 extends (_a$b = st(nextrap_element({ slotVisibility: true })), _dialogEl_dec = [e("dialog")], _mode_dec = [n({ type: String, reflect: true })], _anchor_dec = [n({ attribute: "anchor", reflect: true, converter: anchorConverter })], _noDismiss_dec = [n({ type: Boolean, attribute: "no-dismiss", reflect: true })], _hideCloseButton_dec = [n({ type: Boolean, attribute: "hide-close-button", reflect: true })], _noEscape_dec = [n({ type: Boolean, attribute: "no-escape", reflect: true })], _backdropAction_dec = [n({ type: String, attribute: "backdrop-action", reflect: true })], _a$b) {
+let _NteDialog = class _NteDialog2 extends (_a$b = SubLayoutApplyMixin(nextrap_element({ slotVisibility: true })), _dialogEl_dec = [e("dialog")], _mode_dec = [n({ type: String, reflect: true })], _anchor_dec = [n({ attribute: "anchor", reflect: true, converter: anchorConverter })], _noDismiss_dec = [n({ type: Boolean, attribute: "no-dismiss", reflect: true })], _hideCloseButton_dec = [n({ type: Boolean, attribute: "hide-close-button", reflect: true })], _noEscape_dec = [n({ type: Boolean, attribute: "no-escape", reflect: true })], _backdropAction_dec = [n({ type: String, attribute: "backdrop-action", reflect: true })], _a$b) {
   constructor() {
     super(...arguments);
     __privateAdd$9(this, _dialogEl, __runInitializers$b(_init$b, 8, this, null)), __runInitializers$b(_init$b, 11, this);
@@ -6090,7 +8221,7 @@ _NtlHero_decorators = [t("ntl-hero")];
 const _NtlHero = class _NtlHero extends (_a$9 = nextrap_element(features$1)) {
   async updated(changedProperties) {
     super.updated(changedProperties);
-    await dt();
+    await waitForReady();
     this.style.setProperty("--height-offset", `${this.offsetTop}px`);
   }
   render() {
@@ -6177,8 +8308,8 @@ var __privateSet$7 = (obj, member, value, setter) => (__accessCheck$7(obj, membe
 var __privateMethod$7 = (obj, member, method) => (__accessCheck$7(obj, member, "access private method"), method);
 var _name_dec$2, _a$8, _NteSlideElement_decorators, _init$8, _name$2;
 _NteSlideElement_decorators = [t("nte-slide")];
-class NteSlideElement extends (_a$8 = Et(
-  st(yt(pt(i)))
+class NteSlideElement extends (_a$8 = SlotVisibilityMixin(
+  SubLayoutApplyMixin(EventBindingsMixin(LoggingMixin(i)))
 ), _name_dec$2 = [n({ type: String, reflect: true })], _a$8) {
   constructor() {
     super(...arguments);
@@ -6255,8 +8386,8 @@ var __privateSet$6 = (obj, member, value, setter) => (__accessCheck$6(obj, membe
 var __privateMethod$6 = (obj, member, method) => (__accessCheck$6(obj, member, "access private method"), method);
 var _slottedElements_dec, _autoplayInterval_dec, _autoplay_dec, _activeIndex_dec, _name_dec$1, _a$7, _NteSliderElement_decorators, _init$7, _name$1, _activeIndex, _autoplay, _autoplayInterval, _slides, _slottedElements;
 _NteSliderElement_decorators = [t("nte-slider")];
-class NteSliderElement extends (_a$7 = Et(
-  st(yt(pt(i)))
+class NteSliderElement extends (_a$7 = SlotVisibilityMixin(
+  SubLayoutApplyMixin(EventBindingsMixin(LoggingMixin(i)))
 ), _name_dec$1 = [n({ type: String, reflect: true })], _activeIndex_dec = [n({ type: Number, reflect: true, attribute: "active-index" })], _autoplay_dec = [n({ type: Boolean, reflect: true })], _autoplayInterval_dec = [n({ type: Number, attribute: "autoplay-interval" })], _slottedElements_dec = [o$2()], _a$7) {
   constructor() {
     super(...arguments);
@@ -6614,7 +8745,7 @@ var __privateSet$4 = (obj, member, value, setter) => (__accessCheck$4(obj, membe
 var __privateMethod$4 = (obj, member, method) => (__accessCheck$4(obj, member, "access private method"), method);
 var _markerIcon_dec$1, _markerPosition_dec$1, _open_dec, _a$4, _NteAccordionItemElement_decorators, _init$4, _open, _markerPosition$1, _markerIcon$1;
 _NteAccordionItemElement_decorators = [t("nte-accordion-item")];
-class NteAccordionItemElement extends (_a$4 = st(
+class NteAccordionItemElement extends (_a$4 = SubLayoutApplyMixin(
   nextrap_element({
     slotVisibility: false,
     eventBinding: false
@@ -6961,7 +9092,7 @@ function stripQuotes(str) {
   return str.replace(/^['"]|['"]$/g, "");
 }
 _NteConsentBlockerElement_decorators = [t("nte-consent-blocker")];
-class NteConsentBlockerElement extends (_a$2 = st(nextrap_element(features)), _onClick_dec = [wt("click", { target: "host" })], _consentGiven_dec = [n({ reflect: true })], _a$2) {
+class NteConsentBlockerElement extends (_a$2 = SubLayoutApplyMixin(nextrap_element(features)), _onClick_dec = [Listen("click", { target: "host" })], _consentGiven_dec = [n({ reflect: true })], _a$2) {
   constructor() {
     super(...arguments);
     __runInitializers$2(_init$2, 5, this);
@@ -6969,7 +9100,7 @@ class NteConsentBlockerElement extends (_a$2 = st(nextrap_element(features)), _o
     __privateAdd$2(this, _consentGiven, __runInitializers$2(_init$2, 8, this, false)), __runInitializers$2(_init$2, 11, this);
   }
   async connectedCallback() {
-    await Z();
+    await waitForDomContentLoaded();
     super.connectedCallback();
     this.classList.add("nte-consent-blocker");
   }
@@ -7128,7 +9259,7 @@ var __privateSet$1 = (obj, member, value, setter) => (__accessCheck$1(obj, membe
 var __privateMethod$1 = (obj, member, method) => (__accessCheck$1(obj, member, "access private method"), method);
 var _backgroundColor_dec, _width_dec, _height_dec, _image_dec, _a$1, _NteParallaxBg_decorators, _init$1, _image, _height, _width, _backgroundColor;
 _NteParallaxBg_decorators = [t("nte-parallax-bg")];
-class NteParallaxBg extends (_a$1 = pt(i), _image_dec = [n({ type: String })], _height_dec = [n({ type: String })], _width_dec = [n({ type: String })], _backgroundColor_dec = [n({ type: String })], _a$1) {
+class NteParallaxBg extends (_a$1 = LoggingMixin(i), _image_dec = [n({ type: String })], _height_dec = [n({ type: String })], _width_dec = [n({ type: String })], _backgroundColor_dec = [n({ type: String })], _a$1) {
   constructor() {
     super(...arguments);
     __privateAdd$1(this, _image, __runInitializers$1(_init$1, 8, this, "")), __runInitializers$1(_init$1, 11, this);
@@ -9320,4 +11451,76 @@ __decorateElement(_init, 4, "src", _src_dec, NteIcon, _src);
 NteIcon = __decorateElement(_init, 0, "NteIcon", _NteIcon_decorators, NteIcon);
 NteIcon.styles = [r(icons), r(style)];
 __runInitializers(_init, 1, NteIcon);
+function showFormmailerProgress() {
+  let stopped = false;
+  void Feedback.loading({ title: "Bitte warten...", message: "Die Übertragung wird gestartet" });
+  void (async () => {
+    await sleep$2(5e3);
+    if (stopped) return;
+    await Feedback.progress({
+      progress: 0,
+      mock: true,
+      title: "Übertragung gestartet...",
+      mockDuration: 1e4,
+      mockMessages: [
+        "Eine sichere Verbindung wird hergestellt …",
+        "Verschlüsselte Übertragung der Nachricht …",
+        "Warten auf Empfangsbestätigung …"
+      ]
+    });
+  })();
+  return () => {
+    stopped = true;
+    Feedback.close();
+  };
+}
+registerFormPreset({
+  // Zeigt pro ungültigem Absendeversuch eine Meldung mit den betroffenen Feldern.
+  onInvalidSubmit({ invalidElements }) {
+    const fieldNames = (controls) => [...new Set(controls.map(
+      (control) => control.getAttribute("label")?.trim() || control.getAttribute("aria-label")?.trim() || control.getAttribute("name") || "Pflichtfeld"
+    ))].join(", ");
+    const missing = invalidElements.filter((control) => {
+      if (control.validity) return control.validity.valueMissing;
+      const { value } = control;
+      return control.hasAttribute("required") && (value == null || value === "" || value === false || Array.isArray(value) && value.length === 0);
+    });
+    const incorrect = invalidElements.filter((control) => !missing.includes(control));
+    const messages = [];
+    if (missing.length) messages.push(`Sie haben nicht alle erforderlichen Felder ausgefüllt. Es fehlen: ${fieldNames(missing)}.`);
+    if (incorrect.length) messages.push(`Bitte prüfen Sie folgende Felder: ${fieldNames(incorrect)}.`);
+    return Feedback.alert({ title: "Bitte prüfen Sie Ihre Eingaben", message: messages.join(" ") });
+  },
+  async onSubmit(formContext) {
+    let cancelProgress;
+    try {
+      cancelProgress = showFormmailerProgress();
+      await sleep$2(2e3);
+      const api = new i$3(window.micx_subscription, window.micx_endpoint);
+      await api.sendData(formContext.value);
+      cancelProgress?.();
+      formContext.getElements().forEach((element) => element.setAttribute("disabled", "true"));
+      if (formContext.submitter) {
+        const e2 = document.createElement("span");
+        e2.innerText = "Nachricht erfolgreich übermittelt";
+        e2.classList.add("tj-form-submit-success");
+        formContext.submitter.replaceWith(e2);
+      }
+      await Feedback.success({
+        title: "Nachricht übermittelt",
+        message: "Vielen Dank. Ihre Nachricht wurde erfolgreich übermittelt.",
+        autoClose: false
+      });
+    } catch (error) {
+      cancelProgress?.();
+      console.error("Form submission error:", error);
+      await Feedback.error({
+        title: "Fehler bei der Übermittlung",
+        message: "Die Nachricht konnte nicht übermittelt werden.",
+        details: String(error),
+        autoClose: false
+      });
+    }
+  }
+});
 //# sourceMappingURL=leuffen-tjs2.js.map

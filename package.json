@@ -46,7 +46,7 @@
         "workspaces/nextrap-monorepo/nextrap-layout/*",
         "workspaces/nextrap-monorepo/nextrap-base/*",
         "workspaces/nextrap-monorepo/nextrap-styles/*",
-        "--workspaces/trunkjs-monorepo/packages/*"
+        "workspaces/trunkjs-monorepo/packages/*"
     ],
     "author": "",
     "dependencies": {
@@ -82,7 +82,7 @@
         "@trunkjs/browser-utils": "^1.0.55",
         "@trunkjs/content-pane": "^1.1.0",
         "@trunkjs/element-relocator": "^1.0.1",
-        "@trunkjs/form": "^1.0.0",
+        "@trunkjs/form": "^1.1.0",
         "@trunkjs/loader": "^1.1.0",
         "@trunkjs/responsive": "^1.0.0",
 

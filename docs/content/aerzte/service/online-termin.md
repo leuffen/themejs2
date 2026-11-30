@@ -15,7 +15,8 @@ title: "Terminanfrage / Online Termin"
 
 Bitte nutzen Sie unser Terminformular für Ihre Anfrage:
 
-> Der Online-Versand ist nicht verfügbar.
+---
+{: layout="tj-form" }
 
 #[input type="hidden" name="type" value="Termin"]
 #[nte-input.hoverlabel type="text" name="name" label="Name" required]
@@ -23,10 +24,13 @@ Bitte nutzen Sie unser Terminformular für Ihre Anfrage:
 #[nte-input.hoverlabel type="tel" name="telefon" label="Telefon" required]
 #[nte-input.hoverlabel type="select" name="termingrund" label="Termingrund" data-options="Vorsorgekoloskopie;Koloskopie;Gastroskopie;Sprechstunde und Beratung;Sonografie;Lebersprechstunde;Sprechstunde für chronisch entzündliche Darmerkrankungen;Allgemeine gastroenterologische Sprechstunde" required]
 #[nte-input.hoverlabel type="select" name="ueberweisung_hausarzt" label="Überweisung vom Hausarzt" data-options="Ja;Nein" required]
-#[nte-input.hoverlabel type="textarea" name="nachricht" label="Ihre Nachricht" style="height: 120px;"]
+#[nte-input.hoverlabel type="textarea" minlength="50" maxlength="250" name="nachricht" label="Ihre Nachricht" style="height: 120px;"]
 
-#[nte-input type="checkbox" name="datenschutz" label="Ich akzeptiere die Datenschutzbestimmungen" required]
-<button type="button" class="btn btn-primary" disabled>Absenden</button>
+#[nte-input type="checkbox" name="datenschutz" label="Ich willige ausdrücklich ein, dass die Praxis meine Angaben einschließlich Gesundheitsdaten zur Bearbeitung meiner Anfrage verarbeitet. Ich kann die Einwilligung jederzeit mit Wirkung für die Zukunft bei der Praxis widerrufen." required]
+
+#[button.btn.btn-primary type="submit" > <nte-icon class="bi bi-send me-2" aria-hidden="true"></nte-icon> Absenden]
+
+
 ## Erfahren Sie mehr über uns
 {: layout="ntl-2col.style-cta"}
 

@@ -74,6 +74,7 @@ Dann freuen wir uns auf Ihre Bewerbung. Gerne per Email.
 {: layout="2;tj-form" }
 
 #[nte-input type="text"  name="Bewerbung als" required]
-#[nte-input type="textarea" name="Ihre Nachricht (optional)" style="height: 120px;"]
-#[nte-input type="checkbox" name="Datenschutz" label="Ich akzeptiere die Datenschutzbestimmungen" required]
-#[button type="submit" class="btn btn-primary" > Absenden]
+#[nte-input type="textarea" maxlength="250" name="Ihre Nachricht (optional)" style="height: 120px;"]
+#[nte-input type="checkbox" name="Datenschutz" label="Ich willige ausdrücklich ein, dass die Praxis meine Angaben zur Bearbeitung meiner Anfrage verarbeitet. Ich kann die Einwilligung jederzeit mit Wirkung für die Zukunft bei der Praxis widerrufen." required]
+
+#[button.btn.btn-primary type="submit" > <nte-icon class="bi bi-send me-2" aria-hidden="true"></nte-icon> Absenden]

@@ -12,6 +12,10 @@ Aufgaben. Demo-Inhalte und -Pfade gehören in Seiten oder Konfiguration.
 Verlinke veröffentlichte Beispiele auf der Startseite mit ihrem Dateipfad als
 Beschriftung. Ihre URLs folgen Dateiname und Verzeichnis.
 
+Verfasse Content-Seiten unter `docs/content/` aus Sicht einer echten Website
+für deren Besucher. Erwähne in sichtbaren Seiteninhalten nicht, dass Daten
+oder Inhalte für die Demo simuliert sind oder als Platzhalter dienen.
+
 ```text
 docs/
 |-- index.md
@@ -42,6 +46,11 @@ docs/
 ```
 
 ## § 3.1 `_data/`
+
+Für Versandtests mit Testdaten kann jede in `docs/_data/general.yml`
+konfigurierte Micx-Subscription-ID verwendet werden. Der Schutz für diese
+Tests wird direkt im Mailsystem umgesetzt. Baue dafür keine Vorkehrungen
+oder Sonderlogik im Projekt ein.
 
 `docs/_data/` ist die verbindliche Quelle für Stammdaten in der Demo und
 in Kundenprojekten. `general.yml` enthält allgemeine Website- und

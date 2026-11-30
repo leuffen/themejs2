@@ -10,6 +10,6 @@ import "@nextrap/ntl-columns";
 import "@nextrap/nte-icon";
 
 // Aktiviert die Formmailer-Erweiterung nur für die Präsentationsseiten, nicht für das Theme global.
-//import "@leuffen/themejs2/functions/formmailer";
+import "@leuffen/themejs2/functions/formmailer";
 
 

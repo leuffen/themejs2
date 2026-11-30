@@ -27,11 +27,15 @@ Wir legen großen Wert auf die Zufriedenheit unserer Patienten und möchten unse
 
 Bitte nutzen Sie das untenstehende Formular, um uns Ihre Anregungen mitzuteilen. Ihre Angaben bleiben selbstverständlich anonym.
 
-> Der Online-Versand ist nicht verfügbar.
+---
+{: layout="tj-form" }
 
 #[input type="hidden" name="type" value="Bewertung"]
-#[nte-input.hoverlabel type="textarea" name="verbesserungsvorschlag" label="Ihr Verbesserungsvorschlag" required style="height: 120px;"]
-<button type="button" class="btn btn-primary" disabled>Absenden</button>
+#[nte-input.hoverlabel type="textarea" minlength="50" maxlength="250" name="verbesserungsvorschlag" label="Ihr Verbesserungsvorschlag" required style="height: 120px;"]
+
+#[button.btn.btn-primary type="submit" > <nte-icon class="bi bi-send me-2" aria-hidden="true"></nte-icon> Absenden]
+
+
 
 
 

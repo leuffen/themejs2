@@ -20,7 +20,8 @@ Ganz einfach online eine Überweisung zu einem Facharzt bestellen! Bitte beachte
 
 
 
-> Der Online-Versand ist nicht verfügbar.
+---
+{: layout="tj-form" }
 
 #[input type="hidden" name="type" value="Überweisung"]
 #[nte-input.hoverlabel type="text" name="name" label="Name" required]
@@ -29,9 +30,12 @@ Ganz einfach online eine Überweisung zu einem Facharzt bestellen! Bitte beachte
 #[nte-input.hoverlabel type="tel" name="telefon" label="Telefon" required]
 #[nte-input.hoverlabel type="select" name="ueberweisung_an" label="Überweisung an" data-options="Gastroenterologie;Kardiologe;Dermatologe;Gefäßchirurg;Psychiater;Gastroenterologe;Urologe;HNO;Augenarzt;Neurologe;Orthopäde;Chirurg;Proktologe;Endokrinologe;Hämatologe/Onkologe;Angiologe;Diabetologe;Nephrologe;Pneumologe" required]
 #[nte-input.hoverlabel type="text" name="grund" label="Grund der Überweisung" required]
-#[nte-input.hoverlabel type="textarea" name="nachricht" label="Ihre Nachricht (optional)" style="height: 120px;"]
-#[nte-input type="checkbox" name="datenschutz" label="Ich akzeptiere die Datenschutzbestimmungen" required]
-<button type="button" class="btn btn-primary" disabled>Absenden</button>
+#[nte-input.hoverlabel type="textarea" maxlength="250" name="nachricht" label="Ihre Nachricht (optional)" style="height: 120px;"]
+#[nte-input type="checkbox" name="datenschutz" label="Ich willige ausdrücklich ein, dass die Praxis meine Angaben einschließlich Gesundheitsdaten zur Bearbeitung meiner Anfrage verarbeitet. Ich kann die Einwilligung jederzeit mit Wirkung für die Zukunft bei der Praxis widerrufen." required]
+
+#[button.btn.btn-primary type="submit" > <nte-icon class="bi bi-send me-2" aria-hidden="true"></nte-icon> Absenden]
+
+
 ## Fragen? Wir sind für Sie da!
 {: layout="ntl-2col.style-cta"}
 

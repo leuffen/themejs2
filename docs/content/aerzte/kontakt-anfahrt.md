@@ -47,6 +47,7 @@ Anfahrtsbeschreibung mit dem Auto
 ---
 {: layout=".aside" }
 
-#[nte-input.style-default.hoverlabel type="textarea" name="nachricht" label="Nachricht" required]
-#[nte-input.style-default type="checkbox" name="datenschutz" label="Ich akzeptiere die Datenschutzerklärung" required]
-<button type="button" class="btn btn-primary" disabled>Absenden</button>
+#[nte-input.style-default.hoverlabel type="textarea" minlength="50" maxlength="250" name="nachricht" label="Nachricht" required]
+#[nte-input.style-default type="checkbox" name="datenschutz" label="Ich willige ausdrücklich ein, dass die Praxis meine Angaben zur Bearbeitung meiner Anfrage verarbeitet. Ich kann die Einwilligung jederzeit mit Wirkung für die Zukunft bei der Praxis widerrufen." required]
+
+#[button.btn.btn-primary type="submit" disabled > <nte-icon class="bi bi-send me-2" aria-hidden="true"></nte-icon> Absenden]
