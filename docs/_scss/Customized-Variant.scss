@@ -1,0 +1,8 @@
+// Customized Variant: individuelle Token-Werte der gewählten Basis-Variant.
+// Der Framework-Layer themes.variants liegt vor dem website-Layer.
+// Nur benötigte Overrides am tatsächlichen Variant-Träger aktivieren.
+@layer website {
+  // :where(body.variant-dommer) {
+  //   --nt-primary: #3f4632;
+  // }
+}

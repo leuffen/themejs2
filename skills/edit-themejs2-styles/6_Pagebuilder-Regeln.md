@@ -19,7 +19,8 @@ Implementiere Style-Änderungen zuerst ausschließlich dort, damit sie in der
 Preview geprüft werden können.
 
 Auch vorläufige Varianten-Styles im PageBuilder folgen den Regeln für
-[Theme-Variants nach § 2.2](2_Theme.md#-22-themevariants).
+[Theme-Variants nach § 2.2](2_Theme.md#-22-themevariants). Individuelle
+Token-Overrides und ihre Einbindung regeln [§§ 5 und 6 des Projekt-Skills](../develop-themejs2-based-project/SKILL.md#-5-customized-variant).
 
 Andere SCSS-Quellen, insbesondere unter `theme/`, dienen zunächst als Referenz
 für die Ursachenanalyse. Änderungen dort haben ohne separaten Theme-Build
@@ -32,6 +33,7 @@ geltenden Berechtigungen es zulassen.
 ```text
 docs/_scss/
 |-- index.scss
+|-- Customized-Variant.scss
 |-- bugfix-nextstrap/
 |   `-- <komponentenname>-<fehler-slug>.scss
 |-- bugfix-themejs2/
@@ -44,9 +46,12 @@ docs/_scss/
     `-- <name>.scss
 ```
 
-`index.scss` bleibt der zentrale Einstieg und enthält die vorhandene zentrale
-Website-Konfiguration. Binde benötigte Dateien dort explizit über die
-vorhandene Sass-Einbindung ein. Das Ablegen im Unterordner allein reicht nicht.
+`index.scss` bleibt der zentrale Einstieg; die Customized Variant enthält
+individuelle Werte. Verwende die zentrale Einbindung nach
+[§ 6 des Projekt-Skills](../develop-themejs2-based-project/SKILL.md#-6-layer-und-einbindung).
+Das Ablegen im Unterordner allein reicht nicht. Die nachfolgenden Bugfix- und
+Feature-Verzeichnisse sind temporäre PageBuilder-Ausnahmen von der regulären
+Projektstruktur nach § 4 des Projekt-Skills.
 
 `misc/` ist für Tests, Experimente und sonstige Styles vorgesehen, die sich
 keinem Bugfix oder Feature zuordnen lassen. Binde Testdateien nur ein, solange

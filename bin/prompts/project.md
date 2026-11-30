@@ -106,7 +106,7 @@ Use concrete source symbols where useful. This phase is read-only.
 
 #### § 2.7 Systematische visuelle Detailprüfung
 
-Apply the detail-review procedure in AGENTS/3_Docs.md § 3.9 throughout
+Apply the detail-review procedure in skills/edit-themejs2-styles/3_Docs.md § 3.9 throughout
 reference analysis, iteration and review. Walk every mapped page section by
 section and inspect its individual elements, not just the overall impression
 or first hero. Include the navbar, page header, content components, buttons,

@@ -46,15 +46,6 @@ für einen begrenzten Geltungsbereich kann sie an einem untergeordneten
 Element gesetzt werden.
 
 Varianten (`variant-*`), Element-Styles (`style-*`) und Modifier werden über
-CSS-Klassen am Markup gewählt, nicht über SCSS-Dateien. Für die Regeln einer
-Variante sind nur zwei Arten von Selektoren zulässig: die Variantenklasse
-selbst, auf der ausschließlich CSS-Variablen gesetzt werden, und
-Element-Pairing-Selektoren im Geltungsbereich dieser Klasse. Die Gestaltungswerte
-sind Fachwerte der Variante. Dazu gehören die Werte der von Nextrap Style
-Base bereitgestellten `--nt-*`-Variablen für Farben, Rahmen, Hintergründe,
-Schriften und weitere visuelle Eigenschaften.
-
-Element Pairings gestalten ausschließlich das Zusammenspiel von Elementen,
-die als Geschwister aufeinander folgen, etwa einen CTA direkt vor dem Footer.
-Einzelne Elemente dürfen nicht über eigenständige Selektoren innerhalb der
-Variante gestylt werden. Die Details regelt [§ 2.2](2_Theme.md#-22-themevariants).
+CSS-Klassen am Markup gewählt, nicht über SCSS-Dateien. Die zulässigen
+Variantenregeln, Token-Werte und Element Pairings regelt
+[§ 2.2](2_Theme.md#-22-themevariants) abschließend.

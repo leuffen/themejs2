@@ -1,18 +1,10 @@
 # § 7 Repository-Entwicklung
 
-Pflege projektspezifische Regeln unter `AGENTS/`. Agent-Skills wie
-`modify-theme` dienen dem projektübergreifenden Einsatz. Übernimm die
-ThemeJS2-Regeln daher nicht in solche Skills. Bei fachlichem Konflikt hat
-das Repository-Regelwerk Vorrang.
-
-Der Name jeder nummerierten Regeldatei unter `AGENTS/` beginnt mit der
-Nummer des Hauptparagrafen und einem Unterstrich. Der Titel beginnt mit
-demselben Paragrafen, etwa `1_Zielsetzung.md` mit `§ 1 Zielsetzung`.
-Referenzen liegen unter `AGENTS/references/` in einem Unterverzeichnis,
-das genauso heißt wie die zugehörige Regeldatei ohne `.md`.
-Zu `2_Theme.md` gehört beispielsweise `AGENTS/references/2_Theme/`.
-
-Pro HTML-Element oder Web-Component-Instanz ist höchstens eine `style-*`-Klasse zulässig. Ein Style kann dokumentierte Modifier mit einem anderen Klassenpräfix anbieten.
+Die Repository-Regeln stehen ausschließlich im
+[Edit ThemeJS2 Styles](SKILL.md)-Skill. Nummerierte Regeldateien beginnen
+mit der Nummer des Hauptparagraphen und einem Unterstrich; References liegen
+unter `references/<Regeldatei-ohne-Endung>/`. Die Regel zur Anzahl der
+Style-Klassen steht in [§ 2.1.2](2_Theme.md#-212-struktur-eines-elements).
 
 ## § 7.1 Verbindliche Skills
 
@@ -48,16 +40,8 @@ benenne gegebenenfalls, was offenbleibt.
 
 ## § 7.2 Lokale und veröffentlichte Skills
 
-Das Verzeichnis `.agents/skills/` enthält ausschließlich Skills für die lokale
-Entwicklung von ThemeJS2. Es darf nicht mit dem npm-Paket veröffentlicht und
-nicht als Ablage für Skills verwendet werden, die Paketnutzer benötigen.
-
-Die für Kundenprojekte bestimmten Nutzungs-Skills, beispielsweise Bearbeitungs-
-und Content-Skills, müssen unter `skills/<skillName>/` liegen. Sie dienen der
-Nutzung von ThemeJS2, nicht der Entwicklung dieses Repositorys; die Abgrenzung
-regelt [§ 5 Skills](5_Skills.md). Das Root-Verzeichnis `skills/` ist
-Bestandteil des veröffentlichten npm-Pakets; jeder Skill erhält dort ein eigenes
-Unterverzeichnis.
+Für Ablage, Veröffentlichung und Geltungsbereich der Skills gilt
+[§ 5 Skills](5_Skills.md).
 
 ## § 7.3 Entwicklung, statischer Output und CDN
 
@@ -129,7 +113,7 @@ Layouts wiederverwendbar bleiben.
 | --- | --- | --- |
 | Themes | Mehrere Themes für Vergleich und Tests | Genau ein Theme in `_src/style.scss` |
 | Navbar und Footer | Feste Kombinationen mit direktem Markup unter `_layouts/website-*.html` | Genau eine Navbar direkt in `_layouts/50_navbar.html` und ein Footer direkt in `_layouts/60_footer.html` |
-| Auswahl und Ausblenden | Auswahl über `layout:`. Alle Website-Layouts bauen auf `blank` auf und verwenden die globalen Seitenschalter aus [§ 2.2](../bin/prompts/project.md#-22-layout-rahmen-und-sichtbarkeit). | Keine Variantenabfrage, Ausblendschalter oder Theme-Switcher-Abhängigkeit |
+| Auswahl und Ausblenden | Auswahl über `layout:`. Alle Website-Layouts bauen auf `blank` auf und verwenden die globalen Seitenschalter aus [§ 2.2](../../bin/prompts/project.md#-22-layout-rahmen-und-sichtbarkeit). | Keine Variantenabfrage, Ausblendschalter oder Theme-Switcher-Abhängigkeit |
 | Reduzierte Rahmen | `show_navbar`, `show_title` und `show_footer` am gewählten Website-Layout | Keine alternativen Rahmenkopien und kein `_includes/_styles/` |
 | Gemeinsame Bausteine | Fachliche Includes mit denselben Namen und Parametern wie in `_root` | Verbindliche gemeinsame Include-Struktur für Kundenprojekte |
 
@@ -220,7 +204,7 @@ Ein neues Kundenprojekt erhält den Inhalt von `_root/` als Projektwurzel und ve
 
 ## § 7.12 Dokumentation von Code-Blöcken
 
-Die Formatierungsregeln in [`.editorconfig`](../.editorconfig) sind Teil des
+Die Formatierungsregeln in [`.editorconfig`](../../.editorconfig) sind Teil des
 verbindlichen Code-Stils. Wende bei neuen und geänderten Dateien die für den
 jeweiligen Dateityp geltenden Regeln an.
 
