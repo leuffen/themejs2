@@ -2,6 +2,9 @@
 // Die Werte entsprechen den Eingabe-Tokens aus @nextrap/style-base.
 // Wird über assets/custom.scss nach der Theme-Basis eingebunden.
 
+// Lädt die individuellen Variant-Werte im Website-Layer.
+@use "./Customized-Variant";
+
 // Bindet die lokale Korrektur für den Übergang vom Glas-Hero zum Ribbon ein.
 @use "./bugfix-themejs2/tj-content-pane-hero-ribbon-abstand";
 

@@ -175,7 +175,7 @@ pusht oder merged keine Änderungen.
 
 Die [Agent-Regeln](prompts/project.md) beschreiben, wie `theme-develop` mit
 Layouts und Markdown-Vorlagen arbeitet. Die Auswahl von Farbvariablen und
-anderen Theme-Tokens ist im [SCSS-Skill](../skills/edit-scss/SKILL.md) beschrieben.
+anderen Theme-Tokens ist im [Projektentwicklungs-Skill](../skills/develop-themejs2-based-project/SKILL.md) beschrieben.
 
 Dommer nutzt für Start- und Leistungsseite `website-default`. Alle
 `website-*`-Layouts erben über `blank` von `20_body` und enthalten ihren Frame

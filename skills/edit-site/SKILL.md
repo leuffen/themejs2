@@ -91,7 +91,7 @@ CTA-Section ergänzen oder verschieben.
 | Kontakt, Karte oder Formular | [Kontakt](references/kontakt.md) |
 | `layout`, Section-Ebenen oder Slots | [Content Pane Layout](../content-pane-layout/SKILL.md) und [Content Pane Usage](../content-pane-usage/SKILL.md) |
 | Breakpoint-Klassen oder `style-{breakpoint}` | [TrunkJS Responsive](../trunkjs-responsive/SKILL.md) |
-| Website-Styles | [Edit SCSS](../edit-scss/SKILL.md) |
+| Website-Styles | [Develop ThemeJS2 Based Project](../develop-themejs2-based-project/SKILL.md) |
 
 Keine Praxisangaben, Leistungen, Personen, Bilder oder Linkziele erfinden.
 Gemeinsame Komponenten, Include-Schnittstellen und Theme-Implementierungen nur

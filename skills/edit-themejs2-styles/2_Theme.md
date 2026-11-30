@@ -188,6 +188,9 @@ Variantenklasse liegen in `theme/variants/_variant-<name>.scss` und werden
 über das Sass-Mixin `variant-<name>` eingebunden. Im Markup wird nur die
 CSS-Klasse gewählt, zum Beispiel `variant-dommer`.
 
+Produktspezifische Token-Abweichungen gehören nicht in diese Basis-Variants,
+sondern in die Customized Variant nach [§ 5 des Projekt-Skills](../develop-themejs2-based-project/SKILL.md#-5-customized-variant).
+
 Das [Variant-Beispiel](references/2_Theme/_variant-demonstration.scss) zeigt eine
 Klasse mit einem konkreten Primärwert und weiteren Nextrap-Tokens.
 
@@ -207,7 +210,7 @@ Der Entry deklariert die Layer-Reihenfolge vor der ersten CSS-Ausgabe:
 // Hält Website-Overrides nach der Theme-Basis und Utilities nach Komponenten.
 @layer reset, schemes, themes, website;
 @layer themes {
-  @layer tokens, base, typography, elements, components, patterns, utilities;
+  @layer tokens, base, typography, elements, components, patterns, utilities, variants;
 }
 ```
 
@@ -215,12 +218,13 @@ Der Entry deklariert die Layer-Reihenfolge vor der ersten CSS-Ausgabe:
 | --- | --- |
 | `reset` | Nextrap Reset |
 | `schemes` | globale Runtime-Scheme-Selektoren |
-| `themes.tokens` | Token-Defaults, Runtime-Ableitungen und Variants |
+| `themes.tokens` | Token-Defaults und Runtime-Ableitungen |
 | `themes.base` / `themes.typography` | Basisdarstellung und Typography |
 | `themes.elements` / `themes.components` | HTML-Defaults und NTE-/NTL-Styles |
 | `themes.patterns` | zusätzliche Klassen, Patterns und Misc |
 | `themes.utilities` | Nextrap Utilities |
-| `website` | User Base Styles und Website-Overrides |
+| `themes.variants` | wiederverwendbare Variant-Profile |
+| `website` | User Base Styles und Website-Overrides einschließlich Customized Variant |
 
 Für normale Deklarationen steigt die Priorität von links nach rechts.
 `!important` kehrt die Layer-Priorität um und ist kein Override-Konzept.
@@ -252,6 +256,13 @@ Das Beispiel setzt `theme/misc/dommer/_custom.scss` mit CSS-Ausgabe voraus.
 Mixins auf. Reine Mixin-Dateien wie die Style- und Variant-Beispiele oben
 brauchen weiterhin `@use` plus `@include`, gegebenenfalls in einem gemeinsamen
 CSS-Entry. Öffentliche Mixins werden mit `@forward` weitergereicht.
+
+Verwende keine CSS-`@import`-Anweisungen und keine gegenseitigen Imports
+zwischen Styles oder Variants. Der zentrale Entry und die Element-Entries
+regeln das Laden; die Layer regeln die Priorität. Technisch notwendige
+Sass-`@use`-Anweisungen für verwendete Mixins oder Sass-Members sind keine
+Alternative zur Layer-Reihenfolge. Für Produkt-Overrides gilt zusätzlich
+[§ 6 des Projekt-Skills](../develop-themejs2-based-project/SKILL.md#-6-layer-und-einbindung).
 
 ### § 2.3.3 Ein gemeinsamer Export
 
