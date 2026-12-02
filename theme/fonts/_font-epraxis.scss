@@ -1,0 +1,10 @@
+// Erhält die Typografie des ePraxis-Bestandsprofils.
+@mixin font-epraxis() {
+  .font-epraxis {
+    --nt-font-family: "Work Sans", sans-serif;
+    --nt-font-family-header: var(--nt-font-family);
+    --nt-font-size: 1rem;
+    --nt-font-size-header: 2rem;
+    --nt-line-height: 1.5;
+  }
+}

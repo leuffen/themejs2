@@ -4,24 +4,24 @@ Lies diese Reference vor dem Erstellen oder Bearbeiten von Theme-SCSS. Sie defin
 
 ## Theme-Struktur
 
+Verbindliche Struktur und Zuständigkeiten:
+[Development § 2](../../../../skills/themejs2-development/references/framework/2_Theme.md).
+
 ```text
-theme/<theme-name>.scss
-theme/<theme-name>/
-├── _theme.scss
-├── _runtime-settings.scss
-├── elements/
-│   └── <element>/<element>.scss
-├── classes/       # reusable semantic classes, only when needed
-├── tools/         # theme tools, only when needed
-├── variant/       # only when justified
-└── html-elements/ # only when justified
+theme/index.scss
+theme/elements/<element>/
+theme/variants/_variant-<name>.scss
+theme/colors/_color-<name>.scss
+theme/fonts/_font-<name>.scss
+theme/misc/<name>/
 ```
 
-- Folge einer vorhandenen Root Entry File für `theme/<theme-name>.scss`; erfinde kein anderes Export Pattern.
-- Erstelle optionale Ordner nicht vorsorglich und ändere die Theme-Struktur nicht ohne User Approval.
-- `_theme.scss` enthält das einzige `theme()` Entry Mixin, die Runtime-Initialisierung, Root Defaults und die `meta.load-css`-Aufrufe. Definiere unter `theme/**` keine weiteren Mixins.
-- Halte Component-, Variant- und Content-Flow-Deklarationen aus `_theme.scss` heraus. Lade gemeinsamen Main-Content-Rhythmus über ein eigenes `elements/tj-content-pane/`-Partial.
-- Halte jeden Output über den verwendenden Selector `:where(.theme-<theme-name>)` gescoped. Erzeuge niemals globales Theme-CSS.
+- Genau ein öffentliches `theme()`-Mixin; interne Profil-Mixins zentral registrieren.
+- Variant, Color und Font unabhängig am selben Träger wählen; keine getrennten
+  Kunden-Entries oder übergreifenden Profil-Overrides.
+- Component-, Variant- und Content-Flow-Deklarationen in zuständigen Partials.
+- Scope und Runtime-Ableitungen nach Development § 2.2.3; Farb- und Font-Defaults
+  bleiben leer.
 
 ## Content Flow und Section-Rhythmus
 

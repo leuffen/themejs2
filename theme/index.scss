@@ -5,12 +5,32 @@
 @use "@nextrap/style-typography" as typography;
 @use "@nextrap/style-button" as button;
 @use "@nextrap/style-utils" as utils;
-@use "variants/variant-mueller" as mueller;
-@use "variants/variant-raven" as raven;
-@use "variants/variant-unify" as unify;
-@use "variants/variant-epraxis" as epraxis;
-@use "variants/variant-osman" as osman;
-@use "variants/variant-dommer" as dommer;
+@use "variants/variant-default" as variant-default;
+@use "variants/variant-raven" as variant-raven;
+@use "variants/variant-dommer" as variant-dommer;
+@use "variants/variant-osman" as variant-osman;
+@use "variants/variant-epraxis" as variant-epraxis;
+@use "variants/variant-unify" as variant-unify;
+@use "colors/color-default" as color-default;
+@use "fonts/font-default" as font-default;
+@use "colors/color-mueller" as color-mueller;
+@use "fonts/font-mueller" as font-mueller;
+@use "colors/color-raven" as color-raven;
+@use "fonts/font-raven" as font-raven;
+@use "colors/color-dommer" as color-dommer;
+@use "fonts/font-dommer" as font-dommer;
+@use "colors/color-osman" as color-osman;
+@use "fonts/font-osman" as font-osman;
+@use "colors/color-epraxis" as color-epraxis;
+@use "fonts/font-epraxis" as font-epraxis;
+@use "colors/color-unify" as color-unify;
+@use "fonts/font-unify" as font-unify;
+
+// Nur aktive Profile materialisieren einen eigenen Runtime-Tokenbaum.
+// Die leeren Color-/Font-Defaults sind identisch mit dem Weglassen der Klassen.
+$profile-scopes: ".variant-default, .variant-raven, .variant-dommer, .variant-osman, .variant-epraxis, .variant-unify" + ", " +
+  ".color-mueller, .color-raven, .color-dommer, .color-osman, .color-epraxis, .color-unify" + ", " +
+  ".font-mueller, .font-raven, .font-dommer, .font-osman, .font-epraxis, .font-unify";
 
 // Liefert genau eine Theme-Basis; der aufrufende Scope bleibt durch :where spezifitätsfrei.
 @mixin theme() {
@@ -18,7 +38,8 @@
   @at-root {
     @layer reset, schemes, themes, website;
     @layer themes {
-      @layer tokens, base, typography, elements, components, patterns, utilities, variants;
+      @layer tokens, base, typography, elements, components, patterns, utilities,
+        variants, colors, fonts;
     }
   }
 
@@ -31,12 +52,15 @@
   }
 
   @layer themes.tokens {
-    @include base.runtime-theme-scoped();
+    // Berechnet abgeleitete Tokens aus den Eingaben desselben Profilträgers.
+    &, :where(#{$profile-scopes}) {
+      @include base.runtime-theme-scoped();
+    }
   }
 
   @layer themes.base {
     // Wertet die Tokens am jeweiligen Profilträger aus, statt berechnete Root-Werte zu erben.
-    &, :where(body, .variant-mueller, .variant-raven, .variant-unify, .variant-epraxis, .variant-osman, .variant-dommer) {
+    &, :where(body, #{$profile-scopes}) {
       @include typography.base();
       background: var(--nt-surface);
     }
@@ -47,6 +71,8 @@
     @include meta.load-css("../font/_vendor/work-sans");
     @include meta.load-css("../font/_vendor/font-ubuntu");
     @include meta.load-css("../font/_vendor/garamond");
+    @include meta.load-css("../font/_vendor/biorhyme");
+    @include meta.load-css("../font/_vendor/mona-sans");
     @include typography.style-typography();
   }
 
@@ -110,12 +136,32 @@
   }
 
   @layer themes.variants {
-    @include mueller.variant-mueller();
-    @include raven.variant-raven();
-    @include unify.variant-unify();
-    @include epraxis.variant-epraxis();
-    @include osman.variant-osman();
-    @include dommer.variant-dommer();
+    @include variant-default.variant-default();
+    @include variant-raven.variant-raven();
+    @include variant-dommer.variant-dommer();
+    @include variant-osman.variant-osman();
+    @include variant-epraxis.variant-epraxis();
+    @include variant-unify.variant-unify();
+  }
+
+  @layer themes.colors {
+    @include color-default.color-default();
+    @include color-mueller.color-mueller();
+    @include color-raven.color-raven();
+    @include color-dommer.color-dommer();
+    @include color-osman.color-osman();
+    @include color-epraxis.color-epraxis();
+    @include color-unify.color-unify();
+  }
+
+  @layer themes.fonts {
+    @include font-default.font-default();
+    @include font-mueller.font-mueller();
+    @include font-raven.font-raven();
+    @include font-dommer.font-dommer();
+    @include font-osman.font-osman();
+    @include font-epraxis.font-epraxis();
+    @include font-unify.font-unify();
   }
 
   // Optionale Website-Deklarationen behalten ihren dokumentierten Override-Layer.

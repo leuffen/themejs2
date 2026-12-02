@@ -2,7 +2,9 @@
 
 `@leuffen/themejs2/font/`: ubuntu, work-sans, opensans-regular,
 cinzel-opensans, garamond-opensans, urbanist-opensans (Paketstand prüfen).
-Geladene Familien wiederverwenden: `--nt-font-family`, `--nt-font-family-header`.
+Vorhandene `font-*`-Profile wählen; `font-default` ist leer. Individuelle
+Familien über `--nt-font-family` und `--nt-font-family-header` am gemeinsamen
+Profilträger setzen. [Font-Vertrag](../../framework/2_Theme.md#-222-themefonts).
 
 Weitere Module nur im zentralen SCSS-Entry. Exportierte Familien und
 ggf. Zielmetriken übernehmen: `$font-size-adjust-base` → `font-size-adjust:

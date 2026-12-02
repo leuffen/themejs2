@@ -17,5 +17,20 @@ Inputs: `--nt-primary`, `--nt-secondary`, `--nt-tertiary`,
 `--nt-radius`, `--nt-font-family`. Nur dokumentierte Inputs; `--nt-header` folgt normalerweise `--nt-text`.
 Abgeleitete Tokens nicht pauschal überschreiben.
 
+## Unabhängige Theme-Profile
+
+| Achse | Klassen |
+| --- | --- |
+| Variant | `variant-default`, `variant-raven`, `variant-dommer` |
+| Color | `color-default`, `color-mueller`, `color-raven`, `color-dommer` |
+| Font | `font-default`, `font-mueller`, `font-raven`, `font-dommer` |
+
+Osman, ePraxis und Unify bleiben je Achse als Bestandsprofile verfügbar.
+Color-/Font-Defaults sind leer. `variant-default` ist die bisherige
+Müller-Elementgestaltung; klassenlos gilt die gemeinsame Basis.
+Pro Achse maximal eine Klasse, alle am selben Träger. Ohne aktive Profile
+individuelle globale Tokens am Root, andernfalls am Profilträger im
+Layer `website`. [Development-Vertrag](../../themejs2-development/references/framework/2_Theme.md#-22-themevariants).
+
 `data-nt-scheme="light"`/`"dark"`: festes Scheme, sonst OS-Präferenz.
 `light-dark()` in Inputs möglich. Paketversion prüfen.

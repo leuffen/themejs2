@@ -2,7 +2,7 @@
 name: themejs2-development
 description: >
   Framework- und Produktentwicklung mit @leuffen/themejs2:
-  SCSS, TypeScript, Komponenten-Styles, Variants, Theme-Struktur und Build.
+  SCSS, TypeScript, Komponenten-Styles, Variant, Color, Font und Build.
 ---
 
 # ThemeJS2 Development
@@ -10,7 +10,7 @@ description: >
 ## § 1 Architektur
 
 Statische Websites; gemeinsame Theme-Basis. Funktion, Element-Style,
-Tokens und Variant trennen; vorhandene APIs/Mixins bevorzugen.
+Layout-Variant, Farb- und Font-Profil trennen; vorhandene APIs/Mixins bevorzugen.
 
 ## § 2 Zuständigkeiten
 
@@ -18,7 +18,7 @@ Tokens und Variant trennen; vorhandene APIs/Mixins bevorzugen.
 | --- | --- |
 | TrunkJS | Runtime, Utilities |
 | Nextrap | Components, Layouts, Base Styles |
-| ThemeJS2 | Website-Komposition, Element-Styles, Variants |
+| ThemeJS2 | Website-Komposition, Element-Styles, Variant, Color, Font |
 | Produkt | Inhalte, individuelle Overrides |
 
 Allgemeine Features/Fixes im zuständigen Framework implementieren.
@@ -34,6 +34,8 @@ theme/elements/<tag|id_<id>>/
   _style-<name>.usage.md
   classes/
 theme/variants/_variant-<name>.scss
+theme/colors/_color-<name>.scss
+theme/fonts/_font-<name>.scss
 theme/misc/<name>/
 ```
 
@@ -65,12 +67,11 @@ Zu Element-SCSS gleichnamige `.usage.md`, Front Matter nur `description`.
 Funktion, Voraussetzungen, Klassen, Modifier, Slots, Optionen, Beispiel.
 Markdown/Kramdown bevorzugen; HTML bei zusätzlichem Anwendungsfall.
 
-## § 5 Variants
+## § 5 Variant, Color und Font
 
-`theme/variants/_variant-<name>.scss` → `variant-<name>` am Träger (meist
-`body`). Custom Properties; gezielte Element-Anpassungen, Pairings mit
-`+`/`~`. Funktionale Styles nach Elements. Vorhandene `--nt-*` verwenden;
-neue `--theme-*` nur mit Freigabe. Markup bleibt beim Variant-Wechsel gleich.
+Drei unabhängig kombinierbare Profilachsen am selben Träger (meist `body`):
+`variant-*` für Layout/Element-Pairings, `color-*` für Farbrollen,
+`font-*` für Typografie. Vollständiger Vertrag: [Framework § 2.2](references/framework/2_Theme.md#-22-themevariants).
 
 ## § 6 SCSS-Architektur
 
@@ -80,7 +81,7 @@ Ein öffentliches `theme()` in `theme/index.scss`. Layers:
 @layer reset, schemes, themes, website;
 @layer themes {
   @layer tokens, base, typography, elements,
-    components, patterns, utilities, variants;
+    components, patterns, utilities, variants, colors, fonts;
 }
 ```
 
@@ -96,7 +97,7 @@ Zweck dokumentieren, später zuordnen. Layer `themes.patterns`.
 ## § 8 Produktprojekte
 
 `docs/_scss/`: `index.scss`, `Customized-Variant.scss`, bei Bedarf
-`elements/`, `misc/`. Tokens am Variant-Träger im Layer `website`.
+`elements/`, `misc/`. Tokens am gemeinsamen Profilträger im Layer `website`.
 Kein zweiter Theme-Entry. PageBuilder-Sonderregeln nur in markierter Session.
 
 ## § 9 Entwicklungsworkflow

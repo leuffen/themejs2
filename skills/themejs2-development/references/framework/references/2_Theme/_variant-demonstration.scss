@@ -1,8 +1,11 @@
-// Definiert die Palette für Seiten mit der Klasse variant-demonstration.
+// Zeigt ein wiederverwendbares Layoutprofil ohne Farb- oder Font-Definitionen.
 @mixin variant-demonstration() {
   .variant-demonstration {
-    --nt-primary: #174d73;
-    --nt-text: var(--nt-primary);
-    --nt-border: color-mix(in srgb, var(--nt-primary) 35%, transparent);
+    --nt-container-max: 1120px;
+    --nt-radius: .25rem;
+  }
+
+  .variant-demonstration ntl-hero + ntl-card-row.style-ribbon {
+    margin-block-start: 0;
   }
 }

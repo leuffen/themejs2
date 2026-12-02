@@ -23,7 +23,7 @@ Die Hauptaussage bleibt in `main`, das direkte Markdown-Bild wird
 automatisch `aside` zugeordnet. Die Bühne nutzt auf Desktop die
 Viewport-Höhe; mobil folgt das Porträt nach dem Text im Hochformat.
 Geeignet für eine persönliche Vorstellung oder den Einstieg eines
-Beratungsangebots. Der Style funktioniert mit jeder `variant-*`-Palette.
+Beratungsangebots. Der Style funktioniert mit jedem `color-*`-Profil.
 
 Keine eigenen Modifier. Die Nextrap-Modifier `reverse-desktop` und
 `with-justify-*` bleiben als dokumentierte Bibliotheksausnahmen verfügbar.

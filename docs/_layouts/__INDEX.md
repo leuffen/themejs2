@@ -13,13 +13,12 @@ genau einen Content Pane und seinen Footer direkt in derselben Datei.
 | `website-raven` | Topbar | Raven |
 | `website-unify` | Unify | Unify |
 
-`website-default` ist neutral; das visuelle Profil kommt aus dem jeweiligen
-Scope in `docs/_config.yml`. Die vorhandenen Styles benötigen bei Osman,
-Müller, Raven, Unify und ePraxis weiterhin `body_class: theme-<name>` am
-HTML-Element. `theme_profile` setzt zusätzlich die bestehende Body-Klasse und am
-Default-Frame einen neutralen Profil-Wrapper. Dieser erhält Dommers
-vorhandene Direktkind-Selektoren trotz der technischen Body-Wrapper.
-Diese Layout-Migration ändert die SCSS-Entries nicht.
+`website-default` ist neutral. `body_class` im jeweiligen Scope von
+`docs/_config.yml` oder im Seiten-Front-Matter wählt unabhängig Variant,
+Color und Font, z. B. `variant-default color-mueller font-dommer`.
+Das bisherige Demo-Feld `theme_profile` ist nur ein Fallback bei fehlender
+`body_class`; es wählt alle drei Profile (Müller: `variant-default`).
+Der Website-Frame bleibt von der Klassenwahl unabhängig.
 
 ## Seitenschalter und Parameter
 

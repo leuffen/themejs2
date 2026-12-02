@@ -53,18 +53,20 @@ Tatsächlichen Entry/Build prüfen; abweichende Namen nur bei Projektkonvention.
 
 ## § 5 Customized Variant
 
-Vorhandene Basis-Variant (`variant-dommer` o. ä., ggf. Default) wählen.
-Nur individuelle Farben, Fonts, Abstände, Radius über vorhandene
-semantische `--nt-*` in `docs/_scss/Customized-Variant.scss`.
-Tatsächlicher Variant-Träger (meist body), auf gewählte Klasse bzw.
-klassenlosen Default begrenzen; andere Variants unverändert.
+Basis-Profile für Variant, Color und Font unabhängig wählen.
+Individuelle Farb-, Font- und Layout-Tokens über vorhandene semantische
+`--nt-*` in `docs/_scss/Customized-Variant.scss` überschreiben.
+Mit aktiven Profilen: gemeinsamer Profilträger (meist Body); ohne aktive
+Profile: Root. Auf gewünschte Klasse begrenzen; andere Profile unverändert.
 Keine neue Basis-Variant, funktionalen Styles, Token-Skala, `theme()`,
 `!important`.
 
 ```scss
 @layer website {
-  :where(body.variant-dommer) {
+  :where(body.color-dommer) {
     --nt-primary: #3f4632;
+  }
+  :where(body.variant-default) {
     --nt-radius: 0.5rem;
   }
 }
@@ -77,8 +79,8 @@ funktionale Styles nach § 4.
 ## § 6 Layer und Einbindung
 
 [Framework § 2.3.1](../framework/2_Theme.md#-231-theme-mixin-und-layer):
-`reset, schemes, themes, website` vor CSS; `variants` nach `utilities`
-in themes. Basis in themes.variants, Produkt in website; gleicher Träger,
+`reset, schemes, themes, website` vor CSS; `variants`, `colors`, `fonts`
+nach `utilities` in themes. Produkt in `website`; gleicher Profilträger,
 normale Deklarationen ohne Zusatzspezifität.
 
 Kein CSS-`@import`, gegenseitige Imports, `@use` in Customized Variant/

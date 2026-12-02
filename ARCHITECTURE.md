@@ -88,7 +88,8 @@ bleiben unabhängig vom eigenständigen HMR-Dialog des Vite-Plugins.
 ## Theme-Konfiguration
 
 Alle Websites laden unter `_src` dieselbe gemeinsame `theme()`-Basis;
-eine `variant-*`-Klasse am Body wählt das visuelle Profil. Parallele Varianten
+drei optionale Klassen am Body wählen Layout (`variant-*`), Farbpalette
+(`color-*`) und Typografie (`font-*`) unabhängig. Parallele Varianten
 unter `docs/_layouts/website-*.html` gehören zur Präsentations- und
 Testumgebung.
 
@@ -98,13 +99,15 @@ Eine Endseite wählt den Rahmen über ihr Jekyll-Layout:
 
 ```yaml
 layout: website-raven
-theme_profile: raven
+body_class: "variant-raven color-raven font-raven"
 ```
 
 Das Layout erbt von `blank` und enthält Navbar, Page-Header, Content Pane und
 Footer direkt. `website-default` basiert auf dem bisherigen Dommer-Frame.
-`theme_profile` aktiviert unabhängig davon die visuelle Body-Klasse
-`variant-<name>`. Separate Theme-SCSS-Entries entfallen.
+`body_class` enthält die gewünschten Profilklassen, unabhängig vom Layout.
+Beispiel: `variant-default color-mueller font-dommer`. Das alte Demo-Feld
+`theme_profile` ist ein Fallback ohne `body_class`.
+[Profil-Vertrag](skills/themejs2-development/references/framework/2_Theme.md#-22-themevariants).
 `show_navbar`, `show_title` und `show_footer` ersetzen reduzierte Frame-Layouts.
 
 Das Seitenverzeichnis auf `docs/index.md` verlinkt die Endseiten direkt.
@@ -114,7 +117,7 @@ Der Dateipfad unter `docs/` bestimmt die URL der Demo-Seite.
 
 1. `_root/` als Projektwurzel kopieren; Jekyll-Inhalte liegen darin unter `docs/`.
 2. Die gemeinsame Sass-API unter `docs/_src/style.scss` laden und eine
-   passende Body-Variant wählen, etwa `variant-osman`.
+   passende Body-Profile wählen, etwa `variant-osman color-osman font-osman`.
 3. Kundendaten in `docs/_data/` eintragen. Die Vorlage enthält genau einen festen Rahmen:
    Navbar-Markup in `docs/_layouts/50_navbar.html`, Footer-Markup in `docs/_layouts/60_footer.html`.
 4. Für einen anderen Kundenrahmen das gewünschte Demo-Markup in diese Dateien übernehmen

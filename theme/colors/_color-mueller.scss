@@ -1,0 +1,19 @@
+// Setzt ausschließlich die Farbrollen des Müller-Profils.
+@mixin color-mueller() {
+  .color-mueller {
+    --nt-primary: #e30613;
+    --nt-accent: #167a68;
+    --nt-neutral: #6c6c6c;
+    --nt-secondary: #3b3b3b;
+    --nt-surface: #f4f4f4;
+    --nt-surface-muted: #dedede;
+    --nt-surface-raised: #fff;
+    --nt-text: #505050;
+    --nt-text-muted: #6c6c6c;
+    --nt-header: #3b3b3b;
+    --nt-border: #d6d6d6;
+    --nt-link: var(--nt-primary);
+    --nt-link-hover: #b80410;
+    --nt-focus: #a9000c;
+  }
+}

@@ -3,8 +3,14 @@ layout: 10_blanc
 ---
 
 
-<!-- Die Variant lebt am Body, damit Token-Ableitungen und Grundtypografie am selben Element wirken. -->
-<body class="{{ page.body_class | escape }}{% if page.theme_profile %} variant-{{ page.theme_profile | escape }}{% endif %}">
+<!-- Direkte Body-Klassen wählen die drei Profile unabhängig. Das Demo-Preset bleibt als Fallback. -->
+{% assign body_classes = page.body_class | default: '' %}
+{% if body_classes == '' and page.theme_profile %}
+  {% assign variant_profile = page.theme_profile %}
+  {% if variant_profile == 'mueller' %}{% assign variant_profile = 'default' %}{% endif %}
+  {% capture body_classes %}variant-{{ variant_profile }} color-{{ page.theme_profile }} font-{{ page.theme_profile }}{% endcapture %}
+{% endif %}
+<body class="{{ body_classes | escape }}">
 {% include fragments/loader.html %}
 <tj-loader>
 <micx-cdn-image-loader default-size-adjust=":1;1200:1">
