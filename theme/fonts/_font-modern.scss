@@ -1,0 +1,11 @@
+// Geometrische Headings mit funktionalem Body.
+@mixin font-modern() {
+  .font-modern {
+    --nt-font-family: "Roboto", sans-serif;
+    --nt-font-family-header: "Urbanist", sans-serif;
+    --nt-font-weight-base: 400;
+    --nt-font-weight-header: 600;
+    --nt-line-height: 1.55;
+    --nt-line-height-header: 1.2;
+  }
+}

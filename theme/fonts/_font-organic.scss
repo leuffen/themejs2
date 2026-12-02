@@ -1,0 +1,11 @@
+// Markante Slab-Serif-Headlines mit ruhigem Body.
+@mixin font-organic() {
+  .font-organic {
+    --nt-font-family: "Work Sans", sans-serif;
+    --nt-font-family-header: "BioRhyme", serif;
+    --nt-font-weight-base: 400;
+    --nt-font-weight-header: 500;
+    --nt-line-height: 1.6;
+    --nt-line-height-header: 1.2;
+  }
+}

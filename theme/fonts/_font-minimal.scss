@@ -1,0 +1,11 @@
+// Klare Hierarchie mit einer Grotesk-Familie.
+@mixin font-minimal() {
+  .font-minimal {
+    --nt-font-family: "CDN Grotesk", sans-serif;
+    --nt-font-family-header: var(--nt-font-family);
+    --nt-font-weight-base: 400;
+    --nt-font-weight-header: 700;
+    --nt-line-height: 1.55;
+    --nt-line-height-header: 1.2;
+  }
+}

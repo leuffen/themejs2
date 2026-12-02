@@ -26,6 +26,19 @@ Abgeleitete Tokens nicht pauschal überschreiben.
 | Font | `font-default`, `font-mueller`, `font-raven`, `font-dommer` |
 
 Osman, ePraxis und Unify bleiben je Profile Axis verfügbar.
+
+| Font Profile | Heading | Body |
+| --- | --- | --- |
+| `font-editorial` | EB Garamond | Open Sans |
+| `font-organic` | BioRhyme | Work Sans |
+| `font-digital` | Ubuntu | Open Sans |
+| `font-minimal` | CDN Grotesk | CDN Grotesk |
+| `font-classic` | EB Garamond | EB Garamond |
+| `font-heritage` | Cinzel | Open Sans |
+| `font-modern` | Urbanist | Roboto |
+
+Die Font Profiles sind unabhängig von Variant und Color kombinierbar.
+
 Color-/Font-Defaults sind leer. `variant-default` ist die bisherige
 Müller-Elementgestaltung; klassenlos gilt die gemeinsame Basis.
 Je Profile Axis maximal eine CSS-Klasse, alle am selben Scope-Element.
