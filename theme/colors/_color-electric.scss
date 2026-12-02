@@ -1,0 +1,17 @@
+// Intensives Blau mit Lime-Akzent.
+@mixin color-electric() {
+  .color-electric {
+    --nt-primary: light-dark(#3047b0, #a5b6ff);
+    --nt-secondary: light-dark(#202851, #b8c5f8);
+    --nt-accent: light-dark(#d4f542, #d4f542);
+    --nt-neutral: #69738c;
+    --nt-surface: light-dark(#f0f3ff, #202851);
+    --nt-text: light-dark(#202851, #f0f3ff);
+    --nt-text-on-primary: light-dark(white, black);
+    --nt-text-on-secondary: light-dark(white, black);
+    --nt-text-on-accent: black;
+    --nt-surface-muted: light-dark(color-mix(in oklch, #f0f3ff, #3047b0 8%),
+      color-mix(in oklch, #202851, #a5b6ff 9%));
+    --nt-surface-raised: light-dark(white, color-mix(in oklch, #202851, #a5b6ff 14%));
+  }
+}

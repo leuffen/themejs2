@@ -1,0 +1,11 @@
+// Dynamische Headings mit neutralem Body.
+@mixin font-digital() {
+  .font-digital {
+    --nt-font-family: "Open Sans", sans-serif;
+    --nt-font-family-header: "Ubuntu", sans-serif;
+    --nt-font-weight-base: 400;
+    --nt-font-weight-header: 500;
+    --nt-line-height: 1.5;
+    --nt-line-height-header: 1.2;
+  }
+}

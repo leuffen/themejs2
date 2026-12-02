@@ -1,0 +1,21 @@
+// Dunkle Nord-Palette mit Frost- und Aurora-Akzenten.
+@mixin color-nord-dark() {
+  .color-nord-dark {
+    --nt-primary: #88c0d0;
+    --nt-secondary: #81a1c1;
+    --nt-accent: #ebcb8b;
+    --nt-neutral: #4c566a;
+    --nt-surface: #2e3440;
+    --nt-text: #eceff4;
+    --nt-text-on-primary: black;
+    --nt-text-on-secondary: black;
+    --nt-text-on-accent: black;
+    --nt-surface-muted: #3b4252;
+    --nt-surface-raised: #434c5e;
+    --nt-border: #4c566a;
+  }
+
+  .color-nord-dark:not(:where([data-nt-scheme], [data-nt-scheme] *)) {
+    color-scheme: dark;
+  }
+}

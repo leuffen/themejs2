@@ -1,0 +1,17 @@
+// Warme Erdtöne mit Sand-Akzent.
+@mixin color-terracotta() {
+  .color-terracotta {
+    --nt-primary: light-dark(#914734, #e7a38a);
+    --nt-secondary: light-dark(#633a32, #d6a99b);
+    --nt-accent: light-dark(#dec69a, #dec69a);
+    --nt-neutral: #8e704f;
+    --nt-surface: light-dark(#faeee5, #31221f);
+    --nt-text: light-dark(#3d2925, #faeee5);
+    --nt-text-on-primary: light-dark(white, black);
+    --nt-text-on-secondary: light-dark(white, black);
+    --nt-text-on-accent: black;
+    --nt-surface-muted: light-dark(color-mix(in oklch, #faeee5, #914734 8%),
+      color-mix(in oklch, #31221f, #e7a38a 9%));
+    --nt-surface-raised: light-dark(white, color-mix(in oklch, #31221f, #e7a38a 14%));
+  }
+}

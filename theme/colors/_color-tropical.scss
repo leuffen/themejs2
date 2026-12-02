@@ -1,0 +1,17 @@
+// Tropisches Türkis mit Coral-Akzent.
+@mixin color-tropical() {
+  .color-tropical {
+    --nt-primary: light-dark(#00687d, #77d6e8);
+    --nt-secondary: light-dark(#093b44, #a0d4d8);
+    --nt-accent: light-dark(#ff8d7b, #ff8d7b);
+    --nt-neutral: #66868a;
+    --nt-surface: light-dark(#e5faff, #142e35);
+    --nt-text: light-dark(#203133, #e5faff);
+    --nt-text-on-primary: light-dark(white, black);
+    --nt-text-on-secondary: light-dark(white, black);
+    --nt-text-on-accent: black;
+    --nt-surface-muted: light-dark(color-mix(in oklch, #e5faff, #00687d 8%),
+      color-mix(in oklch, #142e35, #77d6e8 9%));
+    --nt-surface-raised: light-dark(white, color-mix(in oklch, #142e35, #77d6e8 14%));
+  }
+}

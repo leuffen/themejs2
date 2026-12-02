@@ -1,0 +1,17 @@
+// Safran und warme Brauntöne mit sonnigem Akzent.
+@mixin color-saffron() {
+  .color-saffron {
+    --nt-primary: light-dark(#805000, #f2bd66);
+    --nt-secondary: light-dark(#3e2a1e, #e2bfa2);
+    --nt-accent: light-dark(#ffbe2e, #ffbe2e);
+    --nt-neutral: #947b60;
+    --nt-surface: light-dark(#fff5ee, #30261c);
+    --nt-text: light-dark(#30261c, #fff5ee);
+    --nt-text-on-primary: light-dark(white, black);
+    --nt-text-on-secondary: light-dark(white, black);
+    --nt-text-on-accent: black;
+    --nt-surface-muted: light-dark(color-mix(in oklch, #fff5ee, #805000 8%),
+      color-mix(in oklch, #30261c, #f2bd66 9%));
+    --nt-surface-raised: light-dark(white, color-mix(in oklch, #30261c, #f2bd66 14%));
+  }
+}
