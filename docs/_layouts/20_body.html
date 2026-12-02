@@ -15,7 +15,12 @@ layout: 10_blanc
 </tj-loader>
 <tj-loader-scroll-restore></tj-loader-scroll-restore>
 
-<nte-theme-switcher themes="{{ page.theme_classes}}"></nte-theme-switcher>
+<!-- Schaltet die vorhandenen Theme-Profile unabhängig am Body um. -->
+<nte-theme-switcher
+    data-variant="variant-default variant-dommer variant-epraxis variant-osman variant-raven variant-unify"
+    data-color="color-default color-dommer color-epraxis color-mueller color-osman color-raven color-unify"
+    data-font="font-default font-dommer font-epraxis font-mueller font-osman font-raven font-unify">
+</nte-theme-switcher>
 <nte-feedback></nte-feedback>
 
 <!-- Stellt die bisherigen seitenweiten Meldungen nach dem Inhalt bereit. -->

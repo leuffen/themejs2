@@ -3,6 +3,9 @@
 import "./leuffen-tjs2.scss";
 import "@leuffen/themejs2";
 
+// Registriert den Profile Switcher ausschließlich für die Demo.
+import "@nextrap/nte-theme-switcher";
+
 // Registriert das Spaltenlayout für die Demo über den verlinkten Paket-Entrypoint.
 import "@nextrap/ntl-columns";
 
