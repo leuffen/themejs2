@@ -4,5 +4,29 @@
 @mixin with-lightbox() {
   ntl-image-gallery.with-lightbox {
     @include gallery.with-lightbox();
+
+    // Dezenter Fade über den öffentlichen Dialog-Part; ohne Top-Layer-Transitions sofort öffnen/schließen.
+    @media (prefers-reduced-motion: no-preference) {
+      @supports (transition-behavior: allow-discrete) and (overlay: auto) and selector(ntl-image-gallery::part(lightbox):open) {
+        &::part(lightbox) {
+          transition: opacity 150ms ease-in, display 150ms allow-discrete,
+            overlay 150ms allow-discrete;
+        }
+
+        &::part(lightbox):not(:open) {
+          opacity: 0;
+        }
+
+        &::part(lightbox):open {
+          opacity: 1;
+          transition-duration: 180ms;
+          transition-timing-function: ease-out;
+
+          @starting-style {
+            opacity: 0;
+          }
+        }
+      }
+    }
   }
 }
