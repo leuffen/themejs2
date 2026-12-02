@@ -1,9 +1,6 @@
 # Repository-Regeln
 
-Für die Entwicklung in diesem Repository gilt ausschließlich
-der folgende verbindliche Skill:
+- [Usage](skills/themejs2-usage/SKILL.md) vor Website-Komposition, Content- und Komponenten-Nutzung vollständig lesen.
+- [Development](skills/themejs2-development/SKILL.md) vor Entwicklungsarbeiten vollständig lesen und anwenden.
 
-[Edit ThemeJS2 Styles](skills/edit-themejs2-styles/SKILL.md)
-
-Dieser Skill ist vor Beginn jeder Entwicklungsarbeit vollständig
-zu lesen und anzuwenden.
+Die jeweils verlinkten References sind gemäß den Ladebedingungen verbindlich. Bei gemischten Aufgaben beide Skills verwenden.

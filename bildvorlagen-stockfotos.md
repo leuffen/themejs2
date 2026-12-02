@@ -6,7 +6,7 @@ passenden Motive anhand ihrer Beschreibung und übernimm die vollständige URL.
 
 Für Stock-Kennungen (`/leu-stock/` oder `AdobeStock_`), Personenbezug und den
 Schutz vorhandener Kundenbilder gelten die
-[Bildregeln](skills/page-specific-rules/references/images.md).
+[Bildregeln](skills/themejs2-usage/references/page-specific-rules/references/images.md).
 
 Titelbilder für Startseite:
 ![Generisch Titelbild für Ärzte](https://cdn.leuffen.de//leu-stock/v2/212/125-58_gfedcba/AdobeStock_437404171.webp)

@@ -17,7 +17,7 @@ project_findings: |-
   | Auftrag und Seiten | `docs/themes/dommer/_AUFTRAG.md`, `dommer-start.md` und `dommer-leistungen.md`. Beide Seiten verwenden bereits `ntl-columns`. |
   | Frame | Das im Auftrag genannte `theme-dommer` entspricht `docs/_layouts/website-dommer.html`. `docs/_config.yml` wählt diesen Frame nur für `themes/dommer`. |
   | Meldungen und Navigation | `<leuffen-announcements>` steht bereits vor `#navbar`. Die Dommer-Demo hat zusätzlich eine fiktive Ersatzmeldung. Fixierung und Verhalten ohne Meldungen sind im Browser noch zu prüfen. |
-  | Content Pane | Der Frame übergibt den Markdown-Inhalt einmal an `<tj-content-pane pre-parser="text-block">`. Die lokalen Vertragsreferenzen liegen unter `skills/edit-themejs2-styles/references/4_Libraries/content-pane-usage/` und `content-pane-layout/`. |
+  | Content Pane | Der Frame übergibt den Markdown-Inhalt einmal an `<tj-content-pane pre-parser="text-block">`. Die lokalen Vertragsreferenzen liegen unter `skills/themejs2-usage/references/content-pane-usage/` und `content-pane-layout/`. |
   | SCSS und Hero | `theme/dommer/index.scss` existiert bereits und wird über `theme/index.scss` eingebunden. Der vorhandene Hero-Style liegt in `theme/elements/ntl-hero/_style-dommer.scss`, mit gleichnamiger Usage-Datei. Der Demo-Einstieg `docs/_src/style.scss` lädt die gemeinsame Theme-Basis. |
 
   Die Startseitenreferenz führt vom Hero zur Praxisvorstellung und zu den Sprechzeiten. Die Leistungsreferenz zeigt nach dem Hero acht Leistungsblöcke und danach die Sprechzeiten. Das ist die inhaltliche Zuordnung; die einzelne FAQ-Section mit Plus vor dem Link kommt aus dem Auftrag. ([zahnzentral-melle.de](https://zahnzentral-melle.de/))
