@@ -4,7 +4,7 @@
     display: block;
 
     // Jeder weitere Hauptabschnitt erhält genau einen Abstand; verschachtelte Layouts nicht.
-    :where(& > :is(section, ntl-hero, ntl-2col, ntl-card-row, ntl-card-grid, ntl-columns) + :is(section, ntl-hero, ntl-2col, ntl-card-row, ntl-card-grid, ntl-columns)) {
+    :where(& > :is(section, ntl-hero, ntl-2col, ntl-card-row, ntl-card-grid, ntl-columns, ntl-image-gallery) + :is(section, ntl-hero, ntl-2col, ntl-card-row, ntl-card-grid, ntl-columns, ntl-image-gallery)) {
       margin-block-start: var(--nt-spacing-section);
     }
 

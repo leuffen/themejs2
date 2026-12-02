@@ -1,0 +1,18 @@
+@use "style-default" as gallery-1;
+@use "style-masonry" as gallery-2;
+@use "style-bento" as gallery-3;
+@use "style-justified" as gallery-4;
+@use "with-zoom" as gallery-5;
+@use "with-motion" as gallery-6;
+@use "with-grayscale" as gallery-7;
+@use "with-lightbox" as gallery-8;
+
+// Gibt die Gallery-Varianten und kombinierbaren Modifier über den gemeinsamen Theme-Entry aus.
+@include gallery-1.style-default();
+@include gallery-2.style-masonry();
+@include gallery-3.style-bento();
+@include gallery-4.style-justified();
+@include gallery-5.with-zoom();
+@include gallery-6.with-motion();
+@include gallery-7.with-grayscale();
+@include gallery-8.with-lightbox();

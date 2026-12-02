@@ -1,0 +1,10 @@
+@use "@nextrap/ntl-image-gallery" as gallery;
+
+// Bento-Galerie über die öffentliche Nextrap-Mixin-API bereitstellen.
+@mixin style-bento() {
+  ntl-image-gallery.style-bento {
+    @include gallery.bento-style();
+    max-width: var(--nt-container-width);
+    margin-inline: auto;
+  }
+}

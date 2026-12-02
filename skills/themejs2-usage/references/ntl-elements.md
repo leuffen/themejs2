@@ -10,6 +10,7 @@ Styles/Modifier. Usage-Vertrag vor Upstream-Beispiel; Paketstand prüfen.
 | [ntl-card-row](https://github.com/nextrap/nextrap-monorepo/blob/main/nextrap-layout/ntl-card-row/.ai-usage-info.md) | Direkte Sections werden Cards; Header/Footer-Slots; `--cols` = Breite je Card im 12er-Raster, ggf. Card-Override; `--gutter-x/y` mit Einheit, `--breakpoint`, `--min-width`, `--max-width`. Mobile stapelt; horizontale Folge nur bei dokumentiertem Modifier. |
 | [ntl-card-grid](https://github.com/nextrap/nextrap-monorepo/blob/main/nextrap-layout/ntl-card-grid/README.md) | Explizite Cards; `--cols` = Anzahl Grid-Spalten, `--cols-tablet`, `--cols-mobile`; `with-min-width` mit `--min-width` und optional `--max-width`, sofern im verwendeten Style verfügbar. |
 | [ntl-columns](https://github.com/nextrap/nextrap-monorepo/blob/main/nextrap-layout/ntl-columns/.ai-usage-info.md) | Center als Default, Slots `start`, `end`; `.aside` für Auto-End; `--start-cols`, `--center-cols`, `--end-cols`, `--breakpoint`; dokumentierte Klassen `desktop`, `mobile`, `reverse`, `preserve-empty`. |
+| [ntl-image-gallery](https://github.com/nextrap/nextrap-monorepo/blob/main/nextrap-layout/ntl-image-gallery/.ai-usage-info.md) | Direkte Bilder und Markdown-Bildabsätze; `--aspect-ratio`, `--min-image-width`, `--gap`, `--breakpoint`, optional `with-lightbox`. |
 | [ntl-footer](https://github.com/nextrap/nextrap-monorepo/blob/main/nextrap-layout/ntl-footer/README.md) | Footer-Komposition; tatsächliches Website-Layout und Paketquellen prüfen. Keine nicht dokumentierten Optionen annehmen. |
 
 `--cols`: Row = 12er-Breite, Grid = Track-Anzahl. Defaults/Breakpoints prüfen.
@@ -31,6 +32,7 @@ Element-Usage verlinkt, jeweilige Sidecar vor Nutzung lesen.
 | [ntl-2col](../../../theme/elements/ntl-2col/ntl-2col.usage.md) | `style-card`, `style-cta`, `style-default`, `style-faq`, `style-feature-grid`, `style-feature`, `style-form`, `style-hero`, `style-logo-cloud`, `style-saas-hero`, `style-step`, `style-subpage-lead`, `style-subscribe`, `style-testimonial`, `style-video` |
 | [ntl-card-row](../../../theme/elements/ntl-card-row/ntl-card-row.usage.md) | `style-default`, `style-feature-list`, `style-footer`, `style-metrics`, `style-pricing`, `style-ribbon`, `style-stories`, `style-testimonial`, `style-timeline`, `style-tool-gallery` |
 | [ntl-columns](../../../theme/elements/ntl-columns/ntl-columns.usage.md) | `style-default` |
+| [ntl-image-gallery](../../../theme/elements/ntl-image-gallery/ntl-image-gallery.usage.md) | `style-default`, `style-masonry`, `style-bento`, `style-justified`; `with-zoom`, `with-motion`, `with-grayscale`, `with-lightbox` |
 | [ntl-hero](../../../theme/elements/ntl-hero/ntl-hero.usage.md) | `style-campaign`, `style-default`, `style-dommer`, `style-editorial`, `style-image-text`; [.hero-box](../../../theme/elements/ntl-hero/classes/_hero-box.usage.md), [.hero-button-bar](../../../theme/elements/ntl-hero/classes/_hero-button-bar.usage.md) |
 
 [Hero-Komposition](hero-and-composition.md).

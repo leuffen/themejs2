@@ -1,0 +1,10 @@
+@use "@nextrap/ntl-image-gallery" as gallery;
+
+// Automatisches Raster über die öffentliche Nextrap-Mixin-API bereitstellen.
+@mixin style-default() {
+  ntl-image-gallery.style-default {
+    @include gallery.default-style();
+    max-width: var(--nt-container-width);
+    margin-inline: auto;
+  }
+}

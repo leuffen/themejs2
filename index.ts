@@ -27,6 +27,7 @@ import "@leuffen/announcements";
 import "@nextrap/ntl-2col";
 import "@nextrap/ntl-columns";
 import "@nextrap/ntl-hero";
+import "@nextrap/ntl-image-gallery";
 import "@nextrap/nte-slider";
 import "@nextrap/ntl-card-row";
 import "@nextrap/ntl-card-grid";

@@ -124,6 +124,7 @@ $profile-scopes: ".variant-default, .variant-raven, .variant-dommer, .variant-os
     @include meta.load-css("./elements/ntl-card-row/ntl-card-row");
     @include meta.load-css("./elements/ntl-columns/ntl-columns");
     @include meta.load-css("./elements/ntl-hero/ntl-hero");
+    @include meta.load-css("./elements/ntl-image-gallery/ntl-image-gallery");
     @include meta.load-css("./elements/tj-content-pane/tj-content-pane");
   }
 

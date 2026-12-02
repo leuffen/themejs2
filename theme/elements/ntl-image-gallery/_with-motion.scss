@@ -1,0 +1,8 @@
+@use "@nextrap/ntl-image-gallery" as gallery;
+
+// Hover-Bewegung über die öffentliche Nextrap-Mixin-API bereitstellen.
+@mixin with-motion() {
+  ntl-image-gallery.with-motion {
+    @include gallery.with-motion();
+  }
+}
