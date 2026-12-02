@@ -59,6 +59,7 @@
         "@nextrap/nte-consent-blocker": "^2.0.2",
         "@nextrap/nte-demo-viewer": "^2.0.0",
         "@nextrap/nte-dialog-component": "^2.0.0",
+        "@nextrap/nte-downloads": "^1.0.0",
         "@nextrap/nte-feedback": "^2.0.0",
         "@nextrap/nte-image": "^2.0.2",
         "@nextrap/nte-input": "^2.0.1",

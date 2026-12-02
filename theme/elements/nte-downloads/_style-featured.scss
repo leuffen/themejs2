@@ -1,0 +1,6 @@
+@use "@nextrap/nte-downloads" as downloads;
+
+// Hervorgehobene Downloads.
+nte-downloads.style-featured {
+  @include downloads.featured-style();
+}

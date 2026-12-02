@@ -1,0 +1,6 @@
+@use "@nextrap/nte-downloads" as downloads;
+
+// Responsive Downloads mit großer Vorschau.
+nte-downloads.style-preview {
+  @include downloads.preview-style();
+}

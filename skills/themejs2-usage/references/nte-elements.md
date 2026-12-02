@@ -1,7 +1,7 @@
 # NTE-Elemente
 
 Paketabhängigkeiten (`nte-`-Präfix) in [Nextrap Elements](https://github.com/nextrap/nextrap-monorepo/tree/main/nextrap-elements):
-accordion, burger, card, consent-blocker, demo-viewer, dialog-component, feedback, image, input, nav, navbar, offcanvas, parallax-bg, slider. TS-Registrierung, Slots, Parts, Optionen und States prüfen.
+accordion, burger, card, consent-blocker, demo-viewer, dialog-component, download, downloads, feedback, image, input, nav, navbar, offcanvas, parallax-bg, slider. TS-Registrierung, Slots, Parts, Optionen und States prüfen.
 
 ## ThemeJS2-Styles
 
@@ -14,6 +14,8 @@ Element-Usage verlinkt, jeweilige Sidecar vor Nutzung lesen.
 | [nte-accordion](../../../theme/elements/nte-accordion/nte-accordion.usage.md) | `style-default`, `style-faq`, `style-process` |
 | [nte-card](../../../theme/elements/nte-card/nte-card.usage.md) | `style-default` |
 | [nte-consent-blocker](../../../theme/elements/nte-consent-blocker/nte-consent-blocker.usage.md) | `style-default` |
+| [nte-download](../../../theme/elements/nte-download/nte-download.usage.md) | `style-default`, `style-card`, `style-preview`, `style-featured` |
+| [nte-downloads](../../../theme/elements/nte-downloads/nte-downloads.usage.md) | `style-default`, `style-cards`, `style-preview`, `style-featured` |
 | [nte-input](../../../theme/elements/nte-input/nte-input.usage.md) | `style-default` |
 | [nte-nav](../../../theme/elements/nte-nav/nte-nav.usage.md) | `style-default` |
 | [nte-navbar](../../../theme/elements/nte-navbar/nte-navbar.usage.md) | `style-business`, `style-default` |

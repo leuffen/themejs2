@@ -115,6 +115,8 @@ $profile-scopes: ".variant-default, .variant-raven, .variant-dommer, .variant-os
     @include meta.load-css("./elements/nte-accordion/nte-accordion");
     @include meta.load-css("./elements/nte-card/nte-card");
     @include meta.load-css("./elements/nte-consent-blocker/nte-consent-blocker");
+    @include meta.load-css("./elements/nte-download/nte-download");
+    @include meta.load-css("./elements/nte-downloads/nte-downloads");
     @include meta.load-css("./elements/nte-input/nte-input");
     @include meta.load-css("./elements/nte-nav/nte-nav");
     @include meta.load-css("./elements/nte-navbar/nte-navbar");

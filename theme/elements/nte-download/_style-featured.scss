@@ -1,0 +1,6 @@
+@use "@nextrap/nte-downloads" as downloads;
+
+// Hervorgehobener Einzel-Download mit Medienregion.
+nte-download.style-featured {
+  @include downloads.download-featured-style();
+}

@@ -1,0 +1,6 @@
+@use "@nextrap/nte-downloads" as downloads;
+
+// Responsive Download-Cards.
+nte-downloads.style-cards {
+  @include downloads.cards-style();
+}

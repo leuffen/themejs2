@@ -20,6 +20,26 @@ Bitte laden Sie die entsprechenden Dokumente herunter, füllen Sie diese aus und
 
 ### Vorsorgeuntersuchungen
 
+[U2–U9: Vorsorgeuntersuchungen](http://localhost/downloads/u2-u9.pdf)
+[U10 und U11: Vorsorgeuntersuchungen](http://localhost/downloads/u10-u11.pdf)
+{: layout="nte-downloads"}
+
+## Jugendvorsorge
+{: layout="ntl-2col"}
+
+[J1: Jugendvorsorge](http://localhost/downloads/j1.pdf)
+[J2: Jugendvorsorge](http://localhost/downloads/j2.pdf)
+{: layout="nte-downloads.style-cards"}
+
+[Erhebungsbogen zur Jugendarbeitsschutzuntersuchung](http://localhost/downloads/jugendarbeitsschutz.pdf)
+{: layout="nte-download.style-featured"}
+
+## Weitere Unterlagen
+{: layout="ntl-2col"}
+
+[Patienteninformation](http://localhost/downloads/patienteninformation.pdf)
+[Anamnesebogen](http://localhost/downloads/anamnesebogen.pdf)
+{: layout="nte-downloads.style-preview"}
 
 ## Links
 {: layout="ntl-2col" }

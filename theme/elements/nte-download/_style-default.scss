@@ -1,0 +1,6 @@
+@use "@nextrap/nte-downloads" as downloads;
+
+// Kompakter Einzel-Download.
+nte-download.style-default {
+  @include downloads.download-default-style();
+}

@@ -1,0 +1,6 @@
+@use "@nextrap/nte-downloads" as downloads;
+
+// Einzel-Download als Card.
+nte-download.style-card {
+  @include downloads.download-card-style();
+}
