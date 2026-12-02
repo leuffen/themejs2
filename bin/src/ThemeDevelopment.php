@@ -147,11 +147,12 @@ final readonly class ThemeDevelopment
             );
             // Jede Modellphase erhält die aktuellen Repository-Regeln, auch beim Fortsetzen.
             $repositoryRules = [
-                new TextPrompt('skills/edit-themejs2-styles/SKILL.md and its linked rulebooks are binding in every phase and take precedence over conflicting workflow prompts, saved findings and backlog. Before editing, read and apply the relevant linked references and required skills. Do not change the website frame unless explicitly commissioned.'),
-                TextPrompt::fromFile($this->root . '/skills/edit-themejs2-styles/SKILL.md', allowInstructions: true),
+                new TextPrompt('skills/themejs2-development/SKILL.md, skills/themejs2-usage/SKILL.md and their linked rulebooks are binding in every phase and take precedence over conflicting workflow prompts, saved findings and backlog. Before editing, read and apply the relevant linked references and required skills. Do not change the website frame unless explicitly commissioned.'),
+                TextPrompt::fromFile($this->root . '/skills/themejs2-development/SKILL.md', allowInstructions: true),
+                TextPrompt::fromFile($this->root . '/skills/themejs2-usage/SKILL.md', allowInstructions: true),
                 ...array_map(
                     static fn (string $path) => TextPrompt::fromFile($path, allowInstructions: true),
-                    glob($this->root . '/skills/edit-themejs2-styles/[0-9]*.md'),
+                    glob($this->root . '/skills/themejs2-development/references/framework/[0-9]*.md'),
                 ),
             ];
 

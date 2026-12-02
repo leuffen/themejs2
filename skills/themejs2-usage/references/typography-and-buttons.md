@@ -1,0 +1,7 @@
+# Typography und Buttons
+
+- [Typography](https://github.com/nextrap/nextrap-monorepo/blob/main/nextrap-styles/style-typography/.ai-usage-info.md): native Text-Elemente und dokumentierte Typografieklassen.
+- [Button Styles](https://github.com/nextrap/nextrap-monorepo/blob/main/nextrap-styles/style-button/.ai-usage-info.md): Button-Basis und Modifier.
+
+Paketstand prüfen. `prose` = style-elements, nicht typography.
+`.btn`-Links bleiben Links; Buttons für Aktionen.

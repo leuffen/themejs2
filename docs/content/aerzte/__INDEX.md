@@ -63,7 +63,7 @@ ohne konfigurierte Anbindung deaktiviert.
 | Einfache Markdown-Tabelle | [Tabellen-Beispiel](../../../theme/elements/table/table.usage.md#beispiel) |
 | Sprechzeiten-Tabelle | [Style `style-open-hours`](../../../theme/elements/table/_style-open-hours.usage.md#markdown) |
 | Lebenslauf / berufliche Stationen | [Style `style-timeline`](../../../theme/elements/table/_style-timeline.usage.md#markdown) |
-| Stockfotos und Personenplatzhalter | [Bildvorlagen im Root](../../../bildvorlagen-stockfotos.md); Auswahl und Kundenschutz nach [Bildregeln](../../../skills/page-specific-rules/references/images.md) |
+| Stockfotos und Personenplatzhalter | [Bildvorlagen im Root](../../../bildvorlagen-stockfotos.md); Auswahl und Kundenschutz nach [Bildregeln](../../../skills/themejs2-usage/references/page-specific-rules/references/images.md) |
 
 ## Inhaltsbausteine
 
@@ -120,4 +120,4 @@ Nutze bei Inhaltsaufträgen den vorhandenen Kunden-Frame. Demo-Angaben wie
 `navigation_root: content/aerzte`, `brand_url` und `/content/aerzte/`-Links
 beim Übernehmen auf die tatsächlichen Seitenziele des Kundenprojekts
 abstimmen. Stammdaten, Leistungsangebote und Bilder nach den
-[Seitenregeln](../../../skills/page-specific-rules/SKILL.md) behandeln.
+[Seitenregeln](../../../skills/themejs2-usage/references/page-specific-rules/guide.md) behandeln.

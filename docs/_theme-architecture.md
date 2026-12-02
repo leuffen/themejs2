@@ -108,4 +108,4 @@ Der Dommer-Scope aktiviert sie ausdrücklich. `show_navbar`, `show_title`
 und `show_footer` bleiben für die Sichtbarkeit des Frames zuständig.
 
 Historische Entwicklungsnotizen sind keine Nutzungsanleitung. Verbindlich
-für weitere Änderungen sind `skills/edit-themejs2-styles/SKILL.md` und `skills/edit-themejs2-styles/2_Theme.md`.
+für weitere Änderungen sind `skills/themejs2-development/SKILL.md` und `skills/themejs2-development/references/framework/2_Theme.md`.
