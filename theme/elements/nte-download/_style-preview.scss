@@ -1,0 +1,6 @@
+@use "@nextrap/nte-downloads" as downloads;
+
+// Einzel-Download mit großer Vorschau.
+nte-download.style-preview {
+  @include downloads.download-preview-style();
+}

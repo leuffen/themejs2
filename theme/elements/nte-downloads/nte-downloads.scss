@@ -1,0 +1,7 @@
+@use "sass:meta";
+
+// Registriert die unabhängigen Style-Varianten im Theme-Layer.
+@include meta.load-css("./_style-default");
+@include meta.load-css("./_style-cards");
+@include meta.load-css("./_style-preview");
+@include meta.load-css("./_style-featured");

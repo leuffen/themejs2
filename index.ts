@@ -14,6 +14,7 @@ import "@trunkjs/element-relocator";
 import "@trunkjs/form";
 import "@nextrap/nte-input";
 import "@nextrap/nte-card";
+import "@nextrap/nte-downloads";
 import "@nextrap/nte-image";
 import "@nextrap/nte-icon";
 
