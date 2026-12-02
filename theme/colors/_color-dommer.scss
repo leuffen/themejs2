@@ -1,0 +1,17 @@
+// Setzt ausschließlich die Farbrollen des Dommer-Profils.
+@mixin color-dommer() {
+  .color-dommer {
+    --nt-primary: #043b5f;
+    --nt-secondary: #00101a;
+    --nt-accent: #99b599;
+    --nt-accent-hover: #a9c2a9;
+    --nt-accent-active: #91ad91;
+    --nt-warning: #9d542b;
+    --nt-text: #043b5f;
+    --nt-text-on-accent: var(--nt-text);
+    --nt-text-on-warning: var(--nt-white);
+    --topbar-overlay-background: color-mix(in srgb, var(--nt-primary) 90%, transparent);
+    --topbar-active-link-background: color-mix(in srgb, var(--nt-primary) 82%, white);
+    --topbar-active-link-color: var(--nt-white, white);
+  }
+}

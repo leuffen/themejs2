@@ -78,15 +78,16 @@ bei Bedarf im Layout.
 
 ## § 7.7 Gemeinsame Basis, Theme-Profile und Komponenten-Styles
 
-Gemeinsame Basis = Default ohne Profil; visuelles Profil am Body (`variant-*`; alte `theme-*` nach
-[Setup/Migration](../setup-and-migration.md) migrieren). [§ 2.2](2_Theme.md#-22-themevariants): Variant mit jeder
+Gemeinsame Basis ohne Profil; unabhängige `variant-*`, `color-*`, `font-*`
+am Body. Alte Klassen nach [Setup/Migration](../setup-and-migration.md)
+migrieren. [§ 2.2](2_Theme.md#-22-themevariants): Profile mit jeder
 unterstützten Komposition kombinierbar.
 
 [§ 2.1.2](2_Theme.md#-212-struktur-eines-elements): maximal ein `style-*`,
 NTL/NTE Default automatisch, dokumentierte Modifier separat.
 Komposition bestimmt Struktur, Slots, Parts, Anordnung, Reihenfolge,
 Interaktion, Spalten, Breakpoints und strukturelle Abstände
-(z. B. Ribbon-Overlap); optische Abstände = Theme-Inputs.
+(z. B. Ribbon-Overlap); Variant kann Darstellung und Pairings anpassen.
 Vor neuer Variante vorhandene Tokens/Modifier prüfen. Gleiche Ribbon-
 Komposition → gemeinsamer `style-ribbon`; beim Merge sichtbare Slots,
 Spaltenlogik, Mobile-Stack prüfen. Overlap optional je Instanz.

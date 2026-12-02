@@ -1,7 +1,7 @@
 ---
 availLangs:
 - de
-body_class: ~
+body_class: "variant-epraxis color-epraxis font-epraxis"
 description: "\U0001F469‍⚕️ Besuchen Sie die HNO Privatpraxis Dr. Myriam Genné in
   Senftenberg. Wir bieten individuelle medizinische Versorgung, klassische HNO-Leistungen
   und Naturheilverfahren. \U0001F33F"
@@ -12,8 +12,7 @@ ptags:
 - epraxis
 published: true
 
-body-class: variant-epraxis
-theme_classes: "variant-epraxis variant-mueller"
+theme_classes: "variant-epraxis variant-default"
 
 seoScore: 8
 short_title: Blog Artikel

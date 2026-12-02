@@ -1,6 +1,6 @@
 
 ---
-{: layout="1;.variant-osman"}
+{: layout="1;.variant-osman.color-osman.font-osman"}
 
 ---
 {: layout="2;ntl-hero.style-image-text" }

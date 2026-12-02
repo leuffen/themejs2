@@ -9,9 +9,22 @@
 }
 ```
 
-Jekyll: `theme_profile: raven` → Body-Klasse; `layout:` unabhängig.
-Variants: osman, mueller, raven, epraxis, unify, dommer; ohne Klasse Default.
-Tatsächliche Layout-Kette prüfen.
+Jekyll: `body_class: "variant-default color-mueller font-dommer"`.
+`layout:` bleibt unabhängig. Body Classes direkt im Front Matter oder in
+Jekyll Config Defaults setzen; kein Mapping oder Fallback im Layout.
+Migration der Body-Klassen:
+
+| Bisher | Neu |
+| --- | --- |
+| `variant-mueller` | `variant-default color-mueller font-mueller` |
+| `variant-raven` | `variant-raven color-raven font-raven` |
+| `variant-dommer` | `variant-dommer color-dommer font-dommer` |
+| `variant-osman` | `variant-osman color-osman font-osman` |
+| `variant-epraxis` | `variant-epraxis color-epraxis font-epraxis` |
+| `variant-unify` | `variant-unify color-unify font-unify` |
+
+Kundenprojekte und Layout-Kette prüfen; alte Müller-Klasse entfällt.
+Ohne aktive Profile gelten gemeinsame Element-Basis und Nextrap-Defaults.
 
 Migration: alte Entries/`all.scss` entfernen, `theme-*` → `variant-*`.
 Hero-Bildpanel → style-image-text; Editorial → style-editorial;

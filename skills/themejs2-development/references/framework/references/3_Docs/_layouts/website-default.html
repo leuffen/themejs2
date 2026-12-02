@@ -6,8 +6,8 @@ layout: blank
 {% assign brand_url = page.brand_url | default: '/' | relative_url %}
 {% assign location_id = page.location_id | default: 'default' %}
 {% assign location = site.data.general.standorte[location_id] | default: site.data.general.standorte.default %}
-<!-- Hält profilabhängige Direktkind-Styles am gemeinsamen Frame statt am technischen Body. -->
-<div{% if page.theme_profile %} class="theme-{{ page.theme_profile | escape }}"{% endif %}>
+<!-- Der Frame bleibt unabhängig von den Body Classes. -->
+<div>
 {% unless page.show_navbar == false %}
 <leuffen-announcements class="announcements">Momentan keine Meldungen.</leuffen-announcements>
 <!-- Verwendet dieselben Navigationsziele für Desktop und mobiles Menü. -->

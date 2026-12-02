@@ -1,5 +1,5 @@
 ---
-body_class: variant-osman
+body_class: "variant-osman color-osman font-osman"
 description: "Sitemap"
 keywords: ~
 layout: website-default

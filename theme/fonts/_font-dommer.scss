@@ -1,0 +1,7 @@
+// Definiert die Typografie des Dommer-Profils.
+@mixin font-dommer() {
+  .font-dommer {
+    --nt-font-family: "CDN Grotesk", sans-serif;
+    --nt-font-family-header: "BioRhyme", serif;
+  }
+}

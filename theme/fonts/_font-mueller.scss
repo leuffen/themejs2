@@ -1,0 +1,23 @@
+// Definiert die Typografie des Müller-Profils.
+@mixin font-mueller() {
+  .font-mueller {
+    --nt-font-family: "Open Sans", sans-serif;
+    --nt-font-family-header: var(--nt-font-family);
+    --nt-font-size: 1rem;
+    --nt-font-size-header: clamp(1.5rem, 2.2vw, 2.1rem);
+    --nt-font-size-small: .75rem;
+    --nt-font-weight-base: 400;
+    --nt-font-weight-header: 400;
+    --nt-font-weight-bold: 700;
+    --nt-line-height: 1.55;
+    --nt-line-height-header: 1.12;
+  }
+
+
+  .font-mueller nte-accordion.style-default nte-accordion-item > [slot="title"] {
+    font-family: var(--nt-font-family);
+    font-size: var(--nt-font-size-base, 1rem);
+    font-weight: var(--nt-font-weight-bold);
+    text-transform: none;
+  }
+}

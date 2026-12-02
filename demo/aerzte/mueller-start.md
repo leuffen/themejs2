@@ -1,6 +1,6 @@
 
 ---
-{: layout="1;.variant-mueller"}
+{: layout="1;.variant-default.color-mueller.font-mueller"}
 
 ---
 {: layout="2;ntl-hero.style-image-text.image-text-glass" }

@@ -1,7 +1,7 @@
 ---
 layout: website-default
 title: Ribbon im Theme Osman
-theme_profile: osman
+body_class: "variant-osman color-osman font-osman"
 show_title: false
 ---
 

@@ -21,7 +21,7 @@ Wir stellen Ihnen die verfügbaren Leistungen vor.
 [Melden Sie sich bei uns](/kontakt).
 ```
 
-Die Palette wird unabhängig mit `variant-dommer` gewählt. Das Pattern selbst
-funktioniert auch mit anderen Variants und enthält keine eigenen Farbwerte.
+Die Palette wird unabhängig mit `color-dommer` gewählt. Das Pattern selbst
+funktioniert auch mit anderen Color-Profilen und enthält keine eigenen Farbwerte.
 Die ursprüngliche Bildbegrenzung ist am vorhandenen Modifier hinterlegt;
 ein weiteres `--dommer-*`-Token wird dafür nicht benötigt.

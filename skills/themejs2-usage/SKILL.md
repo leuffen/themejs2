@@ -15,7 +15,9 @@ Registrierungen oder Ersatzimplementierungen.
 
 | Konzept | Funktion |
 | --- | --- |
-| `variant-*` | Look and Feel |
+| `variant-*` | Layout, Element-Pairings, Form und Größen |
+| `color-*` | Farben und Farbzustände |
+| `font-*` | Schriftfamilien, Größen, Gewichte, Zeilenhöhen |
 | `style-*` | funktionale Element-Komposition |
 | Modifier | Style-Option |
 | Utility | elementübergreifendes Styling |
@@ -58,10 +60,20 @@ Reihenfolge: Utilities mit Breakpoint-Präfix → dokumentierte Tokens/
 Variablen → `style`/`style-{breakpoint}` → selten Arbitrary Values.
 Keine eigenen Media Queries oder Resize Listener bei vorhandener API.
 
-### § 3.4 Variants
+### § 3.4 Variant, Color und Font
 
-Vorhandene Variant und Design Tokens nutzen. SCSS-Änderungen:
-[Development](../themejs2-development/SKILL.md).
+Je Profile Axis höchstens eine CSS-Klasse am selben Scope-Element, meist
+am Body. Alle drei Axes sind unabhängig kombinierbar und optional:
+
+```html
+<body class="variant-default color-mueller font-dommer">
+```
+
+`variant-default`: bisherige Müller-Elementgestaltung. Ohne Variant:
+gemeinsame Basis. `color-default` und `font-default` sind leer; ohne diese
+Klassen gelten ebenfalls die Nextrap Defaults. Weitere Profiles und
+Website-Overrides: [Base Styles](references/base-styles.md).
+SCSS-Änderungen: [Development](../themejs2-development/SKILL.md).
 
 ## § 4 Bestehende Websites bearbeiten
 

@@ -15,7 +15,7 @@ Dafür kein erneuter Theme-/SCSS-Build nötig.
 
 Demo/Kunde: gleiche Komponenten, Layouts, Data Contracts; Kunden-Frame
 editierbar. Layout = Struktur/Inhalte; Element-Style = Funktion; Variant =
-visuelle Tokens/Pairings. Vorhandenes bevorzugen.
+Layout/Pairings; Color = Farbrollen; Font = Typografie. Vorhandenes bevorzugen.
 
 ## § 1.4 Für KI-Nutzung optimieren
 
@@ -28,6 +28,6 @@ Nextrap/TrunkJS: [§ 4](4_Libraries.md).
 
 ### § 1.5.6 Einfaches Ändern von Stylings
 
-Look and Feel allein per `variant-*` am Body/Unterelement ändern;
-Content/Markup unverändert. Variant, Style, Modifier per CSS-Klasse wählen.
+Look and Feel per `variant-*`, `color-*`, `font-*` am selben Träger ändern;
+Content/Markup unverändert. Profile, Style und Modifier per CSS-Klasse wählen.
 [Variant-Vertrag § 2.2](2_Theme.md#-22-themevariants).
