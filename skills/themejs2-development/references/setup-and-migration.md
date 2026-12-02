@@ -10,8 +10,8 @@
 ```
 
 Jekyll: `body_class: "variant-default color-mueller font-dommer"`.
-`layout:` bleibt unabhängig. Das Demo-Feld `theme_profile` wählt nur noch
-als Fallback ohne `body_class` alle drei bisherigen Profile.
+`layout:` bleibt unabhängig. Body Classes direkt im Front Matter oder in
+Jekyll Config Defaults setzen; kein Mapping oder Fallback im Layout.
 Migration der Body-Klassen:
 
 | Bisher | Neu |

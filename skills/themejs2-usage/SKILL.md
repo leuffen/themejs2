@@ -62,8 +62,8 @@ Keine eigenen Media Queries oder Resize Listener bei vorhandener API.
 
 ### § 3.4 Variant, Color und Font
 
-Je Achse höchstens eine Klasse am selben Träger, meist am Body.
-Unabhängig kombinierbar und optional:
+Je Profile Axis höchstens eine CSS-Klasse am selben Scope-Element, meist
+am Body. Alle drei Axes sind unabhängig kombinierbar und optional:
 
 ```html
 <body class="variant-default color-mueller font-dommer">
@@ -71,7 +71,7 @@ Unabhängig kombinierbar und optional:
 
 `variant-default`: bisherige Müller-Elementgestaltung. Ohne Variant:
 gemeinsame Basis. `color-default` und `font-default` sind leer; ohne diese
-Klassen gelten ebenfalls Nextrap-Standards. Weitere Profile und
+Klassen gelten ebenfalls die Nextrap Defaults. Weitere Profiles und
 Website-Overrides: [Base Styles](references/base-styles.md).
 SCSS-Änderungen: [Development](../themejs2-development/SKILL.md).
 

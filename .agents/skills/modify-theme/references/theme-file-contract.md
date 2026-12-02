@@ -17,7 +17,7 @@ theme/misc/<name>/
 ```
 
 - Genau ein öffentliches `theme()`-Mixin; interne Profil-Mixins zentral registrieren.
-- Variant, Color und Font unabhängig am selben Träger wählen; keine getrennten
+- Variant, Color und Font unabhängig am selben Scope-Element wählen; keine getrennten
   Kunden-Entries oder übergreifenden Profil-Overrides.
 - Component-, Variant- und Content-Flow-Deklarationen in zuständigen Partials.
 - Scope und Runtime-Ableitungen nach Development § 2.2.3; Farb- und Font-Defaults

@@ -51,6 +51,9 @@ JS-Daten für dynamische Funktionen (Meldungen).
 `10_blanc.html` (Dokument, Head, Meta, Assets, Open Hours)
 ← `20_body.html` (Body/Runtime) ← `blank.html` (Content)
 ← Website-Layout. Direkter Rahmen: `layout: blank`.
+`20_body.html`: `<body class="{{ page.body_class | escape }}">`;
+Body Classes ausschließlich aus Front Matter oder Config Defaults, ohne
+Mapping, Fallback oder zusätzliche Profile-Logik.
 [§ 7.8](7_Repository-Entwicklung.md#-78-demo-layouts-und-seitenverzeichnis),
 [§ 7.10](7_Repository-Entwicklung.md#-710-zusammenspiel-und-synchronisation-der-beiden-versionen).
 

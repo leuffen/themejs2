@@ -1,7 +1,7 @@
 ---
 layout: website-default
 title: Ribbon im Theme Unify
-theme_profile: unify
+body_class: "variant-unify color-unify font-unify"
 show_title: false
 ---
 

@@ -1,5 +1,5 @@
 // Individuelle Overrides für Variant, Color und Font im Website-Layer.
-// Bei aktiven Profilen am gemeinsamen Profilträger überschreiben.
+// Bei aktiven Profiles die Token Overrides am gemeinsamen Scope-Element setzen.
 @layer website {
   // :where(body.color-dommer) {
   //   --nt-primary: #3f4632;

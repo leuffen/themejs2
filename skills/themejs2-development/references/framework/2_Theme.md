@@ -71,12 +71,12 @@ Tabellenzeilenüberschrift); reine HTML-Layout-Elemente: HTML genügt.
 ## § 2.2 `theme/variants/`
 
 `_variant-<name>.scss`, Mixin `variant-<name>`, Markup `variant-<name>`
-am Body oder begrenzten Unterelement. Varianten definieren ausschließlich
-Layout, Element-Pairings, Abstände, Größen, Form, Ausrichtung, Reihenfolge
-und visuelle Positionsänderungen. Die funktionale Element-API, Slots und
-der Content-Vertrag bleiben erhalten. Farbpaletten und globale Typografie
-gehören nicht in Variants; semantische Farb-/Font-Tokens dürfen für die
-Elementgestaltung verwendet, aber nicht mit Profilwerten überschrieben werden.
+am Body oder einem begrenzten Scope-Element. Variants definieren ausschließlich
+Layout, Element-Pairings, Spacing, Sizing, Shape, Alignment, Order und
+Positioning. Die funktionale Element-API, Slots und der Content Contract
+bleiben erhalten. Color Palette und globale Typography gehören nicht in
+Variants; semantische Color-/Font-Tokens dürfen für die Elementgestaltung
+verwendet, aber nicht mit Profile Values überschrieben werden.
 
 Zulässig:
 
@@ -107,41 +107,41 @@ eigene Profile; Osman, ePraxis und Unify sind getrennte Bestandsprofile.
 ### § 2.2.1 `theme/colors/`
 
 `_color-<name>.scss`, Mixin `color-<name>()`, Klasse `color-<name>`.
-Ausschließlich Farbwerte und semantische Farbrollen: Marken-, Status-,
-Text-, Link-, Focus-, Border- und Surface-Farben einschließlich
-farblicher Zustände. Keine Schrift-, Layout-, Größen-, Positions- oder
-Abstandsänderungen. Vorhandene Nextrap-Farb-Tokens bevorzugen; dokumentierte
-Komponenten-Farbrollen sind zulässig. Keine eigene Farbskala.
-`color-default` ist leer und übernimmt Nextrap-Standardfarben. Profile:
+Ausschließlich Color Values und semantische Color Tokens: Brand, Status,
+Text, Link, Focus, Border, Surface und Color States. Keine Typography-,
+Layout-, Sizing-, Positioning- oder Spacing-Overrides. Vorhandene
+Nextrap Color Tokens bevorzugen; dokumentierte Component Color Tokens
+sind zulässig. Keine eigene Color Scale.
+`color-default` ist leer und übernimmt die Nextrap Color Defaults. Profile:
 Müller, Raven, Dommer; zusätzlich Osman, ePraxis, Unify (Bestand).
 `data-nt-scheme` für Light/Dark bleibt unabhängig.
 
 ### § 2.2.2 `theme/fonts/`
 
 `_font-<name>.scss`, Mixin `font-<name>()`, Klasse `font-<name>`.
-Ausschließlich Typografie: Body-/Heading-Familien, Schriftgrößen,
-Schriftgewichte, Zeilenhöhen, Schriftmetriken und typografische Anpassungen.
-Elementbezogene Selektoren nur für reine Typografie und ohne Abhängigkeit
-von Content oder einer bestimmten Variant. Keine Farben, Layouts,
-Element-Abstände oder Positionen. Schriftdateien einmal zentral laden.
-`font-default` ist leer und übernimmt Nextrap-Standardtypografie.
+Ausschließlich Typography: Body-/Heading-Font-Family, Font Size, Font Weight,
+Line Height, Font Metrics und typografische Anpassungen. Element-Selectors
+nur für Typography und ohne Abhängigkeit von Content oder einer bestimmten
+Variant. Keine Color-, Layout-, Spacing- oder Positioning-Overrides.
+Font-Dateien einmal zentral laden.
+`font-default` ist leer und übernimmt die Nextrap Typography Defaults.
 Profile: Müller, Raven, Dommer; zusätzlich Osman, ePraxis, Unify (Bestand).
 
 ### § 2.2.3 Kombination und Scope
 
-Je Achse höchstens eine Klasse, alle gewählten Klassen am selben Träger:
+Je Profile Axis höchstens eine CSS-Klasse; alle Klassen am selben Scope-Element:
 
 ```html
 <body class="variant-default color-mueller font-dommer">
 ```
 
-Jede Achse ist optional. Ohne Color/Font bzw. mit deren leeren Defaults
-gelten die Standardwerte des Trägers. Ein aktives Profil materialisiert
-den Nextrap-Runtime-Tokenbaum am Träger; abgeleitete Tokens reagieren auf
-die dort kombinierten Eingaben. Ein begrenzter Unterelement-Scope startet
-eine eigene Basis; alle dort gewünschten Profile gemeinsam setzen.
-Globale individuelle Tokens ohne aktive Profile am Root, sonst am
-gemeinsamen Profilträger im Layer `website` überschreiben.
+Jede Profile Axis ist optional. Ohne Color/Font oder mit deren leeren
+Defaults gelten die Nextrap Defaults im Scope. Ein aktives Profile erzeugt
+den Nextrap Runtime Token Tree am Scope-Element; Derived Tokens reagieren
+auf die dort kombinierten Input Tokens. Ein begrenzter Nested Scope startet
+eine eigene Basis; alle gewünschten Profile Classes gemeinsam setzen.
+Globale individuelle Token Overrides ohne aktive Profiles am Root,
+sonst am gemeinsamen Scope-Element im Layer `website` setzen.
 [Customized Variant](../product/guide.md#-5-customized-variant).
 
 ## § 2.3 `theme/index.scss`
@@ -177,7 +177,7 @@ Normale Deklarationen: Priorität links → rechts. `!important` kehrt sie um;
 kein Override-Konzept. Aufruf-Scope `:where(:root)` o. ä. (Spezifität 0).
 `:host` nur Shadow DOM. Layer ≠ Spezifität. Profil-Klassen/Tokens statt
 separater Imports. Jedes Profil-Mixin aus seinem Verzeichnis zentral
-registrieren; aktive Profilträger im Runtime-Scope berücksichtigen.
+registrieren; aktive Profile Scopes im Runtime Scope berücksichtigen.
 
 ### § 2.3.2 Partials mit `meta.load-css` laden
 

@@ -26,7 +26,7 @@
 @use "colors/color-unify" as color-unify;
 @use "fonts/font-unify" as font-unify;
 
-// Nur aktive Profile materialisieren einen eigenen Runtime-Tokenbaum.
+// Nur aktive Profiles erzeugen einen eigenen Runtime Token Tree.
 // Die leeren Color-/Font-Defaults sind identisch mit dem Weglassen der Klassen.
 $profile-scopes: ".variant-default, .variant-raven, .variant-dommer, .variant-osman, .variant-epraxis, .variant-unify" + ", " +
   ".color-mueller, .color-raven, .color-dommer, .color-osman, .color-epraxis, .color-unify" + ", " +
@@ -52,14 +52,14 @@ $profile-scopes: ".variant-default, .variant-raven, .variant-dommer, .variant-os
   }
 
   @layer themes.tokens {
-    // Berechnet abgeleitete Tokens aus den Eingaben desselben Profilträgers.
+    // Berechnet Derived Tokens aus den Input Tokens desselben Scope-Elements.
     &, :where(#{$profile-scopes}) {
       @include base.runtime-theme-scoped();
     }
   }
 
   @layer themes.base {
-    // Wertet die Tokens am jeweiligen Profilträger aus, statt berechnete Root-Werte zu erben.
+    // Wertet Tokens am jeweiligen Scope-Element aus, statt berechnete Root Tokens zu erben.
     &, :where(body, #{$profile-scopes}) {
       @include typography.base();
       background: var(--nt-surface);
@@ -121,7 +121,7 @@ $profile-scopes: ".variant-default, .variant-raven, .variant-dommer, .variant-os
     @include meta.load-css("./misc/content/_profile-quote");
     @include meta.load-css("./misc/content/_text-strong");
     @include meta.load-css("./misc/content/_warning");
-    // Lädt die Topbar-Struktur und die Inhaltskompositionen unabhängig vom Farbprofil.
+    // Lädt die Topbar-Struktur und die Inhaltskompositionen unabhängig vom Color Profile.
     @include meta.load-css("./misc/dommer/content");
     @include meta.load-css("./elements/topbar/topbar");
     @include meta.load-css("./misc/feature-media/_feature-media");

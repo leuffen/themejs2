@@ -22,9 +22,9 @@ Body wählen unabhängige Profile:
 ```
 
 Jekyll: `body_class: "variant-default color-mueller font-dommer"`.
-Der gemeinsame Entry erzeugt den Runtime-Tokenbaum im Root-Scope und
-an aktiven Profilträgern. Dadurch reagieren abgeleitete Farben, Größen,
-Abstände und Grundtypografie auf die dort kombinierten Eingaben.
+Der gemeinsame Entry erzeugt den Runtime Token Tree im Root Scope und
+an aktiven Profile Scopes. Derived Tokens und Typography reagieren auf
+die dort kombinierten Input Tokens.
 
 ## Zuständigkeiten
 
@@ -33,8 +33,8 @@ Abstände und Grundtypografie auf die dort kombinierten Eingaben.
 | `theme/elements/<tag>/_style-*.scss` | Funktionale Komposition einschließlich Parts, Slots, responsiver Regeln und Modifier |
 | `theme/elements/id_<id>/_style-*.scss` | Begründete feste Frame-Bereiche, etwa `#header` und `#footer` |
 | `theme/variants/_variant-*.scss` | Layout, Element-Pairings, Form, Größen, Ausrichtung, Positionen, Abstände |
-| `theme/colors/_color-*.scss` | Ausschließlich Farbwerte und semantische Farbrollen |
-| `theme/fonts/_font-*.scss` | Ausschließlich Schriftfamilien, Schriftgrößen, Gewichte, Zeilenhöhen und weitere Typografie |
+| `theme/colors/_color-*.scss` | Ausschließlich Color Values und semantische Color Tokens |
+| `theme/fonts/_font-*.scss` | Ausschließlich Font Family, Font Size, Font Weight, Line Height und weitere Typography |
 | `theme/misc/<name>/_*.scss` | Verbleibende wiederverwendbare Content-Muster und dokumentierte Ausnahmen |
 
 Style-Dateien exportieren ein `style-<name>()`-Mixin, das den passenden
@@ -74,7 +74,7 @@ visueller Positions-, Reihenfolge- und Größenänderungen; die funktionale API
 und der Content-Vertrag bleiben bestehen. Farbpalette und Typografie werden
 nur durch `color-*` bzw. `font-*` definiert. Variants nutzen semantische Tokens.
 `variant-default` übernimmt Müller; `color-default` und `font-default` sind
-leer und verwenden die Nextrap-Standards. Alle drei Achsen sind optional.
+leer und verwenden die Nextrap Defaults. Alle drei Profile Axes sind optional.
 Es gibt kein paralleles `--theme-*`-Token-System.
 
 ## Cascade
@@ -99,14 +99,14 @@ Der Entry deklariert vor der ersten CSS- oder Font-Ausgabe:
 | `themes.patterns` | Misc und Content-Muster |
 | `themes.utilities` | Nextrap Utilities |
 | `themes.variants` | Layoutprofile |
-| `themes.colors` | Farbprofile |
-| `themes.fonts` | Typografieprofile |
+| `themes.colors` | Color Profiles |
+| `themes.fonts` | Font Profiles |
 | `website` | Website-spezifische Anpassungen |
 
 Der `website`-Layer hat bei normalen Deklarationen Vorrang.
 `!important` kehrt die Layer-Reihenfolge um und ist kein Override-Konzept.
 Die Basis verwendet semantische `--nt-*`-Variablen; Website-Anpassungen
-setzen sie am gemeinsamen Profilträger; ohne aktive Profile am Root.
+setzen sie am gemeinsamen Scope-Element; ohne aktive Profiles am Root.
 
 ## Migration
 

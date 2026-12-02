@@ -105,8 +105,8 @@ body_class: "variant-raven color-raven font-raven"
 Das Layout erbt von `blank` und enthält Navbar, Page-Header, Content Pane und
 Footer direkt. `website-default` basiert auf dem bisherigen Dommer-Frame.
 `body_class` enthält die gewünschten Profilklassen, unabhängig vom Layout.
-Beispiel: `variant-default color-mueller font-dommer`. Das alte Demo-Feld
-`theme_profile` ist ein Fallback ohne `body_class`.
+Beispiel: `variant-default color-mueller font-dommer`. Der Body übernimmt
+`page.body_class` direkt, ohne Mapping oder Fallback.
 [Profil-Vertrag](skills/themejs2-development/references/framework/2_Theme.md#-22-themevariants).
 `show_navbar`, `show_title` und `show_footer` ersetzen reduzierte Frame-Layouts.
 
@@ -116,8 +116,8 @@ Der Dateipfad unter `docs/` bestimmt die URL der Demo-Seite.
 ### Übergang von `docs/` zum Kundenprojekt
 
 1. `_root/` als Projektwurzel kopieren; Jekyll-Inhalte liegen darin unter `docs/`.
-2. Die gemeinsame Sass-API unter `docs/_src/style.scss` laden und eine
-   passende Body-Profile wählen, etwa `variant-osman color-osman font-osman`.
+2. Die gemeinsame Sass-API unter `docs/_src/style.scss` laden und
+   passende Body Classes wählen, etwa `variant-osman color-osman font-osman`.
 3. Kundendaten in `docs/_data/` eintragen. Die Vorlage enthält genau einen festen Rahmen:
    Navbar-Markup in `docs/_layouts/50_navbar.html`, Footer-Markup in `docs/_layouts/60_footer.html`.
 4. Für einen anderen Kundenrahmen das gewünschte Demo-Markup in diese Dateien übernehmen

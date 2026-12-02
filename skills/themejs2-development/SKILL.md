@@ -69,9 +69,9 @@ Markdown/Kramdown bevorzugen; HTML bei zusätzlichem Anwendungsfall.
 
 ## § 5 Variant, Color und Font
 
-Drei unabhängig kombinierbare Profilachsen am selben Träger (meist `body`):
-`variant-*` für Layout/Element-Pairings, `color-*` für Farbrollen,
-`font-*` für Typografie. Vollständiger Vertrag: [Framework § 2.2](references/framework/2_Theme.md#-22-themevariants).
+Drei unabhängig kombinierbare Profile Axes am selben Scope-Element
+(meist `body`): `variant-*` für Layout/Element-Pairings, `color-*` für
+Color Tokens, `font-*` für Typography. Vollständiger Vertrag: [Framework § 2.2](references/framework/2_Theme.md#-22-themevariants).
 
 ## § 6 SCSS-Architektur
 
@@ -97,7 +97,7 @@ Zweck dokumentieren, später zuordnen. Layer `themes.patterns`.
 ## § 8 Produktprojekte
 
 `docs/_scss/`: `index.scss`, `Customized-Variant.scss`, bei Bedarf
-`elements/`, `misc/`. Tokens am gemeinsamen Profilträger im Layer `website`.
+`elements/`, `misc/`. Tokens am gemeinsamen Scope-Element im Layer `website`.
 Kein zweiter Theme-Entry. PageBuilder-Sonderregeln nur in markierter Session.
 
 ## § 9 Entwicklungsworkflow

@@ -1,7 +1,7 @@
 ---
 layout: website-default
 title: Ribbon im Theme ePraxis
-theme_profile: epraxis
+body_class: "variant-epraxis color-epraxis font-epraxis"
 show_title: false
 ---
 

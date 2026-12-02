@@ -159,7 +159,7 @@ Gemeinsames Komponentenverhalten gehört für NTL in Nextstrap Layouts und für 
 ## Theme- und Token-Architektur
 
 - Lies und befolge vor dem Erstellen oder Bearbeiten von Theme-SCSS [references/theme-file-contract.md](references/theme-file-contract.md).
-- Folge dem gemeinsamen `theme()`-Entry und dem verbindlichen [Profil-Vertrag](../../../skills/themejs2-development/references/framework/2_Theme.md#-22-themevariants): Layout/Pairings in `theme/variants/`, ausschließlich Farbrollen in `theme/colors/`, ausschließlich Typografie in `theme/fonts/`. Registriere die getrennten Profile und Runtime-Scopes in `theme/index.scss`.
+- Folge dem gemeinsamen `theme()`-Entry und dem verbindlichen [Profil-Vertrag](../../../skills/themejs2-development/references/framework/2_Theme.md#-22-themevariants): Layout/Pairings in `theme/variants/`, ausschließlich Color Tokens in `theme/colors/`, ausschließlich Typography in `theme/fonts/`. Registriere die getrennten Profiles und Runtime Scopes in `theme/index.scss`.
 - Verwende vorhandene semantische `--nt-*`-Rollen. Erstelle kein paralleles Token-System.
 - Setze die unabhängig gewählten Profilklassen am selben Body oder begrenzten Scope. Lade CSS-Partials mit `meta.load-css` und Mixins zentral mit `@use`/`@include`.
 - Verwende semantische Farben, die vorhandene Spacing Scale, insbesondere `--nt-spacing-section` für den Theme-eigenen Content Flow, `--nt-text-gap`, Typography, Utilities und Component Mixins wieder.

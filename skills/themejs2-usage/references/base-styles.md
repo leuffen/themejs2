@@ -19,17 +19,18 @@ Abgeleitete Tokens nicht pauschal überschreiben.
 
 ## Unabhängige Theme-Profile
 
-| Achse | Klassen |
+| Profile Axis | CSS-Klassen |
 | --- | --- |
 | Variant | `variant-default`, `variant-raven`, `variant-dommer` |
 | Color | `color-default`, `color-mueller`, `color-raven`, `color-dommer` |
 | Font | `font-default`, `font-mueller`, `font-raven`, `font-dommer` |
 
-Osman, ePraxis und Unify bleiben je Achse als Bestandsprofile verfügbar.
+Osman, ePraxis und Unify bleiben je Profile Axis verfügbar.
 Color-/Font-Defaults sind leer. `variant-default` ist die bisherige
 Müller-Elementgestaltung; klassenlos gilt die gemeinsame Basis.
-Pro Achse maximal eine Klasse, alle am selben Träger. Ohne aktive Profile
-individuelle globale Tokens am Root, andernfalls am Profilträger im
+Je Profile Axis maximal eine CSS-Klasse, alle am selben Scope-Element.
+Ohne aktive Profiles globale Token Overrides am Root, andernfalls am
+Scope-Element im
 Layer `website`. [Development-Vertrag](../../themejs2-development/references/framework/2_Theme.md#-22-themevariants).
 
 `data-nt-scheme="light"`/`"dark"`: festes Scheme, sonst OS-Präferenz.

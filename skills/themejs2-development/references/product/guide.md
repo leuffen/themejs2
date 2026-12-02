@@ -40,7 +40,7 @@ Keine lokalen `variants/`; nur Customized Variant.
 | Pfad unter docs/ | Alias/Zweck | Regel |
 | --- | --- | --- |
 | `_scss/index.scss` | User Base Styles, Entry | § 6; keine doppelte Basis |
-| `_scss/Customized-Variant.scss` | Customized SCSS/Variant | § 5; Tokens am Träger |
+| `_scss/Customized-Variant.scss` | Customized SCSS/Variant | § 5; Tokens am Scope-Element |
 | `_scss/elements/<element>/<element>.scss` | Element-Entry | [§ 2.1.2](../framework/2_Theme.md#-212-struktur-eines-elements) |
 | `_scss/elements/<element>/_style-<name>.scss` | funktionaler Style | [§ 2.1.2–5](../framework/2_Theme.md#-212-struktur-eines-elements) |
 | `_scss/elements/<element>/classes/` | gemeinsame scoped Klassen | § 2.1.2 |
@@ -56,8 +56,8 @@ Tatsächlichen Entry/Build prüfen; abweichende Namen nur bei Projektkonvention.
 Basis-Profile für Variant, Color und Font unabhängig wählen.
 Individuelle Farb-, Font- und Layout-Tokens über vorhandene semantische
 `--nt-*` in `docs/_scss/Customized-Variant.scss` überschreiben.
-Mit aktiven Profilen: gemeinsamer Profilträger (meist Body); ohne aktive
-Profile: Root. Auf gewünschte Klasse begrenzen; andere Profile unverändert.
+Mit aktiven Profiles: gemeinsames Scope-Element (meist `body`); ohne
+aktive Profiles: Root. Auf gewünschte Klasse begrenzen; andere Profile unverändert.
 Keine neue Basis-Variant, funktionalen Styles, Token-Skala, `theme()`,
 `!important`.
 
@@ -80,7 +80,7 @@ funktionale Styles nach § 4.
 
 [Framework § 2.3.1](../framework/2_Theme.md#-231-theme-mixin-und-layer):
 `reset, schemes, themes, website` vor CSS; `variants`, `colors`, `fonts`
-nach `utilities` in themes. Produkt in `website`; gleicher Profilträger,
+nach `utilities` in themes. Produkt in `website`; gleiches Scope-Element,
 normale Deklarationen ohne Zusatzspezifität.
 
 Kein CSS-`@import`, gegenseitige Imports, `@use` in Customized Variant/

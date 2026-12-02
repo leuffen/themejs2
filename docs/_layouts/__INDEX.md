@@ -16,9 +16,8 @@ genau einen Content Pane und seinen Footer direkt in derselben Datei.
 `website-default` ist neutral. `body_class` im jeweiligen Scope von
 `docs/_config.yml` oder im Seiten-Front-Matter wählt unabhängig Variant,
 Color und Font, z. B. `variant-default color-mueller font-dommer`.
-Das bisherige Demo-Feld `theme_profile` ist nur ein Fallback bei fehlender
-`body_class`; es wählt alle drei Profile (Müller: `variant-default`).
-Der Website-Frame bleibt von der Klassenwahl unabhängig.
+`20_body.html` übernimmt `page.body_class` direkt, ohne Mapping oder Fallback.
+Der Website-Frame bleibt unabhängig von der Wahl der Body Classes.
 
 ## Seitenschalter und Parameter
 
