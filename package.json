@@ -73,6 +73,7 @@
         "@nextrap/ntl-columns": "^1.0.0",
         "@nextrap/ntl-footer": "^2.0.0",
         "@nextrap/ntl-hero": "^2.0.0",
+        "@nextrap/ntl-image-gallery": "^1.0.0",
         "@nextrap/style-base": "^2.0.0",
         "@nextrap/style-button": "^2.0.0",
         "@nextrap/style-elements": "^2.0.4",

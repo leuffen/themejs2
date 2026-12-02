@@ -1,0 +1,10 @@
+@use "@nextrap/ntl-image-gallery" as gallery;
+
+// Justified Gallery über die öffentliche Nextrap-Mixin-API bereitstellen.
+@mixin style-justified() {
+  ntl-image-gallery.style-justified {
+    @include gallery.justified-style();
+    max-width: var(--nt-container-width);
+    margin-inline: auto;
+  }
+}

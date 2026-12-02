@@ -1,0 +1,10 @@
+@use "@nextrap/ntl-image-gallery" as gallery;
+
+// Masonry-Galerie über die öffentliche Nextrap-Mixin-API bereitstellen.
+@mixin style-masonry() {
+  ntl-image-gallery.style-masonry {
+    @include gallery.masonry-style();
+    max-width: var(--nt-container-width);
+    margin-inline: auto;
+  }
+}

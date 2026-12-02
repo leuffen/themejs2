@@ -1,0 +1,8 @@
+@use "@nextrap/ntl-image-gallery" as gallery;
+
+// Lightbox über die öffentliche Nextrap-Mixin-API bereitstellen.
+@mixin with-lightbox() {
+  ntl-image-gallery.with-lightbox {
+    @include gallery.with-lightbox();
+  }
+}

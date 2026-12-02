@@ -1,0 +1,8 @@
+@use "@nextrap/ntl-image-gallery" as gallery;
+
+// Hover-Zoom über die öffentliche Nextrap-Mixin-API bereitstellen.
+@mixin with-zoom() {
+  ntl-image-gallery.with-zoom {
+    @include gallery.with-zoom();
+  }
+}

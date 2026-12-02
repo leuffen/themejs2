@@ -1,0 +1,8 @@
+@use "@nextrap/ntl-image-gallery" as gallery;
+
+// Grayscale über die öffentliche Nextrap-Mixin-API bereitstellen.
+@mixin with-grayscale() {
+  ntl-image-gallery.with-grayscale {
+    @include gallery.with-grayscale();
+  }
+}
