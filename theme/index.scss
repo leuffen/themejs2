@@ -11,6 +11,7 @@
 @use "variants/variant-epraxis" as epraxis;
 @use "variants/variant-osman" as osman;
 @use "variants/variant-dommer" as dommer;
+@use "variants/switcher-overrides" as switcher;
 
 // Liefert genau eine Theme-Basis; der aufrufende Scope bleibt durch :where spezifitätsfrei.
 @mixin theme() {
@@ -116,6 +117,7 @@
     @include epraxis.variant-epraxis();
     @include osman.variant-osman();
     @include dommer.variant-dommer();
+    @include switcher.switcher-overrides();
   }
 
   // Optionale Website-Deklarationen behalten ihren dokumentierten Override-Layer.
