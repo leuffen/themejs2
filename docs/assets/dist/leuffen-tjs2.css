@@ -1,7 +1,8 @@
 @charset "UTF-8";
 @layer reset, schemes, themes, website;
 @layer themes {
-  @layer tokens, base, typography, elements, components, patterns, utilities;
+  @layer tokens, base, typography, elements, components, patterns, utilities,
+        variants, colors, fonts;
 }
 @layer reset {
   :where(:root) {
@@ -69,7 +70,7 @@
   }
 }
 @layer themes.tokens {
-  :where(:root) {
+  :where(:root), :where(:root) :where(.variant-default, .variant-raven, .variant-dommer, .variant-osman, .variant-epraxis, .variant-unify, .color-mueller, .color-raven, .color-dommer, .color-osman, .color-epraxis, .color-unify, .color-petrol, .color-terracotta, .color-violet, .color-nord-dark, .color-pink, .color-tropical, .color-electric, .color-saffron, .font-mueller, .font-raven, .font-dommer, .font-osman, .font-epraxis, .font-unify, .font-editorial, .font-organic, .font-digital, .font-minimal, .font-classic, .font-heritage, .font-modern) {
     --nt-primary: #0969da;
     --nt-accent: #ff8400;
     --nt-neutral: #7e7e7e;
@@ -222,7 +223,7 @@
     --nt-text-on-black: var(--nt-white);
   }
   @supports (color: contrast-color(red)) {
-    :where(:root) {
+    :where(:root), :where(:root) :where(.variant-default, .variant-raven, .variant-dommer, .variant-osman, .variant-epraxis, .variant-unify, .color-mueller, .color-raven, .color-dommer, .color-osman, .color-epraxis, .color-unify, .color-petrol, .color-terracotta, .color-violet, .color-nord-dark, .color-pink, .color-tropical, .color-electric, .color-saffron, .font-mueller, .font-raven, .font-dommer, .font-osman, .font-epraxis, .font-unify, .font-editorial, .font-organic, .font-digital, .font-minimal, .font-classic, .font-heritage, .font-modern) {
       --nt-text-on-primary: contrast-color(var(--nt-primary));
       --nt-text-on-secondary: contrast-color(var(--nt-secondary));
       --nt-text-on-tertiary: contrast-color(var(--nt-tertiary));
@@ -238,7 +239,7 @@
     }
   }
   @supports (color: color(from red srgb-linear clamp(0, 1 - round(up, (0.2126 * r + 0.7152 * g + 0.0722 * b) - (1.05 / 4.5 - 0.05), 1), 1) clamp(0, 1 - round(up, (0.2126 * r + 0.7152 * g + 0.0722 * b) - (1.05 / 4.5 - 0.05), 1), 1) clamp(0, 1 - round(up, (0.2126 * r + 0.7152 * g + 0.0722 * b) - (1.05 / 4.5 - 0.05), 1), 1) / 1)) {
-    :where(:root) {
+    :where(:root), :where(:root) :where(.variant-default, .variant-raven, .variant-dommer, .variant-osman, .variant-epraxis, .variant-unify, .color-mueller, .color-raven, .color-dommer, .color-osman, .color-epraxis, .color-unify, .color-petrol, .color-terracotta, .color-violet, .color-nord-dark, .color-pink, .color-tropical, .color-electric, .color-saffron, .font-mueller, .font-raven, .font-dommer, .font-osman, .font-epraxis, .font-unify, .font-editorial, .font-organic, .font-digital, .font-minimal, .font-classic, .font-heritage, .font-modern) {
       --nt-text-on-primary: color(from var(--nt-primary) srgb-linear clamp(0, 1 - round(up, (0.2126 * r + 0.7152 * g + 0.0722 * b) - (1.05 / 4.5 - 0.05), 1), 1) clamp(0, 1 - round(up, (0.2126 * r + 0.7152 * g + 0.0722 * b) - (1.05 / 4.5 - 0.05), 1), 1) clamp(0, 1 - round(up, (0.2126 * r + 0.7152 * g + 0.0722 * b) - (1.05 / 4.5 - 0.05), 1), 1) / 1);
       --nt-text-on-secondary: color(from var(--nt-secondary) srgb-linear clamp(0, 1 - round(up, (0.2126 * r + 0.7152 * g + 0.0722 * b) - (1.05 / 4.5 - 0.05), 1), 1) clamp(0, 1 - round(up, (0.2126 * r + 0.7152 * g + 0.0722 * b) - (1.05 / 4.5 - 0.05), 1), 1) clamp(0, 1 - round(up, (0.2126 * r + 0.7152 * g + 0.0722 * b) - (1.05 / 4.5 - 0.05), 1), 1) / 1);
       --nt-text-on-tertiary: color(from var(--nt-tertiary) srgb-linear clamp(0, 1 - round(up, (0.2126 * r + 0.7152 * g + 0.0722 * b) - (1.05 / 4.5 - 0.05), 1), 1) clamp(0, 1 - round(up, (0.2126 * r + 0.7152 * g + 0.0722 * b) - (1.05 / 4.5 - 0.05), 1), 1) clamp(0, 1 - round(up, (0.2126 * r + 0.7152 * g + 0.0722 * b) - (1.05 / 4.5 - 0.05), 1), 1) / 1);
@@ -253,7 +254,7 @@
       --nt-text-on-black: color(from var(--nt-black) srgb-linear clamp(0, 1 - round(up, (0.2126 * r + 0.7152 * g + 0.0722 * b) - (1.05 / 4.5 - 0.05), 1), 1) clamp(0, 1 - round(up, (0.2126 * r + 0.7152 * g + 0.0722 * b) - (1.05 / 4.5 - 0.05), 1), 1) clamp(0, 1 - round(up, (0.2126 * r + 0.7152 * g + 0.0722 * b) - (1.05 / 4.5 - 0.05), 1), 1) / 1);
     }
   }
-  :where(:root) {
+  :where(:root), :where(:root) :where(.variant-default, .variant-raven, .variant-dommer, .variant-osman, .variant-epraxis, .variant-unify, .color-mueller, .color-raven, .color-dommer, .color-osman, .color-epraxis, .color-unify, .color-petrol, .color-terracotta, .color-violet, .color-nord-dark, .color-pink, .color-tropical, .color-electric, .color-saffron, .font-mueller, .font-raven, .font-dommer, .font-osman, .font-epraxis, .font-unify, .font-editorial, .font-organic, .font-digital, .font-minimal, .font-classic, .font-heritage, .font-modern) {
     --nt-gray: var(--nt-neutral);
     --nt-gray-100: color-mix(in oklch, var(--nt-neutral), white 96%);
     --nt-gray-200: color-mix(in oklch, var(--nt-neutral), white 86%);
@@ -293,427 +294,10 @@
     --nt-body-secondary: var(--nt-surface-muted);
     --nt-body-tertiary: var(--nt-surface-raised);
     --nt-background: var(--nt-surface);
-    --nt-primary: #365c72;
-    --nt-accent: #47677a;
-    --nt-neutral: #6f6f6f;
-    --nt-secondary: #4c4c4c;
-    --nt-font-family: system-ui, sans-serif;
-    --nt-font-family-header: var(--nt-font-family);
-    --nt-font-size: 1rem;
-    --nt-font-size-header: 2rem;
-    --nt-line-height: 1.4;
-    --nt-radius: .5rem;
-    --nt-container-max: 1320px;
-    --nt-text: var(--nt-secondary);
-  }
-  :where(:root) :where(.variant-mueller, .variant-raven, .variant-unify, .variant-epraxis, .variant-osman, .variant-dommer) {
-    --nt-primary: #0969da;
-    --nt-accent: #ff8400;
-    --nt-neutral: #7e7e7e;
-    --nt-secondary: #6c757d;
-    --nt-tertiary: #17a2b8;
-    --nt-success: #28a745;
-    --nt-info: #17a2b8;
-    --nt-warning: #ffc107;
-    --nt-danger: #dc3545;
-    --nt-light: #f8f9fa;
-    --nt-dark: #212529;
-    --nt-white: #fff;
-    --nt-black: #000;
-    --nt-radius: 0.5rem;
-    --nt-font-family: sans-serif;
-    --nt-font-family-header: var(--nt-font-family);
-    --nt-font-size: 1rem;
-    --nt-font-size-header: 2rem;
-    --nt-font-size-small: 0.875rem;
-    --nt-font-weight-base: 400;
-    --nt-font-weight-header: 500;
-    --nt-font-weight-bold: 600;
-    --nt-line-height: 1.4;
-    --nt-line-height-header: 1.2;
-    --nt-container-max: 1320px;
-    --nt-icon-close: url('data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2024%2024%27%3E%3Cpath%20d=%27M6%206l12%2012M18%206L6%2018%27%20fill=%27none%27%20stroke=%27black%27%20stroke-width=%272%27%20stroke-linecap=%27round%27/%3E%3C/svg%3E');
-    --nt-icon-close-sidebar: url('data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2024%2024%27%3E%3Crect%20x=%272%27%20y=%273%27%20width=%2720%27%20height=%2718%27%20rx=%272%27%20fill=%27none%27%20stroke=%27black%27%20stroke-width=%271.8%27/%3E%3Cpath%20d=%27M8%203v18M16%209l-3%203%203%203%27%20fill=%27none%27%20stroke=%27black%27%20stroke-width=%271.8%27%20stroke-linecap=%27round%27%20stroke-linejoin=%27round%27/%3E%3C/svg%3E');
-    --nt-space-0: 0;
-    --nt-space-1: 0.25rem;
-    --nt-space-2: 0.5rem;
-    --nt-space-3: 0.75rem;
-    --nt-space-4: 1rem;
-    --nt-space-5: 1.5rem;
-    --nt-space-6: 2rem;
-    --nt-space-7: 3rem;
-    --nt-space-8: 4rem;
-    --nt-space-9: 6rem;
-    --nt-space-10: 8rem;
-    --nt-spacing-text: var(--nt-space-4);
-    --nt-spacing-control: var(
-      --nt-space-3
-    );
-    --nt-spacing-component: var(
-      --nt-space-5
-    );
-    --nt-spacing-layout: var(
-      --nt-space-6
-    );
-    --nt-spacing-section: clamp(
-      var(--nt-space-7),
-      5vw,
-      var(--nt-space-9)
-    );
-    --nt-container-gutter: 16px;
-    --nt-primary-hover: color-mix(in oklch, var(--nt-primary) 90%, light-dark(black, white) 10%);
-    --nt-primary-active: color-mix(in oklch, var(--nt-primary) 85%, light-dark(black, white) 15%);
-    --nt-primary-subtle: light-dark(
-      color-mix(in oklch, var(--nt-primary) 15%, white),
-      color-mix(in oklch, var(--nt-primary) 28%, black)
-    );
-    --nt-primary-emphasis: color-mix(in oklch, var(--nt-primary) 80%, light-dark(black, white) 20%);
-    --nt-secondary-hover: color-mix(in oklch, var(--nt-secondary) 90%, light-dark(black, white) 10%);
-    --nt-secondary-active: color-mix(in oklch, var(--nt-secondary) 85%, light-dark(black, white) 15%);
-    --nt-secondary-subtle: light-dark(
-      color-mix(in oklch, var(--nt-secondary) 15%, white),
-      color-mix(in oklch, var(--nt-secondary) 28%, black)
-    );
-    --nt-secondary-emphasis: color-mix(in oklch, var(--nt-secondary) 80%, light-dark(black, white) 20%);
-    --nt-tertiary-hover: color-mix(in oklch, var(--nt-tertiary) 90%, light-dark(black, white) 10%);
-    --nt-tertiary-active: color-mix(in oklch, var(--nt-tertiary) 85%, light-dark(black, white) 15%);
-    --nt-tertiary-subtle: light-dark(
-      color-mix(in oklch, var(--nt-tertiary) 15%, white),
-      color-mix(in oklch, var(--nt-tertiary) 28%, black)
-    );
-    --nt-tertiary-emphasis: color-mix(in oklch, var(--nt-tertiary) 80%, light-dark(black, white) 20%);
-    --nt-accent-hover: color-mix(in oklch, var(--nt-accent) 90%, light-dark(black, white) 10%);
-    --nt-accent-active: color-mix(in oklch, var(--nt-accent) 85%, light-dark(black, white) 15%);
-    --nt-accent-subtle: light-dark(
-      color-mix(in oklch, var(--nt-accent) 15%, white),
-      color-mix(in oklch, var(--nt-accent) 28%, black)
-    );
-    --nt-accent-emphasis: color-mix(in oklch, var(--nt-accent) 80%, light-dark(black, white) 20%);
-    --nt-success-hover: color-mix(in oklch, var(--nt-success) 90%, light-dark(black, white) 10%);
-    --nt-success-active: color-mix(in oklch, var(--nt-success) 85%, light-dark(black, white) 15%);
-    --nt-success-subtle: light-dark(
-      color-mix(in oklch, var(--nt-success) 15%, white),
-      color-mix(in oklch, var(--nt-success) 28%, black)
-    );
-    --nt-success-emphasis: color-mix(in oklch, var(--nt-success) 80%, light-dark(black, white) 20%);
-    --nt-info-hover: color-mix(in oklch, var(--nt-info) 90%, light-dark(black, white) 10%);
-    --nt-info-active: color-mix(in oklch, var(--nt-info) 85%, light-dark(black, white) 15%);
-    --nt-info-subtle: light-dark(
-      color-mix(in oklch, var(--nt-info) 15%, white),
-      color-mix(in oklch, var(--nt-info) 28%, black)
-    );
-    --nt-info-emphasis: color-mix(in oklch, var(--nt-info) 80%, light-dark(black, white) 20%);
-    --nt-warning-hover: color-mix(in oklch, var(--nt-warning) 90%, light-dark(black, white) 10%);
-    --nt-warning-active: color-mix(in oklch, var(--nt-warning) 85%, light-dark(black, white) 15%);
-    --nt-warning-subtle: light-dark(
-      color-mix(in oklch, var(--nt-warning) 15%, white),
-      color-mix(in oklch, var(--nt-warning) 28%, black)
-    );
-    --nt-warning-emphasis: color-mix(in oklch, var(--nt-warning) 80%, light-dark(black, white) 20%);
-    --nt-danger-hover: color-mix(in oklch, var(--nt-danger) 90%, light-dark(black, white) 10%);
-    --nt-danger-active: color-mix(in oklch, var(--nt-danger) 85%, light-dark(black, white) 15%);
-    --nt-danger-subtle: light-dark(
-      color-mix(in oklch, var(--nt-danger) 15%, white),
-      color-mix(in oklch, var(--nt-danger) 28%, black)
-    );
-    --nt-danger-emphasis: color-mix(in oklch, var(--nt-danger) 80%, light-dark(black, white) 20%);
-    --nt-light-subtle: color-mix(in oklch, var(--nt-light) 75%, white 25%);
-    --nt-light-emphasis: color-mix(in oklch, var(--nt-light) 65%, black 35%);
-    --nt-dark-subtle: color-mix(in oklch, var(--nt-dark) 60%, white 40%);
-    --nt-dark-emphasis: color-mix(in oklch, var(--nt-dark) 80%, black 20%);
-    --nt-surface: light-dark(
-      color-mix(in oklch, var(--nt-neutral) 2%, white),
-      color-mix(in oklch, var(--nt-neutral) 12%, black)
-    );
-    --nt-surface-muted: light-dark(
-      color-mix(in oklch, var(--nt-neutral) 8%, white),
-      color-mix(in oklch, var(--nt-neutral) 18%, black)
-    );
-    --nt-surface-raised: light-dark(white, color-mix(in oklch, var(--nt-neutral) 25%, black));
-    --nt-text: light-dark(#4c4c4c, #d2d2d2);
-    --nt-text-muted: color-mix(
-      in oklch,
-      var(--nt-text) 70%,
-      var(--nt-surface)
-    );
-    --nt-border: light-dark(
-      color-mix(in oklch, var(--nt-neutral) 28%, white),
-      color-mix(in oklch, var(--nt-neutral) 45%, black)
-    );
-    --nt-header: var(--nt-text);
-    --nt-focus: var(--nt-primary);
-    --nt-link: var(--nt-primary);
-    --nt-link-hover: var(--nt-primary-hover);
-    --nt-link-active: var(--nt-primary-active);
-    --nt-text-on-primary: var(--nt-white);
-    --nt-text-on-secondary: var(--nt-white);
-    --nt-text-on-tertiary: var(--nt-black);
-    --nt-text-on-accent: var(--nt-black);
-    --nt-text-on-success: var(--nt-black);
-    --nt-text-on-info: var(--nt-black);
-    --nt-text-on-warning: var(--nt-black);
-    --nt-text-on-danger: var(--nt-white);
-    --nt-text-on-light: var(--nt-black);
-    --nt-text-on-dark: var(--nt-white);
-    --nt-text-on-white: var(--nt-black);
-    --nt-text-on-black: var(--nt-white);
-  }
-  @supports (color: contrast-color(red)) {
-    :where(:root) :where(.variant-mueller, .variant-raven, .variant-unify, .variant-epraxis, .variant-osman, .variant-dommer) {
-      --nt-text-on-primary: contrast-color(var(--nt-primary));
-      --nt-text-on-secondary: contrast-color(var(--nt-secondary));
-      --nt-text-on-tertiary: contrast-color(var(--nt-tertiary));
-      --nt-text-on-accent: contrast-color(var(--nt-accent));
-      --nt-text-on-success: contrast-color(var(--nt-success));
-      --nt-text-on-info: contrast-color(var(--nt-info));
-      --nt-text-on-warning: contrast-color(var(--nt-warning));
-      --nt-text-on-danger: contrast-color(var(--nt-danger));
-      --nt-text-on-light: contrast-color(var(--nt-light));
-      --nt-text-on-dark: contrast-color(var(--nt-dark));
-      --nt-text-on-white: contrast-color(var(--nt-white));
-      --nt-text-on-black: contrast-color(var(--nt-black));
-    }
-  }
-  @supports (color: color(from red srgb-linear clamp(0, 1 - round(up, (0.2126 * r + 0.7152 * g + 0.0722 * b) - (1.05 / 4.5 - 0.05), 1), 1) clamp(0, 1 - round(up, (0.2126 * r + 0.7152 * g + 0.0722 * b) - (1.05 / 4.5 - 0.05), 1), 1) clamp(0, 1 - round(up, (0.2126 * r + 0.7152 * g + 0.0722 * b) - (1.05 / 4.5 - 0.05), 1), 1) / 1)) {
-    :where(:root) :where(.variant-mueller, .variant-raven, .variant-unify, .variant-epraxis, .variant-osman, .variant-dommer) {
-      --nt-text-on-primary: color(from var(--nt-primary) srgb-linear clamp(0, 1 - round(up, (0.2126 * r + 0.7152 * g + 0.0722 * b) - (1.05 / 4.5 - 0.05), 1), 1) clamp(0, 1 - round(up, (0.2126 * r + 0.7152 * g + 0.0722 * b) - (1.05 / 4.5 - 0.05), 1), 1) clamp(0, 1 - round(up, (0.2126 * r + 0.7152 * g + 0.0722 * b) - (1.05 / 4.5 - 0.05), 1), 1) / 1);
-      --nt-text-on-secondary: color(from var(--nt-secondary) srgb-linear clamp(0, 1 - round(up, (0.2126 * r + 0.7152 * g + 0.0722 * b) - (1.05 / 4.5 - 0.05), 1), 1) clamp(0, 1 - round(up, (0.2126 * r + 0.7152 * g + 0.0722 * b) - (1.05 / 4.5 - 0.05), 1), 1) clamp(0, 1 - round(up, (0.2126 * r + 0.7152 * g + 0.0722 * b) - (1.05 / 4.5 - 0.05), 1), 1) / 1);
-      --nt-text-on-tertiary: color(from var(--nt-tertiary) srgb-linear clamp(0, 1 - round(up, (0.2126 * r + 0.7152 * g + 0.0722 * b) - (1.05 / 4.5 - 0.05), 1), 1) clamp(0, 1 - round(up, (0.2126 * r + 0.7152 * g + 0.0722 * b) - (1.05 / 4.5 - 0.05), 1), 1) clamp(0, 1 - round(up, (0.2126 * r + 0.7152 * g + 0.0722 * b) - (1.05 / 4.5 - 0.05), 1), 1) / 1);
-      --nt-text-on-accent: color(from var(--nt-accent) srgb-linear clamp(0, 1 - round(up, (0.2126 * r + 0.7152 * g + 0.0722 * b) - (1.05 / 4.5 - 0.05), 1), 1) clamp(0, 1 - round(up, (0.2126 * r + 0.7152 * g + 0.0722 * b) - (1.05 / 4.5 - 0.05), 1), 1) clamp(0, 1 - round(up, (0.2126 * r + 0.7152 * g + 0.0722 * b) - (1.05 / 4.5 - 0.05), 1), 1) / 1);
-      --nt-text-on-success: color(from var(--nt-success) srgb-linear clamp(0, 1 - round(up, (0.2126 * r + 0.7152 * g + 0.0722 * b) - (1.05 / 4.5 - 0.05), 1), 1) clamp(0, 1 - round(up, (0.2126 * r + 0.7152 * g + 0.0722 * b) - (1.05 / 4.5 - 0.05), 1), 1) clamp(0, 1 - round(up, (0.2126 * r + 0.7152 * g + 0.0722 * b) - (1.05 / 4.5 - 0.05), 1), 1) / 1);
-      --nt-text-on-info: color(from var(--nt-info) srgb-linear clamp(0, 1 - round(up, (0.2126 * r + 0.7152 * g + 0.0722 * b) - (1.05 / 4.5 - 0.05), 1), 1) clamp(0, 1 - round(up, (0.2126 * r + 0.7152 * g + 0.0722 * b) - (1.05 / 4.5 - 0.05), 1), 1) clamp(0, 1 - round(up, (0.2126 * r + 0.7152 * g + 0.0722 * b) - (1.05 / 4.5 - 0.05), 1), 1) / 1);
-      --nt-text-on-warning: color(from var(--nt-warning) srgb-linear clamp(0, 1 - round(up, (0.2126 * r + 0.7152 * g + 0.0722 * b) - (1.05 / 4.5 - 0.05), 1), 1) clamp(0, 1 - round(up, (0.2126 * r + 0.7152 * g + 0.0722 * b) - (1.05 / 4.5 - 0.05), 1), 1) clamp(0, 1 - round(up, (0.2126 * r + 0.7152 * g + 0.0722 * b) - (1.05 / 4.5 - 0.05), 1), 1) / 1);
-      --nt-text-on-danger: color(from var(--nt-danger) srgb-linear clamp(0, 1 - round(up, (0.2126 * r + 0.7152 * g + 0.0722 * b) - (1.05 / 4.5 - 0.05), 1), 1) clamp(0, 1 - round(up, (0.2126 * r + 0.7152 * g + 0.0722 * b) - (1.05 / 4.5 - 0.05), 1), 1) clamp(0, 1 - round(up, (0.2126 * r + 0.7152 * g + 0.0722 * b) - (1.05 / 4.5 - 0.05), 1), 1) / 1);
-      --nt-text-on-light: color(from var(--nt-light) srgb-linear clamp(0, 1 - round(up, (0.2126 * r + 0.7152 * g + 0.0722 * b) - (1.05 / 4.5 - 0.05), 1), 1) clamp(0, 1 - round(up, (0.2126 * r + 0.7152 * g + 0.0722 * b) - (1.05 / 4.5 - 0.05), 1), 1) clamp(0, 1 - round(up, (0.2126 * r + 0.7152 * g + 0.0722 * b) - (1.05 / 4.5 - 0.05), 1), 1) / 1);
-      --nt-text-on-dark: color(from var(--nt-dark) srgb-linear clamp(0, 1 - round(up, (0.2126 * r + 0.7152 * g + 0.0722 * b) - (1.05 / 4.5 - 0.05), 1), 1) clamp(0, 1 - round(up, (0.2126 * r + 0.7152 * g + 0.0722 * b) - (1.05 / 4.5 - 0.05), 1), 1) clamp(0, 1 - round(up, (0.2126 * r + 0.7152 * g + 0.0722 * b) - (1.05 / 4.5 - 0.05), 1), 1) / 1);
-      --nt-text-on-white: color(from var(--nt-white) srgb-linear clamp(0, 1 - round(up, (0.2126 * r + 0.7152 * g + 0.0722 * b) - (1.05 / 4.5 - 0.05), 1), 1) clamp(0, 1 - round(up, (0.2126 * r + 0.7152 * g + 0.0722 * b) - (1.05 / 4.5 - 0.05), 1), 1) clamp(0, 1 - round(up, (0.2126 * r + 0.7152 * g + 0.0722 * b) - (1.05 / 4.5 - 0.05), 1), 1) / 1);
-      --nt-text-on-black: color(from var(--nt-black) srgb-linear clamp(0, 1 - round(up, (0.2126 * r + 0.7152 * g + 0.0722 * b) - (1.05 / 4.5 - 0.05), 1), 1) clamp(0, 1 - round(up, (0.2126 * r + 0.7152 * g + 0.0722 * b) - (1.05 / 4.5 - 0.05), 1), 1) clamp(0, 1 - round(up, (0.2126 * r + 0.7152 * g + 0.0722 * b) - (1.05 / 4.5 - 0.05), 1), 1) / 1);
-    }
-  }
-  :where(:root) :where(.variant-mueller, .variant-raven, .variant-unify, .variant-epraxis, .variant-osman, .variant-dommer) {
-    --nt-gray: var(--nt-neutral);
-    --nt-gray-100: color-mix(in oklch, var(--nt-neutral), white 96%);
-    --nt-gray-200: color-mix(in oklch, var(--nt-neutral), white 86%);
-    --nt-gray-300: color-mix(in oklch, var(--nt-neutral), white 74%);
-    --nt-gray-400: color-mix(in oklch, var(--nt-neutral), white 58%);
-    --nt-gray-500: color-mix(in oklch, var(--nt-neutral), white 38%);
-    --nt-gray-600: var(--nt-neutral);
-    --nt-gray-700: color-mix(in oklch, var(--nt-neutral), black 30%);
-    --nt-gray-800: color-mix(in oklch, var(--nt-neutral), black 48%);
-    --nt-gray-900: color-mix(in oklch, var(--nt-neutral), black 66%);
-    --nt-gray-dark: var(--nt-gray-800);
-    --nt-font-family-base: var(--nt-font-family);
-    --nt-font-size-base: var(--nt-font-size);
-    --nt-line-height-base: var(--nt-line-height);
-    --nt-fs-1: 2.5rem;
-    --nt-fs-2: 2rem;
-    --nt-fs-3: 1.75rem;
-    --nt-fs-4: 1.5rem;
-    --nt-fs-5: 1.25rem;
-    --nt-fs-6: 1rem;
-    --nt-fs-h1: var(--nt-font-size-header);
-    --nt-fs-h2: calc(var(--nt-font-size-base) + (var(--nt-font-size-header) - var(--nt-font-size-base)) * 0.8);
-    --nt-fs-h3: calc(var(--nt-font-size-base) + (var(--nt-font-size-header) - var(--nt-font-size-base)) * 0.6);
-    --nt-fs-h4: calc(var(--nt-font-size-base) + (var(--nt-font-size-header) - var(--nt-font-size-base)) * 0.4);
-    --nt-fs-h5: calc(var(--nt-font-size-base) + (var(--nt-font-size-header) - var(--nt-font-size-base)) * 0.2);
-    --nt-fs-h6: var(--nt-font-size-base);
-    --nt-border-radius: var(--nt-radius);
-    --nt-border-radius-sm: calc(var(--nt-radius) * 0.5);
-    --nt-border-radius-xl: calc(var(--nt-radius) * 2);
-    --nt-border-width: 1px;
-    --nt-font-size-root: 1rem;
-    --nt-container-width: min(calc(100% - 2 * var(--nt-container-gutter)), var(--nt-container-max));
-    --nt-scroll-padding-top: calc(0.33 * 100vh);
-    --nt-link-on-dark: var(--nt-white);
-    --nt-text-decoration-link: underline;
-    --nt-body: var(--nt-surface);
-    --nt-body-secondary: var(--nt-surface-muted);
-    --nt-body-tertiary: var(--nt-surface-raised);
-    --nt-background: var(--nt-surface);
-    --nt-primary: #365c72;
-    --nt-accent: #47677a;
-    --nt-neutral: #6f6f6f;
-    --nt-secondary: #4c4c4c;
-    --nt-font-family: system-ui, sans-serif;
-    --nt-font-family-header: var(--nt-font-family);
-    --nt-font-size: 1rem;
-    --nt-font-size-header: 2rem;
-    --nt-line-height: 1.4;
-    --nt-radius: .5rem;
-    --nt-container-max: 1320px;
-    --nt-text: var(--nt-secondary);
-  }
-  :where(:root) .variant-mueller {
-    --nt-primary: #e30613;
-    --nt-accent: #167a68;
-    --nt-neutral: #6c6c6c;
-    --nt-secondary: #3b3b3b;
-    --nt-font-family: "Open Sans", sans-serif;
-    --nt-font-family-header: var(--nt-font-family);
-    --nt-font-size: 1rem;
-    --nt-font-size-header: clamp(1.5rem, 2.2vw, 2.1rem);
-    --nt-font-size-small: .75rem;
-    --nt-font-weight-base: 400;
-    --nt-font-weight-header: 400;
-    --nt-font-weight-bold: 700;
-    --nt-line-height: 1.55;
-    --nt-line-height-header: 1.12;
-    --nt-radius: .25rem;
-    --nt-container-max: 1120px;
-    --nt-container-gutter: clamp(var(--nt-space-4), 4vw, var(--nt-space-7));
-    --nt-spacing-section: clamp(var(--nt-space-5), 3vw, var(--nt-space-7));
-    --nt-surface: #f4f4f4;
-    --nt-surface-muted: #dedede;
-    --nt-surface-raised: #fff;
-    --nt-text: #505050;
-    --nt-text-muted: #6c6c6c;
-    --nt-header: #3b3b3b;
-    --nt-border: #d6d6d6;
-    --nt-link: var(--nt-primary);
-    --nt-link-hover: #b80410;
-    --nt-focus: #a9000c;
-  }
-  :where(:root) .variant-raven {
-    --nt-primary: #3f4632;
-    --nt-accent: #b8734a;
-    --nt-neutral: #6c6b66;
-    --nt-secondary: #272c20;
-    --nt-font-family: "Work Sans", sans-serif;
-    --nt-font-family-header: var(--nt-font-family);
-    --nt-font-size: 1.0625rem;
-    --nt-font-size-header: clamp(2.625rem, 5.4vw, 4.75rem);
-    --nt-font-size-small: .75rem;
-    --nt-font-weight-base: 400;
-    --nt-font-weight-header: 500;
-    --nt-font-weight-bold: 700;
-    --nt-line-height: 1.58;
-    --nt-line-height-header: 1.08;
-    --nt-fs-h2: clamp(2.125rem, 3.8vw, 3.5rem);
-    --nt-fs-h3: clamp(1.1875rem, 1.8vw, 1.5625rem);
-    --nt-fs-h4: 1.1875rem;
-    --nt-fs-h5: var(--nt-font-size);
-    --nt-fs-h6: var(--nt-font-size);
-    --nt-radius: .125rem;
-    --nt-container-max: 1280px;
-    --nt-container-gutter: clamp(var(--nt-space-5), 4vw, var(--nt-space-8));
-    --nt-surface: #f7f5f1;
-    --nt-surface-muted: #e7e4de;
-    --nt-surface-raised: #fff;
-    --nt-text: #1e1e1e;
-    --nt-text-muted: #6c6b66;
-    --nt-header: #272c20;
-    --nt-border: rgba(30, 30, 30, .14);
-    --nt-link: var(--nt-primary);
-    --nt-link-hover: var(--nt-accent-emphasis);
-    --nt-focus: var(--nt-accent);
-  }
-  :where(:root) .variant-unify {
-    --nt-primary: #0abf53;
-    --nt-accent: #f39568;
-    --nt-neutral: #6b7280;
-    --nt-secondary: #2d374b;
-    --nt-tertiary: #077c76;
-    --nt-success: var(--nt-primary);
-    --nt-info: var(--nt-tertiary);
-    --nt-warning: var(--nt-accent);
-    --nt-danger: #dc3545;
-    --nt-font-family: "Inter", "Ubuntu", sans-serif;
-    --nt-font-family-header: var(--nt-font-family);
-    --nt-font-size: 1rem;
-    --nt-font-size-header: clamp(2.5rem, 5vw, 4.25rem);
-    --nt-font-size-small: .8125rem;
-    --nt-font-weight-base: 400;
-    --nt-font-weight-header: 700;
-    --nt-font-weight-bold: 700;
-    --nt-line-height: 1.5;
-    --nt-line-height-header: 1.2;
-    --nt-radius: .8125rem;
-    --nt-container-max: 1140px;
-    --nt-container-gutter: clamp(var(--nt-space-3), 3vw, var(--nt-space-6));
-    --nt-spacing-section: clamp(var(--nt-space-8), 7vw, 7.5rem);
-    --nt-spacing-text: var(--nt-space-4);
-    --nt-surface: #fff;
-    --nt-surface-muted: #f5f7fa;
-    --nt-surface-raised: #fff;
-    --nt-text: #51596c;
-    --nt-text-muted: #7a8396;
-    --nt-header: #2d374b;
-    --nt-border: rgba(45, 55, 75, .13);
-    --nt-link: var(--nt-primary);
-    --nt-link-hover: #089a44;
-    --nt-focus: var(--nt-primary);
-  }
-  :where(:root) .variant-epraxis {
-    --nt-primary: #fe6606;
-    --nt-accent: #fe6606;
-    --nt-secondary: #1f3655;
-    --nt-neutral: #6a7182;
-    --nt-font-family: "Work Sans", sans-serif;
-    --nt-font-family-header: var(--nt-font-family);
-    --nt-font-size: 1rem;
-    --nt-font-size-header: 2rem;
-    --nt-line-height: 1.5;
-    --nt-radius: 1.25rem;
-    --nt-container-max: 1320px;
-    --nt-spacing-section: var(--nt-space-7);
-  }
-  :where(:root) .variant-osman {
-    --nt-primary: #2b94d6;
-    --nt-accent: #2b94d6;
-    --nt-neutral: #6f6f6f;
-    --nt-secondary: #4c4c4c;
-    --nt-font-family: "Open Sans", sans-serif;
-    --nt-font-family-header: var(--nt-font-family);
-    --nt-font-size: 1rem;
-    --nt-font-size-header: 2rem;
-    --nt-line-height: 1.4;
-    --nt-radius: .5rem;
-    --nt-container-max: 1320px;
-    --nt-text: var(--nt-secondary);
-  }
-  @font-face {
-    font-family: "BioRhyme";
-    src: url("https://cdn.leuffen.de/global/fonts/biorhyme/BioRhyme-VariableFont_wdth,wght.woff2") format("woff2");
-    font-weight: 200 800;
-    font-stretch: 100% 125%;
-    font-style: normal;
-    font-display: swap;
-  }
-  @font-face {
-    font-family: "CDN Grotesk";
-    src: url("https://cdn.leuffen.de/global/fonts/mona-sans/CDNGrotesk-VariableFont_wdth,wght.woff2") format("woff2");
-    font-weight: 200 900;
-    font-stretch: 75% 125%;
-    font-style: normal;
-    font-display: swap;
-  }
-  @font-face {
-    font-family: "CDN Grotesk";
-    src: url("https://cdn.leuffen.de/global/fonts/mona-sans/CDNGrotesk-Italic-VariableFont_wdth,wght.woff2") format("woff2");
-    font-weight: 200 900;
-    font-stretch: 75% 125%;
-    font-style: italic;
-    font-display: swap;
-  }
-  :where(:root) .variant-dommer {
-    --nt-primary: #043b5f;
-    --nt-secondary: #00101a;
-    --nt-accent: #99b599;
-    --nt-accent-hover: #a9c2a9;
-    --nt-accent-active: #91ad91;
-    --nt-warning: #9d542b;
-    --nt-text: #043b5f;
-    --nt-font-family: "CDN Grotesk", sans-serif;
-    --nt-font-family-header: "BioRhyme", serif;
-    --nt-text-on-accent: var(--nt-text);
-    --nt-text-on-warning: var(--nt-white);
-    --topbar-overlay-background: color-mix(in srgb, var(--nt-primary) 90%, transparent);
-    --topbar-active-link-background: color-mix(in srgb, var(--nt-primary) 82%, white);
-    --topbar-active-link-color: var(--nt-white, white);
   }
 }
 @layer themes.base {
-  :where(:root), :where(:root) :where(body, .variant-mueller, .variant-raven, .variant-unify, .variant-epraxis, .variant-osman, .variant-dommer) {
+  :where(:root), :where(:root) :where(body, .variant-default, .variant-raven, .variant-dommer, .variant-osman, .variant-epraxis, .variant-unify, .color-mueller, .color-raven, .color-dommer, .color-osman, .color-epraxis, .color-unify, .color-petrol, .color-terracotta, .color-violet, .color-nord-dark, .color-pink, .color-tropical, .color-electric, .color-saffron, .font-mueller, .font-raven, .font-dommer, .font-osman, .font-epraxis, .font-unify, .font-editorial, .font-organic, .font-digital, .font-minimal, .font-classic, .font-heritage, .font-modern) {
     font-family: var(--nt-font-family-base, var(--nt-font-family, inherit));
     font-size: var(--nt-font-size-base, var(--nt-font-size, inherit));
     font-weight: var(--nt-font-weight-base, 400);
@@ -818,6 +402,67 @@
     src: url("https://cdn.leuffen.de/global/fonts/garamond/EBGaramond-Italic-VariableFont_wght.woff2") format("woff2");
     font-style: italic;
     font-weight: 400 800;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: "BioRhyme";
+    src: url("https://cdn.leuffen.de/global/fonts/biorhyme/BioRhyme-VariableFont_wdth,wght.woff2") format("woff2");
+    font-weight: 200 800;
+    font-stretch: 100% 125%;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: "CDN Grotesk";
+    src: url("https://cdn.leuffen.de/global/fonts/mona-sans/CDNGrotesk-VariableFont_wdth,wght.woff2") format("woff2");
+    font-weight: 200 900;
+    font-stretch: 75% 125%;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: "CDN Grotesk";
+    src: url("https://cdn.leuffen.de/global/fonts/mona-sans/CDNGrotesk-Italic-VariableFont_wdth,wght.woff2") format("woff2");
+    font-weight: 200 900;
+    font-stretch: 75% 125%;
+    font-style: italic;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: "Cinzel";
+    src: url("https://cdn.leuffen.de/global/fonts/cinzel/Cinzel-VariableFont_wght-Western.woff2") format("woff2");
+    font-weight: 400 900;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: "Urbanist";
+    src: url("https://cdn.leuffen.de/global/fonts/urbanist/Urbanist-Italic-VariableFont_wght-Western.woff2") format("woff2");
+    font-weight: 100 900;
+    font-style: italic;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: "Urbanist";
+    src: url("https://cdn.leuffen.de/global/fonts/urbanist/Urbanist-VariableFont_wght-Western.woff2") format("woff2");
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: "Roboto";
+    src: url("https://cdn.leuffen.de/global/fonts/roboto/Roboto-VariableFont_wdth,wght-Western.woff2") format("woff2");
+    font-weight: 100 900;
+    font-stretch: 75% 100%;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: "Roboto";
+    src: url("https://cdn.leuffen.de/global/fonts/roboto/Roboto-Italic-VariableFont_wdth,wght-Western.woff2") format("woff2");
+    font-weight: 100 900;
+    font-stretch: 75% 100%;
+    font-style: italic;
     font-display: swap;
   }
   :where(:root) {
@@ -2317,6 +1962,7 @@
     mask: var(--announcement-icon, none) center/contain no-repeat;
   }
   :where(:root) .leuffen-footer {
+    container-type: inline-size;
     padding-block: var(--nt-spacing-control);
     background: var(--leuffen-footer-background);
     color: var(--leuffen-footer-color);
@@ -2339,6 +1985,18 @@
   :where(:root) .leuffen-footer__copyright {
     text-align: left;
     overflow-wrap: anywhere;
+  }
+  @container (max-width: 36rem) {
+    :where(:root) .leuffen-footer .leuffen-footer__copyright {
+      grid-column: 1/-1;
+      text-align: center;
+    }
+    :where(:root) .leuffen-footer .leuffen-footer__brand {
+      grid-column: 2;
+    }
+    :where(:root) .leuffen-footer .leuffen-footer__edit {
+      grid-column: 3;
+    }
   }
   :where(:root) .leuffen-footer__edit {
     justify-self: end;
@@ -2678,8 +2336,8 @@
     background: color-mix(in srgb, currentColor 4%, transparent);
   }
   :where(:root) nte-card.style-default {
-    --background-color: var(--nt-surface-raised);
-    --border: var(--nt-border-width) solid var(--nt-border);
+    --background-color: var(--nt-standard-surface-background, var(--nt-surface-raised));
+    --border: var(--nt-standard-surface-border, var(--nt-border-width) solid var(--nt-border));
     --border-radius: var(--nt-radius);
     --image-aspect-ratio: var(--aspect-ratio, 16 / 9);
     --inner-padding: var(--nt-spacing-component);
@@ -3756,8 +3414,8 @@
   :where(:root) ntl-2col.style-default {
     --_ntl-2col-row-direction: 1;
     --_ntl-2col-column-order: 1;
-    --background: transparent;
-    --border: 0;
+    --background: var(--nt-standard-surface-background, transparent);
+    --border: var(--nt-standard-surface-border, 0);
     --border-radius: var(--nt-border-radius);
     --inner-padding: var(--nt-spacing-text);
     --gap: var(--nt-spacing-layout);
@@ -4058,6 +3716,8 @@
   }
   :where(:root) ntl-2col.style-default.default-open {
     --inner-padding: 0px;
+    --background: transparent;
+    --border: 0;
   }
   :where(:root) ntl-2col.style-default:is(.default-framed, .default-featured) {
     --inner-padding: var(--nt-spacing-component);
@@ -8310,8 +7970,8 @@
     --gutter-x: var(--nt-spacing-layout);
     --gutter-y: var(--nt-spacing-layout);
     --row-inner-padding: 0;
-    --container-background: transparent;
-    --container-border: 0;
+    --container-background: var(--nt-standard-surface-background, transparent);
+    --container-border: var(--nt-standard-surface-border, 0);
     --container-border-radius: 0;
     --cols: 4;
   }
@@ -8380,8 +8040,8 @@
     align-items: stretch;
   }
   :where(:root) ntl-card-row.style-default > nte-card {
-    --background-color: var(--nt-surface-raised);
-    --border: var(--nt-border-width) solid var(--nt-border);
+    --background-color: var(--nt-standard-surface-background, var(--nt-surface-raised));
+    --border: var(--nt-standard-surface-border, var(--nt-border-width) solid var(--nt-border));
     --border-radius: var(--nt-radius);
     --image-aspect-ratio: var(--aspect-ratio, 16 / 9);
     --inner-padding: var(--nt-spacing-component);
@@ -12298,6 +11958,44 @@
     min-block-size: 11.75rem;
     background: linear-gradient(to bottom, color-mix(in srgb, var(--nt-primary) 93%, transparent) 5.625rem, var(--nt-primary) 5.625rem);
   }
+  :where(:root) ntl-hero:has(.hero-box)::part(content) {
+    inline-size: 100%;
+  }
+  :where(:root) ntl-hero .hero-box {
+    inline-size: 66.67%;
+    margin-inline-end: auto;
+    padding: clamp(var(--nt-space-4), 2.5vw, var(--nt-space-6));
+    border-radius: var(--nt-border-radius);
+    background: rgba(255, 255, 255, 0.2);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(40px);
+  }
+  :where(:root) ntl-hero[mode=mobile] .hero-box {
+    inline-size: 100%;
+  }
+  :where(:root) ntl-hero .hero-button-bar {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, max(9rem, (100% - 2 * var(--nt-space-3)) / 3)), 1fr));
+    grid-auto-rows: 1fr;
+    gap: var(--nt-space-3);
+  }
+  :where(:root) ntl-hero .hero-button-bar > p {
+    display: contents;
+  }
+  :where(:root) ntl-hero .hero-button-bar > p > .btn {
+    display: block;
+    align-content: center;
+    --nt-btn-padding-y: var(--nt-space-3);
+    text-align: center;
+    white-space: normal;
+  }
+  :where(:root) ntl-hero .hero-button-bar nte-icon {
+    display: block;
+    inline-size: fit-content;
+    margin-inline: auto;
+    margin-block-end: var(--nt-space-2);
+    --nte-icon-size: 1.8rem;
+  }
   :where(:root) tj-content-pane:where(:not([class*=style-]), .style-default) {
     display: block;
   }
@@ -14507,6 +14205,430 @@
   }
   :where(:root) .scheme-auto {
     color-scheme: light dark !important;
+  }
+}
+@layer themes.variants {
+  :where(:root) .variant-default {
+    --nt-radius: .25rem;
+    --nt-container-max: 1120px;
+    --nt-container-gutter: clamp(var(--nt-space-4), 4vw, var(--nt-space-7));
+    --nt-spacing-section: clamp(var(--nt-space-5), 3vw, var(--nt-space-7));
+    --nt-standard-surface-background: var(--nt-surface-raised);
+    --nt-standard-surface-border: var(--nt-border-width) solid var(--nt-border);
+  }
+  :where(:root) .variant-default nte-input::part(control) {
+    border: var(--nt-standard-surface-border);
+  }
+  :where(:root) .variant-default ntl-2col.style-default:not(.default-open, .default-framed, .default-featured)::part(wrapper) {
+    background-color: var(--nt-standard-surface-background);
+  }
+  :where(:root) .variant-default nte-accordion.style-default {
+    --item-gap: 0;
+    --border: var(--nt-standard-surface-border);
+    --border-radius: var(--nt-border-radius);
+    --summary-padding: var(--nt-space-3);
+    --content-padding: var(--nt-space-3) var(--nt-space-3) var(--nt-space-4);
+    margin-block-end: var(--nt-spacing-component);
+    --summary-background: color-mix(in srgb, var(--nt-surface-raised) 96%, var(--nt-text));
+    --summary-background-hover: color-mix(in srgb, var(--nt-surface-raised) 90%, var(--nt-text));
+    --content-background: var(--nt-surface-raised);
+    --marker-color: var(--nt-primary);
+    --marker-icon-closed: var(--marker-icon-plus);
+    --marker-icon-open: var(--marker-icon-minus);
+  }
+  :where(:root) .variant-default nte-accordion.style-default nte-accordion-item:not(:first-of-type)::part(details) {
+    border-start-start-radius: 0;
+    border-start-end-radius: 0;
+  }
+  :where(:root) .variant-default nte-accordion.style-default nte-accordion-item:not(:last-of-type)::part(details) {
+    border-end-start-radius: 0;
+    border-end-end-radius: 0;
+  }
+  :where(:root) .variant-default nte-accordion.style-default nte-accordion-item::part(marker) {
+    order: -1;
+  }
+  :where(:root) .variant-default nte-accordion.style-default nte-accordion-item::part(summary) {
+    align-items: center;
+    gap: var(--nt-space-3);
+  }
+  :where(:root) .variant-default nte-accordion.style-default nte-accordion-item[open]::part(summary) {
+    background-color: var(--summary-background);
+  }
+  :where(:root) .variant-default nte-accordion.style-default nte-accordion-item::part(title) {
+    display: flex;
+    align-items: center;
+    min-height: var(--marker-size);
+  }
+  :where(:root) .variant-default #footer > .site-footer__content,
+  :where(:root) .variant-default .leuffen-footer__content {
+    inline-size: var(--nt-container-width);
+    margin-inline: auto;
+  }
+  :where(:root) .variant-default .topbar {
+    z-index: 4;
+  }
+  :where(:root) .variant-default ntl-card-row:is(.style-default, .style-ribbon) {
+    --container-background: transparent;
+    --container-border: 0;
+  }
+  :where(:root) .variant-default ntl-card-row.style-default {
+    background: transparent;
+  }
+  :where(:root) .variant-default ntl-card-row.style-default > nte-card {
+    --background-color: var(--nt-standard-surface-background);
+    --border: var(--nt-standard-surface-border);
+  }
+  :where(:root) .variant-default ntl-hero + ntl-card-row.style-ribbon {
+    margin-block-start: 0;
+  }
+  :where(:root) .variant-default ntl-2col.style-default + tj-form > ntl-2col.style-cta {
+    margin-block-start: var(--nt-spacing-section);
+  }
+  :where(:root) .variant-default main:has(> tj-content-pane > .style-cta:last-child,
+  > tj-content-pane > tj-form:last-child > .style-cta:last-child) + #footer {
+    margin-block-start: 0;
+  }
+  :where(:root) .variant-raven {
+    --nt-radius: .125rem;
+    --nt-container-max: 1280px;
+    --nt-container-gutter: clamp(var(--nt-space-5), 4vw, var(--nt-space-8));
+  }
+  :where(:root) .variant-osman {
+    --nt-radius: .5rem;
+    --nt-container-max: 1320px;
+  }
+  :where(:root) .variant-epraxis {
+    --nt-radius: 1.25rem;
+    --nt-container-max: 1320px;
+    --nt-spacing-section: var(--nt-space-7);
+  }
+  :where(:root) .variant-unify {
+    --nt-radius: .8125rem;
+    --nt-container-max: 1140px;
+    --nt-container-gutter: clamp(var(--nt-space-3), 3vw, var(--nt-space-6));
+    --nt-spacing-section: clamp(var(--nt-space-8), 7vw, 7.5rem);
+    --nt-spacing-text: var(--nt-space-4);
+  }
+}
+@layer themes.colors {
+  :where(:root) .color-mueller {
+    --nt-primary: #e30613;
+    --nt-accent: #167a68;
+    --nt-neutral: #6c6c6c;
+    --nt-secondary: #3b3b3b;
+    --nt-surface: #f4f4f4;
+    --nt-surface-muted: #dedede;
+    --nt-surface-raised: #fff;
+    --nt-text: #505050;
+    --nt-text-muted: #6c6c6c;
+    --nt-header: #3b3b3b;
+    --nt-border: #d6d6d6;
+    --nt-link: var(--nt-primary);
+    --nt-link-hover: #b80410;
+    --nt-focus: #a9000c;
+  }
+  :where(:root) .color-raven {
+    --nt-primary: #3f4632;
+    --nt-accent: #b8734a;
+    --nt-neutral: #6c6b66;
+    --nt-secondary: #272c20;
+    --nt-surface: #f7f5f1;
+    --nt-surface-muted: #e7e4de;
+    --nt-surface-raised: #fff;
+    --nt-text: #1e1e1e;
+    --nt-text-muted: #6c6b66;
+    --nt-header: #272c20;
+    --nt-border: rgba(30, 30, 30, .14);
+    --nt-link: var(--nt-primary);
+    --nt-link-hover: var(--nt-accent-emphasis);
+    --nt-focus: var(--nt-accent);
+  }
+  :where(:root) .color-dommer {
+    --nt-primary: #043b5f;
+    --nt-secondary: #00101a;
+    --nt-accent: #99b599;
+    --nt-accent-hover: #a9c2a9;
+    --nt-accent-active: #91ad91;
+    --nt-warning: #9d542b;
+    --nt-text: #043b5f;
+    --nt-text-on-accent: var(--nt-text);
+    --nt-text-on-warning: var(--nt-white);
+    --topbar-overlay-background: color-mix(in srgb, var(--nt-primary) 90%, transparent);
+    --topbar-active-link-background: color-mix(in srgb, var(--nt-primary) 82%, white);
+    --topbar-active-link-color: var(--nt-white, white);
+  }
+  :where(:root) .color-osman {
+    --nt-primary: #2b94d6;
+    --nt-accent: #2b94d6;
+    --nt-neutral: #6f6f6f;
+    --nt-secondary: #4c4c4c;
+    --nt-text: var(--nt-secondary);
+  }
+  :where(:root) .color-epraxis {
+    --nt-primary: #fe6606;
+    --nt-accent: #fe6606;
+    --nt-secondary: #1f3655;
+    --nt-neutral: #6a7182;
+  }
+  :where(:root) .color-unify {
+    --nt-primary: #0abf53;
+    --nt-accent: #f39568;
+    --nt-neutral: #6b7280;
+    --nt-secondary: #2d374b;
+    --nt-tertiary: #077c76;
+    --nt-success: var(--nt-primary);
+    --nt-info: var(--nt-tertiary);
+    --nt-warning: var(--nt-accent);
+    --nt-danger: #dc3545;
+    --nt-surface: #fff;
+    --nt-surface-muted: #f5f7fa;
+    --nt-surface-raised: #fff;
+    --nt-text: #51596c;
+    --nt-text-muted: #7a8396;
+    --nt-header: #2d374b;
+    --nt-border: rgba(45, 55, 75, .13);
+    --nt-link: var(--nt-primary);
+    --nt-link-hover: #089a44;
+    --nt-focus: var(--nt-primary);
+  }
+  :where(:root) .color-petrol {
+    --nt-primary: light-dark(#0f6460, #75c6bf);
+    --nt-secondary: light-dark(#224a58, #9ac7d3);
+    --nt-accent: light-dark(#9bd4cf, #9bd4cf);
+    --nt-neutral: #40807e;
+    --nt-surface: light-dark(#e0f7f6, #172e2e);
+    --nt-text: light-dark(#203131, #e2f5f3);
+    --nt-text-on-primary: light-dark(white, black);
+    --nt-text-on-secondary: light-dark(white, black);
+    --nt-text-on-accent: black;
+    --nt-surface-muted: light-dark(color-mix(in oklch, #e0f7f6, #0f6460 8%),
+      color-mix(in oklch, #172e2e, #75c6bf 9%));
+    --nt-surface-raised: light-dark(white, color-mix(in oklch, #172e2e, #75c6bf 14%));
+  }
+  :where(:root) .color-terracotta {
+    --nt-primary: light-dark(#914734, #e7a38a);
+    --nt-secondary: light-dark(#633a32, #d6a99b);
+    --nt-accent: light-dark(#dec69a, #dec69a);
+    --nt-neutral: #8e704f;
+    --nt-surface: light-dark(#faeee5, #31221f);
+    --nt-text: light-dark(#3d2925, #faeee5);
+    --nt-text-on-primary: light-dark(white, black);
+    --nt-text-on-secondary: light-dark(white, black);
+    --nt-text-on-accent: black;
+    --nt-surface-muted: light-dark(color-mix(in oklch, #faeee5, #914734 8%),
+      color-mix(in oklch, #31221f, #e7a38a 9%));
+    --nt-surface-raised: light-dark(white, color-mix(in oklch, #31221f, #e7a38a 14%));
+  }
+  :where(:root) .color-violet {
+    --nt-primary: light-dark(#665190, #c5b0ee);
+    --nt-secondary: light-dark(#4c3d69, #b6a5d6);
+    --nt-accent: light-dark(#dec69a, #dec69a);
+    --nt-neutral: #757575;
+    --nt-surface: light-dark(#f4f1f9, #282337);
+    --nt-text: light-dark(#312b3f, #f4f1f9);
+    --nt-text-on-primary: light-dark(white, black);
+    --nt-text-on-secondary: light-dark(white, black);
+    --nt-text-on-accent: black;
+    --nt-surface-muted: light-dark(color-mix(in oklch, #f4f1f9, #665190 8%),
+      color-mix(in oklch, #282337, #c5b0ee 9%));
+    --nt-surface-raised: light-dark(white, color-mix(in oklch, #282337, #c5b0ee 14%));
+  }
+  :where(:root) .color-nord-dark {
+    --nt-primary: #88c0d0;
+    --nt-secondary: #81a1c1;
+    --nt-accent: #ebcb8b;
+    --nt-neutral: #4c566a;
+    --nt-surface: #2e3440;
+    --nt-text: #eceff4;
+    --nt-text-on-primary: black;
+    --nt-text-on-secondary: black;
+    --nt-text-on-accent: black;
+    --nt-surface-muted: #3b4252;
+    --nt-surface-raised: #434c5e;
+    --nt-border: #4c566a;
+  }
+  :where(:root) .color-nord-dark:not(:where([data-nt-scheme], [data-nt-scheme] *)) {
+    color-scheme: dark;
+  }
+  :where(:root) .color-pink {
+    --nt-primary: light-dark(#ab2165, #ff92be);
+    --nt-secondary: light-dark(#4f172e, #e5a0bc);
+    --nt-accent: light-dark(#fd4496, #fd4496);
+    --nt-neutral: #936779;
+    --nt-surface: light-dark(#fff2f5, #301426);
+    --nt-text: light-dark(#301426, #fff2f5);
+    --nt-text-on-primary: light-dark(white, black);
+    --nt-text-on-secondary: light-dark(white, black);
+    --nt-text-on-accent: black;
+    --nt-surface-muted: light-dark(color-mix(in oklch, #fff2f5, #ab2165 8%),
+      color-mix(in oklch, #301426, #ff92be 9%));
+    --nt-surface-raised: light-dark(white, color-mix(in oklch, #301426, #ff92be 14%));
+  }
+  :where(:root) .color-tropical {
+    --nt-primary: light-dark(#00687d, #77d6e8);
+    --nt-secondary: light-dark(#093b44, #a0d4d8);
+    --nt-accent: light-dark(#ff8d7b, #ff8d7b);
+    --nt-neutral: #66868a;
+    --nt-surface: light-dark(#e5faff, #142e35);
+    --nt-text: light-dark(#203133, #e5faff);
+    --nt-text-on-primary: light-dark(white, black);
+    --nt-text-on-secondary: light-dark(white, black);
+    --nt-text-on-accent: black;
+    --nt-surface-muted: light-dark(color-mix(in oklch, #e5faff, #00687d 8%),
+      color-mix(in oklch, #142e35, #77d6e8 9%));
+    --nt-surface-raised: light-dark(white, color-mix(in oklch, #142e35, #77d6e8 14%));
+  }
+  :where(:root) .color-electric {
+    --nt-primary: light-dark(#3047b0, #a5b6ff);
+    --nt-secondary: light-dark(#202851, #b8c5f8);
+    --nt-accent: light-dark(#d4f542, #d4f542);
+    --nt-neutral: #69738c;
+    --nt-surface: light-dark(#f0f3ff, #202851);
+    --nt-text: light-dark(#202851, #f0f3ff);
+    --nt-text-on-primary: light-dark(white, black);
+    --nt-text-on-secondary: light-dark(white, black);
+    --nt-text-on-accent: black;
+    --nt-surface-muted: light-dark(color-mix(in oklch, #f0f3ff, #3047b0 8%),
+      color-mix(in oklch, #202851, #a5b6ff 9%));
+    --nt-surface-raised: light-dark(white, color-mix(in oklch, #202851, #a5b6ff 14%));
+  }
+  :where(:root) .color-saffron {
+    --nt-primary: light-dark(#805000, #f2bd66);
+    --nt-secondary: light-dark(#3e2a1e, #e2bfa2);
+    --nt-accent: light-dark(#ffbe2e, #ffbe2e);
+    --nt-neutral: #947b60;
+    --nt-surface: light-dark(#fff5ee, #30261c);
+    --nt-text: light-dark(#30261c, #fff5ee);
+    --nt-text-on-primary: light-dark(white, black);
+    --nt-text-on-secondary: light-dark(white, black);
+    --nt-text-on-accent: black;
+    --nt-surface-muted: light-dark(color-mix(in oklch, #fff5ee, #805000 8%),
+      color-mix(in oklch, #30261c, #f2bd66 9%));
+    --nt-surface-raised: light-dark(white, color-mix(in oklch, #30261c, #f2bd66 14%));
+  }
+}
+@layer themes.fonts {
+  :where(:root) .font-mueller {
+    --nt-font-family: "Open Sans", sans-serif;
+    --nt-font-family-header: var(--nt-font-family);
+    --nt-font-size: 1rem;
+    --nt-font-size-header: clamp(1.5rem, 2.2vw, 2.1rem);
+    --nt-font-size-small: .75rem;
+    --nt-font-weight-base: 400;
+    --nt-font-weight-header: 400;
+    --nt-font-weight-bold: 700;
+    --nt-line-height: 1.55;
+    --nt-line-height-header: 1.12;
+  }
+  :where(:root) .font-mueller nte-accordion.style-default nte-accordion-item > [slot=title] {
+    font-family: var(--nt-font-family);
+    font-size: var(--nt-font-size-base, 1rem);
+    font-weight: var(--nt-font-weight-bold);
+    text-transform: none;
+  }
+  :where(:root) .font-raven {
+    --nt-font-family: "Work Sans", sans-serif;
+    --nt-font-family-header: var(--nt-font-family);
+    --nt-font-size: 1.0625rem;
+    --nt-font-size-header: clamp(2.625rem, 5.4vw, 4.75rem);
+    --nt-font-size-small: .75rem;
+    --nt-font-weight-base: 400;
+    --nt-font-weight-header: 500;
+    --nt-font-weight-bold: 700;
+    --nt-line-height: 1.58;
+    --nt-line-height-header: 1.08;
+    --nt-fs-h2: clamp(2.125rem, 3.8vw, 3.5rem);
+    --nt-fs-h3: clamp(1.1875rem, 1.8vw, 1.5625rem);
+    --nt-fs-h4: 1.1875rem;
+    --nt-fs-h5: var(--nt-font-size);
+    --nt-fs-h6: var(--nt-font-size);
+  }
+  :where(:root) .font-dommer {
+    --nt-font-family: "CDN Grotesk", sans-serif;
+    --nt-font-family-header: "BioRhyme", serif;
+  }
+  :where(:root) .font-osman {
+    --nt-font-family: "Open Sans", sans-serif;
+    --nt-font-family-header: var(--nt-font-family);
+    --nt-font-size: 1rem;
+    --nt-font-size-header: 2rem;
+    --nt-line-height: 1.4;
+  }
+  :where(:root) .font-epraxis {
+    --nt-font-family: "Work Sans", sans-serif;
+    --nt-font-family-header: var(--nt-font-family);
+    --nt-font-size: 1rem;
+    --nt-font-size-header: 2rem;
+    --nt-line-height: 1.5;
+  }
+  :where(:root) .font-unify {
+    --nt-font-family: "Inter", "Ubuntu", sans-serif;
+    --nt-font-family-header: var(--nt-font-family);
+    --nt-font-size: 1rem;
+    --nt-font-size-header: clamp(2.5rem, 5vw, 4.25rem);
+    --nt-font-size-small: .8125rem;
+    --nt-font-weight-base: 400;
+    --nt-font-weight-header: 700;
+    --nt-font-weight-bold: 700;
+    --nt-line-height: 1.5;
+    --nt-line-height-header: 1.2;
+  }
+  :where(:root) .font-editorial {
+    --nt-font-family: "Open Sans", sans-serif;
+    --nt-font-family-header: "EB Garamond", serif;
+    --nt-font-weight-base: 400;
+    --nt-font-weight-header: 500;
+    --nt-line-height: 1.6;
+    --nt-line-height-header: 1.2;
+  }
+  :where(:root) .font-organic {
+    --nt-font-family: "Work Sans", sans-serif;
+    --nt-font-family-header: "BioRhyme", serif;
+    --nt-font-weight-base: 400;
+    --nt-font-weight-header: 500;
+    --nt-line-height: 1.6;
+    --nt-line-height-header: 1.2;
+  }
+  :where(:root) .font-digital {
+    --nt-font-family: "Open Sans", sans-serif;
+    --nt-font-family-header: "Ubuntu", sans-serif;
+    --nt-font-weight-base: 400;
+    --nt-font-weight-header: 500;
+    --nt-line-height: 1.5;
+    --nt-line-height-header: 1.2;
+  }
+  :where(:root) .font-minimal {
+    --nt-font-family: "CDN Grotesk", sans-serif;
+    --nt-font-family-header: var(--nt-font-family);
+    --nt-font-weight-base: 400;
+    --nt-font-weight-header: 700;
+    --nt-line-height: 1.55;
+    --nt-line-height-header: 1.2;
+  }
+  :where(:root) .font-classic {
+    --nt-font-family: "EB Garamond", serif;
+    --nt-font-family-header: var(--nt-font-family);
+    --nt-font-weight-base: 400;
+    --nt-font-weight-header: 500;
+    --nt-line-height: 1.65;
+    --nt-line-height-header: 1.2;
+    --nt-font-size: 1.125rem;
+  }
+  :where(:root) .font-heritage {
+    --nt-font-family: "Open Sans", sans-serif;
+    --nt-font-family-header: "Cinzel", serif;
+    --nt-font-weight-base: 400;
+    --nt-font-weight-header: 500;
+    --nt-line-height: 1.6;
+    --nt-line-height-header: 1.25;
+  }
+  :where(:root) .font-modern {
+    --nt-font-family: "Roboto", sans-serif;
+    --nt-font-family-header: "Urbanist", sans-serif;
+    --nt-font-weight-base: 400;
+    --nt-font-weight-header: 600;
+    --nt-line-height: 1.55;
+    --nt-line-height-header: 1.2;
   }
 }
 @layer website {}/**
