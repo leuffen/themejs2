@@ -1,0 +1,10 @@
+// Erhält die Farbrollen des Osman-Bestandsprofils.
+@mixin color-osman() {
+  .color-osman {
+    --nt-primary: #2b94d6;
+    --nt-accent: #2b94d6;
+    --nt-neutral: #6f6f6f;
+    --nt-secondary: #4c4c4c;
+    --nt-text: var(--nt-secondary);
+  }
+}

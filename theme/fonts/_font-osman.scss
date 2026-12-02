@@ -1,0 +1,10 @@
+// Erhält die Typografie des Osman-Bestandsprofils.
+@mixin font-osman() {
+  .font-osman {
+    --nt-font-family: "Open Sans", sans-serif;
+    --nt-font-family-header: var(--nt-font-family);
+    --nt-font-size: 1rem;
+    --nt-font-size-header: 2rem;
+    --nt-line-height: 1.4;
+  }
+}

@@ -1,0 +1,15 @@
+// Erhält die Typografie des Unify-Bestandsprofils.
+@mixin font-unify() {
+  .font-unify {
+    --nt-font-family: "Inter", "Ubuntu", sans-serif;
+    --nt-font-family-header: var(--nt-font-family);
+    --nt-font-size: 1rem;
+    --nt-font-size-header: clamp(2.5rem, 5vw, 4.25rem);
+    --nt-font-size-small: .8125rem;
+    --nt-font-weight-base: 400;
+    --nt-font-weight-header: 700;
+    --nt-font-weight-bold: 700;
+    --nt-line-height: 1.5;
+    --nt-line-height-header: 1.2;
+  }
+}

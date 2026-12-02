@@ -1,6 +1,6 @@
 ---
 layout: website-default
-theme_profile: mueller
+body_class: "variant-default color-mueller font-mueller"
 lang: de
 navigation_root: content/aerzte
 brand_url: /content/aerzte/

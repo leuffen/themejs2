@@ -1,7 +1,7 @@
 ---
 layout: website-default
 title: Ribbon im Theme Müller
-theme_profile: mueller
+body_class: "variant-default color-mueller font-mueller"
 show_title: false
 ---
 

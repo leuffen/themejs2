@@ -45,7 +45,7 @@ Nextrap `style-default`. Alle Beispiele setzen das registrierte
 innerhalb, `header` und `footer` außerhalb des Wrappers. Die vorhandenen
 Nextrap-Modifier sind dokumentierte Ausnahmen vom Style-Präfix; eigene
 Modifier stehen bei ihrem Style. Seitenweite Paletten werden unabhängig
-davon mit einer `variant-*`-Klasse gewählt.
+davon mit einer `color-*`-Klasse gewählt.
 
 Die gemeinsame Registrierung entfernt einen letzten Absatzabstand in Main
 und Aside von Default, Testimonial, CTA und FAQ nur, wenn kein weiterer

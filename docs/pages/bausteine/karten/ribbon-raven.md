@@ -1,7 +1,7 @@
 ---
 layout: website-default
 title: Ribbon im Theme Raven
-theme_profile: raven
+body_class: "variant-raven color-raven font-raven"
 show_title: false
 ---
 

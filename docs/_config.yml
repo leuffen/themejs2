@@ -91,14 +91,14 @@ defaults:
       layout: landing-page
       show_title: false
 
-  # Die Body-Variant setzt nur visuelle Tokens; der Frame und seine Modifier bleiben unabhängig.
+  # Body-Klassen wählen Variant, Color und Font unabhängig vom Website-Frame.
   - scope:
       path: "themes/dommer"
     values:
       # Aktiviert den eigenen Frame und einen ausdrücklich fiktiven Hinweis nur für diese Demo.
       layout: website-dommer
       demo_announcement: "Demo-Meldung: Bitte vereinbaren Sie Ihren Termin vorab."
-      theme_profile: dommer
+      body_class: "variant-dommer color-dommer font-dommer"
       navbar_classes: default-dark default-overlay
       nav_classes: default-dark
       location_id: dommer
@@ -107,28 +107,28 @@ defaults:
       path: "themes/osman"
     values:
       layout: website-osman
-      theme_profile: osman
+      body_class: "variant-osman color-osman font-osman"
       brand_url: /themes/osman/osman-start.html
       contact_url: /themes/osman/osman-start.html#osman-start-kontakt
   - scope:
       path: "themes/mueller"
     values:
       layout: website-mueller
-      theme_profile: mueller
+      body_class: "variant-default color-mueller font-mueller"
       brand_url: /themes/mueller/mueller-start.html
       contact_url: /themes/mueller/mueller-kontakt.html
   - scope:
       path: "themes/raven"
     values:
       layout: website-raven
-      theme_profile: raven
+      body_class: "variant-raven color-raven font-raven"
       brand_url: /themes/raven/raven-start.html
       contact_url: /themes/raven/raven-kontakt.html
   - scope:
       path: "themes/unify"
     values:
       layout: website-unify
-      theme_profile: unify
+      body_class: "variant-unify color-unify font-unify"
       brand_url: /themes/unify/unify-start.html
       contact_url: /themes/unify/unify-start.html#kontakt
       about_url: /themes/unify/unify-start.html#geschichte
@@ -141,7 +141,7 @@ defaults:
       path: "themes/epraxis"
     values:
       layout: website-default
-      theme_profile: epraxis
+      body_class: "variant-epraxis color-epraxis font-epraxis"
       brand_url: /themes/epraxis/epraxis-start.html
 
 plugins:

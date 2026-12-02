@@ -14,12 +14,17 @@ registriert weiterhin die Web Components; Sass ersetzt keine Komponenten.
 }
 ```
 
-Der `:where(...)`-Scope hat Spezifität 0. Für normale Websites steht die
-optionale Variant auf `body`, etwa `class="variant-dommer"`. Im Jekyll-Frame
-erzeugt `theme_profile: dommer` diese Klasse. Der gemeinsame Entry erzeugt
-den Runtime-Tokenbaum sowohl im Root-Scope als auch am jeweiligen
-Variant-Träger. Dadurch reagieren abgeleitete Farben, Größen und Abstände
-auf dessen Eingaben. Auch Grundtypografie wird dort ausgewertet.
+Der `:where(...)`-Scope hat Spezifität 0. Drei optionale Klassen am selben
+Body wählen unabhängige Profile:
+
+```html
+<body class="variant-default color-mueller font-dommer">
+```
+
+Jekyll: `body_class: "variant-default color-mueller font-dommer"`.
+Der gemeinsame Entry erzeugt den Runtime Token Tree im Root Scope und
+an aktiven Profile Scopes. Derived Tokens und Typography reagieren auf
+die dort kombinierten Input Tokens.
 
 ## Zuständigkeiten
 
@@ -27,7 +32,9 @@ auf dessen Eingaben. Auch Grundtypografie wird dort ausgewertet.
 | --- | --- |
 | `theme/elements/<tag>/_style-*.scss` | Funktionale Komposition einschließlich Parts, Slots, responsiver Regeln und Modifier |
 | `theme/elements/id_<id>/_style-*.scss` | Begründete feste Frame-Bereiche, etwa `#header` und `#footer` |
-| `theme/variants/_variant-*.scss` | Je ein `variant-*`-Mixin mit einer Klasse und ausschließlich bekannten `--nt-*`-Deklarationen |
+| `theme/variants/_variant-*.scss` | Layout, Element-Pairings, Form, Größen, Ausrichtung, Positionen, Abstände |
+| `theme/colors/_color-*.scss` | Ausschließlich Color Values und semantische Color Tokens |
+| `theme/fonts/_font-*.scss` | Ausschließlich Font Family, Font Size, Font Weight, Line Height und weitere Typography |
 | `theme/misc/<name>/_*.scss` | Verbleibende wiederverwendbare Content-Muster und dokumentierte Ausnahmen |
 
 Style-Dateien exportieren ein `style-<name>()`-Mixin, das den passenden
@@ -62,9 +69,12 @@ Anna Beispiel
 {: .aside }
 ```
 
-Eine `variant-*` ändert Farben, Schriften, Rahmen und visuelle Abstände.
-Slots, Reihenfolge, Spalten und Umbrüche bleiben beim gewählten Element-Style.
-Eine Variantenänderung schaltet deshalb keine funktionale Komposition um.
+`variant-*` ändert Darstellung und Zusammenspiel der Elemente, einschließlich
+visueller Positions-, Reihenfolge- und Größenänderungen; die funktionale API
+und der Content-Vertrag bleiben bestehen. Farbpalette und Typografie werden
+nur durch `color-*` bzw. `font-*` definiert. Variants nutzen semantische Tokens.
+`variant-default` übernimmt Müller; `color-default` und `font-default` sind
+leer und verwenden die Nextrap Defaults. Alle drei Profile Axes sind optional.
 Es gibt kein paralleles `--theme-*`-Token-System.
 
 ## Cascade
@@ -74,7 +84,8 @@ Der Entry deklariert vor der ersten CSS- oder Font-Ausgabe:
 ```scss
 @layer reset, schemes, themes, website;
 @layer themes {
-  @layer tokens, base, typography, elements, components, patterns, utilities;
+  @layer tokens, base, typography, elements, components, patterns, utilities,
+    variants, colors, fonts;
 }
 ```
 
@@ -82,24 +93,28 @@ Der Entry deklariert vor der ersten CSS- oder Font-Ausgabe:
 | --- | --- |
 | `reset` | Nextrap Reset |
 | `schemes` | Dokumentweites Light-/Dark-Schema |
-| `themes.tokens` | Runtime-Ableitungen, Defaults und Variants |
+| `themes.tokens` | Runtime-Ableitungen und Defaults |
 | `themes.base`, `themes.typography` | Grunddarstellung, Fonts und Typografie |
 | `themes.elements`, `themes.components` | Native Elemente, feste IDs und Web Components |
 | `themes.patterns` | Misc und Content-Muster |
 | `themes.utilities` | Nextrap Utilities |
+| `themes.variants` | Layoutprofile |
+| `themes.colors` | Color Profiles |
+| `themes.fonts` | Font Profiles |
 | `website` | Website-spezifische Anpassungen |
 
 Der `website`-Layer hat bei normalen Deklarationen Vorrang.
 `!important` kehrt die Layer-Reihenfolge um und ist kein Override-Konzept.
 Die Basis verwendet semantische `--nt-*`-Variablen; Website-Anpassungen
-setzen sie auf demselben Element, das die Variant trägt.
+setzen sie am gemeinsamen Scope-Element; ohne aktive Profiles am Root.
 
 ## Migration
 
 Separate Theme-Entries, das alte `shared/` und `all.scss` sind entfernt.
-Consumer verwenden den gemeinsamen Root-Entry. Aus `theme-osman` wird
-`variant-osman`; die Komposition wird ausdrücklich an der Instanz gewählt.
-Die bestehenden Demo-Inhalte sind auf diese Namen umgestellt.
+Consumer verwenden den gemeinsamen Root-Entry. Alte Variant-Klassen
+werden in drei unabhängige Profile aufgeteilt; `variant-mueller` wird zu
+`variant-default color-mueller font-mueller`. Die weiteren Zuordnungen
+stehen in [Setup und Migration](../skills/themejs2-development/references/setup-and-migration.md).
 
 `website-default` übernimmt seine optionalen Navbar-Modifier aus
 `navbar_classes` und die horizontalen Nav-Modifier aus `nav_classes`.
