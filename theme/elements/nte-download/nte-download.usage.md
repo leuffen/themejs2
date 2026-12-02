@@ -2,7 +2,7 @@
 description: Einzelne Downloadlinks mit Nextrap.
 ---
 
-Layout am Link-Absatz oder nicht am Heading setzen.
+Layout am Link-Absatz setzen, nicht am Heading.
 Genau einen Link verwenden.
 Optional: `data-size`, `data-type`, `data-description` am Link.
 
