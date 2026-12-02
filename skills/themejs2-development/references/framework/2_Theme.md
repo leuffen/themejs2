@@ -81,6 +81,16 @@ Zulässig:
 | Einzelne Elemente | gezielt gestalten, aus-/einblenden, z. B. Urlaubsmeldung vor Navbar ausblenden und ggf. im Content einsetzen; `show_*` für ganze Frame-Bereiche bleibt gültig |
 
 Selektoren auf Betroffene begrenzen; Default/andere Variants unverändert.
+
+Variant-Selektoren adressieren grundsätzlich Elementtypen,
+Element-Styles, dokumentierte Modifier oder strukturelle
+Element-Pairings. Sie dürfen niemals von veränderbaren
+Inhalten abhängig sein, insbesondere von Überschriften,
+daraus generierten IDs oder kundenspezifischen Content-Klassen.
+Variants müssen unabhängig vom konkreten Content und
+Kundenprojekt wiederverwendbar bleiben. Feste Frame-IDs wie
+`#header`, `#navbar` und `#footer` sind zulässig.
+
 Funktionale Styles nach Elements. Vorhandene Nextrap `--nt-*` (Schrift,
 Farbe, Rahmen, Background), semantische Defaults, möglichst Ableitung aus
 Primärfarbe. Neue `--theme-*` nur mit Entwicklerfreigabe.

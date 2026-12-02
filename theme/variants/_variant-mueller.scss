@@ -41,14 +41,6 @@
     background-color: var(--nt-standard-surface-background);
   }
 
-  .variant-mueller ntl-2col.style-default:has(> #ihre-hausarztpraxis-in-neuss-zentrum) {
-    --border: var(--nt-standard-surface-border);
-  }
-
-  .variant-mueller ntl-2col.style-default:has(> #ihre-hausarztpraxis-in-neuss-zentrum)::part(aside)::after {
-    content: none;
-  }
-
   .variant-mueller nte-accordion.style-default {
     --item-gap: 0;
     --border: var(--nt-standard-surface-border);
@@ -128,7 +120,7 @@
     margin-block-start: 0;
   }
 
-  .variant-mueller ntl-2col.style-default + tj-form > ntl-2col.style-cta:has(> #schreiben-sie-uns) {
+  .variant-mueller ntl-2col.style-default + tj-form > ntl-2col.style-cta {
     margin-block-start: var(--nt-spacing-section);
   }
 
