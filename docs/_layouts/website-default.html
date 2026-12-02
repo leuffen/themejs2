@@ -9,16 +9,28 @@ layout: blank
 <!-- Der Frame bleibt unabhängig von der am Body gewählten Variant. -->
 <div>
 {% unless page.show_navbar == false %}
-<!-- Hält Urlaubsmeldungen und Navigation in der gemeinsamen Topbar zusammen. -->
-<div class="topbar">
-  <div class="announcement-line dommer-topline">
-    <div class="container announcement-line-content">
-      <leuffen-announcements class="style-single-line" type="vacation" display-mode="title"></leuffen-announcements>
-      <button type="button" class="close-btn" aria-label="Meldungen schließen" onclick="this.closest('.announcement-line').hidden = true"></button>
+<!-- Verwendet dieselben Navigationsziele für Desktop und mobiles Menü. -->
+<nte-navbar id="navbar" class="style-default {{ page.navbar_classes | default: '-default-dark default-sticky' | escape }}" style="--brand-height: 75px" style-xl="--brand-height: 100px">
+  <div class="topbar">
+    <div class="announcement-line dommer-topline">
+      <div class="container announcement-line-content">
+        <leuffen-announcements class="style-single-line" type="vacation" display-mode="title"></leuffen-announcements>
+        <button type="button" class="close-btn" aria-label="Meldungen schließen" onclick="this.closest('.announcement-line').hidden = true"></button>
+      </div>
     </div>
   </div>
-<!-- Verwendet dieselben Navigationsziele für Desktop und mobiles Menü. -->
-<nte-navbar id="navbar" class="style-default {{ page.navbar_classes | default: '-default-dark -default-overlay' | escape }}" style="--brand-height: 75px" style-xl="--brand-height: 100px">
+  {% assign appointment_url = page.contact_url | default: location.termin_url %}
+  {% assign contact_line_value = location.phone1 | default: appointment_url | default: '' %}
+  {% if contact_line_value != empty %}
+  <nte-navbar-line class="style-topbar with-collapse-on-scroll -with-shrink-on-scroll -hide-on-scroll" style="--height: 40px">
+    {% if location.phone1 and location.phone1 != empty %}
+    <a slot="start" href="tel:{{ location.phone1 | escape }}">{{ location.phone1_text | default: location.phone1 | escape }}</a>
+    {% endif %}
+    {% if appointment_url and appointment_url != empty %}
+    <a slot="end" href="{{ appointment_url | relative_url | escape }}" class="btn btn-primary btn-sm">Termin online buchen</a>
+    {% endif %}
+  </nte-navbar-line>
+  {% endif %}
   <nte-navbar-line class="navbar-line" style="--height: 75px" style-xl="--height: 100px">
     <a slot="start" class="brand-logo fw-bold" href="{{ brand_url | escape }}">{{ location.name | escape }}</a>
     <nte-nav id="nav-horizontal" slot="end" class="nav-horizontal {{ page.nav_classes | default: '-default-dark' | escape }}" aria-label="Hauptnavigation" style="--nte-nav-flow: row; --nte-nav-align: stretch; width: auto">
@@ -29,7 +41,6 @@ layout: blank
     <nte-burger slot="end" aria-label="Navigation öffnen" aria-controls="navigation-sidebar" static-state onclick="document.getElementById('navigation-sidebar')?.toggle()" style="display: block" style-xl="display: none"></nte-burger>
   </nte-navbar-line>
 </nte-navbar>
-</div>
 
 <!-- Verschiebt die vorhandenen Links unterhalb von XL in das mobile Menü. -->
 <nte-offcanvas id="navigation-sidebar" aria-label="Mobile Hauptnavigation">

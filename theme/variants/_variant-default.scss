@@ -71,6 +71,18 @@
     z-index: 4;
   }
 
+  .variant-default nte-navbar > :is(.topbar, #topbar) {
+    background-color: var(--nt-warning);
+    color: var(--nt-text-on-warning);
+
+    > .announcement-line {
+      inline-size: var(--nt-container-width);
+      max-inline-size: 100%;
+      box-sizing: border-box;
+      margin-inline: auto;
+    }
+  }
+
   .variant-default ntl-card-row:is(.style-default, .style-ribbon) {
     --container-background: transparent;
     --container-border: 0;

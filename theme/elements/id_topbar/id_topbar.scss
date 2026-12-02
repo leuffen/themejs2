@@ -1,0 +1,49 @@
+// Hält Meldungsleiste und Navbar beim Scrollen zusammen.
+#topbar {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 99;
+  display: flow-root;
+}
+
+// Zieht horizontale Menülinks auf Zeilenhöhe und hebt aktive Zustände hervor.
+#topbar > #navbar #nav-horizontal > nte-nav-item::part(link) {
+  min-block-size: var(--height, 100px);
+  border-radius: 0;
+}
+
+#topbar > #navbar #nav-horizontal > nte-nav-item:is([current="page"], :hover, :focus-visible)::part(link),
+#topbar > #navbar #nav-horizontal > nte-nav-item:hover::part(disclosure) {
+  background: var(--topbar-active-link-background, var(--nt-primary));
+  color: var(--topbar-active-link-color, var(--nt-text-on-primary));
+}
+
+// Überlagert nur den Bild-Hero, nicht den optionalen separaten Seitentitel.
+#topbar:has(~ main tj-content-pane > ntl-hero.style-dommer:first-child):not(:has(~ #header)) > #navbar {
+  position: relative;
+  z-index: 2;
+  margin-block-end: calc(-1 * var(--brand-height, 75px));
+  --nte-navbar-background: transparent;
+  --nte-navbar-background-at-top: transparent;
+
+  > nte-navbar-line {
+    --background: var(--topbar-overlay-background, var(--nt-primary));
+    --text-color: var(--topbar-overlay-color, var(--nt-text-on-primary));
+  }
+}
+
+// Verwendet die Warnfarben des aktiven Themes für die Meldungszeile.
+#topbar > .announcement-line.topline {
+  background: var(--nt-warning);
+  color: var(--nt-text-on-warning);
+  padding-block: 0.625rem;
+  padding-inline: 1.25rem;
+  margin: 0;
+  text-align: center;
+  overflow-wrap: anywhere;
+
+  // Hebt Meldungstitel ausschließlich in der Topbar fett hervor.
+  .leuffen-announcement-title { font-weight: var(--nt-font-weight-bold); }
+
+  a { color: inherit; }
+}
