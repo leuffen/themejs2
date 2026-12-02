@@ -1,0 +1,17 @@
+// Ruhiges Petrol mit Mint-Akzent.
+@mixin color-petrol() {
+  .color-petrol {
+    --nt-primary: light-dark(#0f6460, #75c6bf);
+    --nt-secondary: light-dark(#224a58, #9ac7d3);
+    --nt-accent: light-dark(#9bd4cf, #9bd4cf);
+    --nt-neutral: #40807e;
+    --nt-surface: light-dark(#e0f7f6, #172e2e);
+    --nt-text: light-dark(#203131, #e2f5f3);
+    --nt-text-on-primary: light-dark(white, black);
+    --nt-text-on-secondary: light-dark(white, black);
+    --nt-text-on-accent: black;
+    --nt-surface-muted: light-dark(color-mix(in oklch, #e0f7f6, #0f6460 8%),
+      color-mix(in oklch, #172e2e, #75c6bf 9%));
+    --nt-surface-raised: light-dark(white, color-mix(in oklch, #172e2e, #75c6bf 14%));
+  }
+}

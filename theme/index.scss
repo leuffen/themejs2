@@ -32,11 +32,21 @@
 @use "fonts/font-classic" as font-classic;
 @use "fonts/font-heritage" as font-heritage;
 @use "fonts/font-modern" as font-modern;
+@use "colors/color-petrol" as color-petrol;
+@use "colors/color-terracotta" as color-terracotta;
+@use "colors/color-violet" as color-violet;
+@use "colors/color-nord-dark" as color-nord-dark;
+@use "colors/color-pink" as color-pink;
+@use "colors/color-tropical" as color-tropical;
+@use "colors/color-electric" as color-electric;
+@use "colors/color-saffron" as color-saffron;
 
 // Nur aktive Profiles erzeugen einen eigenen Runtime Token Tree.
 // Die leeren Color-/Font-Defaults sind identisch mit dem Weglassen der Klassen.
 $profile-scopes: ".variant-default, .variant-raven, .variant-dommer, .variant-osman, .variant-epraxis, .variant-unify" + ", " +
   ".color-mueller, .color-raven, .color-dommer, .color-osman, .color-epraxis, .color-unify" + ", " +
+  ".color-petrol, .color-terracotta, .color-violet, .color-nord-dark" + ", " +
+  ".color-pink, .color-tropical, .color-electric, .color-saffron" + ", " +
   ".font-mueller, .font-raven, .font-dommer, .font-osman, .font-epraxis, .font-unify" + ", " +
   ".font-editorial, .font-organic, .font-digital, .font-minimal" + ", " +
   ".font-classic, .font-heritage, .font-modern";
@@ -164,6 +174,14 @@ $profile-scopes: ".variant-default, .variant-raven, .variant-dommer, .variant-os
     @include color-osman.color-osman();
     @include color-epraxis.color-epraxis();
     @include color-unify.color-unify();
+    @include color-petrol.color-petrol();
+    @include color-terracotta.color-terracotta();
+    @include color-violet.color-violet();
+    @include color-nord-dark.color-nord-dark();
+    @include color-pink.color-pink();
+    @include color-tropical.color-tropical();
+    @include color-electric.color-electric();
+    @include color-saffron.color-saffron();
   }
 
   @layer themes.fonts {

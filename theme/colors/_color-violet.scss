@@ -1,0 +1,17 @@
+// Violett mit gedämpftem Gold-Akzent.
+@mixin color-violet() {
+  .color-violet {
+    --nt-primary: light-dark(#665190, #c5b0ee);
+    --nt-secondary: light-dark(#4c3d69, #b6a5d6);
+    --nt-accent: light-dark(#dec69a, #dec69a);
+    --nt-neutral: #757575;
+    --nt-surface: light-dark(#f4f1f9, #282337);
+    --nt-text: light-dark(#312b3f, #f4f1f9);
+    --nt-text-on-primary: light-dark(white, black);
+    --nt-text-on-secondary: light-dark(white, black);
+    --nt-text-on-accent: black;
+    --nt-surface-muted: light-dark(color-mix(in oklch, #f4f1f9, #665190 8%),
+      color-mix(in oklch, #282337, #c5b0ee 9%));
+    --nt-surface-raised: light-dark(white, color-mix(in oklch, #282337, #c5b0ee 14%));
+  }
+}

@@ -27,6 +27,22 @@ Abgeleitete Tokens nicht pauschal überschreiben.
 
 Osman, ePraxis und Unify bleiben je Profile Axis verfügbar.
 
+| Color Profile | Charakter |
+| --- | --- |
+| `color-petrol` | Ruhiges Petrol mit Mint-Akzent. |
+| `color-terracotta` | Warme Erdtöne mit Sand-Akzent. |
+| `color-violet` | Violett mit gedämpftem Gold-Akzent. |
+| `color-nord-dark` | Dunkle Nord-Palette mit Frost- und Aurora-Akzenten. |
+| `color-pink` | Kräftiges Magenta mit dunklem Aubergine und Pink-Akzent. |
+| `color-tropical` | Tropisches Türkis mit Coral-Akzent. |
+| `color-electric` | Intensives Blau mit Lime-Akzent. |
+| `color-saffron` | Safran und warme Brauntöne mit sonnigem Akzent. |
+
+`color-nord-dark` setzt im Profile Scope standardmäßig ein dunkles Scheme.
+Ein explizites `data-nt-scheme` am Scope oder einem Vorfahren bleibt gültig;
+die Nord-Palette selbst bleibt dunkel. Die übrigen neuen Color Profiles
+unterstützen Light und Dark über `light-dark()`.
+
 | Font Profile | Heading | Body |
 | --- | --- | --- |
 | `font-editorial` | EB Garamond | Open Sans |

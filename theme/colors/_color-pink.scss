@@ -1,0 +1,17 @@
+// Kräftiges Magenta mit dunklem Aubergine und Pink-Akzent.
+@mixin color-pink() {
+  .color-pink {
+    --nt-primary: light-dark(#ab2165, #ff92be);
+    --nt-secondary: light-dark(#4f172e, #e5a0bc);
+    --nt-accent: light-dark(#fd4496, #fd4496);
+    --nt-neutral: #936779;
+    --nt-surface: light-dark(#fff2f5, #301426);
+    --nt-text: light-dark(#301426, #fff2f5);
+    --nt-text-on-primary: light-dark(white, black);
+    --nt-text-on-secondary: light-dark(white, black);
+    --nt-text-on-accent: black;
+    --nt-surface-muted: light-dark(color-mix(in oklch, #fff2f5, #ab2165 8%),
+      color-mix(in oklch, #301426, #ff92be 9%));
+    --nt-surface-raised: light-dark(white, color-mix(in oklch, #301426, #ff92be 14%));
+  }
+}
