@@ -1,8 +1,7 @@
 # Utility-Klassen
 
 Quelle: [Nextrap style-utils](https://github.com/nextrap/nextrap-monorepo/blob/main/nextrap-styles/style-utils/.ai-usage-info.md).
-Bootstrap-ähnliche Syntax, aber kein vollständiges Bootstrap. Wertebereiche
-bezeichnen tatsächlich dokumentierte Varianten; nicht ungeprüft erweitern.
+Bootstrap-ähnlich, nicht vollständig. Nur dokumentierte Varianten.
 
 | Bereich | Klassen |
 | --- | --- |

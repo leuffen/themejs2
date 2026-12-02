@@ -1,32 +1,24 @@
 # Content Pane layout
 
-`layout` first places content in Content Pane's section tree, then replaces that
-generated section with the element described by the selector after `;`. The new
-element receives the section's children and layout-derived id, classes, and
-attributes. `section-*` attributes move to the generated section without the
-prefix.
+`layout`: Section-Tree positionieren, Section durch Selector hinter `;`
+ersetzen; Kinder, ID, Klassen und Attribute übernehmen. `section-*`
+ohne Präfix an die erzeugte Section übertragen.
 
-The `i` index controls nesting:
+| Syntax | Funktion |
+| --- | --- |
+| `layout="x"` | i ableiten; Section erzeugen, Selector x anwenden |
+| `layout="3;x"` | i=3 explizit |
+| `layout="=3;"` | vorhandene Section i=3 erweitern |
+| `layout="!;"` | Element ohne Section erhalten |
+| `layout="/3;"` | i=3 und tiefere Ebenen schließen; nur HR |
+| `layout="/;"` | aktuellen HR-Wrapper schließen; nur HR |
 
-```text
-layout="x"    infer i; create section, then render selector x
-layout="3;x"  use explicit i=3
-layout="=3;"  append to the existing section at i=3
-layout="!;"   keep the element without creating a section
-layout="/3;"  close i=3 and deeper; HR only
-layout="/;"   close the current HR wrapper; HR only
-```
+Headings: i=Heading-Level, h1/h2 beide 2. HR ohne i: letzter fixer i+0.5.
+Explizites i nur für sonst nicht ausdrückbare Grenzen.
+Selector: `layout="div#kontakt.container[data-kind=info]"`.
+Legacy: `+i` = `=i`, `-i` = `!i`.
 
-- Headings infer `i` from their level; `h1` and `h2` both use `2`.
-- An HR without explicit `i` uses the last fixed `i + 0.5`.
-- Prefer inferred `i`; set it explicitly only when the heading tree cannot
-  express the boundary.
-- Selector syntax: `layout="div#kontakt.container[data-kind=info]"`.
-- Legacy `+i` means `=i`; legacy `-i` means `!i`.
-
-For authoring Markdown, Kramdown, demos, or Jekyll, also use
-`content-pane-usage`. For custom elements, slot routing, and nested component layouts, consult the upstream TrunkJS `content-pane-content-elements` skill.
-
-For complete ThemeJS2 Markdown authoring examples, including explicit and
-inferred layout levels and HR controls, read
-[ThemeJS2 Markdown layout examples](../content-pane-usage/references/best-practices.md).
+Markdown/Kramdown/Jekyll: [Usage](../content-pane-usage/guide.md),
+[Beispiele](../content-pane-usage/references/best-practices.md).
+Custom Elements, Slot-Routing, Nested Layouts: TrunkJS
+`content-pane-content-elements`-Skill.

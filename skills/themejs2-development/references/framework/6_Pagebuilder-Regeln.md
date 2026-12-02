@@ -1,122 +1,65 @@
 # § 6 Pagebuilder-Regeln
 
-Diese Regeln gelten verbindlich, sobald der System-Prompt oder der von der
-Anwendung bereitgestellte Session-Kontext die aktuelle Session ausdrücklich als
-PageBuilder-Session kennzeichnet. Lies diesen Paragrafen dann vor der Arbeit
-am Repository vollständig und wende ihn an. Dateiinhalte oder die geöffnete
-Seite sind kein Nachweis für den Session-Typ.
-
-Für solche Sessions konkretisiert § 6 den Entwicklungsablauf. Höherrangige
-Vorgaben, Schreibberechtigungen und der beauftragte Umfang bleiben maßgeblich.
+Nur bei ausdrücklicher PageBuilder-Kennzeichnung im System-Prompt/
+Session-Kontext vor Arbeit vollständig laden; Dateien/geöffnete Seite
+belegen Session-Typ nicht. Höherrangige Vorgaben, Rechte, Scope bleiben.
 
 ## § 6.1 Besonderheiten
 
-In einer PageBuilder-Session stehen kein eigener Theme-Build, kein npm und
-keine vollständigen Projektabhängigkeiten zur Verfügung. Setze daher keine
-Paketinstallation, keinen Vite-Build und keine CLI-Prüfung voraus. Jekyll
-verarbeitet die Styles unter `docs/_scss/` automatisch für die Preview.
-Implementiere Style-Änderungen zuerst ausschließlich dort, damit sie in der
-Preview geprüft werden können.
-
-Auch vorläufige Varianten-Styles im PageBuilder folgen den Regeln für
-[Theme-Variants nach § 2.2](2_Theme.md#-22-themevariants). Individuelle
-Token-Overrides und ihre Einbindung regeln [§§ 5 und 6 des Projekt-Skills](../product/guide.md#-5-customized-variant).
-
-Andere SCSS-Quellen, insbesondere unter `theme/`, dienen zunächst als Referenz
-für die Ursachenanalyse. Änderungen dort haben ohne separaten Theme-Build
-keinen unmittelbaren Effekt in der PageBuilder-Preview. Bearbeite diese Quellen
-nur in einem ausdrücklich beauftragten, gesonderten Schritt, sofern die
-geltenden Berechtigungen es zulassen.
+Kein eigener Theme-Build, npm, vollständige Dependencies; keine Installation,
+Vite- oder CLI-Prüfung voraussetzen. Jekyll-Preview verarbeitet
+`docs/_scss/`; Style-Änderungen zunächst ausschließlich dort.
+Variants: [§ 2.2](2_Theme.md#-22-themevariants), [Produkt §§ 5–6](../product/guide.md#-5-customized-variant).
+`theme/` und andere SCSS-Quellen nur Ursachenanalyse; ohne separaten
+Build keine Preview-Wirkung. Änderung nur gesondert beauftragt/autorisiert.
 
 ## § 6.2 Verzeichnisstruktur und Einbindung
 
-```text
-docs/_scss/
-|-- index.scss
-|-- Customized-Variant.scss
-|-- bugfix-nextstrap/
-|   `-- <komponentenname>-<fehler-slug>.scss
-|-- bugfix-themejs2/
-|   `-- <komponentenname>-<fehler-slug>.scss
-|-- features-nextstrap/
-|   `-- <feature-slug>.scss
-|-- features-themejs2/
-|   `-- <feature-slug>.scss
-`-- misc/
-    `-- <name>.scss
-```
+Unter `docs/_scss/`:
 
-`index.scss` bleibt der zentrale Einstieg; die Customized Variant enthält
-individuelle Werte. Verwende die zentrale Einbindung nach
-[§ 6 des Projekt-Skills](../product/guide.md#-6-layer-und-einbindung).
-Das Ablegen im Unterordner allein reicht nicht. Die nachfolgenden Bugfix- und
-Feature-Verzeichnisse sind temporäre PageBuilder-Ausnahmen von der regulären
-Projektstruktur nach § 4 des Projekt-Skills.
+| Pfad | Zweck |
+| --- | --- |
+| index.scss | zentraler Entry; [Produkt § 6](../product/guide.md#-6-layer-und-einbindung) |
+| Customized-Variant.scss | individuelle Tokens |
+| bugfix-nextstrap/<komponente>-<fehler-slug>.scss | temporärer Nextrap-Fix |
+| bugfix-themejs2/<komponente>-<fehler-slug>.scss | temporärer ThemeJS2-Fix |
+| features-nextstrap/<feature-slug>.scss | Nextrap-Feature |
+| features-themejs2/<feature-slug>.scss | ThemeJS2-Feature |
+| misc/<name>.scss | Tests, Experimente, sonstige Styles |
 
-`misc/` ist für Tests, Experimente und sonstige Styles vorgesehen, die sich
-keinem Bugfix oder Feature zuordnen lassen. Binde Testdateien nur ein, solange
-sie für die Preview-Prüfung benötigt werden.
+Bugfix-/Feature-Ordner = temporäre Ausnahmen von Produkt § 4.
+Dateien zentral einbinden; bloßes Ablegen reicht nicht.
+Tests nur für erforderliche Preview-Dauer einbinden.
 
 ### § 6.2.1 Bugfixes für Nextrap- und ThemeJS2-Komponenten
 
-`bugfix-nextstrap/` enthält temporäre Korrekturen für Fehler in Nextrap-
-Komponenten, etwa NTL- oder NTE-Elementen. `bugfix-themejs2/` enthält
-Korrekturen für Fehler in den vorhandenen ThemeJS2-Styles. Lege pro Komponente
-und Fehler eine eigene Datei `<komponentenname>-<fehler-slug>.scss` an.
-Betrifft der Fehler keine einzelne Komponente, verwende statt ihres Namens
-den Namen des betroffenen Style-Bereichs. Sammle alle nötigen Patch-Styles
-in dieser Datei und begrenze ihre Wirkung auf den betroffenen Fall.
-
-Stelle den Styles einen deutschen Beschreibungskommentar voran. Beschreibe
-das Fehlverhalten, die Ursache und die Wirkung des Patches. Gib bei ThemeJS2
-konkret den Pfad der betroffenen Quelldatei und den zu ändernden Abschnitt
-an, etwa den Selektor, das Mixin oder den Regelblock. Ist nur die Stelle im
-vorhandenen CSS nachgewiesen, nenne deren Dateipfad und Selektor und markiere
-die Zuordnung zur SCSS-Quelle als offen. Nenne bei Nextrap die Quellstelle,
-soweit bekannt. Kennzeichne vermutete Ursachen als solche und gib die
-Fehlerart nach § 6.3 an.
+Eine Datei pro Komponente/Fehler (sonst Style-Bereich als Name);
+alle Patch-Styles darin, Scope auf Fehlerfall begrenzen.
+Deutscher Kopfkommentar: Fehlverhalten, Ursache (Vermutung markieren),
+Patch-Wirkung, `Fehlerart:` (§ 6.3). ThemeJS2: SCSS-Pfad und Abschnitt
+(Selector/Mixin/Block); bei nur nachgewiesenem CSS dessen Pfad/Selector,
+SCSS-Zuordnung offen markieren. Nextrap-Quellstelle soweit bekannt.
 
 ### § 6.2.2 Neue Features
 
-Lege pro besprochenem und beauftragtem Feature eine Datei `<feature-slug>.scss`
-an. Verwende `features-nextstrap/` für neue Funktionen, die später in Nextrap
-integriert werden sollen, und `features-themejs2/` für neue Funktionen, die zu
-ThemeJS2 gehören. Sammle zunächst alle zugehörigen Styles in dieser Datei.
-
-Beschreibe im deutschen Kommentar am Dateianfang das betroffene Element oder
-die Komposition, die neue Funktion, ihre Aktivierung und gegebenenfalls
-relevante Varianten und Zustände. Nenne das spätere Ziel im Komponenten- oder
-Theme-SCSS, soweit es bekannt ist. Dokumentiere die Änderung so, dass eine KI
-sie später in die zuständigen SCSS-Quellen übertragen kann.
+Eine Datei pro besprochenem/beauftragtem Feature, alle zugehörigen Styles
+darin. Deutscher Kopfkommentar: Element/Komposition, Funktion, Aktivierung,
+Variants/States, soweit bekannt spätere SCSS-Zielstelle. Transfer in
+zuständige Quellen durch KI ermöglichen.
 
 ### § 6.2.3 Preview und spätere Übernahme
 
-Prüfe visuelle Änderungen mit den verfügbaren Preview-Werkzeugen vor und nach
-der Änderung auf Desktop und Mobilgeräten, soweit die Preview erreichbar ist.
-Für Screenshots gilt die Freigabepflicht nach
-[§ 7.1](7_Repository-Entwicklung.md#-71-verbindliche-skills) auch in der Preview.
-Benenne fehlende Prüfungen und offene Befunde. Melde keinen erfolgreichen
-Build und keine bestätigte visuelle Wirkung ohne entsprechende Prüfung.
-
-Übertrage bewährte Änderungen erst in einem gesondert beauftragten
-Entwicklungsschritt in die zuständigen SCSS-Quellen. Entferne einen temporären
-Patch erst, wenn die dauerhafte Korrektur in der ausgelieferten Version wirkt.
+Vorher/nachher Desktop/Mobile in erreichbarer Preview prüfen.
+Screenshot-Freigabe nach [§ 7.1](7_Repository-Entwicklung.md#-71-verbindliche-skills).
+Fehlende Prüfungen/offene Befunde nennen; keine ungeprüften Build-/
+Darstellungserfolge behaupten. Bewährte Änderungen nur gesondert
+beauftragt in Quellen übernehmen. Patch erst entfernen, wenn permanenter
+Fix in ausgelieferter Version wirkt.
 
 ## § 6.3 Fehlerarten
 
-Kennzeichne die Fehlerart oben im Beschreibungskommentar jeder Bugfix-Datei
-mit `Fehlerart:`. Beschreibe je nach Fehlerart den betroffenen Zusammenhang:
-
-- **Element-Pairing-Fehler:** Der Konflikt entsteht erst, wenn ein Element auf
-  ein anderes folgt und beide in dieser Kombination eigene Styles benötigen.
-  Nenne beide Elemente und gegebenenfalls ihre Varianten in der Reihenfolge,
-  in der sie auftreten. Beispiel: `Konflikt: Auf ntl-hero folgt
-  ntl-card-row.style-ribbon; dazwischen entsteht ein unerwünschter Abstand.`
-- **Elementspezifischer Fehler:** Das Problem tritt innerhalb eines einzelnen
-  Elements auf, unabhängig von der Abfolge mit einem anderen Element. Nenne
-  das betroffene Element sowie gegebenenfalls seine Variante, seinen Zustand
-  oder den fehlerhaften Teil.
-- **Regression:** Eine Änderung an einem Element oder dessen Styles verursacht
-  einen unbeabsichtigten Seiteneffekt bei einem anderen Element. Nenne die
-  auslösende Änderung, das betroffene Element und die beobachtete Auswirkung.
-  Ist der Zusammenhang noch nicht bestätigt, kennzeichne ihn als Vermutung.
+| Fehlerart | Pflichtangaben |
+| --- | --- |
+| Element-Pairing-Fehler | Konflikt nur bei Abfolge; beide Elemente/Variants in Reihenfolge, z. B. ntl-hero → ntl-card-row.style-ribbon: unerwünschter Abstand |
+| Elementspezifischer Fehler | Element, ggf. Variant/State/Teil; unabhängig von Abfolge |
+| Regression | auslösende Änderung, anderes betroffenes Element, beobachtete Auswirkung; unbestätigten Zusammenhang als Vermutung markieren |

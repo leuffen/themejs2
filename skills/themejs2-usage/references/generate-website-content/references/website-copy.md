@@ -2,119 +2,65 @@
 
 ## Stil
 
-Schreibe fuer die jeweilige Zielgruppe, nicht fuer den Betreiber.
-Sprachstil, Anrede, Regionalitaet und Ton aus dem Projektkontext
-uebernehmen. Ohne Vorgabe sachlich, freundlich, direkt und klar.
-Jeder Absatz braucht Orientierung, relevante Information,
-eine nachvollziehbare Einordnung oder die naechste Handlung.
-Fachbegriffe je nach Zielgruppe erklaeren. Kein AI-Slop:
-unbelegte Spitzenstellung, schablonenhafte Dreierketten,
-austauschbare Floskeln oder kuenstliche Dringlichkeit.
-Keine blosse Wortverbotsliste; die tatsaechliche Aussage zaehlt.
+Zielgruppe statt Betreiber. Projektstil/-anrede/-regionalität/-ton,
+sonst sachlich, freundlich, direkt. Je Absatz Orientierung, Information,
+Einordnung oder Handlung. Fachbegriffe zielgruppengerecht erklären.
+Kein AI-Slop: unbelegte Spitzenstellung, Dreierketten, Floskeln,
+künstliche Dringlichkeit. Aussage statt Wortverbotsliste prüfen.
 
 ## Fach- und zielgruppengerechte Terminologie
 
-Vor der abschliessenden Verstaendlichkeits- und SEO-Pruefung eine
-eigenstaendige Terminologievalidierung durchfuehren. Aus dem bestaetigten
-Kontext die Branche und das Fachgebiet, die angesprochene Personengruppe,
-ihre Rolle, den Organisationstyp, die angebotenen Leistungen und die
-gewuenschte Anrede ableiten. Danach alle Titel, Ueberschriften, Teaser,
-Fliesstexte, Metadaten und CTAs auf passende Begriffe pruefen.
+Vor Verständlichkeits-/SEO-Check eigener Terminologiecheck: Branche,
+Fachgebiet, Personengruppe/Rolle, Organisation, Leistungen, Anrede
+aus bestätigtem Kontext. Title, Heading, Teaser, Text, Meta, CTA prüfen.
 
-Kontrollfragen: Bezeichnet der Text Personen fachlich richtig, etwa
-als Kunden, Gaeste, Mandanten, Patienten oder Auftraggeber? Stimmen
-Betriebsbezeichnung und Rollen, etwa Kanzlei, Hotel, Praxis, Betrieb
-oder Werkstatt? Sind fachliche Gegenstaende, Vorgaenge und Zustaende
-korrekt beschrieben, ohne sie mit nur aehnlich klingenden Begriffen
-eines fremden Fachgebiets zu verwechseln? Passen Fachbegriff und
-Alltagserklaerung zur tatsaechlichen Leserschaft?
+- Rollen: Kunden/Gäste/Mandanten/Patienten/Auftraggeber.
+- Organisation: Kanzlei/Hotel/Praxis/Betrieb/Werkstatt.
+- Gegenstände, Vorgänge, Zustände: korrekte Fachbedeutung, kein
+  ähnlich klingender Fremdbranchenbegriff; verständliche Erklärung.
+- Ausdruck im konkreten Satz korrigieren; Wortlisten nur Prüfhilfe.
+  Weder Jargon erzwingen noch Bedeutung durch Vereinfachung verfälschen.
+  Unklares mit Fachquellen recherchieren; keine typischen Qualifikationen
+  oder Berufsbezeichnungen ableiten.
 
-Ein unpassender Ausdruck wird im konkreten Satz fachlich korrigiert;
-Wortlisten nur als Pruefhilfe verwenden. Ein Wort kann je nach Kontext
-bewusst korrekt sein. Weder Fachjargon erzwingen noch Fachbegriffe
-so vereinfachen, dass ihre Bedeutung falsch wird. Bei unklarer
-Terminologie die bereits beauftragte Internetrecherche mit
-geeigneten Fachquellen ergaenzen; keine Berufsbezeichnungen oder
-Qualifikationen aus typischen Branchenmustern ableiten.
-
-Die Pruefung separat dokumentieren: auffaellige Textstelle,
-gemeinter Sachverhalt, fachgerechte Ersatzformulierung und
-gegebenenfalls benoetigte Quelle. Nach Terminologiekorrekturen
-Verstaendlichkeit, Faktenbasis und SEO erneut kontrollieren.
+Separat protokollieren: Textstelle, gemeinter Sachverhalt, Ersatz, ggf.
+Quelle. Danach Verständnis/Fakten/SEO erneut prüfen.
 
 ## Ueberzeugen: Problem, Outcome, Loesungswege und Handlung
 
-**Nur fuer Texte mit Ueberzeugungsabsicht** diese Methode anwenden.
-Vorher das originaere Anliegen des Lesers ermitteln: Was will diese
-Person unabhaengig vom Angebot erreichen oder vermeiden? Welches
-Problem steht dem im Weg, und welche Folge hat das fuer die Person?
-Das Anbieterziel nicht mit dem Leserziel verwechseln. Bei einem
-positiven Leserziel kein Problem erfinden. Erst danach gegebenenfalls
-den folgenden Argumentationsgang nutzen, ohne starre Ueberschriften:
+Nur Überzeugungstexte: originales Leserziel unabhängig vom Anbieter,
+Hürde/Folge bestimmen. Bei positivem Ziel kein Problem erfinden.
+Gedankliche Reihenfolge, keine starren Überschriften:
 
-1. **Leserproblem:** Eine konkrete Frage, Huerde oder nachvollziehbare
-   Folge aus der Leserperspektive benennen. Hypothesen als solche
-   markieren. Weder unbelegte Probleme noch Angst erfinden.
-2. **Gewuenschtes Ergebnis (Outcome):** Den Zustand erklaeren, den
-   dieselbe Person erreichen moechte, und nachvollziehbar vom
-   Problem zu diesem Ziel ueberleiten. Eine Buchung oder ein
-   Produkt ist ein Mittel, nicht automatisch das Ergebnisziel.
-3. **Loesungswege:** Geeignete Optionen, Bedingungen, Grenzen,
-   moeglichen Aufwand und entscheidende Unterschiede erlaeutern.
-   Das eigene Angebot nur auf belegter Grundlage einordnen.
-   Keine Alternativen allein fuer ein festes Schema erfinden.
-4. **Naechste Handlung:** Einen passenden CTA anbieten, etwa
-   online buchen, bestellen, ein Formular nutzen oder mehr
-   erfahren. Kein kuenstlicher Druck oder unbelegtes Versprechen.
+1. Leserproblem: konkrete Frage/Hürde/Folge; Hypothese markieren,
+   keine unbelegte Angst.
+2. Outcome: gewünschter Zustand derselben Person, logisch aus Problem;
+   Buchung/Produkt = Mittel, nicht zwingend Ziel.
+3. Optionen: Eignung, Bedingungen, Grenzen, Aufwand, Unterschiede;
+   Angebot nur belegt einordnen, keine Schema-Alternativen erfinden.
+4. CTA: passende Handlung (buchen, bestellen, Formular, Info),
+   ohne Druck/Versprechen.
 
-Bei medizinischen Texten keine Diagnose, Heilgarantie oder
-behandlungsbedingte Angst aus der Dramaturgie ableiten.
-Das Outcome kann informierte Entscheidung, diagnostische
-Klaerung oder moegliche Beschwerdelinderung sein, nicht
-ein zugesicherter Heilungserfolg.
+Medizin: keine Diagnose, Heilgarantie oder Angst; Outcome ggf. informierte
+Entscheidung, diagnostische Klärung, mögliche Linderung.
+Ausnahme: Startseite darf Anbieter/Fachrichtung/Zugang zuerst nennen.
+Neutrale Info/Kontakt/Terminbestätigung ohne Problemerzählung.
 
-**Ausnahmen:** Eine Startseite darf mit Anbieter, Fachrichtung
-oder Zugangsvoraussetzungen beginnen. Reine Kontaktangaben,
-Terminbestaetigungen und neutrale Informationen brauchen keine
-konstruierte Problemerzählung. Die gedankliche Reihenfolge
-ist wichtiger als ein sichtbares Vier-Abschnitts-Schema.
-
-Abschliessend pruefen: Wurde das Problem der richtigen Person
-beschrieben? Ist das Outcome wirklich ein Ergebnis und kein
-bereits vorausgesetztes Mittel? Werden Optionen erst danach
-abgewogen? Ergibt sich der CTA logisch aus der Information?
+Check: richtige Person? Outcome statt vorausgesetztem Mittel?
+Optionen erst danach? CTA logisch?
 
 ## Seitentypen
 
-Bei ThemeJS2-Dateien begrenzen die [Seitenregeln](../../page-specific-rules/guide.md)
-die folgenden Muster. Neue CTAs, FAQs und Sections nur im dort erlaubten
-oder ausdrücklich beauftragten Umfang ergänzen.
+[Seitenregeln](../../page-specific-rules/guide.md) begrenzen CTA/FAQ/Sections.
 
-**Startseite:** Wer ist der Anbieter, wem hilft das tatsaechliche
-Angebot und wohin fuehrt der passende naechste Schritt? Kurzer,
-einladender Einstieg ohne erfundene Vorzuege. Echte Schwerpunkte
-mit Links auf vorhandene Detailseiten. Vertrauen nur durch
-belegte Angaben, keine erfundenen Siegel oder Bewertungen.
-Neue Inhalte mit passendem bereits vorhandenem CTA abschliessen;
-bestehende Layouts nicht ungefragt umbauen.
-
-**Leistungsseite:** Reale Leistung, Zielgruppe, wichtige
-Voraussetzungen, Ablauf und Grenzen erklaeren. Konkrete
-Produkt-, Wirkungs- und Zeitversprechen nur aus gesicherten Quellen.
-
-**Kontaktseite:** Tatsachlich vorhandene Kontaktmoeglichkeiten
-und deren Funktion benennen. Eine Anfrage ist keine bestaetigte
-Terminbuchung. Das bevorzugte Verfahren vom Projektziel
-und den realen Kanaelen abhaengig machen. Onlinebuchung bei
-regulaeren Terminen vor zusaetzlichen E-Mails, ansonsten
-geeignetes Kontaktformular vor freier E-Mail. Noetige
-Alternativen nicht verschweigen.
+| Seite | Inhalt |
+| --- | --- |
+| Start | Anbieter, Zielgruppe, reales Angebot, nächster Schritt; kurzer einladender Einstieg, echte Schwerpunkte + Detail-Links, belegtes Vertrauen, keine erfundenen Siegel/Bewertungen; ggf. vorhandene CTA zuletzt, kein ungefragter Umbau |
+| Leistung | reale Leistung, Zielgruppe, Voraussetzungen, Ablauf, Grenzen; Produkt-/Wirkungs-/Zeitversprechen nur gesichert |
+| Kontakt | echte Wege/Funktion, Anfrage ≠ Buchung; Projektziel/Kanäle: reguläre Onlinebuchung vor E-Mail, sonst geeignetes Formular vor freier E-Mail; nötige Alternativen nennen |
 
 ## Frische Leser- und Relevanzpruefung
 
-Kann ein Besucher nach Einstieg und Hauptueberschriften
-Anbieter, Thema, Eignung und naechsten Schritt erklaeren?
-Sind Aussagen mit dem wirklichen Angebot vereinbar? Ein
-simulierter Leser ist keine echte Nutzerbefragung. Jedes
-Kapitel auf Nutzen pruefen; nichtssagende Wiederholungen
-kuerzen, notwendige Hinweise vor CTAs behalten.
+Nach Einstieg/Headings: Anbieter, Thema, Eignung, nächster Schritt klar?
+Aussage ≙ Angebot? Simulierter Leser ≠ echte Nutzerbefragung.
+Je Kapitel Nutzen; leere Redundanz kürzen, notwendige Hinweise vor CTA.

@@ -1,281 +1,190 @@
 # § 7 Repository-Entwicklung
 
-Die Repository-Regeln stehen ausschließlich im
-[Edit ThemeJS2 Styles](guide.md)-Skill. Nummerierte Regeldateien beginnen
-mit der Nummer des Hauptparagraphen und einem Unterstrich; References liegen
-unter `references/<Regeldatei-ohne-Endung>/`. Die Regel zur Anzahl der
-Style-Klassen steht in [§ 2.1.2](2_Theme.md#-212-struktur-eines-elements).
+Regelindex: [Framework](guide.md). Nummerierte Dateien: Hauptparagraph
++ Unterstrich; References unter `references/<Regeldatei-ohne-Endung>/`.
+Style-Anzahl: [§ 2.1.2](2_Theme.md#-212-struktur-eines-elements).
 
 ## § 7.1 Verbindliche Skills
 
-Für Arbeiten in diesem Repository sind die jeweils passenden Skills aus
-`/opt/.agents/skills/` zu beachten. Insbesondere gelten die Regeln des
-`modify-theme`-Skills für Theme-Entwicklung und Theme-Änderungen.
-
-Bei Änderungen am Repository `/opt/workspaces/nextrap-monorepo` müssen zusätzlich
-immer die Regeln des internen Nextrap-Skills beachtet werden:
-
-```text
-/opt/workspaces/nextrap-monorepo/.agents/skills/nextrap-skill/SKILL.md
-```
-
-Der Nextrap-Skill ist vor Änderungen am Nextrap-Monorepo zu lesen. Seine
-Vorgaben zu Komponentenverträgen, Shadow DOM, Parts, Mixins, Responsivität,
-Lifecycle, Wiederverwendung und Prüfungen gelten zusätzlich zu den Regeln des
-jeweils verwendeten Skills.
-
-Bei visuellen Änderungen, Theme-Entwicklung mit Auswirkungen auf die Darstellung,
-Layout-Problemen und Frontend-Debugging ist zusätzlich der lokale Skill
-`.agents/skills/browserless-screenshots-debugging/SKILL.md` verbindlich.
-Verwende dafür Chrome DevTools über Browserless anstelle des allgemeinen
-`browser-screenshot-with-puppeteer`-Skills; prüfe die betroffenen Vorlagen in
-beiden vorgeschriebenen Viewports vor und nach der Änderung.
-
-Arbeite bei der Entwicklung und Prüfung möglichst ohne Screenshots. Bevorzuge
-DOM-Inspektion und berechnete Styles. Wenn ein Screenshot nötig ist, begründe
-kurz den Bedarf und hole vor jeder Aufnahme die ausdrückliche Freigabe des
-Users ein. Das gilt auch bei Style-Aufträgen und Darstellungsfehlern sowie
-bei Verwendung des Debugging-Skills. Ohne Freigabe prüfe ohne Screenshot und
-benenne gegebenenfalls, was offenbleibt.
+- Passende Skills aus `/opt/.agents/skills/`; Theme-Arbeit: `modify-theme`.
+- Nextrap-Monorepo-Änderung: vorab `/opt/workspaces/nextrap-monorepo/.agents/skills/nextrap-skill/SKILL.md`;
+  zusätzlich dessen Komponenten-/Shadow-DOM-/Parts-/Mixin-/Responsive-/
+  Lifecycle-/Wiederverwendungs-/Prüfregeln.
+- Visuelle Änderungen/Layoutprobleme/Frontend-Debugging:
+  `.agents/skills/browserless-screenshots-debugging/SKILL.md`.
+  Chrome DevTools via Browserless statt allgemeinem Puppeteer-Skill;
+  beide vorgeschriebenen Viewports vorher/nachher.
+- DOM/berechnete Styles bevorzugen. Vor jedem Screenshot Bedarf begründen
+  und ausdrückliche Freigabe einholen, auch bei visuellen Aufträgen und
+  Debugging. Ohne Freigabe screenshotfrei prüfen; offene Punkte benennen.
 
 ## § 7.2 Lokale und veröffentlichte Skills
 
-Für Ablage, Veröffentlichung und Geltungsbereich der Skills gilt
 [§ 5 Skills](5_Skills.md).
 
 ## § 7.3 Entwicklung, statischer Output und CDN
 
-Die Website wird später statisch auf einem CDN gehostet. Vite und Jekyll
-werden ausschließlich lokal für die Entwicklung verwendet. Änderungen an der
-lokalen Entwicklungsumgebung dürfen deshalb keine produktive Server- oder
-Runtime-Abhängigkeit voraussetzen.
-
-Der von Jekyll und Vite erzeugte Output muss vollständig statisch auslieferbar
-sein. HTML, CSS, JavaScript, Bilder, Schriften und weitere Assets müssen als
-fertige Dateien im Output vorhanden sein. HMR, LiveReload, lokale Watcher und
-Workspace-Verknüpfungen sind reine Entwicklungsfunktionen und dürfen nicht für
-den späteren CDN-Betrieb erforderlich sein.
-
-Die fertigen JavaScript- und CSS-Builds werden unter `assets/` beziehungsweise
-`docs/assets/` in das Repository eingecheckt. Diese Dateien sind Teil des
-lieferbaren Projektstands und werden für den späteren CDN-Betrieb direkt
-verwendet. Ein abgeleitetes Nutzprojekt muss nach dem Kopieren und `npm update`
-start- und auslieferbar sein, ohne die Builds erneut lokal erzeugen zu müssen.
-
-Vor jeder Rückmeldung zu einer Build-Änderung ist zu prüfen, ob `vite build`
-erfolgreich durchgelaufen ist. Erst danach darf der Build als aktuell,
-verwendbar oder auslieferbar bezeichnet werden. Fehlgeschlagene Builds müssen
-als solche gemeldet werden; vorhandene alte Build-Dateien dürfen nicht als
-Beleg für einen erfolgreichen aktuellen Build gewertet werden.
+Vite/Jekyll nur lokal. CDN-Output vollständig statisch: HTML, CSS, JS,
+Bilder, Fonts, Assets als Dateien; keine produktive Server-/Runtime-
+Abhängigkeit, HMR, LiveReload, Watcher oder Workspace-Links.
+Fertige JS-/CSS-Builds in `assets/` bzw. `docs/assets/` committen.
+Kopiertes Nutzprojekt nach `npm update` ohne erneuten Build start-/
+auslieferbar. Vor Build-Erfolgsmeldung aktuellen `vite build` prüfen;
+Fehler melden, alte Artefakte nicht als Erfolgsbeleg verwenden.
 
 ## § 7.4 Versionen bauen und veröffentlichen
 
-Neue npm-Versionen werden ausschließlich durch einen Git-Tag im Format
-`release/X.Y.Z` gebaut und veröffentlicht, zum Beispiel `release/1.0.12`.
-`X`, `Y` und `Z` müssen reine Ganzzahlen sein; Präfixe wie `v`, fehlende
-Versionssegmente und Vorabversionen sind nicht zulässig.
-
-Der Tag wird auf dem zu veröffentlichenden Commit angelegt und gepusht:
+Nur Tag `release/X.Y.Z` (drei Ganzzahlen; kein v, fehlendes Segment,
+Prerelease). Vorher `npm run build` am Release-Commit erfolgreich prüfen.
 
 ```sh
 git tag release/1.0.12
 git push origin release/1.0.12
 ```
 
-Der Publish-Workflow extrahiert daraus `1.0.12`, setzt diese Version vor dem
-Build per `npm version --no-git-tag-version`, baut das Paket und veröffentlicht
-es anschließend bei npm. Die Version in `package.json` muss für diesen Vorgang
-nicht manuell geändert werden. Vor dem Tagging ist lokal mit `npm run build` zu
-prüfen, dass der vorgesehene Commit erfolgreich gebaut werden kann. Bereits bei
-npm veröffentlichte Versionsnummern dürfen nicht erneut verwendet werden.
+Workflow extrahiert Version, `npm version --no-git-tag-version`, Build,
+npm-Publish. Keine manuelle package.json-Versionierung, keine Wiederverwendung
+veröffentlichter Versionsnummern.
 
 ## § 7.5 `_root` als Vorlage für Nutzprojekte
 
-Das Verzeichnis `_root` ist die Basis für aus dem Theme abgeleitete Nutzprojekte.
-Es muss deshalb so gepflegt werden, dass es in ein neues Repository kopiert
-werden kann und nach `npm update` direkt mit den vorhandenen `dev`- und
-`dev-b`-Skripten gestartet werden kann. Abhängigkeiten von Workspace-Paketen
-sind in `_root` daher als veröffentlichte semantische Versionen und nicht mit
-`workspace:*` einzutragen. Relative Pfade oder lokale Workspace-Verknüpfungen
-dürfen für die Nutzprojekt-Vorlage nicht erforderlich sein.
+Kopieren → `npm update` → `dev`/`dev-b` direkt startbar.
+Veröffentlichte SemVer-Abhängigkeiten; kein `workspace:*`, relative Pfade
+oder lokale Workspace-Links.
 
 ## § 7.6 Aufbau und Ziel von Demo und Kundenvorlage
 
-Setze Demos unter `docs/` so nah wie möglich an realen Kundenimplementierungen
-um. Verwende für gleichartige Funktionen dieselben Komponenten, Datenquellen,
-Front-Matter-Felder und Navigationsmechanismen wie in Kundenprojekten. Lege
-Demo-spezifische Inhalte und Pfade in Seiten oder Konfiguration ab, damit die
-Layouts wiederverwendbar bleiben.
+Gleiche Komponenten, Datenquellen, Front Matter, Navigation für gleiche
+Funktion; Demo-Sonderinhalte/-Pfade nur in Seiten/Config. Struktur der Includes
+nach `dermatthes/leu-web-osman2/docs/_includes/`: `components/` Darstellung,
+`helpers/` Hilfsfunktionen, `fragments/` gemeinsame Fragmente (Loader).
+Beide: `docs/assets/leuffen/`. Kein altes `el/`, `do/`, `part/`.
 
-`docs/` ist die normale GitHub-Pages-Demo und zugleich Test- und Präsentationsumgebung für mehrere Themes. `_root/` ist die kopierbare Projektwurzel für Kunden-Repositories; die Website liegt darin unter `_root/docs/`. Die fachliche Include-Struktur orientiert sich an `dermatthes/leu-web-osman2/docs/_includes/`: `components/` enthält darstellende Bausteine, `helpers/` Hilfsfunktionen und `fragments/` gemeinsame Seitenfragmente wie den Loader. Leuffen-Logos liegen in beiden Versionen unter `docs/assets/leuffen/`. Die alte Struktur mit `el/`, `do/` und `part/` wird nicht wieder eingeführt.
-
-| Bereich | GitHub-Pages-Demo `docs/` | Kundenvorlage `_root/docs/` |
+| Bereich | Demo `docs/` | Kundenvorlage `_root/docs/` |
 | --- | --- | --- |
-| Themes | Mehrere Themes für Vergleich und Tests | Genau ein Theme in `_src/style.scss` |
-| Navbar und Footer | Feste Kombinationen mit direktem Markup unter `_layouts/website-*.html` | Genau eine Navbar direkt in `_layouts/50_navbar.html` und ein Footer direkt in `_layouts/60_footer.html` |
-| Auswahl und Ausblenden | Auswahl über `layout:`. Alle Website-Layouts bauen auf `blank` auf und verwenden die globalen Seitenschalter aus [§ 2.2](../../../../bin/prompts/project.md#-22-layout-rahmen-und-sichtbarkeit). | Keine Variantenabfrage, Ausblendschalter oder Theme-Switcher-Abhängigkeit |
-| Reduzierte Rahmen | `show_navbar`, `show_title` und `show_footer` am gewählten Website-Layout | Keine alternativen Rahmenkopien und kein `_includes/_styles/` |
-| Gemeinsame Bausteine | Fachliche Includes mit denselben Namen und Parametern wie in `_root` | Verbindliche gemeinsame Include-Struktur für Kundenprojekte |
+| Themes | mehrere für Test/Vergleich | ein Theme in _src/style.scss |
+| Frame | direkt in website-*.html | 50_navbar.html, 60_footer.html |
+| Auswahl | layout:, erbt blank; [show-Schalter](../../../../bin/prompts/project.md#-22-layout-rahmen-und-sichtbarkeit) | keine Variant-Abfrage, Ausblendschalter, Theme-Switcher |
+| Reduzierte Frames | show_navbar/title/footer | keine Frame-Kopien, _includes/_styles/ |
+| Includes | gleiche Namen/Parameter wie _root | verbindliche Struktur |
 
-Bei Theme-Anpassungen haben Theme-SCSS und die Markdown-Seiten Vorrang. Layouts
-und Includes werden angepasst, wenn die Änderung auf diesen Ebenen erforderlich
-ist. Rahmenbausteine verwenden neutrale Namen. Die Theme-Klasse begrenzt das
-Styling auf das jeweilige Theme. Eine abweichende `navigation_root` gehört in das
-Front Matter der Demo-Seiten. Header, Footer und Adressbausteine lesen Namen,
-Anschriften und Kontaktdaten standardmäßig aus
-`site.data.general.standorte.default`. Beispiele können einen anderen Standort
-aus derselben Datenquelle auswählen. Demo und Kundensystem verwenden dieselben
-Datenverträge für `general`, `defaults` und Öffnungszeiten, sodass Layouts direkt
-übernommen werden können.
-
-Für neue Layouts steuert das Front-Matter-Feld `ptags` die Navigation.
-`nav` nimmt eine Seite in die Hauptnavigation auf, `footer-nav` in die
-Footer-Navigation. Ein Layout kann bei Bedarf weitere P-Tags auswerten.
+Theme-SCSS/Markdown vor Layout-/Include-Änderung; letztere nur bei Bedarf.
+Neutrale Frame-Namen, Styling auf Theme-Klasse begrenzen. Demo-`navigation_root`
+im Seiten-Front-Matter. Header/Footer/Adresse aus
+`site.data.general.standorte.default`; Beispiel darf anderen Standort wählen.
+Gleiche Data Contracts für general/defaults/Öffnungszeiten.
+`ptags`: `nav` Hauptnavigation, `footer-nav` Footer; weitere P-Tags
+bei Bedarf im Layout.
 
 ## § 7.7 Gemeinsame Basis, Theme-Profile und Komponenten-Styles
 
-Die gemeinsame ThemeJS2-Basis stellt die Grunddarstellung aller Komponenten
-und ihre funktionalen Standard-Styles bereit. Eine Website aktiviert ihr
-visuelles Profil am Body über eine Klasse wie `theme-mueller`, `theme-osman`
-oder `theme-raven`. Die gemeinsame Basis bildet zugleich den Default, wenn
-kein Profil gesetzt ist.
+Gemeinsame Basis = Default ohne Profil; visuelles Profil am Body (`variant-*`; alte `theme-*` nach
+[Setup/Migration](../setup-and-migration.md) migrieren). [§ 2.2](2_Theme.md#-22-themevariants): Variant mit jeder
+unterstützten Komposition kombinierbar.
 
-Austauschbare Variantenklassen `variant-*` folgen den Regeln für
-[Theme-Variants nach § 2.2](2_Theme.md#-22-themevariants). Eine Variante muss
-mit jeder unterstützten `style-*`-Komposition kombinierbar sein. Die
-Reihenfolge, Interaktion, Spaltenlogik und responsiven Umbruchregeln der
-Komponenten bleiben Aufgabe der jeweiligen `style-*`-Komposition.
-
-Pro NTL- oder NTE-Instanz darf höchstens eine `style-*`-Klasse gesetzt sein.
-Wenn keine Style-Variante angegeben ist, setzt die Komponente automatisch
-`style-default`. ThemeJS2 lässt die Klasse in diesem Fall im Markup und in
-Markdown weg. Eine explizite Klasse wie `style-ribbon` oder
-`style-feature-list` wählt eine vollständige, funktional gebundene Komposition.
-Varianten wie `style-cta` und `style-form` können auf getrennten Instanzen
-verwendet werden. Für eine Instanz wird genau eine davon gewählt.
-Dokumentierte Funktionsmodifikatoren bleiben separat einsetzbar. Der
-Komponenten-Style bestimmt Struktur, Slots und Parts, Anordnung, Reihenfolge,
-responsives Verhalten und die dafür nötigen Layout-Regeln. Ein Abstand mit
-struktureller Wirkung gehört ebenfalls hierher, etwa ein Versatz, der ein
-Ribbon gezielt über das vorherige Element legt. Optische Abstände bleiben
-Theme-Eingaben.
-
-Vor dem Anlegen einer Variante prüfen, ob die vorhandene Komposition mit
-Theme-Variablen oder einem vorhandenen funktionalen Modifier ausreicht.
-Ribbon-Varianten mit derselben Komposition sollen einen gemeinsamen
-`style-ribbon` nutzen. Prüfe beim Zusammenlegen insbesondere sichtbare
-Slots, die Spaltenlogik und das mobile Stapeln. Eine optionale Überlappung
-gehört zur Komponente und wird gezielt an der Instanz ausgewählt. Namen mit
-Theme-Herkunft bleiben nur dann als Komponenten-Style sinnvoll, wenn sie
-eine eigenständige Komposition bezeichnen.
+[§ 2.1.2](2_Theme.md#-212-struktur-eines-elements): maximal ein `style-*`,
+NTL/NTE Default automatisch, dokumentierte Modifier separat.
+Komposition bestimmt Struktur, Slots, Parts, Anordnung, Reihenfolge,
+Interaktion, Spalten, Breakpoints und strukturelle Abstände
+(z. B. Ribbon-Overlap); optische Abstände = Theme-Inputs.
+Vor neuer Variante vorhandene Tokens/Modifier prüfen. Gleiche Ribbon-
+Komposition → gemeinsamer `style-ribbon`; beim Merge sichtbare Slots,
+Spaltenlogik, Mobile-Stack prüfen. Overlap optional je Instanz.
+Herkunftsname nur bei eigenständiger Funktion.
 
 ## § 7.8 Demo-Layouts und Seitenverzeichnis
 
-Für Zweck und Grundsätze der Demo gilt [§ 3 Docs-Verzeichnis](3_Docs.md).
-
-Eine Endseite in `docs/` wählt den vollständigen Rahmen über `layout:`.
-Die `website-*`-Layouts erben von `blank` und enthalten Navbar,
-optionalen Page-Header, Content Pane und Footer in fester Reihenfolge direkt.
-`website-default` stellt den Standard-Frame bereit; strukturell abweichende
-Frames verwenden eigene `website-<name>.html`-Dateien. Die globalen
-`show_*`-Schalter ersetzen reduzierte Frame-Layouts. Theme-Profile bleiben
-unabhängig vom Layout.
-
-Die Demo-Startseite verlinkt alle veröffentlichten Beispiele direkt mit
-ihrem Dateipfad als Beschriftung. Demo-Endseiten erhalten ihre URL aus dem
-Dateinamen und Verzeichnis. Kategorien stehen als Überschriften auf der
-Startseite.
+[§ 3 Docs](3_Docs.md): Endseite wählt `layout:`; vollständige
+`website-*`-Frames erben `blank`, enthalten Navbar, optional Page-Header,
+Content Pane, Footer direkt. `website-default` Standard; andere Struktur →
+`website-<name>.html`; `show_*` statt reduzierter Frames, Profil unabhängig.
+`docs/index.md`: alle veröffentlichten Beispiele mit Dateipfad, Kategorien
+als Headings; URL aus Dateiname/Verzeichnis.
 
 ## § 7.9 Fester Rahmen in `_root`
 
-Die Kundenvorlage enthält genau einen aktiven Website-Rahmen: Das Markup der gewählten Navbar steht direkt in `_root/docs/_layouts/50_navbar.html`, das des gewählten Footers direkt in `_root/docs/_layouts/60_footer.html`. Individuelle Kundenanpassungen erfolgen in diesen beiden Dateien. Es werden weder Demo-Dispatcher noch `use_navbar`-/`use_footer`-/`skip-navbar`-Abfragen, zusätzliche Rahmenfragmente, Variantenkopien oder Theme-Switcher-Imports und -Abhängigkeiten übernommen. Fachliche Navigationselemente wie das mobile Menü bleiben Bestandteil der festen Navbar. Das rahmenlose `blanco`-Layout hat eine feste Layout-Verknüpfung zu `20_body` und benötigt keine Schaltlogik.
+Genau eine Navbar in `_root/docs/_layouts/50_navbar.html`, ein Footer in
+`60_footer.html`; Kundenanpassungen dort. Kein Demo-Dispatcher,
+`use_navbar`/`use_footer`/`skip-navbar`, zusätzliche Frame-Fragmente/-Kopien
+oder Theme-Switcher-Import/-Abhängigkeit. Mobiles Menü bleibt in Navbar.
+`blanco` erbt fest `20_body`, keine Schaltlogik.
 
 ## § 7.10 Zusammenspiel und Synchronisation der beiden Versionen
 
-Die Demo-Kette lautet `10_blanc → 20_body → blank → website-*`. Die Kundenvorlage verwendet weiterhin `10_blanc → 20_body → 50_navbar → 60_footer → 70_main`. `20_body` enthält die gemeinsamen seitenweiten Laufzeit-Bausteine. Fachliche Includes, Slots, Attribute und das gerenderte Markup der gewählten Rahmenvariante müssen in Demo und Kundenvorlage zusammenpassen. Funktionale Gleichheit bezieht sich auf diese gewählte Variante, nicht auf identische Layout-Quelldateien: In der Demo steht das Frame-Markup direkt im gewählten Website-Layout, im Kundenprojekt in den festen Navbar- und Footer-Layouts. Die Demo-Auswahl selbst gehört ausdrücklich nicht zum Kundenverhalten.
+Demo: `10_blanc → 20_body → blank → website-*`.
+Kunde: `10_blanc → 20_body → 50_navbar → 60_footer → 70_main`.
+`20_body`: gemeinsame Runtime. Gleiche Includes/Slots/Attribute/gerendertes
+Markup für gewählte Rahmenvariante, nicht identische Quelldateien.
+Demo-Auswahl bleibt demoexklusiv.
 
-Bei einer Änderung zuerst prüfen, ob sie einen gemeinsamen Include, eine reine Demo-Variante oder den für `_root` gewählten Rahmen betrifft. Gemeinsame Includes unter `components/`, `helpers/` und `fragments/` in beiden Versionen unter identischen Pfaden aktualisieren. Betrifft die Änderung den ausgewählten Kundenrahmen, das entsprechende Demo-Markup gezielt in `50_navbar.html` bzw. `60_footer.html` übernehmen; dabei Layout-Frontmatter und genau ein `{{ content }}` nach der Navbar bzw. vor dem Footer erhalten. Nicht die Demo-Verzeichnisse oder Dispatcher kopieren. Änderungen an anderen Demo-Varianten erzeugen keine weiteren Kundenlayouts. Kundendaten und individuelle Anpassungen dürfen bei späteren Übernahmen nicht durch Demo-Daten überschrieben werden.
-
-Ein neues Kundenprojekt erhält den Inhalt von `_root/` als Projektwurzel und verwendet das veröffentlichte Theme-Paket über seine regulären Package-Imports. Ein Paketupdate ersetzt nicht automatisch die ins Kunden-Repository kopierten Layouts und Includes; notwendige Änderungen an diesen Dateien werden gezielt abgeglichen. Vor Abschluss sowohl die betroffenen Demo-Varianten als auch die feste Kundenversion prüfen: Include-Auflösung, Slots und Markup, genau eine Navbar und ein Footer im normalen Kundenlayout sowie keine verbliebene Demo-Auswahl oder Schaltwerkzeuge in `_root`.
+1. Änderung zuordnen: gemeinsamer Include, reine Demo-Variante oder
+   ausgewählter Kundenrahmen.
+2. Gemeinsame Includes in components/helpers/fragments in beiden Versionen
+   unter identischen Pfaden aktualisieren.
+3. Gewähltes Frame-Markup gezielt in 50_navbar/60_footer übernehmen;
+   Layout-Frontmatter und genau ein `{{ content }}` nach Navbar/vor Footer
+   erhalten. Keine Demo-Dispatcher/-Verzeichnisse kopieren; keine neuen
+   Kundenlayouts für andere Demo-Varianten. Kundendaten/-Anpassungen schützen.
+4. Neues Projekt: `_root/` als Root, reguläre veröffentlichte Paket-Imports.
+   Paketupdate ersetzt keine kopierten Layouts/Includes; gezielt abgleichen.
+5. Beide Versionen prüfen: Include-Auflösung, Slots/Markup, genau eine
+   Navbar/ein Footer beim Kunden, keine Demo-Auswahl/Schaltlogik in _root.
 
 ## § 7.11 Include-Namen und `_root` als Quelle der Wahrheit
 
-`_root` ist die Quelle der Wahrheit für die gemeinsame fachliche Include-Struktur und deren öffentliche Namen und Parameter. Diese Pfade bleiben in `docs` und `_root` gleich. Die demoexklusiven Website-Layouts sind davon ausgenommen und werden nicht als Varianten in `_root` nachgebildet. Änderungen an gemeinsamen Include-Namen und -Pfaden, insbesondere Umbenennen, Verschieben, Hinzufügen oder Entfernen, benötigen die ausdrückliche Zustimmung des Users; ohne diese Zustimmung sind nur inhaltliche oder technische Anpassungen bei unveränderter gemeinsamer Struktur zulässig.
+`_root`: Source of Truth für fachliche Include-Pfade, öffentliche Namen/
+Parameter; in docs identisch, ausgenommen demoexklusive Website-Layouts.
+Umbenennen/Verschieben/Hinzufügen/Entfernen nur mit ausdrücklicher Freigabe;
+sonst nur inhaltliche/technische Änderungen bei gleicher Struktur.
 
 ## § 7.12 Dokumentation von Code-Blöcken
 
-Die Formatierungsregeln in [`.editorconfig`](../../../../.editorconfig) sind Teil des
-verbindlichen Code-Stils. Wende bei neuen und geänderten Dateien die für den
-jeweiligen Dateityp geltenden Regeln an.
-
-Alle Code-Dateien werden nach funktionalen Blöcken kommentiert. Das gilt unter
-anderem für SCSS, CSS, TypeScript, JavaScript, HTML, PHP und Konfigurations-
-oder Markup-Dateien.
-
-Vor jedem zusammengehörigen Code-Block, jeder Funktion, Methode, Klasse,
-Komponente, Regelgruppe oder jedem Mixin steht ein kurzer deutscher Kommentar,
-der den Zweck, das gesteuerte Verhalten und — sofern relevant — den betroffenen
-Zustand oder die Variante beschreibt. Einzelne Anweisungen oder Deklarationen
-innerhalb eines zusammengehörigen Blocks benötigen keinen eigenen Kommentar.
-Reine technische Folge- oder Hilfsanweisungen dürfen mit dem Kommentar des
-übergeordneten Blocks gruppiert werden.
-
-Kommentare dürfen nicht nur den Namen des Elements wiederholen. Sie müssen
-erklären, warum der Block genau so umgesetzt ist und welche Verantwortung er
-hat.
-
-Vor jeder Änderung an einer Code-Regel, Funktion, Methode, Klasse, Komponente
-oder einem Mixin müssen die vorhandenen Zweckkommentare evaluiert werden. Wenn
-sich Zweck oder Verhalten ändert, sind die Kommentare anzupassen.
+[.editorconfig](../../../../.editorconfig) je Dateityp anwenden.
+Alle Code-Dateien (SCSS/CSS/TS/JS/HTML/PHP/Config/Markup): kurzer deutscher
+Zweckkommentar vor funktionalem Block/Funktion/Methode/Klasse/Komponente/
+Regelgruppe/Mixin. Verantwortung, Warum, Verhalten, ggf. Zustand/Variant;
+nicht Namen wiederholen. Keine Einzelanweisungs-Kommentare; Folge-/Helper-
+Anweisungen gruppieren. Vor Änderung Kommentar prüfen, bei geändertem
+Zweck/Verhalten aktualisieren.
 
 ## § 7.13 Layoutstruktur und Content Pane
 
-Prüfe vor jeder Änderung an der Layoutstruktur die TrunkJS-Regeln für
-`tj-content-pane` und wende sie auf das jeweilige Layout an. Du kannst
-Layout-Elemente ergänzen und vorhandene Inhaltsbereiche neu anordnen.
-Verwende dabei die bestehenden Inhaltsdefinitionen weiter und stelle sicher,
-dass das Layout alle Inhalte der Seiten aufnehmen kann, die es verwenden.
+Vor Layoutänderung [Content-Pane-Vertrag](4_Libraries.md#-421-content-pane)
+prüfen. Ergänzen/neu anordnen zulässig; bestehende Inhaltsdefinitionen
+erhalten, sämtliche betroffenen Seiteninhalte aufnehmen.
 
 ## § 7.14 ContentPane-Shortcuts in Markdown
 
-In Markdown-Inhalten, die durch `tj-content-pane` mit dem `text-block`-Pre-Parser verarbeitet werden, sind einzelne HTML-Elemente nach Möglichkeit mit der Shortcut-Notation `#[...]` statt als Raw-HTML zu schreiben. Jeder Shortcut muss eine eigene vollständige Zeile belegen; der Inhalt in den eckigen Klammern beschreibt das zu rendernde HTML-Element einschließlich CSS-Selector und Attribute, zum Beispiel `#[i class="bi bi-shield-check" aria-hidden="true"]`, und wird von ContentPane als entsprechendes HTML gerendert. Shortcuts dürfen deshalb nicht inline in Überschriften, Links oder anderen Markdown-Zeilen stehen. Beispiele und Demos verwenden die Notation für einzeln darstellbare Elemente; Raw-HTML bleibt nur für tatsächlich verschachtelte oder komplexe Strukturen, die sich nicht sinnvoll mit Standard-Markdown, Kramdown-Attributen oder einem einzelnen ContentPane-Shortcut ausdrücken lassen.
+[Usage/Shortcuts](../../../themejs2-usage/references/content-pane-usage/guide.md)
+gilt auch für Demos/Beispiele: einzelne Elemente als ganze `#[...]`-Zeile;
+kein Inline-Shortcut. Raw-HTML nur bei sonst nicht ausdrückbarer Struktur.
 
 ## § 7.15 Responsive Zuständigkeit
 
-`tj-responsive` ist bereits im Theme beziehungsweise in der Website-Struktur
-registriert und wird dort bereitgestellt. Es darf bei der Entwicklung oder
-Änderung von Komponenten nicht erneut in Komponenten, Component-Templates,
-Package-Entrypoints oder deren internen Initialisierungen eingefügt werden.
-Komponenten verwenden nur die vorhandene Responsive-API und dokumentieren ihre
-responsive Zustände; die Registrierung und Einbindung bleibt ausschließlich
-Aufgabe des Themes beziehungsweise der Website.
-
-Bei Änderungswünschen von Entwicklern müssen mögliche Seiteneffekte auf andere
-Komponenten, Module, Varianten, Breakpoints, Slots, Zustände oder öffentliche
-APIs vor der Umsetzung geprüft werden. Wenn Seiteneffekte nicht eindeutig
-ausgeschlossen werden können, muss zuerst der User gefragt werden. Die
-Änderung darf bis zur Klärung nicht umgesetzt werden.
+Theme/Website registriert `tj-responsive`; keine Registrierung in
+Komponenten/Templates/Package-Entries/Initialisierung. Vorhandene API
+verwenden, responsive Zustände dokumentieren. Vor Umsetzung Seiteneffekte
+auf Komponenten, Module, Variants, Breakpoints, Slots, States, Public API
+prüfen. Nicht eindeutig ausschließbar → User fragen, bis Klärung stoppen.
 
 ## § 7.16 Announcements
 
-Für Meldungen ist `@leuffen/announcements` aus [leuffen/leuffen-monorepo, packages/announcements](https://github.com/leuffen/leuffen-monorepo/tree/main/packages/announcements) zu verwenden. Die Daten werden im vorhandenen Script-Tag von `10_blanc.html` über `window.openhours = {{ site.data.openhours | jsonify }};` bereitgestellt. Nutze die Klasse `no-announcements` am Element `<leuffen-announcements>` (bezogen auf dessen Typfilter), um Bereiche per CSS, gegebenenfalls mit `:has()`, dynamisch ein- oder auszublenden.
+`@leuffen/announcements` ([Quelle](https://github.com/leuffen/leuffen-monorepo/tree/main/packages/announcements)).
+`10_blanc.html`: vorhandener Script-Tag
+`window.openhours = {{ site.data.openhours | jsonify }};`.
+`leuffen-announcements.no-announcements` (Typfilter) für dynamische
+CSS-Sichtbarkeit, ggf. `:has()`.
 
 ## § 7.17 Navigation, Rahmenvarianten und Variants
 
-Neue oder migrierte Layouts verwenden möglichst den gemeinsamen Seitenrahmen
-mit stabilen IDs `header`, `navbar` und `footer`. Jeder Bereich verwendet
-`style-default` als Fallback für seine `style-*`-Variante und kann Klassen
-aus den Jekyll-Defaults seines Scopes übernehmen. Dieselbe Darstellung nutzt
-themeübergreifend dieselbe Klasse. Eigene Varianten oder Layouts sind bei
-wesentlichen Darstellungs- beziehungsweise Strukturunterschieden vorgesehen.
-Im Rahmen sind `style-*`-Klassen an die drei IDs gebunden und auf genau eine
-Variante pro Bereich begrenzt. Für NTL und NTE gelten ihre Komponentenverträge.
-Ein fester Kundenrahmen gemäß § 7.9 kann dieselben Styles direkt im Markup wählen.
+Neue/migrierte Layouts: gemeinsamer Frame mit stabilen IDs
+`header`, `navbar`, `footer`. Genau eine `style-*` je Bereich,
+`style-default` Fallback, Scope-Defaults aus Jekyll möglich. Gleiche
+Darstellung → gleiche Klasse; eigene Style-/Layout-Variante nur bei
+wesentlichem Darstellungs-/Strukturunterschied. NTL/NTE nach Komponentenvertrag;
+fester Kundenrahmen kann gleiche Styles direkt setzen.
 
-Halte die verfügbaren Funktionsklassen je Bereich im editierbaren Markup.
-Ein führendes `-` kennzeichnet einen deaktivierten Schalter. Setzt ein Scope
-für denselben Schalter einen anderen Zustand, ersetzt er die vorhandene Form.
-Die Sichtbarkeit ganzer Bereiche steuern weiterhin die `show_*`-Felder.
-Die Ablage der Styles und Variants regelt [§ 2 Theme-Verzeichnis](2_Theme.md).
-Dokumentiere Scope-Felder und Fallbacks bei der Umsetzung.
-Der [Strukturvorschlag](proposals/2026-11-27-layout-rahmen-und-color-sets.md) beschreibt die schrittweise Einführung.
+Funktionsklassen im editierbaren Markup; führendes `-` deaktiviert,
+Scope-Override ersetzt Gegenform. `show_*` steuert ganze Bereiche.
+[§ 2](2_Theme.md): Ablage. Scope-Felder/Fallbacks dokumentieren.
+[Strukturvorschlag](proposals/2026-11-27-layout-rahmen-und-color-sets.md).

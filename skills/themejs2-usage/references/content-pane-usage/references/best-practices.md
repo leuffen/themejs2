@@ -1,7 +1,6 @@
 # Content Pane usage best practices
 
-Use these examples with [content-pane-usage](../guide.md) and the
-[layout syntax reference](../../content-pane-layout/guide.md).
+[Usage](../guide.md), [Layout-Syntax](../../content-pane-layout/guide.md).
 
 ## Heading-owned layout
 
@@ -9,37 +8,35 @@ Use these examples with [content-pane-usage](../guide.md) and the
 ## Unsere Leistungen
 {: layout="ntl-2col" section-style="--cols: 6;" }
 
-Ein kurzer Einleitungstext.
+Einleitung.
 
 ### Diagnostik
 
-Fachliche Details.
+Details.
 ```
 
 ## Headingless layout between outline levels
 
-The introduction remains outside the accordion; the questions are inside it.
+Einleitung außerhalb des Accordions; HR-Level letzter fixer i+0.5.
 
 ```markdown
 ## Häufige Fragen
 
-Einleitender Absatz.
+Einleitung.
 
 ---
 {: layout="nte-accordion[initial-open-index='0'][exclusive]"}
 
 ### Wie vereinbare ich einen Termin?
 
-Über die im Projektkontext genannte Kontaktmöglichkeit.
+Belegte Kontaktmöglichkeit.
 
 ### Was sollte ich mitbringen?
 
-Nur belegte Angaben aufführen.
+Belegte Angaben.
 ```
 
 ## Temporary wrapper and closing control
-
-The wrapper spans two sibling sections, but not the third.
 
 ```markdown
 ---
@@ -58,8 +55,10 @@ Feature content.
 
 ## Outside
 
-Content after the temporary wrapper.
+Content after the wrapper.
 ```
+
+Closing-HR wird nicht gerendert.
 
 ## Selectors and section attributes
 
@@ -101,4 +100,20 @@ Product overview.
 #[nte-input type="email" name="email" label="E-Mail"]
 ```
 
-Upstream examples: [TrunkJS content-pane skills](https://github.com/trunkjs/trunkjs-monorepo/tree/main/packages/content-pane/skills).
+## Demo Viewer
+
+```ts
+import '@trunkjs/content-pane';
+import { defineDemo } from '@trunkjs/demo-viewer';
+import markdown from './example.md?raw';
+
+export default defineDemo({
+  title: 'Content Pane example',
+  description: 'Heading-derived layout rendered from Markdown',
+  markdown,
+  wrapper_html: '<tj-content-pane>{{content}}</tj-content-pane>',
+});
+```
+
+Ohne Wrapper kein Section-Tree/keine Layout-Transformation.
+[Upstream](https://github.com/trunkjs/trunkjs-monorepo/tree/main/content-pane/skills).

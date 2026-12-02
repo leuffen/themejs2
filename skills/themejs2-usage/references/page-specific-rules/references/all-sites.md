@@ -1,43 +1,29 @@
 # Allgemeine Inhaltsregeln für alle Seiten
 
-Diese Reference gilt für Website-Seiten in der Dokumentwurzel und für
-Inhaltsvorlagen unter `docs/content/`. Spezifische References dürfen nur ihre
-ausdrücklich benannten Ausnahmen ergänzen. Daten- und Konfigurationsdateien
-sind keine Website-Seiten.
+Website-Seiten im doc_root und `docs/content/`-Vorlagen; keine Daten/Config.
+Spezifische References nur mit ausdrücklichen Ausnahmen.
 
 ## Inhalte anpassen, Sections erhalten
 
-Stimme sichtbare Texte und vorhandene Beschreibungen auf belegte Kundendaten
-und den Seitenzweck ab. Es gelten der
-[Strukturschutz und die Abschlussprüfung](../../edit-site/guide.md#bestehende-seiten-struktur-erhalten).
-Ein Textauftrag erlaubt keine neuen oder entfernten Sections, Bilder,
-Überschriften, Formulare oder Layouts.
-
-Bei einer Stellenanzeige etwa Titel, Aufgaben, Anforderungen und Leistungen
-in den vorhandenen Blöcken anpassen; keine zweite Stellen-Section oder einen
-neuen Bewerbungsbereich anlegen. Arbeitsbedingungen und Benefits müssen
-belegt sein. Passt der Inhalt nicht zur geschützten Struktur, den Konflikt
-benennen.
+Belegte Kundendaten/Seitenzweck; [Strukturschutz](../../edit-site/guide.md#bestehende-seiten-struktur-erhalten).
+Keine Sections, Bilder, Headings, Formulare, Layouts durch Textauftrag ändern.
+Stellenanzeige: Titel, Aufgaben, Anforderungen, belegte Leistungen/Benefits
+in Bestandsblöcken; kein neuer Job-/Bewerbungsblock. Strukturkonflikt melden.
 
 ## Zentrale Stammdaten
 
-Praxisname, Anschrift, Telefon, E-Mail und Öffnungszeiten nicht ungefragt in
-einzelnen Seiten wiederholen, wenn Layout oder zentrale Daten sie bereits
-ausgeben. Bestehende Kontakt- und Pflichtangaben erhalten und nur mit
-verifizierten Werten aktualisieren. Eine fehlende Wiederholung begründet
-keine neue Section.
+Praxisname, Anschrift, Telefon, Mail, Öffnungszeiten nicht ungefragt
+wiederholen, wenn zentral ausgegeben. Kontakt-/Pflichtangaben erhalten,
+nur verifiziert aktualisieren. Keine neue Section wegen fehlender Wiederholung.
 
 ## Handlungsaufforderungen
 
-Neue Buttons, Kontaktblöcke, Buchungslinks und CTAs nur bei entsprechendem
-Auftrag oder nach einer konkreten Seitentyp-Ausnahme ergänzen. Das gilt auch
-für neue Seiten; eine allgemeine redaktionelle CTA-Empfehlung allein ist
-keine Freigabe. Vorhandene CTAs beim Textupdate strukturell erhalten und nur
-belegte Texte sowie freigegebene Linkziele ändern. Ungeklärte Ziele melden.
+Neue Buttons/Kontaktblöcke/Buchungslinks/CTAs nur auf Auftrag oder konkrete
+Seitentyp-Ausnahme, auch bei neuen Seiten; Empfehlung ≠ Freigabe.
+Bestehende CTA-Struktur erhalten, nur belegte Texte/freigegebene Ziele
+ändern; ungeklärte Ziele melden.
 
 ## Bilder und Endprüfung
 
-Für jede Bildposition gelten [Bildauswahl und Bestandsschutz](images.md).
-Geschützte Kundenbilder bleiben auch bei Motiv- und Duplikatoptimierung
-erhalten. Vor Abschluss Texte auf Wiederholungen und unbelegte Aussagen,
-den Diff auf unbeauftragte Änderungen prüfen.
+[Bildregeln](images.md) inklusive Kundenschutz bei Motiv/Duplikaten.
+Text auf Redundanz/unbelegte Aussagen, Diff auf unbeauftragte Änderungen prüfen.

@@ -1,62 +1,46 @@
-# @trunkjs/responsive — AI Usage
-
-Assume responsive styling is already active for application content. Prefer existing reusable classes and `@trunkjs/responsive` breakpoint syntax over handwritten resize logic or one-off CSS media queries.
+# @trunkjs/responsive API
 
 ## Class syntax
 
-Breakpoint ranges are `[from, to)`:
+Ranges `[from,to)`; Standard-Breakpoints (px): xs=0, sm=576, md=768,
+lg=992, xl=1200, xxl=1400.
 
-| Syntax | Active when |
+| Syntax | Aktiv |
 | --- | --- |
-| `-md:x` | `< md` |
-| `md:x` | `>= md` |
-| `md-:x` | `>= md` |
-| `md-xl:x` | `>= md && < xl` |
-| `md:a.b` | apply both `a` and `b` |
-| `base:md:a:xl:b` | `base` below md, `a` from md, `b` from xl |
+| `-md:x` | unter md |
+| `md:x`, `md-:x` | ab md |
+| `md-xl:x` | md bis unter xl |
+| `md:a.b` | a und b ab md |
+| `base:md:a:xl:b` | base unter md, a ab md, b ab xl |
 
 ## Complete example
 
 ```html
-<div
-  class="card -md:d-none md-xl:d-block.shadow xl:d-flex"
-  style="width:100%;color:black"
-  style-md="width:50%"
-  style-xl="width:33%;color:red"
->
+<div class="card -md:d-none md-xl:d-block.shadow xl:d-flex"
+     style="width:100%;color:black"
+     style-md="width:50%"
+     style-xl="width:33%;color:red">
   Content
 </div>
 ```
 
-This covers base classes, below/from/between breakpoint ranges, multiple classes, and responsive inline styles.
+`style-{breakpoint}`: Merge je Property; spätere Breakpoints überschreiben
+nur deklarierte Properties.
 
 ## Runtime arbitrary values
-
-Square-bracket utilities are compiled on the fly in the browser. There is no build-time extraction or precompilation.
 
 ```html
 <div class="width-[100%]:md:width-[50%]:xl:width-[33.333%]"></div>
 <p class="md:text-size-[22px]">Content</p>
 ```
 
-ThemeJS2 already registers `tj-responsive` in its site layout. Do not add another wrapper around pages or components. The optional `layer` attribute on that existing registration places generated rules in a CSS cascade layer. Use underscores for spaces, for example `width-[calc(100%_-_2rem)]`.
-
-Supported utility groups are sizing, spacing, typography, positioning, selected flex/grid dimensions, border size/radius, opacity and z-index. `text-size` is an alias for `font-size`. URL values and arbitrary property names are intentionally unsupported.
+Runtime-CSS ohne Build-Extraktion. `layer` am vorhandenen `tj-responsive`
+setzt Cascade-Layer. Leerzeichen als Unterstrich: `width-[calc(100%_-_2rem)]`.
+Utilities: Größe, Spacing, Typography, Position, ausgewählte Flex/Grid-Maße,
+Border-Größe/Radius, Opacity, Z-Index. `text-size` = `font-size`.
+Keine URLs oder beliebigen CSS-Properties.
 
 ## Agent rule
 
-Arbitrary values are an exception. Apply this order:
-
-1. Reuse an existing semantic or utility class, with breakpoint syntax when needed.
-2. Use a documented `--nt-*` token via `style` or `style-{bp}` when no class covers the change.
-3. Use direct element-specific properties via `style-{bp}` only when no suitable token exists.
-4. Use a bracket utility only for a rare one-off value where class syntax is clearer.
-
-Do not use bracket utilities to establish a recurring spacing, typography or layout scale. Create or request a shared design token or utility for recurring values.
-
-## Responsive styles
-
-Use `style-{breakpoint}`. Matching breakpoint declarations are merged by property; later breakpoints override only properties they declare.
-
-Default breakpoints: `xs 0`, `sm 576`, `md 768`, `lg 992`, `xl 1200`, `xxl 1400`.
-
+[Responsive Guide](../guide.md): Arbitrary Values nur als seltene
+Einzelwert-Ausnahme; wiederkehrende Werte als Token/Utility.

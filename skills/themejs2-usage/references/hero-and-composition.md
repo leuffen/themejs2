@@ -1,11 +1,8 @@
 # Hero und Website-Komposition
 
-Bei neuen Haupt- und Landingpages zuerst den Hero wählen, dann passende
-Inhaltslayouts und gegebenenfalls eine abschließende CTA. Bestehende Seiten
-nicht im Rahmen eines reinen Textauftrags umbauen.
-
-Voraussetzung: vorhandener `tj-content-pane` und registrierte NTL-/NTE-
-Komponenten. Kein zweiter Wrapper.
+Neue Haupt-/Landingpage: Hero → passende Layouts → ggf. freigegebene CTA mit realem Ziel.
+Textauftrag ≠ Umbau. Vorhandenes `tj-content-pane`/registrierte NTL/NTE,
+kein zweiter Wrapper.
 
 ```markdown
 ## Willkommen
@@ -28,13 +25,13 @@ Wir klären gemeinsam, welche Optionen infrage kommen.
 Informationen zum Erstgespräch.
 ```
 
-Bildpfad nur als Beispiel; reale Kundenbilder und Ziele prüfen.
-Der Hero aktiviert automatisch den Default. Alternativen und Optionen:
+Beispiel-Bildpfad; reale Bilder/Ziele prüfen. Default automatisch.
+Alternativen/Optionen:
 [Hero-Styles](../../../theme/elements/ntl-hero/ntl-hero.usage.md),
 [NTL-Katalog](ntl-elements.md). Gemeinsame Klassen
 [`.hero-box`](../../../theme/elements/ntl-hero/classes/_hero-box.usage.md)
 und [`.hero-button-bar`](../../../theme/elements/ntl-hero/classes/_hero-button-bar.usage.md)
-funktionieren unabhängig von `style-*`.
+sind style-unabhängig.
 
 [Bausteinkatalog](../../../docs/content/aerzte/__INDEX.md) und
-[Layout-Index](../../../docs/_layouts/__INDEX.md) vor dem Zusammenbau lesen.
+[Layout-Index](../../../docs/_layouts/__INDEX.md) vor Komposition lesen.

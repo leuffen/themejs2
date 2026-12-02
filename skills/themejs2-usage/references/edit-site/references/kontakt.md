@@ -1,27 +1,22 @@
 # Kontakt: Informationen, Karte und Formular
 
-Bei einer Inhaltsanpassung bestehende Kontaktdaten, Karte, Formular,
-Consent-Blocker und Slots nach [edit-site](../guide.md) erhalten.
-Die folgenden Muster nur bei beauftragtem Neuaufbau oder Layoutwechsel
-verwenden.
+Content-Update: Kontakt, Karte, Formular, Consent, Slots nach
+[Edit Site](../guide.md) erhalten. Muster nur für beauftragten Neuaufbau/
+Layoutwechsel.
 
 ## Daten und Kontaktwege
 
 Adresse, Telefon, E-Mail, Sprechzeiten, Terminweg, Barrierefreiheit,
-Parkhinweise und ÖPNV aus belegtem Projektkontext übernehmen. Fehlendes
-benennen. Vorhandene `tel:`-, `mailto:`- und Terminziele verwenden;
-eine Anfrage nicht als bestätigte Buchung darstellen.
-
-Gemeinsam ausgegebene Daten aus den vorhandenen Includes beziehen:
-[Adresse](../../../../../docs/_includes/components/contact/address.html) und
+Parken, ÖPNV belegen; Fehlendes benennen. Vorhandene tel:/mailto:/Terminziele;
+Anfrage ≠ bestätigte Buchung. Gemeinsame Daten aus
+[Adresse](../../../../../docs/_includes/components/contact/address.html),
 [Öffnungszeiten](../../../../../docs/_includes/components/site/opening-hours.html).
-Keine zweite Datenquelle mit abweichenden Werten anlegen.
+Keine abweichende zweite Datenquelle.
 
 ## Kontakt mit Karte
 
-`ntl-2col` kann Kontaktinformationen und einen Consent-Blocker im
-`aside`-Slot aufnehmen. Das Beispiel setzt das vorhandene inerte Template
-`#google-maps-default` im Seitenrahmen und `pre-parser="text-block"` voraus:
+`ntl-2col`: Kontakt Main, Consent-Blocker Aside. Voraussetzung:
+inertes Frame-Template `#google-maps-default`, text-block-Pre-Parser.
 
 ```markdown
 ## Kontakt und Anfahrt
@@ -32,22 +27,18 @@ Bestätigte Hinweise zum Standort und zur Anreise.
 #[nte-consent-blocker.aside style="--default-template-selector: #google-maps-default;"]
 ```
 
-Template-ID und Standort gegen das Kundenprojekt prüfen. Externe Inhalte
-nicht ungefragt einbetten. Die
-[Consent-Usage](../../../../../theme/elements/nte-consent-blocker/_style-default.usage.md)
-beschreibt die Anbindung. Externe Embeds in einem inerten `<template>`
-bereitstellen und die vorhandene Consent-Struktur erhalten. Andere
-Top-/Aside-Anordnungen nur nach dem dokumentierten Slot-Vertrag des
-gewählten Layouts setzen.
+Template-ID/Standort prüfen. Externe Embeds nur inert im vorhandenen
+Consent-Setup; nicht ungefragt einbetten.
+[Consent-Usage](../../../../../theme/elements/nte-consent-blocker/_style-default.usage.md).
+Top/Aside nur nach Layout-Vertrag.
 
 ## Formular
 
-`tj-form` und `nte-input` nur mit vorhandener, funktionsfähiger Anbindung
-anbieten. Action, Validierung und Versand müssen zum Kundenprojekt passen.
-Deaktivierte Demo-Formulare ohne konfigurierte Anbindung deaktiviert lassen.
-Kein zusätzlicher Formularabschnitt allein aufgrund dieses Musters.
+`tj-form`/`nte-input` nur mit funktionsfähiger Action, Validierung,
+Versand. Deaktivierte Demo ohne Anbindung deaktiviert lassen;
+kein Formular allein wegen Muster ergänzen.
 
-Quellen: [Raven-Kontakt](../../../../../docs/themes/raven/raven-kontakt.md),
-[Osman-Start](../../../../../docs/themes/osman/osman-start.md) und
-[Ärzte-Kontaktvorlage](../../../../../docs/content/aerzte/kontakt-anfahrt.md).
-Weitere Bausteine im [Ärzte-Katalog](../../../../../docs/content/aerzte/__INDEX.md).
+Beispiele: [Raven](../../../../../docs/themes/raven/raven-kontakt.md),
+[Osman](../../../../../docs/themes/osman/osman-start.md),
+[Kontaktvorlage](../../../../../docs/content/aerzte/kontakt-anfahrt.md),
+[Ärzte-Katalog](../../../../../docs/content/aerzte/__INDEX.md).

@@ -1,7 +1,6 @@
 # Nextrap Base Styles
 
-ThemeJS2 materialisiert die gemeinsame Basis einmal. Keine zweite
-Registrierung oder unabhängige Token-Skala hinzufügen.
+Basis einmal materialisieren; keine zweite Registrierung/Token-Skala.
 
 | Package | Funktion |
 | --- | --- |
@@ -12,13 +11,11 @@ Registrierung oder unabhängige Token-Skala hinzufügen.
 | [style-typography](https://github.com/nextrap/nextrap-monorepo/blob/main/nextrap-styles/style-typography/.ai-usage-info.md) | Typography |
 | [style-button](https://github.com/nextrap/nextrap-monorepo/blob/main/nextrap-styles/style-button/.ai-usage-info.md) | Buttons |
 
-Wichtige Eingaben: `--nt-primary`, `--nt-secondary`, `--nt-tertiary`,
+Inputs: `--nt-primary`, `--nt-secondary`, `--nt-tertiary`,
 `--nt-accent`, `--nt-neutral`, `--nt-text`, `--nt-header`,
 `--nt-success`, `--nt-info`, `--nt-warning`, `--nt-danger`,
-`--nt-radius`, `--nt-font-family`. Setze nur dokumentierte Inputs.
-`--nt-header` folgt normalerweise `--nt-text`; abgeleitete Tokens nicht
-pauschal überschreiben.
+`--nt-radius`, `--nt-font-family`. Nur dokumentierte Inputs; `--nt-header` folgt normalerweise `--nt-text`.
+Abgeleitete Tokens nicht pauschal überschreiben.
 
-`data-nt-scheme="light"` bzw. `"dark"` erzwingt ein Scheme;
-ohne Attribut gilt die OS-Präferenz. Theme-Inputs können `light-dark()`
-verwenden. Prüfe die installierte Version vor Verwendung.
+`data-nt-scheme="light"`/`"dark"`: festes Scheme, sonst OS-Präferenz.
+`light-dark()` in Inputs möglich. Paketversion prüfen.

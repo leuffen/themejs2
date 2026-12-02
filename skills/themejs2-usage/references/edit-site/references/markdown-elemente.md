@@ -1,38 +1,29 @@
 # Markdown mit vorhandenen ThemeJS2-Elementen
 
-Bei reinen Inhaltsänderungen Struktur nach [edit-site](../guide.md) erhalten.
-Bildwechsel richten sich nach den
-[Bildregeln](../../page-specific-rules/references/images.md).
-
 ## Syntax
 
-- Texte, Bilder, Listen und Tabellen in Standard-Markdown schreiben.
-- Kramdown-Attribute ohne Leerzeile direkt unter ihren Block setzen.
-  `layout` am Heading oder HR steuert eine Content-Pane-Section.
-- Für Ebenen und Section-Grenzen
-  [Content Pane Layout](../../content-pane-layout/guide.md) lesen.
-- `#[...]` nur bei aktivem `text-block` verwenden; jeder Shortcut steht
-  allein auf einer vollständigen Zeile, niemals inline.
-- Pro Element höchstens eine `style-*`-Klasse wählen; den automatischen
-  Default bei NTL/NTE weglassen. Nur dokumentierte Modifier ergänzen.
-- IDs, Slots und Klassen nach Komponentenvertrag verwenden. Ein Formular
-  oder einen Consent-Blocker nicht durch funktionsloses Markup ersetzen.
+[Edit Site](../guide.md): Strukturschutz; [Bilder](../../page-specific-rules/references/images.md).
+[Content Pane Usage](../../content-pane-usage/guide.md) und
+[Layout](../../content-pane-layout/guide.md): Standard-Markdown, Attribute
+direkt unter Block, Heading/HR-Layout, Shortcuts, eine Style-Klasse,
+automatischer Default, dokumentierte Modifier/IDs/Slots.
+Formular/Consent nicht durch funktionsloses Markup ersetzen.
 
 ## Bausteine auswählen
 
-Der [Ärzte-Katalog](../../../../../docs/content/aerzte/__INDEX.md) verlinkt
-Vorlagen, Tabellen, Includes und die aktuelle Usage jedes Bausteins.
+[Ärzte-Katalog](../../../../../docs/content/aerzte/__INDEX.md): Vorlagen,
+Tabellen, Includes, Usage.
 
-| Aufgabe | Vorhandener Baustein |
+| Aufgabe | Baustein |
 | --- | --- |
-| Text und Bild, Profil, Kontakt | `ntl-2col` |
-| Karten und verlinkte Leistungen | `ntl-card-row` |
-| Hero | `ntl-hero` oder `ntl-2col.style-hero` |
-| FAQ und längere Erläuterungen | `nte-accordion` |
-| Externe Inhalte nach Zustimmung | `nte-consent-blocker` |
-| Angebundenes Formular | `tj-form` und `nte-input` |
+| Text/Bild, Profil, Kontakt | ntl-2col |
+| Cards, Leistungslinks | ntl-card-row |
+| Hero | ntl-hero, ntl-2col.style-hero |
+| FAQ | nte-accordion |
+| externe Inhalte nach Consent | nte-consent-blocker |
+| angebundenes Formular | tj-form, nte-input |
 
-Neue Kompositionen nur im beauftragten Umfang verwenden:
+Neue Komposition nur auf Auftrag:
 
 ```markdown
 ## Leistungen
@@ -40,17 +31,15 @@ Neue Kompositionen nur im beauftragten Umfang verwenden:
 
 ### Beratung
 
-Belegte Beschreibung des Angebots.
+Belegtes Angebot.
 
 ### Untersuchung
 
-Belegte Beschreibung des Angebots.
+Belegtes Angebot.
 ```
 
-Die Überschriften bilden hier die Karten. `--cols` gibt ihre Breite im
-Zwölfspaltenraster an, nicht die Anzahl der Karten.
-
-Weitere Beispiele: [Raven-Start](../../../../../docs/themes/raven/raven-start.md),
+Headings → Cards; `--cols` = Breite im 12er-Raster, nicht Card-Anzahl.
+[Raven-Start](../../../../../docs/themes/raven/raven-start.md),
 [Raven-Leistungen](../../../../../docs/themes/raven/raven-leistungen.md),
-[Osman-Start](../../../../../docs/themes/osman/osman-start.md) und
-[Unify-Services](../../../../../docs/themes/unify/unify-services.md).
+[Osman](../../../../../docs/themes/osman/osman-start.md),
+[Unify](../../../../../docs/themes/unify/unify-services.md).

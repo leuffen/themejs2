@@ -1,18 +1,14 @@
 # Leistungsseiten: Übersicht und Details
 
-Verwende die tatsächlichen Leistungsseiten des Kundenprojekts. Die
-[seitenspezifischen Regeln](../../page-specific-rules/references/leistungen.md)
-klären eine eventuell getrennte Übersicht und Zusammenfassung. Ein
-bestimmter Dateiname oder zusätzlicher Index wird nicht vorausgesetzt.
-
-Bei Inhaltsupdates Sections, Links und Layouts erhalten. Die folgenden
-Muster gelten für beauftragten Neuaufbau oder Layoutwechsel.
+Tatsächliche Seiten nutzen; [Seitenregeln](../../page-specific-rules/references/leistungen.md)
+für Übersicht/Zusammenfassung. Kein fester Dateiname/neuer Index voraussetzen.
+Content-Update: Sections, Links, Layouts erhalten; Muster nur beauftragter
+Neuaufbau/Layoutwechsel.
 
 ## Übersicht
 
-Erkläre das belegte Leistungsspektrum kurz. `ntl-card-row` eignet sich für
-eine Auswahl mit Überschrift, eigenständigem Kurztext und geprüftem
-Detail-Link je Karte. Keine Leistungen aus Demos als Kundenangebot übernehmen.
+Belegtes Spektrum; Cards je Heading, eigenständiger Kurztext, geprüftem
+Detail-Link. Keine Demo-Leistungen als Kundenangebot.
 
 ```markdown
 ## Schwerpunkte
@@ -20,39 +16,35 @@ Detail-Link je Karte. Keine Leistungen aus Demos als Kundenangebot übernehmen.
 
 ### Beratung
 
-Belegte Beschreibung der Beratung.
+Belegte Beschreibung.
 
 ### Untersuchung
 
-Belegte Beschreibung der Untersuchung.
+Belegte Beschreibung.
 ```
 
 ## Details
 
-Ordne Leistung, Zielgruppe, Voraussetzungen, Ablauf und Grenzen verständlich
-ein. Keine unbelegten Erfolgs-, Heilungs- oder Preiszusagen. Nutze für Text
-und Bild `ntl-2col`, für strukturierte Daten eine Tabelle und für
-wiederkehrende Fragen ein Accordion:
+Leistung, Zielgruppe, Voraussetzungen, Ablauf, Grenzen; keine unbelegten
+Erfolgs-/Heilungs-/Preiszusagen. Text/Bild: 2col; Daten: Tabelle; FAQ: Accordion.
 
 ```markdown
 ## Ablauf
 {: layout="ntl-2col" }
 
-Belegte Beschreibung der einzelnen Schritte.
+Belegte Schritte.
 
 ---
 {: layout="nte-accordion[exclusive]" }
 
 ### Häufige Frage
 
-Konkrete, belegte Antwort.
+Belegte Antwort.
 ```
 
-Bei einem Layoutwechsel nur dokumentierte Modifier wie `reverse-desktop`
-verwenden. Bilder nach den [Bildregeln](../../page-specific-rules/references/images.md)
-behandeln. CTAs nur nach den geltenden Seitenregeln ergänzen.
+Nur dokumentierte Modifier (z. B. reverse-desktop).
+[Bilder](../../page-specific-rules/references/images.md); CTA nach Seitenregeln.
 
-Vorlagen und Tabellen: [Ärzte-Katalog](../../../../../docs/content/aerzte/__INDEX.md).
-Konkrete Seiten:
-[Raven-Leistungen](../../../../../docs/themes/raven/raven-leistungen.md) und
+[Ärzte-Katalog](../../../../../docs/content/aerzte/__INDEX.md),
+[Raven-Leistungen](../../../../../docs/themes/raven/raven-leistungen.md),
 [Ärzte-Leistungen](../../../../../docs/content/aerzte/leistungen.md).

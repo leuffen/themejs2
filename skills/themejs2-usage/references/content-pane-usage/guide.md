@@ -1,76 +1,59 @@
 # Content Pane verwenden
 
-`tj-content-pane` ordnet das von Jekyll erzeugte HTML anhand der
-Überschriften zu Sections. Prüfe den vorhandenen Seitenrahmen; in den
-aktuellen ThemeJS2-Vorlagen liegt der Wrapper beispielsweise in
-[`website-default.html`](../../../../docs/_layouts/website-default.html) mit
-`pre-parser="text-block"`. Keinen zweiten Wrapper im Seiteninhalt anlegen.
+`tj-content-pane` erzeugt aus Jekyll-/Demo-/CMS-HTML den Heading-basierten
+Section-Tree (Markdown als Input, sofern kein anderer Renderer definiert).
+Vorhandenen Frame prüfen: z. B. [website-default.html](../../../../docs/_layouts/website-default.html),
+`pre-parser="text-block"`. Kein zweiter Wrapper.
 
 ## Bestehende Inhalte bearbeiten
 
-Bei reinen Textänderungen gelten der
-[Strukturschutz und die Abschlussprüfung](../edit-site/guide.md#bestehende-seiten-struktur-erhalten).
-Nur beauftragte Inhalte ändern. Muster für neue Strukturen erlauben keine
-Umgestaltung bestehender Seiten.
+[Strukturschutz](../edit-site/guide.md#bestehende-seiten-struktur-erhalten):
+Heading-Marker, Trenner, Section-Grenzen, Kramdown-Attribute und Position,
+Shortcuts, Tags, Selectors, Klassen und Attribute exakt erhalten.
+Nur beauftragten sichtbaren Text ändern. Neue/duplizierte Blöcke nur auf
+Auftrag mit intakter Syntax; Diff prüfen.
 
 ## Markdown und Layout
 
-Schreibe Attribute direkt unter den zugehörigen Block, ohne Leerzeile.
-Das gilt auch für Tabellen, Bilder, Links und horizontale Linien.
-Erhalte vorhandenes Jekyll-Front Matter. Ist Content Pane Bestandteil der
-Website, behandle Markdown standardmäßig als Content-Pane-Eingabe, sofern
-kein anderer Rendering-Pfad dokumentiert ist.
+Attribute ohne Leerzeile direkt nach Block (auch Tabellen, Bilder, Links, HR).
+Jekyll Front Matter erhalten. Bei `layout` [Syntax](../content-pane-layout/guide.md)
+laden; i bevorzugt ableiten. Nur native Tags/registrierte Custom Elements
+aus [Bausteinkatalog](../../../../docs/content/aerzte/__INDEX.md); unbekannte
+Custom Elements erzeugen Fehler. Maximal ein `style-*`, automatischen
+Default weglassen.
 
 ```markdown
 ## Kontakt
 {: layout="div#kontakt.container" }
 
-Hier stehen die vorhandenen Kontaktinformationen.
+Kontaktinformationen.
 
 ### Anfahrt
 
-Hier steht die Beschreibung der Anfahrt.
+Anfahrtsbeschreibung.
 ```
 
-Bei jedem `layout`-Attribut zusätzlich
-[content-pane-layout](../content-pane-layout/guide.md) lesen.
-Bevorzuge die aus Überschriften abgeleiteten Ebenen. Setze explizite Indizes
-nur für Grenzen, die sich damit nicht ausdrücken lassen.
-
-Verwende native HTML-Tags oder tatsächlich registrierte Theme-Komponenten
-aus dem [Bausteinkatalog](../../../../docs/content/aerzte/__INDEX.md).
-Unbekannte Custom-Element-Namen führen bei der Layout-Anwendung zu einem
-Fehler. Pro Element höchstens eine `style-*`-Klasse verwenden; den
-automatischen `style-default` bei NTE/NTL im neuen Markup weglassen.
-
 ## Einzelne Elemente mit Shortcuts
-
-Bei aktiviertem `text-block`-Pre-Parser einzelne Elemente als eigene
-vollständige Zeile schreiben:
 
 ```markdown
 #[nte-input type="email" name="email" label="E-Mail"]
 
-#[div role="status" > Gespeichert]
+#[img.hero src="/hero.jpg" alt="Hero image"]
+
+#[div role="status" > <strong>Gespeichert</strong>]
 ```
 
-Der Ausdruck beginnt mit dem Tag-Namen. `#id`, `.klasse` und normale
-HTML-Attribute können folgen; `>` eröffnet optionalen inneren HTML-Inhalt.
-Void-Elemente wie `img` und `input` dürfen keinen inneren Inhalt erhalten.
-
-Shortcuts nicht inline in Überschriften, Links oder Fließtext schreiben
-und nicht als Markdown-Links behandeln. Für verschachtelte Strukturen,
-die sich nicht mit Markdown, Attributen oder einem einzelnen Shortcut
-ausdrücken lassen, gezielt HTML verwenden. Inneren HTML-Inhalt nur aus
-vertrauenswürdigen Quellen übernehmen; den Pre-Parser nicht für nicht
-vertrauenswürdigen HTML-Inhalt aktivieren.
-
-Fehlerhafte Shortcuts bleiben stehen und können eine Warnung erzeugen;
-prüfe die Ausgabe statt jedes `#[...]` als erfolgreich gerendert anzusehen.
+Bei `pre-parser="text-block"`: ganze eigene Zeile, Tag, optional `#id`,
+`.klasse`, HTML-Attribute; `>` leitet inneres HTML ein. Void-Elemente
+ohne Inhalt, Custom Elements gepaart. Nicht inline oder als Link behandeln.
+Verschachtelung bei Bedarf per HTML. Nur vertrauenswürdiges HTML parsen.
+Fehlerhafte Shortcuts bleiben stehen (Warnung möglich); Ausgabe prüfen.
+Andere Consumer können den Parser per `pre-parser` ersetzen/deaktivieren;
+öffentliche Exports: `TextBlockPreParser`, `ContentPanePreParser`.
 
 ## Referenzen
 
-- [Anwendungsbeispiele](references/best-practices.md): Sections, HR-Wrapper,
-  Kramdown, Tabellen, Jekyll und Shortcuts.
-- [Responsive Content](../trunkjs-responsive/guide.md): vorhandene
-  Breakpoint-Klassen und `style-{breakpoint}`.
+- [Beispiele](references/best-practices.md): Sections, HR, Kramdown, Tabellen,
+  Jekyll, Shortcuts.
+- [Responsive](../trunkjs-responsive/guide.md).
+- [Demo Viewer / Markdown-Layouts](../../../themejs2-development/references/framework/references/4_Libraries/content-pane-usage/references/themejs2-markdown-layouts.md).

@@ -1,44 +1,37 @@
 # Framework-Regelwerke
 
-## Geltungsbereich
-
-Diese Reference konkretisiert den verbindlichen Development-Skill für die Entwicklung von ThemeJS2 selbst. Lies vor der Arbeit die
-Regelwerke gemäß der Ladebedingungen. Bei einem abgeleiteten Produktprojekt lade [Produktentwicklung](../product/guide.md);
-diese verweist auf die dort anwendbaren Framework-Paragraphen. Interne
-Demo-, Release- und Entwicklungsabläufe gelten nicht pauschal für Produkte.
+ThemeJS2-Framework: Pflichtregeln vor Arbeit gemäß Tabelle laden.
+Produkt: [Produkt-Regeln](../product/guide.md); keine pauschalen internen
+Demo-/Release-/Entwicklungsabläufe.
 
 ## Regeln nur an einer Stelle pflegen
 
-Pflege jede verbindliche Regel genau einmal im fachlich zuständigen Paragraphen.
-Verweise direkt darauf, statt Regeln zu kopieren oder umzuformulieren.
-Prüfe bei Proposals im Unterverzeichnis `proposals/` zuerst die bestehenden
-Regeln, verlinke sie und beschreibe nur vorgeschlagene Änderungen mit
-Paragraphenbezug. Melde widersprüchliche oder redundante Fundstellen und
-bereinige sie im beauftragten Umfang; streiche keine ungeklärten Regeln.
+Regeln einmal im zuständigen Paragraphen; sonst verlinken. Proposals:
+Bestandsregeln prüfen/verlinken, nur vorgeschlagene Änderungen mit
+Paragraphenbezug. Konflikte/Redundanzen melden, im Scope bereinigen;
+keine ungeklärten Regeln streichen.
 
 ## Regelwerke und Skills
 
-| Regelwerk oder Skill | Inhalt | Verpflichtend laden, wenn … |
-| --- | --- | --- |
-| [§ 0 Formulierung und Interaktion](0_Formulierung_und_Interaktion.md) | Auftragsauslegung, Kommunikation und Sidecars | du am Repository arbeitest |
-| [§ 1 Zielsetzung](1_Zielsetzung.md) | Ziele, statischer Output und Wiederverwendung | du am Repository arbeitest |
-| [§ 2 Theme-Verzeichnis](2_Theme.md) | Elemente, Styles, Variants und Layer | du Styles, Varianten oder Komponenten bearbeitest |
-| [§ 3 Docs-Verzeichnis](3_Docs.md) | Demo, Layouts, Includes und visuelle Prüfung | die Demo betroffen ist |
-| [§ 4 Libraries](4_Libraries.md) | Nextrap, TrunkJS und deren APIs | deren Verwendung oder Integration betroffen ist |
-| [§ 5 Skills](5_Skills.md) | Ablage, Veröffentlichung und Geltungsbereich | du Skills auswählst oder bearbeitest |
-| [§ 6 PageBuilder-Regeln](6_Pagebuilder-Regeln.md) | Sonderregeln für Preview-Sessions | die Sitzung ausdrücklich als PageBuilder-Sitzung gekennzeichnet ist |
-| [§ 7 Repository-Entwicklung](7_Repository-Entwicklung.md) | Entwicklungsablauf, Build, Release und Demo-Verträge | du am Repository arbeitest |
-| [modify-theme](../../../../.agents/skills/modify-theme/SKILL.md) | ergänzender lokaler Theming-Workflow; § 2 hat Vorrang | du ein Theme entwickelst oder änderst |
-| [Browserless-Debugging](../../../../.agents/skills/browserless-screenshots-debugging/SKILL.md) | visuelle Prüfung und Frontend-Debugging | visuelle Änderungen oder Darstellungsprobleme betroffen sind |
-| [Interner Nextrap-Skill](/opt/workspaces/nextrap-monorepo/.agents/skills/nextrap-skill/SKILL.md) | Komponentenverträge und Prüfungen | du Änderungen am Nextrap-Monorepo vornimmst |
+| Regelwerk | Pflicht bei |
+| --- | --- |
+| [§ 0](0_Formulierung_und_Interaktion.md), [§ 1](1_Zielsetzung.md), [§ 7](7_Repository-Entwicklung.md) | Repository-Arbeit |
+| [§ 2](2_Theme.md) | Styles/Variants/Komponenten |
+| [§ 3](3_Docs.md) | Demo |
+| [§ 4](4_Libraries.md) | Library-Usage/Integration |
+| [§ 5](5_Skills.md) | Skills |
+| [§ 6](6_Pagebuilder-Regeln.md) | ausdrücklich markierte PageBuilder-Session |
+| [modify-theme](../../../../.agents/skills/modify-theme/SKILL.md) | Theme-Änderung; § 2 hat Vorrang |
+| [Browserless](../../../../.agents/skills/browserless-screenshots-debugging/SKILL.md) | visuelle Änderung/Darstellungsproblem |
+| [Nextrap-Skill](/opt/workspaces/nextrap-monorepo/.agents/skills/nextrap-skill/SKILL.md) | Nextrap-Monorepo-Änderung |
 
 ## Referenzen
 
-| Datei | Zweck |
+| Zweck | Reference |
 | --- | --- |
-| [Style-SCSS-Beispiel](references/2_Theme/_style-demonstration.scss) und [Usage-Beispiel](references/2_Theme/_style-demonstration.usage.md) | Element-Style und Modifier nach § 2.1 |
-| [Variant-Beispiel](references/2_Theme/_variant-demonstration.scss) | Token-Profil nach § 2.2 |
-| [Website-Default](references/3_Docs/_layouts/website-default.html) | Layout-Vertrag nach § 3 |
-| [Content Pane Layout](references/4_Libraries/content-pane-layout/guide.md), [Content Pane Usage](references/4_Libraries/content-pane-usage/guide.md) und [Markdown-Beispiele](references/4_Libraries/content-pane-usage/references/themejs2-markdown-layouts.md) | Content-Pane-API nach § 4.2.1 |
-| [TrunkJS Responsive](references/4_Libraries/trunkjs-responsive/guide.md) | Responsive-API nach § 4.2.2 |
-| [Develop ThemeJS2 Based Project](../product/guide.md) | Produktentwicklung und individuelle Styles |
+| Style/Modifier | [SCSS](references/2_Theme/_style-demonstration.scss), [Usage](references/2_Theme/_style-demonstration.usage.md) |
+| Variant | [SCSS](references/2_Theme/_variant-demonstration.scss) |
+| Frame | [Website-Default](references/3_Docs/_layouts/website-default.html) |
+| Content Pane | [Layout](../../../themejs2-usage/references/content-pane-layout/guide.md), [Usage](../../../themejs2-usage/references/content-pane-usage/guide.md), [Beispiele](references/4_Libraries/content-pane-usage/references/themejs2-markdown-layouts.md) |
+| Responsive | [Guide](../../../themejs2-usage/references/trunkjs-responsive/guide.md) |
+| Produkt | [Guide](../product/guide.md) |

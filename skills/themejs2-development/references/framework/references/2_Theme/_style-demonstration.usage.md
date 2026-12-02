@@ -1,12 +1,10 @@
 ---
-description: Richtet die Tagesbezeichnungen einer Öffnungszeiten-Tabelle aus und trennt die Zeitangaben mit Linien.
+description: Öffnungszeiten-Tabelle mit Zeilenüberschriften, Trennlinien und optionalem Dark Modifier.
 ---
 
 # Öffnungszeiten
 
-Der Style `style-open-hours` gehört zu einem `table`-Element.
-Weise ihn der Markdown-Tabelle über eine Kramdown-Attributliste zu.
-Der optionale Modifier `open-hours-dark` aktiviert das dunkle Farbschema.
+`style-open-hours` am table; `open-hours-dark` optional.
 
 ## Markdown
 
@@ -20,8 +18,7 @@ Der optionale Modifier `open-hours-dark` aktiviert das dunkle Farbschema.
 
 ## HTML mit Zeilenüberschrift
 
-Mit `th scope="row"` kann der Wochentag als Zeilenüberschrift
-ausgezeichnet werden. Der Style richtet diese Überschrift am Zeilenanfang aus.
+`th scope="row"` richtet den Wochentag am Zeilenanfang aus.
 
 ```html
 <table class="style-open-hours">
@@ -34,4 +31,4 @@ ausgezeichnet werden. Der Style richtet diese Überschrift am Zeilenanfang aus.
 </table>
 ```
 
-[Zugehöriger SCSS-Style](_style-demonstration.scss)
+[SCSS](_style-demonstration.scss)
