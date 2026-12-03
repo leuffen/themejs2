@@ -75,7 +75,7 @@ Für weitere Informationen oder zur Terminvereinbarung kontaktieren Sie uns bitt
 
 Wir suchen neue Mitarbeiter für unser Team. Werden Sie Teil unseres Teams und unterstützen Sie uns bei der medizinischen Versorgung unserer Patienten. Wir freuen uns auf Ihre Bewerbung.
 
-[Offene Stellen & Bewerbung](/content/aerzte/karriere/){: .btn .btn-primary .btn-lg .mb-3}
+[Offene Stellen & Bewerbung](/content/aerzte/karriere/){: .btn .btn-primary .btn-lg }
 
 
 
@@ -116,7 +116,7 @@ Wir bieten eine breite Palette von Therapien an, um eine effektive Behandlung zu
 {: layout="2;.container"}
 
 
-[Unsere Leistungen](/content/aerzte/leistungen/){: .btn .btn-primary .btn-lg .mb-3}
+[Unsere Leistungen](/content/aerzte/leistungen/){: .btn .btn-primary .btn-lg }
 {: .text-center}
 
 

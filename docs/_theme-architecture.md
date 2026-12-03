@@ -124,3 +124,7 @@ und `show_footer` bleiben für die Sichtbarkeit des Frames zuständig.
 
 Historische Entwicklungsnotizen sind keine Nutzungsanleitung. Verbindlich
 für weitere Änderungen sind `skills/themejs2-development/SKILL.md` und `skills/themejs2-development/references/framework/2_Theme.md`.
+
+## Content Flow
+
+Nextrap definiert `content-flow()`, `section-flow()` und `slot-flow()` als gemeinsamen [Spacing Contract](https://github.com/nextrap/nextrap-monorepo/blob/refactor/content-flow/docs/content-flow.md). Das Pane besitzt den äußeren Section-Rhythmus; die Layouts besitzen ihre internen Text- und Layout-Gaps. Mobile Standardspalten verwenden den Text-Gap. Markdown-Beispiele benötigen keine manuellen vertikalen Margin-Utilities. Bewusst abweichende Kompositionen (z. B. Ribbon-Overlap oder Pricing) bleiben explizite Varianten.

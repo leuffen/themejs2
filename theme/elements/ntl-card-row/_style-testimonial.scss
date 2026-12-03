@@ -8,6 +8,7 @@
       $container-width: var(--nt-container-width),
       $cols: 4,
       $gap: var(--nt-space-5),
+      $region-gap: var(--nt-space-8),
       $inner-padding: 0,
       $container-background: transparent,
       $container-border: 0,
@@ -17,7 +18,7 @@
     // Die Einleitung bleibt unabhängig von Anzahl und Länge der Kundenstimmen.
     &::part(header) {
       max-width: 44rem;
-      margin: 0 auto var(--nt-space-8);
+      margin-inline: auto;
       color: var(--nt-header);
       text-align: center;
     }
@@ -85,6 +86,7 @@
       color: var(--nt-text-on-secondary);
       background: var(--nt-secondary);
 
+      --region-gap: var(--nt-space-6);
       &::part(header) {
         color: inherit;
         text-align: start;
@@ -113,7 +115,6 @@
     // Auf schmalen Ansichten bleibt der vorhandene Mobile-Stack oder Horizontal-Flow zuständig.
     &[mode="mobile"] {
       &::part(header) {
-        margin-bottom: var(--nt-space-6);
       }
 
       > nte-card::part(content) {

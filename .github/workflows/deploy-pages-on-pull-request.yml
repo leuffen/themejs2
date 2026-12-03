@@ -59,6 +59,42 @@ jobs:
           test "$(npm --version)" = "11.19.0" || { echo "::error::Pages benötigt npm 11.19.0 (edgesOut-Regressionsschutz)"; exit 1; }
           npm update
 
+      # Experiment: Build gegen exakt den zugehörigen Nextrap-PR-Commit, nicht gegen npm.
+      # Nach Veröffentlichung der neuen Flow-API entfernen und Paketversionen aktualisieren.
+      - name: Check out Nextrap content-flow preview
+        if: github.event.pull_request.head.ref == 'refactor/content-flow'
+        uses: actions/checkout@v7
+        with:
+          repository: nextrap/nextrap-monorepo
+          ref: 6ae09f1c677c00f564189d4ffa95573b7f4ab299
+          path: workspaces/nextrap-monorepo
+          persist-credentials: false
+
+      # npm bleibt bei den veröffentlichten Abhängigkeiten. Die PR-Sass-Quellen
+      # werden danach gezielt eingebunden; Vite nutzt die geänderten TS-Einstiege.
+      - name: Overlay Nextrap preview Sass sources
+        if: github.event.pull_request.head.ref == 'refactor/content-flow'
+        shell: bash
+        run: |
+          set -euo pipefail
+          for package in style-elements style-typography ntl-2col ntl-columns ntl-card-row ntl-card-grid ntl-hero ntl-image-gallery nte-card nte-accordion nte-consent-blocker nte-offcanvas nte-slider; do
+            source=""
+            for group in nextrap-styles nextrap-layout nextrap-elements; do
+              candidate="workspaces/nextrap-monorepo/$group/$package"
+              if [ -d "$candidate" ]; then source="$candidate"; break; fi
+            done
+            target="node_modules/@nextrap/$package"
+            test -n "$source"
+            test -d "$target"
+            cp "$source/index.scss" "$target/index.scss"
+            if [ -f "$source/default.scss" ]; then cp "$source/default.scss" "$target/default.scss"; fi
+            while IFS= read -r -d '' file; do
+              relative="${file#"$source/"}"
+              mkdir -p "$target/$(dirname "$relative")"
+              cp "$file" "$target/$relative"
+            done < <(find "$source/src" -type f -name '*.scss' -print0)
+          done
+
       # Erzeugt die aktuellen JavaScript- und CSS-Assets vor dem statischen Jekyll-Build.
       - name: Build frontend assets
         run: npm run build:site

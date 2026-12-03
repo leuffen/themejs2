@@ -1,3 +1,5 @@
+@use "@nextrap/nte-slider" as slider;
+
 // Registriert die vollständige Komposition am gewählten Element.
 @mixin style-editorial() {
   nte-slider.style-editorial {
@@ -47,16 +49,15 @@
           }
       }
       nte-slide {
+          @include slider.slide-content-flow();
           --nt-text: var(--nt-white);
 
           height: 100%;
           border-radius: 0.7rem;
           overflow: hidden;
-          margin-bottom: 0 ;
 
           p {
               color: var(--nt-white);
-              margin-bottom: var(--nt-spacing-text);
           }
 
       }

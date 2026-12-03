@@ -17,6 +17,8 @@
       $container-width: calc(var(--nt-container-width) - var(--nt-space-5)),
       $cols: 6,
       $gap: var(--nt-space-5),
+      // Pricing uses deliberately different header and footer offsets.
+      $region-gap: 0px,
       $inner-padding: 0,
       $container-background: transparent,
       $container-border: 0,

@@ -19,7 +19,7 @@ Schützen Sie sich und Ihre Lieben durch regelmäßige Untersuchungen, präventi
 
 
 ---
-{: layout="use: accordion()" class="mt-5"}
+{: layout="use: accordion()" }
 
 ### Gesundheits-Check-Up
 
@@ -64,7 +64,7 @@ Unser Hauptaugenmerk in der Vorsorge basiert auf unserer Erfahrung und neuesten 
 
 
 ---
-{: layout="use: accordion()" .mt-5}
+{: layout="use: accordion()" }
 
 ### Reisemedizinische Beratung & Impfungen
 
@@ -93,7 +93,7 @@ Vorsorge ist für alle Altersgruppen wichtig. Ob Kinder, Jugendliche, Erwachsene
 
 Uns ist eine umfassende Aufklärung über die Möglichkeiten der Vorsorge und eine individuelle Beratung wichtig. Wir arbeiten eng mit Ihnen zusammen, um die bestmögliche Vorsorge für Ihre individuellen Bedürfnisse zu gewährleisten.
 
-[Jetzt Termin vereinbaren](/content/aerzte/service/online-termin/){: .btn .fw-bold .btn-secondary .mt-4}
+[Jetzt Termin vereinbaren](/content/aerzte/service/online-termin/){: .btn .fw-bold .btn-secondary }
 
 
 ![](https://cdn.leuffen.de//leu-stock/v2/31/c_gfedcba/AdobeStock_114414482.webp)
@@ -125,7 +125,7 @@ Chronische Erkrankungen erfordern eine spezialisierte, langfristige Betreuung, u
 
 
 ---
-{: layout="use: accordion()" .mt-5}
+{: layout="use: accordion()" }
 
 ### Diabetes Mellitus Typ 2
 

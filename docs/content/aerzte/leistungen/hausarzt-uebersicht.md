@@ -8,7 +8,7 @@ permalink: /content/aerzte/leistungen/hausarzt-uebersicht/
 title: "Hausarztpraxis"
 ---
 
-\n{: layout=\"use: accordion()\" class=\"mt-5\"}\n\n  (mit Newline
+\n{: layout=\"use: accordion()\" }\n\n  (mit Newline
   vor dem {) vor jedem block h3 elemente ein um die darunter liegenden h3 elemente
   in ein accordion zu verwandeln.\n\nEs dürfen keine H4 Elemente genutzt werden.\n\nVersuche
   alle Inhalte in maximal 5 H2 Elemente zu gliedern.\n\nEnde mit einem CTA Element."
@@ -40,7 +40,7 @@ type: article
 Schützen Sie sich und Ihre Lieben durch regelmäßige Untersuchungen, präventive Maßnahmen und individuelle Beratung. Wir stehen Ihnen zur Seite, um potenzielle Gesundheitsrisiken frühzeitig zu erkennen und maßgeschneiderte Präventionspläne zu entwickeln.
 
 ---
-{: layout="use: accordion()" class="mt-5"}
+{: layout="use: accordion()" }
 
 ### Gesundheits-Check-Up
 
@@ -95,7 +95,7 @@ Wir bieten Früherkennung von Darmkrebs ab 50 Jahren mit Stuhluntersuchung auf v
 ![](https://cdn.leuffen.de//leu-stock/v2/21/c_gfedcba/AdobeStock_349906385.webp)
 
 ---
-{: layout="use: accordion()" class="mt-5"}
+{: layout="use: accordion()" }
 
 ### Therapie internistischer Erkrankungen
 
@@ -177,7 +177,7 @@ Wir stellen Atteste und Bescheinigungen aus, um Ihre Gesundheit und Sicherheit z
 Eine genaue Diagnose ist der Schlüssel zu einer effektiven Behandlung. Wir bieten eine Reihe von diagnostischen Dienstleistungen an, um eine genaue Diagnose zu stellen und den besten Behandlungsplan für Sie zu erstellen.
 
 ---
-{: layout="use: accordion()" class="mt-5"}
+{: layout="use: accordion()" }
 
 ### Ultraschall Abdomen & Schilddrüse
 

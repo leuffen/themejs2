@@ -21,7 +21,7 @@ Unser Ziel ist es, ein Arbeitsumfeld zu schaffen, in dem sich jeder Einzelne woh
 ## Aktuelle Jobangebote
 {: layout="ntl-2col" data-kicker="Offene Stellen" }
 ---
-{: layout="nte-accordion" class="mt-5"}
+{: layout="nte-accordion" }
 
 ### Medizinische Fachangestellte (w/m/d) in unserer Hausarztpraxis
 

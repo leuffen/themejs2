@@ -1,15 +1,30 @@
-// Hält den gemeinsamen Section-Rhythmus ausschließlich am äußeren Content-Flow.
+@use "@nextrap/style-elements" as flow;
+
+// Der Pane besitzt den äußeren Rhythmus; verschachtelte Content-Container besitzen ihren eigenen.
 @mixin style-default() {
   tj-content-pane:where(:not([class*="style-"]), .style-default) {
-    display: block;
+    @include flow.section-flow();
 
-    // Jeder weitere Hauptabschnitt erhält genau einen Abstand; verschachtelte Layouts nicht.
-    :where(& > :is(section, ntl-hero, ntl-2col, ntl-card-row, ntl-card-grid, ntl-columns, ntl-image-gallery) + :is(section, ntl-hero, ntl-2col, ntl-card-row, ntl-card-grid, ntl-columns, ntl-image-gallery)) {
-      margin-block-start: var(--nt-spacing-section);
+    :where(section:not([layout]), tj-form) {
+      @include flow.content-flow();
     }
 
-    // Das Ribbon dockt als bewusst gewählte Überlappung direkt am vorherigen Bereich an.
-    :where(& > ntl-card-row.style-ribbon.ribbon-overlap) {
+    // Formular-Shortcuts können gemeinsam in einem Markdown-Absatz stehen.
+    :where(tj-form) p:has(> nte-input) {
+      @include flow.content-flow();
+      > br { display: none; }
+    }
+
+    // Mehrere Markdown-Aktionen in einem Absatz bleiben eine umbrechende Gruppe.
+    p:has(> .btn ~ .btn):not(:has(> nte-input)) {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--nt-spacing-control);
+      align-items: center;
+    }
+
+    // Bewusste Ribbon-Komposition bleibt eine Ausnahme vom normalen Seitenrhythmus.
+    > :where(ntl-card-row.style-ribbon.ribbon-overlap) {
       margin-block-start: 0;
     }
   }
