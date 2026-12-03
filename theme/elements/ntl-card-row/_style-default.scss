@@ -19,7 +19,7 @@
     // Zentriert eine optionale Einleitung über der gemeinsam ausgerichteten Reihe.
     &::part(header) {
       max-width: 48rem;
-      margin: 0 auto var(--nt-spacing-component);
+      margin-inline: auto;
       text-align: center;
     }
 
@@ -56,10 +56,7 @@
 
       // Wachsender Content hält optionale Footer auch bei langen Texten unten.
       &::part(content) {
-        display: flex;
         flex: 1 1 auto;
-        flex-direction: column;
-        gap: var(--nt-spacing-text);
       }
 
       > :is(h1, h2, h3, h4, h5, h6) {
@@ -67,12 +64,6 @@
         font-size: var(--nt-fs-h3);
         font-weight: var(--nt-font-weight-header);
         line-height: var(--nt-line-height-header);
-      }
-
-      // Entfernt nur den Abschlussabstand der letzten normalen Inhaltsregion.
-      // Nachfolgende Sections oder Akkordeons behalten ihren bisherigen Abstand.
-      > :is(h1, h2, h3, h4, h5, h6, p, ul, ol, dl, blockquote, table, figure):not([slot]):not(:has(~ :is(h1, h2, h3, h4, h5, h6, p, ul, ol, dl, blockquote, table, figure):not([slot]))):not(:has(~ section:not([layout]))):not(:has(~ nte-accordion)) {
-        margin-bottom: 0;
       }
 
       // Eine redaktionelle Nebenkarte bleibt eine normale Card mit sekundärer Fläche.

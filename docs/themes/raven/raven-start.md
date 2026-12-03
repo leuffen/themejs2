@@ -23,8 +23,8 @@ Evidenzbasierte Medizin des Bewegungsapparates – präzise eingeordnet, funktio
 
 Dr. med. Tim Raven verbindet orthopädische Expertise mit sportmedizinischer Einordnung und einem klaren Blick auf langfristige Belastbarkeit.
 
-[Termin buchen](/themes/raven/raven-kontakt.html){: .btn .btn-primary .btn-lead .btn-glow .btn-glow-on-view .me-2 .mb-2 }
-[Medizinischen Ansatz ansehen](/themes/raven/raven-leistungen.html){: .btn .btn-outline-primary .mb-2 }
+[Termin buchen](/themes/raven/raven-kontakt.html){: .btn .btn-primary .btn-lead .btn-glow .btn-glow-on-view  }
+[Medizinischen Ansatz ansehen](/themes/raven/raven-leistungen.html){: .btn .btn-outline-primary }
 
 ![](https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=1600&q=80)
 
@@ -162,7 +162,7 @@ Dres. Behr, Erben, Primbs, Rau
 Rheinstraße 97  
 64295 Darmstadt
 
-[Zur Terminvereinbarung](/themes/raven/raven-kontakt.html){: .btn .btn-outline-primary .btn-lead .btn-glow .mt-3 }
+[Zur Terminvereinbarung](/themes/raven/raven-kontakt.html){: .btn .btn-outline-primary .btn-lead .btn-glow }
 
 ### Zugangs&shy;informationen
 
@@ -188,7 +188,7 @@ Rheinstraße 97
 Terminvereinbarungen und organisatorische Rückfragen erfolgen aktuell über das OCP Darmstadt. Dort erhalten Sie alle Informationen zu Sprechzeiten, Anfahrt und Zugang.
 {: .lead-serif }
 
-[Termin buchen](/themes/raven/raven-kontakt.html){: .btn .btn-accent .btn-lead .btn-glow .btn-glow-on-view .mb-0 }
+[Termin buchen](/themes/raven/raven-kontakt.html){: .btn .btn-accent .btn-lead .btn-glow .btn-glow-on-view }
 
 ## Häufig gestellte Fragen
 {: .kicker-line layout="ntl-2col.reverse.with-justify-top.surface-white.default-open" .aside data-kicker="FAQ" section-style="--cols: 6;" }

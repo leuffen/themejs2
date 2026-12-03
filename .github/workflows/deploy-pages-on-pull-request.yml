@@ -36,6 +36,17 @@ jobs:
         with:
           ref: ${{ github.event.pull_request.head.sha }}
 
+      # Experiment: Build gegen exakt den zugehörigen Nextrap-PR-Commit, nicht gegen npm.
+      # Nach Veröffentlichung der neuen Flow-API entfernen und Paketversionen aktualisieren.
+      - name: Check out Nextrap content-flow preview
+        if: github.event.pull_request.head.ref == 'refactor/content-flow'
+        uses: actions/checkout@v7
+        with:
+          repository: nextrap/nextrap-monorepo
+          ref: 4a26d60508aae3e71b75a6f93b544801efbc6527
+          path: workspaces/nextrap-monorepo
+          persist-credentials: false
+
       # Richtet die für Installation und Vite-Build unterstützte Node-Version ein.
       - name: Set up Node.js
         uses: actions/setup-node@v7
@@ -51,7 +62,7 @@ jobs:
       - name: Install pinned npm
         run: npm install --global npm@11.19.0
 
-      # Installiert die veröffentlichten Projektabhängigkeiten ohne lokale Workspace-Verknüpfungen.
+      # Installiert Projektabhängigkeiten; für das Flow-Experiment nutzt npm die vorhandenen Workspaces.
       - name: Install dependencies
         run: |
           # Verhindert die Installation mit einer versehentlich zurückgesetzten npm-Version.

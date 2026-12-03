@@ -17,6 +17,13 @@
     "paths": {
       // Nutzt bis zum Paketrelease den lokalen Einstieg der Icon-Komponente.
       "@nextrap/nte-icon": ["workspaces/nextrap-monorepo/nextrap-elements/nte-icon/index.ts"],
+      // Lokale Workspace-Quellen für den Content-Flow-Preview; ohne Workspace reguläre npm-Auflösung.
+      "@nextrap/*": [
+        "workspaces/nextrap-monorepo/nextrap-elements/*/index.ts",
+        "workspaces/nextrap-monorepo/nextrap-layout/*/index.ts",
+        "workspaces/nextrap-monorepo/nextrap-base/*/index.ts",
+        "workspaces/nextrap-monorepo/nextrap-styles/*/index.ts"
+      ],
       "@leuffen/themejs2": ["index.ts", "index.scss"],
       "@leuffen/announcements": ["workspaces/leuffen-monorepo/packages/announcements/index.ts"],
       "@leuffen/demo": ["workspaces/leuffen-monorepo/packages/demo/index.ts"]

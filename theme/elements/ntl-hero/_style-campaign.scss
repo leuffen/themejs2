@@ -1,3 +1,4 @@
+@use "@nextrap/style-elements" as flow;
 @use "@nextrap/ntl-hero" as hero;
 
 // Registriert die vollständige Komposition am gewählten Element.
@@ -48,6 +49,7 @@
 
     // Begrenzt den Textblock wie die 75-Prozent-Spalte der Vorlage und hält längere Leads ruhig lesbar.
     .hero-copy {
+      @include flow.content-flow();
       width: min(75%, 52.3125rem);
     }
 
@@ -59,7 +61,7 @@
     // Verleiht der zentralen Aussage die breite, ruhige Hierarchie der Referenzen.
     :is(h1, h2) {
       max-width: 52.3125rem;
-      margin: 0 auto var(--nt-space-3);
+      margin-inline: auto;
       color: var(--nt-header);
       font-size: clamp(2.1rem, calc(1.5rem + 3vw), 3.75rem);
       font-weight: var(--nt-font-weight-header);
@@ -81,11 +83,6 @@
     // Markiert den wichtigsten Nutzen farblich, ohne eine inhaltsspezifische Struktur vorauszusetzen.
     strong {
       color: var(--nt-primary);
-    }
-
-    // Trennt den kompakten Kundenbeleg ähnlich der Referenz klar vom einleitenden Fließtext.
-    .trust-list {
-      margin-top: var(--nt-space-5);
     }
 
     // Schließt die Avatargruppe mit dem kompakten Reichweiten-Badge der Vorlage ab.

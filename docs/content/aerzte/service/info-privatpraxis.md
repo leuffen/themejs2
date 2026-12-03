@@ -17,13 +17,13 @@ Wir sind eine Privatpraxis. Auf dieser Seite finden Sie alle Informationen zum A
 
 
 ---
-{: layout="nte-accordion" class="mt-5"}
+{: layout="nte-accordion" }
 
 ### Schritt 1: Terminvereinbarung
 
 Wir sind eine reine Terminpraxis. Bitte kontaktieren Sie uns zuerst zur Terminvergabe vorzugsweise über unsere Online-Terminvereinbarung.
 
-[Zur Online Terminvereinbarung](/content/aerzte/service/online-termin/){: .btn .btn-primary .btn-lg .my-3}
+[Zur Online Terminvereinbarung](/content/aerzte/service/online-termin/){: .btn .btn-primary .btn-lg }
 
 ### Schritt 2: Erstgespräch
 
@@ -83,7 +83,7 @@ Die Gesamtkosten setzen sich aus einzelnen Bausteinen zusammen, hier einige Beis
 - Gesprächstherapie, psychotherapeutisch, 50 min ab 45€
 
 ---
-{: layout="nte-accordion" class=" aside-content"}
+{: layout="nte-accordion" class="aside-content"}
 
 ### Beispiel 1: Sie haben akute oder chronische Schmerzen
 Wir beginnen mit einem ausführlichen Erstgespräch (nach Aufwand, 75-170€) und körperlichen Untersuchung (ca. 20€). Meistens empfehlen wir Ihnen erweiterte Laboranalysen (ab ca. 50€) daran schließen sich alle therapeutische Maßnahmen wie beispielsweise die Neuraltherapie oder Akupunktur (ab 35€ pro Sitzung), Infusionen (ab 10€ zzgl. Material) an.

@@ -33,7 +33,7 @@ Ruhe- und Belastungs-EKG sind bewährte Ansätze in der Diagnostik von Herz-Krei
 Diese Untersuchungen können bei verschiedenen Herz-Kreislauf-Erkrankungen eingesetzt werden, darunter Angina pectoris, Herzinfarkt und Herzrhythmusstörungen.
 
 ---
-{: layout="use: accordion()" class="mt-5"}
+{: layout="use: accordion()" }
 
 ### Lungenfunktionsuntersuchungen
 
@@ -69,7 +69,7 @@ Die 24-Stunden-Blutdruckmessung bietet eine detaillierte Analyse Ihres Blutdruck
 
 Ultraschalluntersuchungen (Sonographien) sind bildgebende Verfahren, die auf der Reflexion von Schallwellen beruhen. Sie sind schmerzfrei, strahlenfrei und können problemlos wiederholt werden. In unserer Praxis bieten wir verschiedene Ultraschalluntersuchungen an, um Erkrankungen frühzeitig zu erkennen und Ihre Gesundheit optimal zu überwachen.
 
-[Jetzt Termin vereinbaren](/content/aerzte/service/online-termin/){: .btn .fw-bold .btn-secondary .mt-4}
+[Jetzt Termin vereinbaren](/content/aerzte/service/online-termin/){: .btn .fw-bold .btn-secondary }
 
 
 ![](https://cdn.leuffen.de//leu-stock/v2/70/77-51_gfedcba/AdobeStock_87378997.webp)
@@ -98,7 +98,7 @@ Mit dem Ultraschall der Bauchorgane können Leber, Gallenblase, Bauchspeicheldr�
 Laboruntersuchungen spielen eine entscheidende Rolle bei der Diagnose und Behandlung von Krankheiten. Sie helfen dem Arzt, die genaue Ursache von Beschwerden zu identifizieren und die richtige Behandlung zu bestimmen. Im Folgenden geben wir Ihnen einen kurzen Überblick über die verschiedenen Typen von Laboruntersuchungen, die in unserer Praxis angeboten werden.
 
 ---
-{: layout="use: accordion()" class="mt-5"}
+{: layout="use: accordion()" }
 
 ### Blutuntersuchungen
 
@@ -116,7 +116,7 @@ Unter bestimmten Umständen kann es notwendig sein, eine Gewebeprobe zu entnehme
 
 Point-of-Care (PoC) oder Sofortlabordiagnostik ermöglicht schnelle Testergebnisse direkt am Behandlungsort, oft innerhalb von Minuten. Dies ist besonders nützlich in dringenden Fällen, wo schnelle Entscheidungen über die Behandlung erforderlich sind. Mit PoC-Tests können verschiedene Parameter, von Blutzucker bis zu Entzündungsmarkern, direkt in der Praxis bestimmt werden.
 
-[Jetzt Termin vereinbaren](/content/aerzte/service/online-termin/){: .btn .fw-bold .btn-secondary .mt-4}
+[Jetzt Termin vereinbaren](/content/aerzte/service/online-termin/){: .btn .fw-bold .btn-secondary }
 
 
 ## Erfahren Sie mehr
