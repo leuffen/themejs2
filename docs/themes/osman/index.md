@@ -6,6 +6,7 @@ nav_title: Osman
 short_title: Startseite
 layout_override:
   header: none
+  footer: osman
 title: Osman Startseite
 pid: site
 ---
@@ -85,10 +86,10 @@ Unsere Augenpraxis im Zentrum von Musterstadt empfängt Sie in einer modernen un
 {% include themes/osman/leistungen.md %}
 
 ---
-{: layout="1.5;#notfall" section-style="--cols: 6"}
+{: layout="/1.5;"}
 
 ## <span class="warning-heading"><nte-icon class="bi bi-eye" aria-hidden="true"></nte-icon><span>Warnsignale für die Augen – sofort zum Arzt!</span></span>
-{: layout="ntl-2col.default-primary"}
+{: #notfall layout="2;ntl-2col"}
 
 - Plötzliche Sehstörungen oder Sehverlust
 - Lichtblitze und bunte Ringe um Lichtquellen
@@ -116,21 +117,18 @@ Für eine optimale medizinische Versorgung arbeiten wir eng mit renommierten Aug
 - Universitätsklinikum Musterstadt
 {: .list .list-diamond }
 
-### Einblicke in die Augenheilkunde
-{: section-class="aside content-stack" }
+### Mitgliedschaften
+{: layout=".aside.content-stack" }
 
+![Bundesverband Deutscher Ophthalmochirurgen (BDOC)](https://cdn.leuffen.de//osman-k21//v2/63/57-13_a/01Bundesverband-Deutscher-Ophthalmochirurgen-BDOC.webp)
+![Euretina](https://cdn.leuffen.de//osman-k21//v2/62/144-73_a/02Euretina.webp)
+![Berufsverband der Augenärzte Deutschlands (BVA)](https://cdn.leuffen.de//osman-k21//v2/61/128-41_a/03Berufsverband-der-Augenaerzte-Deutschlands-BVA.webp)
+![Deutsche Retinologische Gesellschaft](https://cdn.leuffen.de//osman-k21//v2/60/374-133_a/04Deutche-Retinologische-Gesellschaft.webp)
+![Deutsche Ophthalmologische Gesellschaft (DOG)](https://cdn.leuffen.de//osman-k21//v2/59/64-33_a/05Deutsche-Ophthalmologische-Gesellschaft-DOG.webp)
+![European Society of Cataract and Refractive Surgeons (ESCRS)](https://cdn.leuffen.de//osman-k21//v2/58/337-202_a/06European-Society-of-Cataract-and-Refractive-Surgeons-ESCRS.webp)
+{: .icon-grid }
 
-![Netzhaut](https://cdn.leuffen.de//leu-stock/v2/100/113-120_gfedcba/AdobeStock_331242303.webp)
-![Augentropfen](https://cdn.leuffen.de//leu-stock/v2/88/c_gfedcba/AdobeStock_141288425.webp)
-![Nahaufnahme eines Auges](https://cdn.leuffen.de//leu-stock/v2/18/c_gfedcba/close-up-view-of-beautiful-blue-female-eye-2021-08-26-22-25-43-utc.webp)
-![Frau zeigt auf ihr Auge](https://cdn.leuffen.de//leu-stock/v2/77/360-229_gfedcba/AdobeStock_249283116.webp)
-![Wartezimmer](https://cdn.leuffen.de//leu-stock/v2/32/304-205_gfedcba/AdobeStock_138200241.webp)
-![Empfang](https://cdn.leuffen.de//leu-stock/v2/38/c_gfedcba/AdobeStock_103737562.webp)
-{: .icon-grid style="--icon-grid-cell-min: 10rem; --icon-grid-item-max-width: 11rem;"}
-
-
-
-## Über uns – Modifier `with-justify-center`
+## Über uns
 {: layout="ntl-2col.reverse.with-justify-center"}
 
 ![Platzhalter für das Arztporträt](https://cdn.leuffen.de//leu-stock/v2/164/107-92_ba/default-person-male.webp)
@@ -143,7 +141,7 @@ Eine vertrauensvolle Betreuung unserer Patienten, eine offene Kommunikation und 
 
 <!-- Ergänzt Kontakt und Anfahrt aus der OSMan-Elementübersicht direkt im Startseitenvergleich. -->
 ## Hier finden Sie uns
-{: #osman-start-anfahrt layout="ntl-2col.default-framed" data-kicker="Kontakt & Anfahrt"}
+{: #osman-start-anfahrt layout="ntl-2col" data-kicker="Kontakt & Anfahrt"}
 
 
 <nte-consent-blocker class="google-maps-consent" slot="top" style="--default-template-selector:#google-maps-template">

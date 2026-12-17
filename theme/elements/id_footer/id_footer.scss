@@ -1,4 +1,5 @@
 @use "style-default" as base;
+@use "style-osman" as osman;
 @use "style-raven" as raven;
 @use "style-leuffen" as leuffen;
 
@@ -6,3 +7,4 @@
 @include base.style-default();
 @include raven.style-raven();
 @include leuffen.style-leuffen();
+@include osman.style-osman();

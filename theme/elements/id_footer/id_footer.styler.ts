@@ -10,6 +10,7 @@ const discover: DiscoverElement = element => {
     styles: {
       "style-default": {},
       "style-medic": {},
+      "style-osman": {},
       "style-raven": {},
       "style-leuffen": {},
     },
