@@ -56,6 +56,11 @@ jobs:
         if: github.event.pull_request.head.ref == 'refactor/content-flow'
         run: npm pkg delete 'dependencies.@nextrap/style-flow'
 
+      # Die Modifier-Vorschau bezieht beide unveröffentlichten Pakete aus #261.
+      - name: Use workspace packages for the modifier preview
+        if: github.head_ref == 'refactor/mobile-first-modifiers'
+        run: npm pkg delete 'dependencies.@nextrap/style-flow' 'dependencies.@nextrap/nte-downloads'
+
       # Installiert die veröffentlichten Projektabhängigkeiten ohne lokale Workspace-Verknüpfungen.
       - name: Install dependencies
         run: |
@@ -66,23 +71,27 @@ jobs:
 
       # Experiment: Build gegen exakt den zugehörigen Nextrap-PR-Commit, nicht gegen npm.
       # Nach Veröffentlichung der neuen Flow-API entfernen und Paketversionen aktualisieren.
-      - name: Check out Nextrap content-flow preview
-        if: github.event.pull_request.head.ref == 'refactor/content-flow'
+      - name: Check out pinned Nextrap preview
+        if: github.event.pull_request.head.ref == 'refactor/content-flow' || github.head_ref == 'refactor/mobile-first-modifiers'
         uses: actions/checkout@v7
         with:
           repository: nextrap/nextrap-monorepo
-          ref: 17f18828042a8e1ffcdf32777eec839dda498138
+          ref: ${{ github.head_ref == 'refactor/mobile-first-modifiers' && '05cb0b883a235042fa5909bf46ebcc34741ddfb5' || '17f18828042a8e1ffcdf32777eec839dda498138' }}
           path: workspaces/nextrap-monorepo
           persist-credentials: false
 
       # npm bleibt bei den veröffentlichten Abhängigkeiten. Die PR-Sass-Quellen
       # werden danach gezielt eingebunden; Vite nutzt die geänderten TS-Einstiege.
       - name: Overlay Nextrap preview Sass sources
-        if: github.event.pull_request.head.ref == 'refactor/content-flow'
+        if: github.event.pull_request.head.ref == 'refactor/content-flow' || github.head_ref == 'refactor/mobile-first-modifiers'
         shell: bash
         run: |
           set -euo pipefail
-          for package in style-flow style-elements style-typography ntl-2col ntl-columns ntl-card-row ntl-card-grid ntl-hero ntl-image-gallery nte-card nte-accordion nte-consent-blocker nte-offcanvas nte-slider; do
+          extra=()
+          if [[ "$GITHUB_HEAD_REF" == "refactor/mobile-first-modifiers" ]]; then
+            extra=(nte-input nte-nav nte-navbar nte-downloads)
+          fi
+          for package in style-flow style-elements style-typography ntl-2col ntl-columns ntl-card-row ntl-card-grid ntl-hero ntl-image-gallery nte-card nte-accordion nte-consent-blocker nte-offcanvas nte-slider "${extra[@]}"; do
             source=""
             for group in nextrap-styles nextrap-layout nextrap-elements; do
               candidate="workspaces/nextrap-monorepo/$group/$package"
@@ -91,7 +100,7 @@ jobs:
             target="node_modules/@nextrap/$package"
             test -n "$source"
             # Das neue Sass-only-Package besitzt noch kein Registry-Gegenstück.
-            if [ "$package" = style-flow ]; then
+            if [[ "$package" == style-flow || "$package" == nte-downloads ]]; then
               mkdir -p "$target"
               cp "$source/package.json" "$target/package.json"
             else
