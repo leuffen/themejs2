@@ -1,5 +1,6 @@
 ---
-layout: website-unify
+layout_override:
+  header: none
 title: Theme Unify
 description: "Unify-Demo für moderne Business-, Agentur- und Beratungsseiten mit Nextstrap-Layouts."
 ptags: [business, nav, footer-nav]
@@ -7,7 +8,6 @@ pid: site
 navigation_root: themes/unify
 short_title: Startseite
 order: 0
-show_title: false
 ---
 
 <!-- Demonstriert den fokussierten Hero mit Standard-Markdown, NTE-Feldern und lokalen Pfeilassets. -->

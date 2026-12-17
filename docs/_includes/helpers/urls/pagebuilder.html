@@ -1,18 +1,32 @@
 {%- comment -%}
-Returns the page-builder URL for a page.
-
-Required:
-- path: page source path
-- lang: page language
-
-Optional:
-- base_url: page-builder base URL; defaults to site.data.general.pagebuilder
+Öffnet die aktuelle Quelldatei im konfigurierten Page Builder.
+Ohne konfiguriertes Site-Ziel verwendet der Link subscription_id und den Scope default.
+Optional: include.path überschreibt page.path.
 {%- endcomment -%}
-{%- assign requested_path = include.path -%}
-{%- assign requested_lang = include.lang -%}
-{%- assign base_url = include.base_url | default: site.data.general.pagebuilder -%}
-{%- if base_url and requested_path and requested_lang -%}
-{{- base_url -}}/page?path={{ requested_path | url_encode }}&lang={{ requested_lang | url_encode }}
+{%- assign requested_path = include.path | default: page.path -%}
+{%- assign subscription_id = site.data.general.subscription_id | default: "" | strip -%}
+{%- assign pagebuilder_link = site.data.general.pagebuilder_link | default: "" | strip -%}
+{%- assign pagebuilder_base = "https://pagebuilder.leuffen.de/v2/" -%}
+{%- assign link_prefix = pagebuilder_link | slice: 0, pagebuilder_base.size -%}
+{%- assign editor_target = "" -%}
+{%- if link_prefix == pagebuilder_base -%}
+  {%- assign editor_path = pagebuilder_link | remove_first: pagebuilder_base | split: '?' | first | split: '#' | first -%}
+  {%- assign entry_prefix = editor_path | slice: 0, 2 -%}
+  {%- if entry_prefix == 'e/' -%}
+    {%- assign editor_path = editor_path | remove_first: 'e/' -%}
+  {%- endif -%}
+  {%- assign route_segments = editor_path | split: '/' -%}
+  {%- if route_segments.size == 2 and route_segments[0] != "" and route_segments[1] != "" -%}
+    {%- assign editor_target = route_segments | join: '/' -%}
+  {%- endif -%}
+{%- endif -%}
+{%- if editor_target == "" and subscription_id != "" -%}
+  {%- assign editor_target = subscription_id | url_encode | replace: '+', '%20' | append: '/default' -%}
+{%- endif -%}
+{%- if editor_target != "" and requested_path and requested_path != "" -%}
+{{- pagebuilder_base -}}e/{{ editor_target | escape }}?file={{ requested_path | url_encode | replace: '+', '%20' }}
+{%- elsif pagebuilder_link != "" -%}
+{{- pagebuilder_link | escape -}}
 {%- else -%}
 #
 {%- endif -%}

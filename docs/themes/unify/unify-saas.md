@@ -1,5 +1,6 @@
 ---
-layout: website-unify
+layout_override:
+  header: none
 title: Theme Unify SaaS
 description: "Unify-SaaS-Demo mit editierbaren Nextstrap-Layouts nach der Unify-Landingpage."
 ptags: [business, saas, nav, footer-nav]
@@ -7,7 +8,6 @@ pid: site
 navigation_root: themes/unify
 short_title: SaaS
 order: 10
-show_title: false
 ---
 
 <!-- Komponiert den SaaS-Einstieg aus editierbarer Hauptaussage, Bewertungen und Tarifoptionen. -->

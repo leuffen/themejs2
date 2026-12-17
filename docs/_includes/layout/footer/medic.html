@@ -1,0 +1,15 @@
+<footer id="footer" class="style-default site-footer">
+  <div class="site-footer__content py-3 d-flex flex-column xl:flex-row-reverse justify-content-between align-items-center gap-3 text-center">
+    <address class="small mb-0">{{ location.name | escape }}{% if location.street %} · {{ location.street | escape }}{% endif %}{% if location.city %} · {{ location.zip | escape }} {{ location.city | escape }}{% endif %}</address>
+    <nav aria-label="Footer-Navigation">
+      <ul class="list-unstyled d-flex flex-wrap justify-content-center gap-3 mb-0">
+        {% if navigation_root == empty %}
+          {% include components/navigation/footer.html tag="footer-nav" show_icons=false %}
+        {% else %}
+          {% include components/navigation/footer.html tag="footer-nav" root=navigation_root show_icons=false %}
+        {% endif %}
+      </ul>
+    </nav>
+  </div>
+  {% include components/leuffen-footer.html %}
+</footer>

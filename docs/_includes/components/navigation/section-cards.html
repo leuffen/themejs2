@@ -4,7 +4,6 @@ Renders cards for direct child pages.
 Optional:
 - base: source path; defaults to page.path
 - tags: comma-separated transitional tag filter; defaults to no filter
-- lang: page language; defaults to page.lang
 - show_image, show_summary: output switches; default to true
 {%- endcomment -%}
 {%- assign base_source = include.base | default: page.path -%}
@@ -15,7 +14,6 @@ Optional:
     {%- assign base_key = base_key | replace: '/index', '' -%}
 {%- endif -%}
 {%- assign requested_tags = include.tags | default: '' | split: ',' -%}
-{%- assign requested_lang = include.lang | default: page.lang -%}
 {%- assign show_image = true -%}
 {%- assign show_summary = true -%}
 {%- if include.show_image == false -%}{%- assign show_image = false -%}{%- endif -%}
@@ -23,7 +21,6 @@ Optional:
 {%- assign tree_pages = site.pages | sort: 'path' | sort: 'order' -%}
 {%- for child in tree_pages -%}
     {%- if child.published == false -%}{%- continue -%}{%- endif -%}
-    {%- if requested_lang and child.lang and child.lang != requested_lang -%}{%- continue -%}{%- endif -%}
     {%- assign child_matches_ptag = true -%}
     {%- if include.tags -%}
         {%- assign child_matches_ptag = false -%}

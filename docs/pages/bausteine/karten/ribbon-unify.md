@@ -1,8 +1,8 @@
 ---
-layout: website-default
+layout_override:
+  header: none
 title: Ribbon im Theme Unify
 body_class: "variant-unify color-unify font-unify"
-show_title: false
 ---
 
 # Ribbon im Theme Unify

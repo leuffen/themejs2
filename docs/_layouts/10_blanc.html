@@ -2,18 +2,9 @@
 layout: null
 ---
 <!DOCTYPE html>
-{% comment %}Das Dommer-Layout bleibt unabhängig vom Gerätemodus hell; andere Layouts folgen der Systemeinstellung.{% endcomment %}
-<html data-nt-scheme="{% if page.layout == 'website-dommer' %}light{% else %}auto{% endif %}"  lang="{{ page.lang | default: 'de' }}">
+<html data-nt-scheme="light" lang="de">
 <head>
     <base href="{% if site.baseurl == '' or site.baseurl == null %}/{% else %}{{ site.baseurl }}{% endif %}">
-
-    {% comment %}
-       Hier Google Site Verification einfügen:
-    {% endcomment %}
-
-    <!-- Google Site Verification for Search Console -->
-    <meta name="google-site-verification" content="NN1A2XEV3PkleJTab6JgTUjJxadD8L_j1ZFHXf8D19Y" />
-
 
     <link rel="canonical" href="{{ site.data.general.site_base_url }}{{ page.url }}"/>
     <meta charset="utf-8">
@@ -25,7 +16,7 @@ layout: null
        Article: Titel + Website Titel
     {% endcomment %}
     <title>{% if page.title != null and page.title != "" %}{{ page.title | strip_html | escape }}{% else %}{{ site.data.general.title }}{%endif%}{% if page.type != 'website' %} - {{ site.data.general.title }}{%endif%}</title>
-    <meta name="description" content="{{ page.description | strip_newlines| strip_html  | escape | replace: "  ", " " | replace: "  ", " "  | replace: "  ", " " | lstrip}}">
+    <meta name="description" content="{{ page.meta-description | strip_newlines| strip_html  | escape | replace: "  ", " " | replace: "  ", " "  | replace: "  ", " " | lstrip}}">
     <meta name="keywords" content="{{ page.keywords | strip_newlines | escape }}">
     <meta name="last-modified" content="{{ site.time }}">
     <meta name="robots" content="index,follow">
@@ -35,16 +26,16 @@ layout: null
     <meta property="og:type" content="{{ page.type | default: 'article' }}">
     <meta property="og:site_name" content="{{ site.data.general.title }}">
     <meta property="og:title" content="{% if page.type != 'website' %}{{ page.title | strip_html | escape }} - {%endif%}{{ site.data.general.title }}">
-    <meta property="og:description" content="{{ page.description  | strip_html | strip_newlines | escape | replace: "  ", " " | replace: "  ", " "  | replace: "  ", " " | lstrip }}">
+    <meta property="og:description" content="{{ page.meta-description  | strip_html | strip_newlines | escape | replace: "  ", " " | replace: "  ", " "  | replace: "  ", " " | lstrip }}">
 
     <meta property="og:image" itemprop="image" content="/assets/leuffen/leuffen-logo-big.svg">
-    <meta property="og:image:type" content="image/svg+xml">
+    <meta property="og:image:type" content="image/png">
     <meta property="og:image:width" content="256">
     <meta property="og:image:height" content="256">
 
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="{{ page.title | strip_html }}">
-    <meta name="twitter:description" content="{{ page.description  | strip_html | strip_newlines | escape }}">
+    <meta name="twitter:description" content="{{ page.meta-description  | strip_html | strip_newlines | escape }}">
     <meta name="twitter:image" content="/assets/leuffen/leuffen-logo-big.svg">
 
     {% if page.type != 'website' %}
@@ -57,30 +48,21 @@ layout: null
     <link rel="preconnect" href="https://cdn.leuffen.de">
 
     <link rel="icon" href="/assets/leuffen/leuffen-logo-big.svg" />
+
     <script>
-        window.lang = '{{ page.lang }}';
-        window.pid = '{{ page.pid }}'
-        window.layout = '{{ page.layout }}'
+        window.layout = '{{ page.layout }}';
         window.openhours = {{ site.data.openhours | jsonify }};
-        window.micx_endpoint = 'https://ws.micx.io/v1/formmailer/send';
+        window.micx_subscription_id = '{{ site.data.general.subscription_id }}';
         window.micx_subscription = '{{ site.data.general.subscription_id }}';
-        window.mapUrl = '{{ site.data.general.map_url }}';
+        window.micx_endpoint = 'https://ws.micx.io/v1/formmailer/send';
+        window.mapUrl = '{{ site.data.general.standorte.default.map_url }}';
     </script>
 
-    {% comment %} Lädt die globale Theme-Basis vor den individuellen Styles; lokal übernimmt Vite das Quellmodul. {% endcomment %}
-    {% if jekyll.environment == "production" %}
+    {% unless jekyll.environment == "development" %}
     <link rel="stylesheet" href="/assets/dist/leuffen-tjs2.css?{{ site.time | date: '%Y%m%d%H%M%S' }}" type="text/css" media="all">
-    {% endif %}
+    {% endunless %}
 
-    <!-- Lädt die individuellen Styles nach der Theme-Basis. -->
     <link rel="stylesheet" href="/assets/custom.css?{{ site.time | date: '%Y%m%d%H%M%S' }}" type="text/css" media="all">
-
-
-    <!-- für jede Anschrift anlegen -->
-    <template id="google-maps-default">
-        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2560.4509365261574!2d8.234400876779077!3d50.07784361412184!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47bdbddfeafd235f%3A0xe3f7b92f3f028056!2sRheinstra%C3%9Fe%2059%2C%2065185%20Wiesbaden!5e0!3m2!1sde!2sde!4v1691521076122!5m2!1sde!2sde" title="Karte zur Augenpraxis Osman" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-    </template>
-
 
     {% if jekyll.environment == "development" %}
     <script src="/@vite/client" type="module"></script>
@@ -88,16 +70,27 @@ layout: null
     <script src="/docs/_src/leuffen-tjs2.ts" type="module"></script>
     {% endif %}
 
-    {% comment %} ======== Liquid script for alternative language links ======= {% endcomment %}
-    {%- assign alt_lang_pages = site.pages | where: "pid", page.pid | where_exp: "item", "item.lang != page.lang" -%}
-    {%- for alt_page in alt_lang_pages -%}
-    <link rel="alternate" href="{{ alt_page.url | absolute_url }}" hreflang="{{ alt_page.lang }}" />
-    {% endfor %}
+    {% comment %}
+       Inertes, seitenweit wiederverwendbares Template für den Google-Maps-Consent-Blocker.
+       Der Inhalt wird erst nach ausdrücklicher Zustimmung durch nte-consent-blocker geklont.
+    {% endcomment %}
+    <template id="google-maps-template">
+        <iframe
+            src="{{ site.data.general.standorte.default.map_url }}"
+            title="Karte zu {{ site.data.general.standorte.default.name | escape }}"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+        ></iframe>
+    </template>
 
+    {% if page.navigation_root == 'themes/osman' %}
+    <template id="google-maps-default">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2560.4509365261574!2d8.234400876779077!3d50.07784361412184!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47bdbddfeafd235f%3A0xe3f7b92f3f028056!2sRheinstra%C3%9Fe%2059%2C%2065185%20Wiesbaden!5e0!3m2!1sde!2sde!4v1691521076122!5m2!1sde!2sde" title="Karte zur Augenpraxis Osman" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </template>
+    {% endif %}
 </head>
 {{ content }}
-{% comment %} Der statische Build wird ausschließlich in der Produktionsausgabe geladen; lokal übernimmt Vite die Quellmodule. {% endcomment %}
-{% if jekyll.environment == "production" %}
+{% unless jekyll.environment == "development" %}
 <script src="/assets/dist/leuffen-tjs2.js?{{ site.time | date: '%Y%m%d%H%M%S' }}" type="module" defer></script>
-{% endif %}
+{% endunless %}
 </html>

@@ -1,0 +1,27 @@
+// Zentrale, unabhängige Website-Konfiguration.
+// Die Werte entsprechen den Eingabe-Tokens aus @nextrap/style-base.
+// Individuelle Werte werden nach der Theme-Basis im Website-Layer gesetzt.
+
+@layer website {
+  @import "logo";
+  @import "loader";
+  @import "variables";
+  @import "custom-variant";
+
+  body.variant-dommer #navbar #nav-horizontal > nte-nav-item::part(link),
+  body.variant-dommer #navbar #nav-horizontal > nte-nav-item::part(disclosure) {
+    color: var(--nt-white, #fff);
+  }
+
+  body.variant-dommer tj-content-pane > ntl-2col.style-testimonial + * {
+    margin-block-start: calc(var(--nt-spacing-section) + var(--nt-space-4));
+  }
+
+
+  :where(body.font-default) {
+    --nt-font-family: 'Open Sans', sans-serif;
+    --nt-font-family-header: 'EB Garamond', serif;
+  }
+
+
+}

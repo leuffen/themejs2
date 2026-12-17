@@ -1,5 +1,6 @@
 ---
-layout: website-raven
+layout_override:
+  footer: raven
 title: Raven – Kontakt & Termin
 ptags: [arzt, nav, footer-nav]
 navigation_root: themes/raven

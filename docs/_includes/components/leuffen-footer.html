@@ -1,7 +1,7 @@
 {% comment %} Zeigt den Leuffen-Abspann und öffnet die aktuelle Seite im PageBuilder. {% endcomment %}
 <div class="leuffen-footer {% if include.style == 'style-dark' %}style-dark{% else %}style-light{% endif %} small">
-  <div class="container leuffen-footer__content">
-  <span class="leuffen-footer__copyright">{{ site.data.general.copyright | default: '' | escape }}</span>
+  <div class="leuffen-footer__content">
+  <span class="leuffen-footer__copyright">{% if site.data.general.copyright and site.data.general.copyright != empty %}{{ site.data.general.copyright | escape }}{% else %}© {{ site.data.general.name | default: site.data.general.logoalt | escape }} {{ site.time | date: '%Y' }}{% endif %}</span>
   <a class="leuffen-footer__brand" href="https://leuffen.de" aria-label="Leuffen – Webdesign für Ärzte">
     <span>Webdesign für Ärzte</span>
     <span class="leuffen-footer__logo" aria-hidden="true">

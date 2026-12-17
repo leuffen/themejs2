@@ -1,17 +1,13 @@
 ---
-layout: website-default
+layout_override:
+  header: none
 title: ePraxis Start
 description: "Meta Description Text"
 
 ptags: [epraxis, nav, footer-nav]
-articles_related:
-  - MAIN
-  - TEST1
-  - TEST2
 navigation_root: themes/epraxis
 short_title: Startseite
 order: 0
-show_title: false
 ---
 
 
@@ -19,7 +15,7 @@ show_title: false
 {: layout="1;ntl-hero.style-editorial" style="--brand-height: 64px"}
 
 
-![](../assets/header-bg.svg)
+![](/assets/header-bg.svg)
 {: layout="2;nte-parallax-bg" slot="bg"}
 
 

@@ -1,8 +1,8 @@
 ---
-layout: website-default
+layout_override:
+  header: none
 title: Ribbon im Theme ePraxis
 body_class: "variant-epraxis color-epraxis font-epraxis"
-show_title: false
 ---
 
 # Ribbon im Theme ePraxis

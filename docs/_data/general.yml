@@ -1,39 +1,54 @@
-
-# Important: site_base_url - Always with https://www.! - No trailing slash! - Keep UNKNOWN_DOMAIN.XXX unless domain was explicitly stated!
-site_base_url: "https://www.UNKNOWN_DOMAIN.XXX" ## Change to the domain of the website (leave UNKNOWN_DOMAIN.XXX if not known)
+site_base_url: "https://tjs.gh.leuffen-demo.de"
 subscription_id: leuffen
-title: Musterpraxis - hausärztlich internistische Praxis in Musterstadt
-logoalt: Musterpraxis
-copyright: "© Musterpraxis"
-domain: "www.UNKNOWN_DOMAIN.XXX"  ## Change to the domain of the website (leave UNKNOWN_DOMAIN.XXX if not known) - Dont add http:// or https:// - keep www.
+domain: "tjs.gh.leuffen-demo.de"
 
-# Standorte
-# Standortabhängige Angaben gehören in den jeweiligen Eintrag. Die Website
-# verwendet normalerweise "default". Weitere Standorte können daneben nach
-# demselben Schema ergänzt und gezielt über site.data.general.standorte.<id>
-# angesprochen werden.
+## Page-Title Suffix - Wird an den Title angefügt (außer für die Startseite - da wird nur dieser title genommen)
+title: Musterpraxis Erika Musterfrau – Evidenzbasierte Orthopädie, Sporttraumatologie und regenerative Medizin
+
+## Wird als Meta-Description genommen, wenn keine angegeben ist.
+desc: Evidenzbasierte Medizin des Bewegungsapparates mit Schwerpunkt Sporttraumatologie, funktioneller Diagnostik, gelenkerhaltenden Therapiekonzepten und regenerativer Medizin.
+
+## Logo (Navbar und Loader)
+## Nur Bild:     logoimg: /assets/logo.svg, logoalt: Musterpraxis, logosub: ~
+## Bild + Text:  logoimg: /assets/signet.svg, logoalt: Musterpraxis, logosub: Orthopädie
+## Nur Text:     logoimg: ~, logoalt: Musterpraxis, logosub: Orthopädie
+## logoimg: Bild-URL oder relativer Pfad; leer bedeutet kein Bild.
+## logoalt: sichtbarer Titel oder Alt-Text bei einem reinen Bildlogo.
+## logosub: optionale Subline; aktiviert bei gesetztem Bild zusätzlich den Text.
+logoimg: ~
+logoalt: Musterpraxis
+logosub: Facharzt für Orthopädie und Unfallchirurgie
+
+## Name der Praxis wie in der Datenschutzerklärung angegeben. Wird in der Datenschutzerklärung als Name des Verantwortlichen verwendet.
+name: Musterpraxis
+
+
+datenschutzbeauftragter: null
+bildnachweise: |
+    <br>Bilder von <a href="https://stock.adobe.com">Adobe Stock</a>
+
+## Always true for googlemaps
+tools:
+  googlemaps: true
+  jameda: false
+  recaptcha: false
+
+# Standortbezogene Kontaktdaten, Telefonnummern und Kartenlinks werden hier zentral gepflegt.
 standorte:
   default:
     name: Musterpraxis
-    name2: ~
-    desc: Fachärztin für Innere Medizin
-    fachrichtung: Hausärztlich internistische Praxis
-
-    street: Musterstraße 1
-    zip: '00000'
+    name2: Erika Musterfrau
+    street: Musterstraße 44
+    zip: "12345"
     city: Musterstadt
-
-    # Telefonnummer wie sie angezeigt wird
-    phone1_text: "(030) 23125-000"
-    # Telefonnummer mit Länderpräfix für tel:-Links (ohne Leerzeichen)
-    phone1: "+493023125000"
-    fax1_text: "(030) 23125-001"
-    email: praxis@example.invalid
-
-    termin_url: "/online-termin" ## Auf /online-termin stehen lassen, wenn nichts anderes angegeben wurde.
-    google_rating_link: ""
-    map_url: ""
-    map_link: ""
+    termin_url: "/service/online-termin.html"
+    map_url: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2487.369846283772!2d7.0013947774885725!3d51.4330013717972!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47b8c2d7c6063ab7%3A0xd09cb690f051401c!2sR%C3%BCttenscheider%20Str.%20120%2C%2045131%20Essen-Stadtbezirke%20II!5e0!3m2!1sde!2sde!4v1796213355525!5m2!1sde!2sde"
+    map_link: ~
+    # Mock-Kontaktdaten für das Template; vor Kundenbetrieb ersetzen.
+    phone1_text: "(01234)-57 235 234"
+    phone1: "1234589008894"
+    fax1_text: "(01234)-57 235 234"
+    email: "praxis@example.invalid"
 
   dommer:
     name: Musterzahnarztpraxis
@@ -41,12 +56,3 @@ standorte:
     city: Musterstadt
     termin_url: /termin
     map_url: ""
-
-datenschutzbeauftragter: |
-bildnachweise: |
-    <br>Bilder von <a href="https://stock.adobe.com">Adobe Stock</a>
-
-tools:
-  googlemaps: true
-  jameda: false
-  recaptcha: false

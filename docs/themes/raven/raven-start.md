@@ -1,5 +1,7 @@
 ---
-layout: website-raven
+layout_override:
+  header: none
+  footer: raven
 title: Theme Raven
 description: "Dr. med. Tim Raven – Facharzt für Orthopädie und Unfallchirurgie mit Schwerpunkt Sporttraumatologie, funktionelle Orthopädie und regenerative Medizin."
 ptags: [arzt, nav, footer-nav]
@@ -7,7 +9,6 @@ pid: site
 navigation_root: themes/raven
 short_title: Startseite
 order: 0
-show_title: false
 ---
 
 # Medizin mit Präzision
@@ -127,23 +128,23 @@ Schwerpunkte in Diagnostik, Therapieeinordnung und belastungsorientierter Betreu
 ---
 {: layout=".focus-list" section-slot="footer" .xl:desktop }
 
-### [Sport&shy;traumatologie](/schwerpunkte/sporttraumatologie)
+### [Sport&shy;traumatologie](/themes/raven/raven-leistungen.html#sporttraumatologie)
 
 Diagnostik und Behandlung akuter Sportverletzungen, Überlastungsschäden und anhaltender Beschwerden des Bewegungsapparates.
 
-### [Funktionelle Orthopädie](/schwerpunkte/funktionelle-orthopaedie)
+### [Funktionelle Orthopädie](/themes/raven/raven-leistungen.html#funktionelle-orthopaedie)
 
 Analyse von Bewegungsmustern, muskulären Dysbalancen und biomechanischen Zusammenhängen als Grundlage der Therapieentscheidung.
 
-### [Regenerative Medizin](/schwerpunkte/regenerative-medizin)
+### [Regenerative Medizin](/themes/raven/raven-leistungen.html#regenerative-medizin)
 
 Wissenschaftlich differenzierte Einordnung regenerativer Therapieansätze – indikationsbezogen, transparent und ohne Heilsversprechen.
 
-### [Return to Sport](/schwerpunkte/return-to-sport)
+### [Return to Sport](/themes/raven/raven-leistungen.html#return-to-sport)
 
 Strukturierte Belastungssteuerung für eine sichere, nachvollziehbare Rückkehr in Training, Wettkampf und leistungsorientierte Bewegung.
 
-### [Gelenk&shy;erhaltende Konzepte](/schwerpunkte/gelenkerhaltende-konzepte)
+### [Gelenk&shy;erhaltende Konzepte](/themes/raven/raven-leistungen.html#gelenkerhaltende-konzepte)
 
 Moderne konservative Orthopädie mit Fokus auf Funktionserhalt, Bewegungsqualität und langfristige Belastbarkeit.
 

@@ -1,5 +1,6 @@
 ---
-layout: website-unify
+layout_override:
+  header: none
 title: Theme Unify Services
 description: "Unify-Services-Demo mit editierbaren Nextstrap-Layouts nach der Unify-Services-Landingpage."
 ptags: [business, services, nav, footer-nav]
@@ -7,7 +8,6 @@ pid: site
 navigation_root: themes/unify
 short_title: Services
 order: 20
-show_title: false
 ---
 
 <!-- Erweitert die bestehende Bild-/Text-Komposition zu einem Services-Einstieg mit editierbarem Kundenbeleg. -->

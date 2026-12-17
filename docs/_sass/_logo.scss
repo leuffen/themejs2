@@ -1,0 +1,57 @@
+.brand-logo-element {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--nt-space-2, .5rem);
+  min-width: 0;
+  max-width: 100%;
+  color: inherit;
+  text-decoration: none;
+
+  > img {
+    display: block;
+    flex: 0 1 auto;
+    min-width: 0;
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: var(--brand-logo-image-height, 4rem);
+    object-fit: contain;
+    opacity: var(--brand-logo-image-opacity, 1);
+    filter: var(--brand-logo-image-filter, none);
+  }
+
+  &:has(> .brand-logo-text) > img {
+    max-width: 35%;
+  }
+
+  .brand-logo-text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    text-align: left;
+    overflow-wrap: anywhere;
+  }
+
+  .brand-logo-title {
+    font-family: var(--nt-font-family-header, inherit);
+    font-size: var(--brand-logo-title-size, clamp(1.05rem, 2.4vw, 1.65rem));
+    font-weight: var(--nt-font-weight-header, 600);
+    line-height: 1.1;
+  }
+
+  .brand-logo-sub {
+    font-family: var(--nt-font-family, inherit);
+    font-size: var(--nt-font-size-small, .875rem);
+    font-weight: var(--nt-font-weight-base, 400);
+    line-height: 1.2;
+  }
+
+  #navbar & {
+    --brand-logo-image-height: calc(var(--brand-height, 75px) - 1rem);
+    align-self: center;
+  }
+
+  #loader &:not(:has(> img)) .brand-logo-text {
+    text-align: center;
+  }
+}

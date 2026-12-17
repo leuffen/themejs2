@@ -1,5 +1,7 @@
 ---
-layout: website-raven
+layout_override:
+  header: none
+  footer: raven
 title: Raven – Leistungen
 description: "Raven-Leistungsseite mit medizinischen Schwerpunkten und Kontaktaktion."
 ptags: [arzt, nav, footer-nav]
@@ -7,7 +9,6 @@ pid: raven-subpage
 navigation_root: themes/raven
 short_title: Leistungen
 order: 10
-show_title: false
 ---
 
 <!-- Bündelt die wiederkehrenden Unterseitenmuster der bisherigen Raven-Website in einer einzigen Migrationsreferenz. -->
@@ -24,7 +25,7 @@ Die Unterseiten nutzen dieselbe klare medizinische Sprache wie die Startseite, b
 
 <!-- Zeigt den wiederkehrenden Artikelaufbau aus Bild, Leitgedanke, Fließtext und nachgelagerten Detailpunkten. -->
 ## Orthopädie, Unfallchirurgie und Sporttraumatologie
-{: .kicker-line layout="ntl-2col.with-justify-top.surface-white.default-open" section-style="--cols: 7;" data-kicker="Beispiel: Artikelabschnitt" }
+{: #sporttraumatologie .kicker-line layout="ntl-2col.with-justify-top.surface-white.default-open" section-style="--cols: 7;" data-kicker="Beispiel: Artikelabschnitt" }
 
 Eine fundierte Therapie beginnt mit einer präzisen medizinischen Einordnung.
 {: .lead-serif }
@@ -47,6 +48,7 @@ Diagnostik und Behandlung akuter und chronischer Sportverletzungen mit Blick auf
 Einordnung belastungsabhängiger Beschwerden auf Grundlage von Trainingsbelastung, Biomechanik und funktionellen Einflussfaktoren.
 
 ### Return to Sport
+{: #return-to-sport}
 
 Strukturierte Belastungssteuerung und sportmedizinische Konzepte für eine sichere Rückkehr in Training und Wettkampf.
 
@@ -56,7 +58,7 @@ Versorgung akuter orthopädischer und unfallchirurgischer Fragestellungen mit kl
 
 <!-- Dreht die Bild-/Text-Verteilung für aufeinanderfolgende Unterseitenabschnitte, ohne einen weiteren Style einzuführen. -->
 ## Funktionelle Orthopädie & Präzisionsdiagnostik
-{: .kicker-line layout="ntl-2col.reverse-desktop.with-justify-top.default-open" section-style="--cols: 7;" data-kicker="Beispiel: alternierender Artikel" }
+{: #funktionelle-orthopaedie .kicker-line layout="ntl-2col.reverse-desktop.with-justify-top.default-open" section-style="--cols: 7;" data-kicker="Beispiel: alternierender Artikel" }
 
 Die richtige Therapie beginnt mit der richtigen Diagnose.
 {: .lead-serif }
@@ -87,10 +89,12 @@ Differenzierte Beurteilung von Heilungsverlauf, Belastbarkeit und therapeutische
 Einordnung wiederkehrender Beschwerden unter biomechanischen, trainingsbezogenen und funktionellen Gesichtspunkten.
 
 ### Regenerative Medizin
+{: #regenerative-medizin}
 
 Wissenschaftlich fundierte Erklärung regenerativer Therapieansätze in der muskuloskelettalen Medizin.
 
 ### Gelenkerhalt
+{: #gelenkerhaltende-konzepte}
 
 Konservative und interventionelle Strategien mit Fokus auf Funktionserhalt und langfristige Bewegungsqualität.
 
