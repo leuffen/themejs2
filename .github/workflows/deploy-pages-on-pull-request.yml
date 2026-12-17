@@ -89,7 +89,7 @@ jobs:
           set -euo pipefail
           extra=()
           if [[ "$GITHUB_HEAD_REF" == "refactor/mobile-first-modifiers" ]]; then
-            extra=(nte-input nte-nav nte-navbar nte-downloads)
+            extra=(style-switch nte-input nte-nav nte-navbar nte-downloads)
           fi
           for package in style-flow style-elements style-typography ntl-2col ntl-columns ntl-card-row ntl-card-grid ntl-hero ntl-image-gallery nte-card nte-accordion nte-consent-blocker nte-offcanvas nte-slider "${extra[@]}"; do
             source=""
@@ -100,7 +100,7 @@ jobs:
             target="node_modules/@nextrap/$package"
             test -n "$source"
             # Das neue Sass-only-Package besitzt noch kein Registry-Gegenstück.
-            if [[ "$package" == style-flow || "$package" == nte-downloads || "$package" == ntl-columns || "$package" == ntl-image-gallery ]]; then
+            if [[ "$package" == style-flow || "$package" == style-switch || "$package" == nte-downloads || "$package" == ntl-columns || "$package" == ntl-image-gallery ]]; then
               mkdir -p "$target"
               cp "$source/package.json" "$target/package.json"
             else
