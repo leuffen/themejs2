@@ -1,8 +1,5 @@
 ---
 title: Theme-Beispiele
-short_title: Demos
-ptags: [nav]
-order: 90
 permalink: /themes/
 ---
 

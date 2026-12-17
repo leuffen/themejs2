@@ -9,7 +9,9 @@ Alle Seiten verwenden die gemeinsame Navbar in `_includes/layout/navbar/medic.ht
 den Meldungen, dann folgen die beiden `nte-navbar-line` für Kontakt und
 Hauptnavigation. Das Offcanvas bleibt ein Geschwisterelement der Navbar.
 
-Kontaktleiste, Logo und Modifier direkt dort anpassen. Für E-Mail und Kartenlink
+Kontaktleiste, Logo, Modifier und den Link „Alle Demos“ direkt im Include
+bearbeiten. Keine zusätzlichen Navbar-Schalter in `_config.yml` oder im
+Seiten-Frontmatter anlegen. Für E-Mail und Kartenlink
 die Liquid-Kommentare um den jeweiligen Block entfernen. `navbar: none` blendet
 die gesamte Navigation einschließlich Meldungszeile und mobilem Menü aus.
 

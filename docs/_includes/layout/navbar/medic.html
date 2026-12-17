@@ -50,9 +50,7 @@
     <nte-nav id="nav-horizontal" slot="end" class="nav-horizontal -default-dark"
              aria-label="Hauptnavigation" style="--nte-nav-flow: row; --nte-nav-align: stretch; width: auto">
       {% include components/navigation/main.html tag="nav" root=navigation_root %}
-      {% if navigation_root != empty %}
-      <nte-nav-item href="{{ '/themes/' | relative_url }}">Alle Demos</nte-nav-item>
-      {% endif %}
+      <nte-nav-item href="{{ '/themes/' | relative_url }}" style="--order: 90">Alle Demos</nte-nav-item>
     </nte-nav>
     <nte-burger slot="end" aria-label="Navigation öffnen"
                 aria-controls="navigation-sidebar" static-state
