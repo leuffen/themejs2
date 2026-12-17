@@ -26,14 +26,12 @@
 
     // Betont den einleitenden Unterseitentext, ohne ihn wie ein Zitat oder einen Startseiten-Hero zu behandeln.
     > .lead-serif.aside {
-      margin: 0;
       font-size: clamp(var(--nt-fs-h4), 2.4vw, var(--nt-fs-h2));
       line-height: 1.3;
     }
 
     // Hält das automatisch zugeordnete Unterseitenbild direkt unter dem rechten Einleitungstext.
     > p[slot="aside"].auto {
-      margin: var(--nt-space-4) 0 0;
       overflow: hidden;
       aspect-ratio: 16 / 9;
       background: var(--nt-surface-muted);

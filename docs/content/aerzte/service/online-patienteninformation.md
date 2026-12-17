@@ -16,22 +16,22 @@ title: "Online Patienten-Infos"
 arzt-direkt App ist die Lösung für eine reibungslose und effiziente Kommunikation mit unserer Hausarztpraxis. Mit dieser App verbessern Sie nicht nur Ihre Arztbesuche, sondern erleichtern auch den Praxisalltag erheblich.
 
 ### Schnelle Terminvereinbarung:
-{: .mt-3}
+
 
 Vergessen Sie lange Warteschleifen am Telefon! Mit Arzt-direkt können Sie einfach und bequem Termine online buchen.
 
 ### Sichere Nachrichtenfunktion:
-{: .mt-3}
+
 
 Haben Sie eine Frage zu Ihrer Gesundheit oder benötigen Sie ein neues Rezept? Nutzen Sie die sichere Nachrichtenfunktion, um direkt mit Ihrer Praxis zu kommunizieren. Ihre Anliegen werden schnell und datenschutzkonform bearbeitet.
 
 ### Digitale Dokumente:
-{: .mt-3}
+
 
 Sparen Sie Papier und Zeit! Arzt-direkt ermöglicht den sicheren Austausch von Dokumenten wie Überweisungen, Befunden und Krankschreibungen.
 
 ### Erinnerungen und Benachrichtigungen:
-{: .mt-3}
+
 
 Nie wieder einen Termin verpassen! Arzt-direkt sendet Ihnen rechtzeitig Erinnerungen an bevorstehende Arztbesuche.
 
@@ -63,7 +63,7 @@ Apothekennotdienst
 0800 00 22 833
 
 ## Öffnungszeiten
-{: .sec-aside .sec-p0 .section-h3 .pt-0 style="padding-top: 0 !important;"}
+{: .sec-aside .sec-p0 .section-h3}
 
 {% include components/site/opening-hours.html class="table opening-hours" %}
 
@@ -73,7 +73,7 @@ Apothekennotdienst
 {: layout="ntl-2col"}
 
 ---
-{: layout="nte-accordion" class="mt-5"}
+{: layout="nte-accordion" }
 
 ### Warum biete ich keine vollständige fachärztlich-psychiatrische Versorgung an?
 Um an der Patientenversorgung zu Lasten der Krankenkassen teilzunehmen, ist es möglich, eine Arztpraxis für lediglich einen festgelegten Fachbereich zu führen. Trotz meines ersten Facharzttitels für Psychiatrie und Psychotherapie habe ich mich für die Eröffnung einer allgemeinmedizinischen Praxis entschieden, da ich so die Möglichkeit habe, im gesamten Spektrum der Medizin zu arbeiten. Daher kann ich meinen PatientInnen zwar mit meinem psychiatrischen Wissen dienen, dies allerdings in Umfang und Tiefe nur im Rahmen einer hausärztlichen Versorgung. Für chronische oder schwerwiegende Verläufe verweise ich auf meine Fachkollegen in psychiatrisch/psychotherapeutischer Niederlassung.

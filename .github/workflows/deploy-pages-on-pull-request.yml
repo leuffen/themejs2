@@ -51,6 +51,11 @@ jobs:
       - name: Install pinned npm
         run: npm install --global npm@11.19.0
 
+      # Die neue Flow-API ist bis zum Nextrap-Release nur im PR-Workspace verfügbar.
+      - name: Exclude unpublished preview dependency from registry install
+        if: github.event.pull_request.head.ref == 'refactor/content-flow'
+        run: npm pkg delete 'dependencies.@nextrap/style-flow'
+
       # Installiert die veröffentlichten Projektabhängigkeiten ohne lokale Workspace-Verknüpfungen.
       - name: Install dependencies
         run: |
@@ -58,6 +63,49 @@ jobs:
           node --version
           test "$(npm --version)" = "11.19.0" || { echo "::error::Pages benötigt npm 11.19.0 (edgesOut-Regressionsschutz)"; exit 1; }
           npm update
+
+      # Experiment: Build gegen exakt den zugehörigen Nextrap-PR-Commit, nicht gegen npm.
+      # Nach Veröffentlichung der neuen Flow-API entfernen und Paketversionen aktualisieren.
+      - name: Check out Nextrap content-flow preview
+        if: github.event.pull_request.head.ref == 'refactor/content-flow'
+        uses: actions/checkout@v7
+        with:
+          repository: nextrap/nextrap-monorepo
+          ref: 17f18828042a8e1ffcdf32777eec839dda498138
+          path: workspaces/nextrap-monorepo
+          persist-credentials: false
+
+      # npm bleibt bei den veröffentlichten Abhängigkeiten. Die PR-Sass-Quellen
+      # werden danach gezielt eingebunden; Vite nutzt die geänderten TS-Einstiege.
+      - name: Overlay Nextrap preview Sass sources
+        if: github.event.pull_request.head.ref == 'refactor/content-flow'
+        shell: bash
+        run: |
+          set -euo pipefail
+          for package in style-flow style-elements style-typography ntl-2col ntl-columns ntl-card-row ntl-card-grid ntl-hero ntl-image-gallery nte-card nte-accordion nte-consent-blocker nte-offcanvas nte-slider; do
+            source=""
+            for group in nextrap-styles nextrap-layout nextrap-elements; do
+              candidate="workspaces/nextrap-monorepo/$group/$package"
+              if [ -d "$candidate" ]; then source="$candidate"; break; fi
+            done
+            target="node_modules/@nextrap/$package"
+            test -n "$source"
+            # Das neue Sass-only-Package besitzt noch kein Registry-Gegenstück.
+            if [ "$package" = style-flow ]; then
+              mkdir -p "$target"
+              cp "$source/package.json" "$target/package.json"
+            else
+              test -d "$target"
+            fi
+            cp "$source/index.scss" "$target/index.scss"
+            if [ -f "$source/default.scss" ]; then cp "$source/default.scss" "$target/default.scss"; fi
+            while IFS= read -r -d '' file; do
+              relative="${file#"$source/"}"
+              mkdir -p "$target/$(dirname "$relative")"
+              cp "$file" "$target/$relative"
+            done < <(find "$source/src" -type f -name '*.scss' -print0)
+          done
+          npm pkg set 'dependencies.@nextrap/style-flow=^1.0.0'
 
       # Erzeugt die aktuellen JavaScript- und CSS-Assets vor dem statischen Jekyll-Build.
       - name: Build frontend assets

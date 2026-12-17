@@ -1,0 +1,17 @@
+@use "@nextrap/ntl-card-grid" as grid;
+@use "@nextrap/nte-card" as card;
+
+ntl-card-grid.style-default {
+  @include grid.default-style();
+
+  // Automatisch aus Markdown erzeugte Cards verwenden die gemeinsame Baseline.
+  > nte-card.style-parent {
+    @include card.default-style(
+      $innerPadding: var(--nt-spacing-component),
+      $gap: var(--nt-spacing-text),
+      $border: var(--nt-standard-surface-border, var(--nt-border-width) solid var(--nt-border)),
+      $background-color: var(--nt-standard-surface-background, var(--nt-surface-raised))
+    );
+    @include card.with-region-bleed(image);
+  }
+}

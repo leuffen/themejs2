@@ -10,7 +10,7 @@ show_title: false
 
 <!-- Die Übersicht zeigt die drei Leistungen aus der Scheche-Referenz. -->
 # Unsere Behandlungen
-{: layout="ntl-2col.default-framed.mt-4" }
+{: layout="ntl-2col.default-framed" }
 
 Innere Medizin, Diabetologie und Adipositasbehandlung bilden das
 Leistungsspektrum dieser Referenzpraxis.

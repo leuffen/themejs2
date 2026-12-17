@@ -23,7 +23,7 @@ show_title: false
 {: layout="3;.box" }
 
 **professionell, menschlich, modern**
-{: .text-primary  }
+{: .text-primary }
 
 ---
 {: layout="2;ntl-card-row.style-ribbon.align-buttons.ribbon-content-only" section-style="--cols: 4"}
@@ -52,7 +52,7 @@ Hinweis - Spezielle Makulauntersuchung für Privatpatienten und Selbstzahler.
 
 <leuffen-announcements class="style-single-line" type="vacation" display-mode="title"></leuffen-announcements>
 
-<p class="text-strong pt-5">Ihre Meinung ist uns wichtig!</p>
+<p class="text-strong">Ihre Meinung ist uns wichtig!</p>
 
 [Online bewerten](https://g.page/r/CYxj2x5Bp8TsEBM/review){: .btn .btn-primary .w-100 target="_blank" rel="noopener"}
 {: .footer .content-footer }
@@ -91,7 +91,7 @@ Unsere Augenpraxis in der Wiesbadener Innenstadt empfängt Sie in einer modernen
 
 Wir bieten moderne, individuell angepasste Diagnostik für eine präzise Beurteilung Ihrer Augen.
 
-[Mehr erfahren](https://www.augenarzt-osman.de/leistungen/diagnostik.html){: .btn .btn-primary .mt-3 .w-100 }
+[Mehr erfahren](https://www.augenarzt-osman.de/leistungen/diagnostik.html){: .btn .btn-primary  .w-100 }
 {: .footer .content-footer }
 
 ---
@@ -118,7 +118,7 @@ Wir beraten Sie umfassend und klären mit moderner Diagnostik, ob und wann eine 
 
 Ergänzend zu unseren konservativen Behandlungen bieten wir – je nach Bedarf – folgende mikroinvasive Therapieverfahren an:
 
-[Mehr erfahren](https://www.augenarzt-osman.de/leistungen/therapien.html){: .btn .btn-primary .mt-3 .w-100 }
+[Mehr erfahren](https://www.augenarzt-osman.de/leistungen/therapien.html){: .btn .btn-primary  .w-100 }
 {: .footer .content-footer }
 
 ---
@@ -196,7 +196,7 @@ Ihr kompetentes und eingespieltes Praxisteam in Wiesbaden
 
 Eine vertrauensvolle Betreuung unserer Patienten, eine offene Kommunikation und ein freundliches Miteinander liegen uns besonders am Herzen. Wir nehmen uns sehr gern die Zeit, um all Ihre Fragen verständlich zu erklären.
 
-[Mehr erfahren](https://www.augenarzt-osman.de/ueber-uns/){: .btn .btn-primary .mb-3}
+[Mehr erfahren](https://www.augenarzt-osman.de/ueber-uns/){: .btn .btn-primary }
 
 <!-- Ergänzt Kontakt und Anfahrt aus der OSMan-Elementübersicht direkt im Startseitenvergleich. -->
 ## Hier finden Sie uns

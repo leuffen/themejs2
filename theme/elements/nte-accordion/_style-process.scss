@@ -62,9 +62,8 @@
       }
     }
 
-    // Bewahrt die ruhige Begleittypografie und verhindert zusätzliche Absatzabstände in der geöffneten Fläche.
-    nte-accordion-item > :last-child:not([slot="title"]) {
-      margin-bottom: 0;
+    // Bewahrt die ruhige Begleittypografie der Antwort.
+    nte-accordion-item > :where(:not([slot]), [slot=""]) {
       color: var(--nt-text-muted);
       font-size: var(--nt-fs-h5);
       line-height: var(--nt-line-height);

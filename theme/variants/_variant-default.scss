@@ -23,7 +23,6 @@
     --border-radius: var(--nt-border-radius);
     --summary-padding: var(--nt-space-3);
     --content-padding: var(--nt-space-3) var(--nt-space-3) var(--nt-space-4);
-    margin-block-end: var(--nt-spacing-component);
     --summary-background: color-mix(in srgb, var(--nt-surface-raised) 96%, var(--nt-text));
     --summary-background-hover: color-mix(in srgb, var(--nt-surface-raised) 90%, var(--nt-text));
     --content-background: var(--nt-surface-raised);
@@ -99,10 +98,6 @@
 
   .variant-default ntl-hero + ntl-card-row.style-ribbon {
     margin-block-start: 0;
-  }
-
-  .variant-default ntl-2col.style-default + tj-form > ntl-2col.style-cta {
-    margin-block-start: var(--nt-spacing-section);
   }
 
   .variant-default main:has(

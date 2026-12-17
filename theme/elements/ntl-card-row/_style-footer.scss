@@ -39,12 +39,6 @@
       height: 100%;
       color: inherit;
 
-      // Entfernt nur den Abschlussabstand der letzten normalen Inhaltsregion.
-      // Nachfolgende Sections oder Akkordeons behalten ihren bisherigen Abstand.
-      > :is(h1, h2, h3, h4, h5, h6, p, ul, ol, dl, blockquote, table, figure):not([slot]):not(:has(~ :is(h1, h2, h3, h4, h5, h6, p, ul, ol, dl, blockquote, table, figure):not([slot]))):not(:has(~ section:not([layout]))):not(:has(~ nte-accordion)) {
-        margin-bottom: 0;
-      }
-
       &::part(wrapper) {
         height: 100%;
       }

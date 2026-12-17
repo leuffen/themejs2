@@ -18,7 +18,7 @@
 
     // Äußere Aktionen fluchten mit den Textkanten innerhalb des Wrappers.
     &::part(footer) {
-      padding: var(--nt-spacing-text);
+      padding-inline: var(--nt-spacing-text);
     }
 
     // Reine Bildspalten erhalten auch neben kurzen Texten eine belastbare Proportion.
@@ -60,8 +60,6 @@
 
     // Das Bild steht mobil regulär zuerst; der dokumentierte Modifier wählt Text zuerst.
     &[mode="mobile"] {
-      --gap: var(--nt-spacing-text);
-
       &:has(> p[slot="aside"].auto)::part(aside) {
         aspect-ratio: 7 / 5;
       }
