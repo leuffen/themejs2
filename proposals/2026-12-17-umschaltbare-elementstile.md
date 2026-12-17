@@ -3,6 +3,7 @@
 | Datum | Benutzername | Kurzbeschreibung |
 |---|---|---|
 | 2026-12-17 | dermatthes | §§ 1–8: Proposal angelegt |
+| 2026-12-17 | dermatthes | § 7.1, § 8: Bildformat der Reihe und lokale Ausnahmen ergänzt |
 
 ## § 1 Was ein Wechsel leisten soll
 
@@ -271,6 +272,58 @@ und stellt die ursprünglichen Instanzwerte wieder her. „Profil übernehmen“
 entfernt gezielt einen lokalen Override. Das sind bei bestehenden Seiten
 zwei verschiedene Aktionen.
 
+### § 7.1 Bildformat einmal für die Kartenreihe setzen
+
+Im Row-Styler unter **Kartenbilder → Seitenverhältnis** „Automatisch“,
+`1 / 1`, `4 / 3`, `3 / 2`, `16 / 9` und ein freies positives Verhältnis
+anbieten. Die Vorschau aktualisiert alle direkten Bildkarten, auch später
+erzeugte Cards. Im Card-Styler bedeutet „Von Reihe übernehmen“, den lokalen
+Wert zu entfernen. [neu]
+
+Beispiel für den vorgeschlagenen Export. Eine Zeile im Markdown reicht für
+alle Bilder der Reihe. [neu]
+
+```markdown
+## Unsere Leistungen
+{: layout="ntl-card-row" section-style="--card-image-aspect-ratio: 4 / 3;" }
+```
+
+Das [Nextrap-Mixin](https://github.com/nextrap/nextrap-monorepo/blob/main/nextrap-elements/nte-card/src/scss/_default-style.scss)
+setzt `--image-aspect-ratio` auf jeder Card neu. Dieselbe Property am Parent
+allein erreicht die Bilder daher nicht. Das vorhandene `--aspect-ratio` kann
+vererbt werden, wirkt aber auch auf verschachtelte Elemente. Default und
+Ribbon setzen mobil zudem fest `--image-aspect-ratio: 1`. [neu]
+
+Eine auf die Reihe begrenzte Property in den bestehenden Mixins auf die
+Card-Property abbilden. Die bisherige mobile Zuweisung dabei ersetzen.
+`initial` unterbricht die Vererbung an der nächsten Reihe. [neu]
+
+```scss
+ntl-card-row:is(.style-default, .style-ribbon) {
+  --card-image-aspect-ratio: initial;
+
+  > nte-card {
+    --image-aspect-ratio: var(--card-image-aspect-ratio, var(--aspect-ratio, 16 / 9));
+  }
+
+  &[mode="mobile"] > nte-card {
+    --image-aspect-ratio: var(--card-image-aspect-ratio, 1);
+  }
+}
+```
+
+Ein explizites `--image-aspect-ratio` an der Card gewinnt per Instanz-Style
+oder im Layer `website`. Danach gilt die Row-Vorgabe in allen Modi. Ohne
+Row-Wert bleibt der bisherige responsive Default erhalten. Der Styler
+exportiert nur den gesetzten Row-Wert und tatsächliche Card-Ausnahmen. [neu]
+
+Mit Default und Ribbon beginnen. Das Feld nur bei wirksamen Bildregionen
+anzeigen. Bei [Stories](../theme/elements/ntl-card-row/_style-stories.scss)
+setzen Regeln direkt am Image-Part `16 / 9` bzw. `auto`. Dort erst nach
+Anbindung des Parts anbieten. Bei gemischten Reihen kenntlich machen, welche
+Bilder folgen. Dasselbe Prinzip für gemeinsame Card-Rahmen, Flächen, Radien
+und Schatten prüfen. Den Rahmen der Reihe separat benennen. [neu]
+
 ## § 8 Migration und Abnahme
 
 1. **Nextrap separat** mit einer einfachen und einer horizontalen Row prüfen.
@@ -292,6 +345,7 @@ zwei verschiedene Aktionen.
 | Light und Dark über `data-nt-scheme`, dazu `color-nord-dark` und gemischte Profile | Fläche, Text, Link, Hover, Fokus und Rahmen zusammen prüfen. Semantische Paare wie `--nt-primary` und `--nt-text-on-primary` verwenden. Keine feste weiße Fläche oder festes Raven-Schwarz. |
 | 360, 768, 1440 px und direkt beidseits des konfigurierten Breakpoints | Müller stapelt ohne Bild hinter der Box und ohne Leerhöhe. Medic behält Overlay. Lange Texte und mehrzeilige Buttons bleiben sichtbar. |
 | Eine und mehrere Cards, Band, Timeline, verschachtelte Row | Linke und rechte Containerkante weichen höchstens 1 CSS-Pixel vom Referenzcontainer ab. Nur die horizontale Row scrollt intern. |
+| Bildformat der Reihe [neu] | Drei Bildkarten, eine Textkarte und eine verschachtelte Reihe. Row auf 4:3, zweite Card auf 1:1 setzen. Mobil und Desktop zeigen 4:3, 1:1, 4:3. Textkarte und innere Reihe bleiben unverändert. Erst Card zurücksetzen → 4:3, dann Row → 16:9 am Desktop und 1:1 mobil bei Standardwerten. |
 | Kontakt in Müller, Raven, Osman und allgemeiner Demo | Genau ein sichtbarer Außenrahmen, gleiche Fläche vor und nach Consent. Offene Nachbarabschnitte bleiben offen. |
 | Footer mit einer, zwei und drei Gruppen, langen Links und deaktiviertem Footer | Kein leeres Raster, keine doppelte Navigation, keine verlorenen Kontaktlinks. `style-raven` bleibt beim Profilwechsel fixiert. |
 | Jede sichtbare Styler-Option | Wert ändern und berechnete Ziel-Property am betroffenen Part oder Kind vergleichen. Export anwenden, Profil wechseln, Reset prüfen. Keine Änderung an Geschwistern. |
