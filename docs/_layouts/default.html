@@ -14,8 +14,8 @@ footer: medic   # medic | raven
 {% if page.layout_override contains 'footer' %}{% assign footer = page.layout_override.footer %}{% endif %}
 
 <!-- Initialisiert den editierbaren Website-Frame mit den Daten des gewählten Standorts. -->
-{% assign navigation_root = page.navigation_root | default: '' %}
-{% assign brand_url = page.brand_url | default: '/' | relative_url %}
+{% assign demo_navigation_root = page.demo_navigation_root | default: '' %}
+{% assign brand_url = demo_navigation_root | append: '/' | relative_url %}
 {% assign location_id = page.location_id | default: 'default' %}
 {% assign location = site.data.general.standorte[location_id] | default: site.data.general.standorte.default %}
 

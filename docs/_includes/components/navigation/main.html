@@ -35,13 +35,9 @@ Optional:
     {%- unless matches_ptag -%}{%- continue -%}{%- endunless -%}
     {%- if node.published == false -%}{%- continue -%}{%- endif -%}
 
-    {%- comment -%}Die Übersicht gruppiert nach Quelldatei, die Theme-Menüs nach Permalink.{%- endcomment -%}
-    {%- assign node_path = node.path -%}
-    {%- if base_key != empty -%}
-        {%- assign node_path = node.url | remove_first: '/' -%}
-    {%- endif -%}
-    {%- assign node_key = node_path | replace: '.markdown', '' | replace: '.md', '' | replace: '.html', '' -%}
-    {%- if node_key contains '/index' -%}
+    {%- comment -%}Nur im globalen Menü wird themes/<name>/index.md zum Dropdown-Eintrag.{%- endcomment -%}
+    {%- assign node_key = node.path | replace: '.markdown', '' | replace: '.md', '' | replace: '.html', '' -%}
+    {%- if base_key == empty and node_key contains '/index' -%}
         {%- assign node_key = node_key | replace: '/index', '' -%}
     {%- endif -%}
     {%- if node_key == '' -%}{%- continue -%}{%- endif -%}
@@ -101,7 +97,7 @@ Optional:
         {%- assign child_items = child_items | strip -%}
     {%- endif -%}
     {%- assign nav_label = node.nav_title | default: node.short_title | default: node.title -%}
-    {%- if base_key != empty and node.navigation_root == base_key -%}
+    {%- if base_key != empty and node.demo_navigation_root == base_key -%}
         {%- assign nav_label = node.short_title | default: node.title -%}
     {%- endif -%}
     <nte-nav-item{% if child_items != '' %} submenu-popover{% else %} href="{{ node.url }}"{% if include.mark_current and node.url == page.url %} current="page"{% endif %}{% endif %}{% if node.order %} style="--order: {{ node.order }}"{% endif %}>{% if node.nav_icon %}<i slot="icon" class="{{ node.nav_icon }}" aria-hidden="true"></i>{% endif %}{{ nav_label }}{{ child_items }}</nte-nav-item>

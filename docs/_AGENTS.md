@@ -18,12 +18,19 @@ in [default.html](_layouts/default.html) setzen. Siehe [Layout-Regeln](_layouts/
 
 ## Seitenstruktur und Navigation
 
-- `index/default.md` liefert `/`. Die Demo-Übersicht liegt in `themes/index.md`.
-- Ein Unterverzeichnis mit `index.md` und `ptags: [nav]` bildet ein
-  Navbar-Dropdown. Unterseiten mit `ptags: [nav]` sind dessen Menüeinträge.
-- Terminlinks verweisen standardmäßig auf `/termin`. Externe Terminziele und
-  `standorte.*.termin_url` ausschließlich über `termin-redirect.md` auswerten.
-  Redirects und Terminrouting nur auf ausdrücklichen Auftrag ändern.
+- `index.md` zeigt alle Demos mit dem Medic-Profil. Globale Menüs folgen
+  den Verzeichnissen `themes/`, `services/` und `misc/`. Ihre `index.md` und
+  die verlinkten Seiten erhalten `ptags: [nav]`.
+- Pro Theme liegen Startseite und Unterseiten in `themes/<name>/`. Auf jeder
+  Seite `demo_navigation_root: themes/<name>` ohne abschließenden Slash setzen.
+  Die Startseite `index.md` trägt den Theme-Namen als `nav_title`. Im lokalen
+  Menü gelten `short_title` und `order`. `footer-nav` ergänzt den lokalen Footer.
+  Das gemeinsame Profil in `_config.yml` am Theme-Verzeichnis festlegen.
+- Services und Misc erben Medic und verwenden die globale Navigation.
+  Keine Permalinks setzen. Bei Übernahme in eine Kundenwebsite
+  `demo_navigation_root`, `layout_override` und Demo-Links entfernen.
+- Terminlinks führen über `misc/termin-redirect.md`. Nur dort das Ziel aus
+  `standorte.default.termin_url` auswerten.
 
 ## Abstände in den Vorlagen
 

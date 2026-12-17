@@ -79,7 +79,7 @@
       <section aria-labelledby="footer-raven-contact">
         <h3 id="footer-raven-contact" class="raven-footer__section-title">Kontakt</h3>
         <div class="raven-footer__links">
-          <a href="{{ '/termin' | relative_url | escape }}" class="raven-footer__cta">Termin buchen</a>
+          <a href="{{ '/misc/termin-redirect.html' | relative_url | escape }}" class="raven-footer__cta">Termin buchen</a>
           {% if location.phone1 and location.phone1 != empty %}
           <a href="tel:{{ location.phone1 | escape }}">{{ location.phone1_text | default: location.phone1 | escape }}</a>
           {% endif %}
@@ -92,10 +92,10 @@
       <section aria-labelledby="footer-raven-legal">
         <h3 id="footer-raven-legal" class="raven-footer__section-title">Navigation</h3>
         <ul class="raven-footer__links">
-        {% if navigation_root == empty %}
+        {% if demo_navigation_root == empty %}
           {% include components/navigation/footer.html tag="footer-nav" show_icons=false %}
         {% else %}
-          {% include components/navigation/footer.html tag="footer-nav" root=navigation_root show_icons=false %}
+          {% include components/navigation/footer.html tag="footer-nav" root=demo_navigation_root show_icons=false %}
         {% endif %}
         </ul>
       </section>

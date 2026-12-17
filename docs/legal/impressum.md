@@ -1,7 +1,6 @@
 ---
 meta-description: "Impressum von Erika Musterfrau – Musterpraxis in Musterstadt. Rechtliche Angaben und Kontaktinformationen."
 layout: legal/impressum
-permalink: /impressum
 published: true
 title: Impressum
 order: 0

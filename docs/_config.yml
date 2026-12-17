@@ -23,27 +23,31 @@ defaults:
       layout: default
       body_class: "variant-default color-default font-default"
 
-  # Alle Beispiele nutzen den Medic-Rahmen mit ihrem eigenen Profil.
+  # Medic, Services und Misc erben das Standardprofil.
+  - scope:
+      path: "themes/dommer"
+    values:
+      body_class: "variant-dommer color-dommer font-dommer"
+  - scope:
+      path: "themes/mueller"
+    values:
+      body_class: "variant-default color-mueller font-mueller"
   - scope:
       path: "themes/epraxis"
     values:
       body_class: "variant-epraxis color-epraxis font-epraxis"
-      brand_url: /themes/epraxis/epraxis-start.html
   - scope:
       path: "themes/osman"
     values:
       body_class: "variant-osman color-osman font-osman"
-      brand_url: /themes/osman/osman-start.html
   - scope:
       path: "themes/raven"
     values:
       body_class: "variant-raven color-raven font-raven"
-      brand_url: /themes/raven/raven-start.html
   - scope:
       path: "themes/unify"
     values:
       body_class: "variant-unify color-unify font-unify"
-      brand_url: /themes/unify/unify-start.html
 
 collections:
     elements:

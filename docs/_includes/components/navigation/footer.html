@@ -23,7 +23,7 @@ Optional:
         {%- assign all_footer_items = all_footer_items | where_exp: "item", "item.ptags contains include.tag" -%}
     {%- endif -%}
 {%- else -%}
-    {%- assign all_footer_items = site.posts | concat: site.pages | where_exp: "item", "item.navigation_root == nil" -%}
+    {%- assign all_footer_items = site.posts | concat: site.pages | where_exp: "item", "item.demo_navigation_root == nil" -%}
 {%- endif -%}
 {%- assign footer_items = all_footer_items -%}
 {%- if include.tag -%}

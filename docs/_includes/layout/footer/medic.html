@@ -3,10 +3,10 @@
     <address class="small mb-0">{{ location.name | escape }}{% if location.street %} · {{ location.street | escape }}{% endif %}{% if location.city %} · {{ location.zip | escape }} {{ location.city | escape }}{% endif %}</address>
     <nav aria-label="Footer-Navigation">
       <ul class="list-unstyled d-flex flex-wrap justify-content-center gap-3 mb-0">
-        {% if navigation_root == empty %}
+        {% if demo_navigation_root == empty %}
           {% include components/navigation/footer.html tag="footer-nav" show_icons=false %}
         {% else %}
-          {% include components/navigation/footer.html tag="footer-nav" root=navigation_root show_icons=false %}
+          {% include components/navigation/footer.html tag="footer-nav" root=demo_navigation_root show_icons=false %}
         {% endif %}
       </ul>
     </nav>

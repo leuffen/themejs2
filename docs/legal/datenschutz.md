@@ -1,6 +1,5 @@
 ---
 layout: legal/legal
-permalink: /datenschutz
 title: Datenschutz
 meta-description: "Ihre Daten sind bei uns sicher! \U0001F512 Datenschutz nach DSGVO –
   vertraulich, transparent & evidenzbasiert. Mehr erfahren auf unserer Datenschutz-Seite."

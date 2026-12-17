@@ -22,7 +22,7 @@
       <nte-icon class="bi bi-geo-alt" aria-hidden="true"></nte-icon>
       {{ location.street | escape }} {{ location.zip | escape }} {{ location.city | escape }}
     </a>
-    <a slot="end" href="{{ '/termin' | relative_url }}" class="btn btn-primary btn-sm">
+    <a slot="end" href="{{ '/misc/termin-redirect.html' | relative_url }}" class="btn btn-primary btn-sm">
       <nte-icon class="bi bi-calendar-check" aria-hidden="true"></nte-icon> Termin online buchen
     </a>
   </nte-navbar-line>
@@ -31,9 +31,9 @@
     {% include fragments/logo.html href=brand_url %}
     <nte-nav id="nav-horizontal" slot="end" class="nav-horizontal -default-dark"
              aria-label="Hauptnavigation" style="--nte-nav-flow: row; --nte-nav-align: stretch; width: auto">
-      {% include components/navigation/main.html tag="nav" root=navigation_root %}
-      {% if navigation_root != empty %}
-        <nte-nav-item href="{{ '/themes/' | relative_url }}" style="--order: 90">Alle Demos</nte-nav-item>
+      {% include components/navigation/main.html tag="nav" root=demo_navigation_root %}
+      {% if demo_navigation_root != empty %}
+        <nte-nav-item href="{{ '/' | relative_url }}" style="--order: 90">Alle Demos</nte-nav-item>
       {% endif %}
     </nte-nav>
     <nte-burger slot="end" aria-label="Navigation öffnen"

@@ -12,7 +12,7 @@ Hauptnavigation. Das Offcanvas bleibt ein Geschwisterelement der Navbar.
 Kontaktlinks und Modifier direkt im Include bearbeiten. E-Mail und Kartenlink
 durch Entfernen der Klasse `d-none` einblenden. Für das Logo nur
 `fragments/logo.html` verwenden. Die einzige Liquid-Bedingung im Navbar-Include
-zeigt „Alle Demos“ bei gesetztem `navigation_root`. Keine zusätzlichen Schalter
+zeigt „Alle Demos“ bei gesetztem `demo_navigation_root`. Keine zusätzlichen Schalter
 oder auskommentierten Alternativen anlegen. `navbar: none` blendet
 die gesamte Navigation einschließlich Meldungszeile und mobilem Menü aus.
 
