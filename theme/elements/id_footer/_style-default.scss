@@ -1,6 +1,6 @@
-// Layout und Abspann teilen eine Kante. Das Profil liefert nur die Vorgaben.
+// Alle Footer verwenden dieselben Gruppen. CTA und Abschlusszeile sind optional.
 @mixin style-default() {
-  #footer:is(.style-default, .style-raven) {
+  #footer:is(.style-default, .style-medic, .style-raven, .style-leuffen) {
     --footer-background: var(--nt-primary);
     --footer-text-color: var(--nt-text-on-primary);
     --footer-border: 0;
@@ -12,11 +12,17 @@
 
     a:not(.btn) { color: inherit; }
     a:is(:hover, :focus-visible) { text-decoration: underline; }
+    .link-accent { font-weight: 600; }
 
-    > .footer-groups, > .leuffen-footer > .credits {
+    > .cta, > .footer-groups, > .bottom, > .leuffen-footer > .credits {
       inline-size: min(100%, var(--nt-container-width));
       margin-inline: auto;
       box-sizing: border-box;
+    }
+
+    > .cta, > .footer-groups, > .bottom {
+      gap: var(--footer-gap);
+      padding-block: var(--nt-space-3);
     }
 
     > .footer-groups {
@@ -24,32 +30,64 @@
       flex-direction: column;
       align-items: center;
       text-align: center;
-      gap: var(--footer-gap);
-      padding-block: var(--nt-space-3);
 
       &.desktop {
-        flex-direction: row;
+        flex-flow: row wrap;
         justify-content: space-between;
         text-align: start;
       }
 
       &.desktop:has(> address:first-child) { flex-direction: row-reverse; }
+
+      > section > :is(h2, h3) {
+        margin: 0 0 var(--nt-space-3);
+        color: inherit;
+        font-size: var(--nt-font-size-small);
+        text-transform: uppercase;
+        letter-spacing: .12em;
+      }
+
+      .links {
+        display: grid;
+        gap: var(--nt-space-2);
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+
+      > nav > .links {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: var(--nt-space-3);
+      }
     }
 
-    > .footer-groups > section > h3 {
-      margin: 0 0 var(--nt-space-3);
-      color: inherit;
-      font-size: var(--nt-font-size-small);
-      text-transform: uppercase;
-      letter-spacing: .12em;
-    }
-
-    > .footer-groups > section > .links {
+    > .cta {
       display: grid;
-      gap: var(--nt-space-2);
-      list-style: none;
-      margin: 0;
-      padding: 0;
+      align-items: center;
+      border-bottom: 1px solid color-mix(in srgb, currentColor 12%, transparent);
+
+      p { margin: 0; color: inherit; }
+      strong { color: inherit; }
+      .btn { justify-self: start; }
+
+      &.desktop {
+        grid-template-columns: minmax(0, 1fr) auto;
+        .btn { justify-self: end; }
+      }
+    }
+
+    > .bottom, > .bottom > :is(.meta, .social) {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--nt-space-4);
+    }
+
+    > .bottom {
+      justify-content: space-between;
+      border-top: 1px solid color-mix(in srgb, currentColor 12%, transparent);
     }
   }
 }

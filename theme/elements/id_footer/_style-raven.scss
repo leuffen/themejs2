@@ -23,7 +23,9 @@
       }
     }
 
-    #footer-raven-brand {
+    > .footer-groups > nav > .links { display: grid; justify-content: start; }
+
+    > .footer-groups > section > strong {
       display: block;
       margin-block-end: var(--nt-space-3);
       font-size: var(--nt-fs-h3);
@@ -31,7 +33,7 @@
       text-transform: uppercase;
     }
 
-    > .footer-groups > section > .links a { text-decoration: none; }
-    > .footer-groups > section > .links a:is(:hover, :focus-visible) { text-decoration: underline; }
+    > .footer-groups .links a { text-decoration: none; }
+    > .footer-groups .links a:is(:hover, :focus-visible) { text-decoration: underline; }
   }
 }
