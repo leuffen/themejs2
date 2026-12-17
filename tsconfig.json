@@ -15,6 +15,10 @@
     "skipDefaultLibCheck": true,
     "baseUrl": ".",
     "paths": {
+      // Testet die Discovery-API vor dem Release direkt aus dem Nextrap-Workspace.
+      "@nextrap/nte-theme-switcher": [
+        "workspaces/nextrap-monorepo/nextrap-elements/nte-theme-switcher/index.ts"
+      ],
       // Nutzt bis zum Paketrelease den lokalen Einstieg der Icon-Komponente.
       "@nextrap/nte-icon": ["workspaces/nextrap-monorepo/nextrap-elements/nte-icon/index.ts"],
       // Nur die zur Flow-Migration geänderten Runtime-Layouts nutzen die Preview-Quellen.
