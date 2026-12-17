@@ -15,6 +15,7 @@
 
   > p > .btn {
     --nt-btn-padding-y: var(--nt-space-3);
+    width: 100%;
     min-inline-size: 0;
     margin: 0;
     gap: var(--nt-space-2);
@@ -36,6 +37,7 @@
     flex-direction: row;
 
     > .btn {
+      width: auto;
       flex: 1 1 0;
       flex-direction: column;
     }
