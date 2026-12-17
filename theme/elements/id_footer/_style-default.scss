@@ -13,13 +13,13 @@
     a:not(.btn) { color: inherit; }
     a:is(:hover, :focus-visible) { text-decoration: underline; }
 
-    .footer-groups, .leuffen-footer__content {
+    > .footer-groups, > .leuffen-footer > .credits {
       inline-size: min(100%, var(--nt-container-width));
       margin-inline: auto;
       box-sizing: border-box;
     }
 
-    .footer-groups {
+    > .footer-groups {
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -33,10 +33,10 @@
         text-align: start;
       }
 
-      &.site-footer__content.desktop { flex-direction: row-reverse; }
+      &.desktop:has(> address:first-child) { flex-direction: row-reverse; }
     }
 
-    .raven-footer__section-title {
+    > .footer-groups > section > h3 {
       margin: 0 0 var(--nt-space-3);
       color: inherit;
       font-size: var(--nt-font-size-small);
@@ -44,7 +44,7 @@
       letter-spacing: .12em;
     }
 
-    .raven-footer__links {
+    > .footer-groups > section > .links {
       display: grid;
       gap: var(--nt-space-2);
       list-style: none;

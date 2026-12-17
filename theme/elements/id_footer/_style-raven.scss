@@ -7,7 +7,7 @@
     --footer-border: var(--nt-border-width) solid var(--nt-border);
     --footer-gap: var(--nt-spacing-layout);
 
-    .footer-groups {
+    > .footer-groups {
       display: grid;
       padding-block: var(--nt-space-7);
       align-items: start;
@@ -23,7 +23,7 @@
       }
     }
 
-    .raven-footer__brand strong {
+    #footer-raven-brand {
       display: block;
       margin-block-end: var(--nt-space-3);
       font-size: var(--nt-fs-h3);
@@ -31,7 +31,7 @@
       text-transform: uppercase;
     }
 
-    .raven-footer__links a { text-decoration: none; }
-    .raven-footer__links a:is(:hover, :focus-visible) { text-decoration: underline; }
+    > .footer-groups > section > .links a { text-decoration: none; }
+    > .footer-groups > section > .links a:is(:hover, :focus-visible) { text-decoration: underline; }
   }
 }

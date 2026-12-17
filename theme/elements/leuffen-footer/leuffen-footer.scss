@@ -18,30 +18,30 @@
   }
 
   // Gleich breite Außenspalten halten das Logo exakt in der Mitte.
-  &__content {
+  > .credits {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
     align-items: center;
     gap: var(--nt-spacing-control);
   }
 
-  &__copyright {
+  .copyright {
     text-align: left;
     overflow-wrap: anywhere;
   }
 
   @container (max-width: 36rem) {
-    .leuffen-footer__copyright {
+    .copyright {
       grid-column: 1 / -1;
       text-align: center;
     }
 
-    .leuffen-footer__brand { grid-column: 2; }
-    .leuffen-footer__edit { grid-column: 3; }
+    .brand { grid-column: 2; }
+    .edit { grid-column: 3; }
   }
 
   // Hält das Stift-Icon dezent und hebt es bei Hover oder Tastaturfokus hervor.
-  &__edit {
+  .edit {
     justify-self: end;
 
     &:not(:hover, :focus-visible) svg {
@@ -50,8 +50,8 @@
   }
 
   // Hält Marke und Bearbeitungsicon auf derselben Höhe.
-  &__brand,
-  &__edit {
+  .brand,
+  .edit {
     display: inline-flex;
     align-items: center;
     gap: var(--nt-spacing-control);
@@ -60,7 +60,7 @@
   }
 
   // Legt beide Logos übereinander und wechselt bei Hover und Tastaturfokus.
-  &__logo {
+  .logo {
     display: inline-grid;
 
     img {
@@ -73,14 +73,14 @@
     }
   }
 
-  &__logo-soft {
+  .logo-soft {
     filter: var(--leuffen-footer-logo-filter, none);
     opacity: 0.65;
   }
-  &__logo-full { opacity: 0; }
+  .logo-full { opacity: 0; }
 
-  &__brand:is(:hover, :focus-visible) {
-    .leuffen-footer__logo-soft { opacity: 0; }
-    .leuffen-footer__logo-full { opacity: 1; }
+  .brand:is(:hover, :focus-visible) {
+    .logo-soft { opacity: 0; }
+    .logo-full { opacity: 1; }
   }
 }
