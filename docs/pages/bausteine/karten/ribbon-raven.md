@@ -1,8 +1,8 @@
 ---
-layout: website-default
+layout_override:
+  header: none
 title: Ribbon im Theme Raven
 body_class: "variant-raven color-raven font-raven"
-show_title: false
 ---
 
 # Ribbon im Theme Raven

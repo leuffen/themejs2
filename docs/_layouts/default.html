@@ -1,0 +1,49 @@
+---
+layout: blank
+# Website-Defaults. none oder null blendet den jeweiligen Bereich aus.
+navbar: medic   # medic | leuffen | none
+header: dommer  # dommer
+footer: medic   # medic | raven | leuffen | none
+---
+{% comment %}Nur Demo-Seiten überschreiben einzelne Werte. Explizites null bleibt erhalten.{% endcomment %}
+{% assign navbar = layout.navbar %}
+{% assign header = layout.header %}
+{% assign footer = layout.footer %}
+{% if page.layout_override contains 'navbar' %}{% assign navbar = page.layout_override.navbar %}{% endif %}
+{% if page.layout_override contains 'header' %}{% assign header = page.layout_override.header %}{% endif %}
+{% if page.layout_override contains 'footer' %}{% assign footer = page.layout_override.footer %}{% endif %}
+
+<!-- Initialisiert den editierbaren Website-Frame mit den Daten des gewählten Standorts. -->
+{% assign demo_navigation_root = page.demo_navigation_root | default: '' %}
+{% assign brand_url = demo_navigation_root | append: '/' | relative_url %}
+{% assign location_id = page.location_id | default: 'default' %}
+{% assign location = site.data.general.standorte[location_id] | default: site.data.general.standorte.default %}
+
+{% comment %}Der Dommer-Intro-Button darf auf Seiten ohne Header umbrechen.{% endcomment %}
+<div{% unless header == 'dommer' %} class="dommer-frame-landing"{% endunless %}>
+{% if navbar == 'medic' %}
+  {% include layout/navbar/medic.html %}
+{% elsif navbar == 'leuffen' %}
+  {% include layout/navbar/leuffen.html %}
+{% endif %}
+
+{% comment %}Rechtslayouts geben den Titel im eigenen Inhalt aus.{% endcomment %}
+{% if header == 'dommer' and layout.show_title != false %}
+  {% include layout/header/dommer.html %}
+{% endif %}
+
+<!-- Lässt Content Pane die bestehenden Markdown-Sections unverändert aufbauen. -->
+<main id="main" class="mx-auto">
+  <tj-content-pane pre-parser="text-block">
+    {{ content }}
+  </tj-content-pane>
+</main>
+
+{% if footer == 'medic' %}
+  {% include layout/footer/medic.html %}
+{% elsif footer == 'raven' %}
+  {% include layout/footer/raven.html %}
+{% elsif footer == 'leuffen' %}
+  {% include layout/footer/leuffen.html %}
+{% endif %}
+</div>

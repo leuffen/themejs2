@@ -1,0 +1,139 @@
+---
+demo_navigation_root: themes/mueller
+ptags: [arzt, nav, footer-nav]
+order: 3
+nav_title: Müller
+short_title: Startseite
+title: Theme Müller
+description: "Meta Description Text"
+pid: site
+layout_override:
+  header: none
+---
+
+---
+{: layout="2;ntl-hero"}
+
+![](https://cdn.leuffen.de//leu-stock/v2/31/c_gfedcba/AdobeStock_114414482.webp)
+{: slot="bg"}
+
+---
+{: layout="2.5;.hero-box"}
+
+**Arztpraxis Dr. med. Max Mustermann**
+
+# Ihre Praxis für Innere Medizin und Diabetologie in Musterstadt
+{: layout="3"}
+
+[Jetzt Termin online vereinbaren]({{ '/themes/mueller/kontakt.html' | relative_url }}){: .btn .btn-primary .btn-lg}
+
+---
+{: layout="2;ntl-card-row.style-ribbon.align-buttons"}
+
+### Aktuelles
+
+<leuffen-announcements class="style-single-line" type="vacation" display-mode="title"></leuffen-announcements>
+
+### Notfall?
+
+Außerhalb der Öffnungszeiten erreichen Sie den Notdienst unter [112](tel:112).
+
+### Unsere Sprechzeiten
+
+{% include components/site/opening-hours.html class="table style-open-hours open-hours-compact mueller-start-hours" %}
+
+---
+{: layout="/2;"}
+
+<leuffen-announcements class="container style-full-output-box" type="info" display-mode="full"></leuffen-announcements>
+
+## Ein Herz für Sie und Ihre Gesundheit
+{: layout="ntl-2col.default-framed" data-kicker="Arztpraxis Dr. med. Max Mustermann in Musterstadt" }
+
+Wir bieten erstklassige medizinische Leistungen auf höchstem Niveau im Bereich
+Innere Medizin und Diabetologie. Professionelle Betreuung,
+Früherkennungsuntersuchungen, Individualprophylaxe, hochwertige Behandlungen und
+mehr.
+
+[Kontaktieren Sie uns für einen Termin!]({{ '/themes/mueller/kontakt.html' | relative_url }}){: .btn .btn-primary}
+
+![](https://cdn.leuffen.de//leu-stock/v2/32/304-205_gfedcba/AdobeStock_138200241.webp)
+
+## Unsere Behandlungen
+{: layout="ntl-card-row" section-style="--cols: 4;"}
+
+### Innere Medizin
+
+![Ultraschall des Halses](https://cdn.leuffen.de//leu-stock/v2/56/1048-699_gfedcba/woman-getting-her-neck-examined-by-female-doctor-u-2022-05-31-02-21-32-utc.webp)
+
+Wir sind spezialisiert auf die Versorgung im Bereich Innere Medizin.
+
+- Diagnostik von Herz-Kreislauf-Erkrankungen
+- Allgemeine Gesundheitsuntersuchung
+- Lungenfunktionstests
+- Sonographische Untersuchungen
+- Beratung und Therapie bei gastroenterologischen Beschwerden
+
+[]({{ '/themes/mueller/leistungen.html' | relative_url }}){: slot="link" }
+
+### Diabetologie
+
+![Blutzuckeruntersuchung am Finger](https://cdn.leuffen.de//leu-stock/v2/9/1024-683_gfedcba/AdobeStock_417585744.webp)
+
+Wir sind spezialisiert in der Versorgung und Betreuung von Diabetespatienten.
+
+- Diagnostik von Diabetes mellitus und verwandten Störungen
+- Individuelle Therapieplanung und -anpassung
+- Kontinuierliche Überwachung und Management von Diabetes-Komplikationen
+- Schulung und Aufklärung
+- Interdisziplinäre Zusammenarbeit
+
+[]({{ '/themes/mueller/leistungen.html' | relative_url }}){: slot="link" }
+
+### Adipositasbehandlung
+
+![](https://cdn.leuffen.de//leu-stock/v2/91/71-24_gfedcba/obese-woman-with-fat-belly-in-dieting-concept-2023-01-18-01-36-31-utc.webp)
+
+Wir bieten Ihnen eine umfassende
+Betreuung und Unterstützung auf Ihrem Weg zur Gewichtsreduktion.
+
+- Konservative Therapie
+- Chirurgische Therapie
+- Vorsorge
+- Nachsorge
+
+[]({{ '/themes/mueller/leistungen.html' | relative_url }}){: slot="link" }
+
+---
+{: layout="2;ntl-2col.style-testimonial"}
+
+![Platzhalter für das Arztporträt](https://cdn.leuffen.de//leu-stock/v2/164/107-92_ba/default-person-male.webp)
+
+„Zuwendung, Vertrauen und Einfühlung bilden die Grundpfeiler meiner Praxis. Ich
+kümmere mich nicht nur um Ihre Gesundheit, sondern begleite Sie auch mit
+Verständnis und Fürsorge. Mit modernen Innovationen und umfassender Vorsorge sorge
+ich für Ihr Wohlbefinden. In meiner Praxis finden Sie eine Atmosphäre der
+Geborgenheit, in der Sie sich rundum wohlfühlen können. Ihre Gesundheit steht bei
+mir im Mittelpunkt. Vertrauen Sie auf meine Expertise und lassen Sie sich
+einfühlsam behandeln.“
+
+— Dr. med. Max Mustermann
+
+## Ein Team mit Herz
+{: layout="ntl-2col.default-framed" data-kicker="Ein kompetentes Team für moderne Medizin" }
+
+![Symbolbild eines Praxisteams](https://cdn.leuffen.de//leu-stock/v2/14/251-167_gfedcba/professional-team-of-dentists-and-assistants-posin-2022-05-30-22-50-17-utc.webp)
+
+
+
+Sie werden in unserer Praxis von einem kompetenten Team behandelt.
+
+Unterstützt werden die Behandler durch ein intensiv geschultes und langjährig
+erfahrenes Team von medizinischen Assistenten.
+
+[Mehr zu uns...]({{ '/themes/mueller/' | relative_url }}){: .btn .btn-primary }
+
+## Sie haben Fragen? Wir helfen gerne weiter
+{: layout="ntl-2col.style-cta" section-style="--cols: 12;"}
+
+[Kontakt]({{ '/themes/mueller/kontakt.html' | relative_url }}){: .btn .btn-primary .btn-lg}

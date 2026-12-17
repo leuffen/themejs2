@@ -59,7 +59,7 @@ z. B. `table.style-open-hours.open-hours-dark`.
 ### § 4.4 Gemeinsame Klassen
 
 Flach unter `classes/`, auf Element begrenzen; Präfix ohne `ntl-`/`nte-`,
-z. B. `.hero-box`, `.hero-button-bar`.
+z. B. `.hero-box`.
 
 ### § 4.5 Usage-Dokumentation
 

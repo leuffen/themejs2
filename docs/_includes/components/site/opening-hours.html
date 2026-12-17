@@ -2,11 +2,17 @@
 Renders opening hours as a semantic table.
 
 Optional:
-- hours: collection of rows with day and time; defaults to site.data.openhours.table
-- class: CSS class; defaults to "style-open-hours"
+- standort: key in site.data.openhours.standorte; defaults to "default" (site.data.openhours.table)
+- hours: collection of rows with day and time; overrides the selected location table
+- class: CSS class; defaults to "opening-hours"
 {%- endcomment -%}
-{%- assign hours = include.hours | default: site.data.openhours.table -%}
-{%- assign table_class = include.class | default: "style-open-hours" -%}
+{%- assign standort = include.standort | default: "default" -%}
+{%- assign location_hours = site.data.openhours.table -%}
+{%- if standort != "default" -%}
+  {%- assign location_hours = site.data.openhours.standorte[standort].table -%}
+{%- endif -%}
+{%- assign hours = include.hours | default: location_hours -%}
+{%- assign table_class = include.class | default: "opening-hours" -%}
 {%- if hours and hours != empty -%}
 <table class="{{ table_class | escape }}">
   <tbody>

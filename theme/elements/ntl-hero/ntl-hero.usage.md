@@ -13,10 +13,9 @@ Wird von `theme/index.scss` geladen. Consumer verwenden ausschließlich
 ## Gemeinsame Unterelemente
 
 `.hero-box` gehört an den Inhaltskasten innerhalb von `ntl-hero` und
-legt eine halbtransparente Fläche hinter den Inhalt. `.hero-button-bar`
-gehört an den Container der Button-Gruppe. Links mit `.btn` werden in
-Absätzen gruppiert und brechen bei wenig Platz um. Beide Klassen sind
-unabhängig von `style-*`.
+legt eine halbtransparente Fläche hinter den Inhalt. Die eigenständige
+[Hero-Button-Bar](../hero-button-bar/hero-button-bar.usage.md) gruppiert
+Buttons je Absatz und lässt sich mit jedem Hero-Style kombinieren.
 
 ## Beispiel
 

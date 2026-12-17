@@ -1,0 +1,45 @@
+.hero-button-bar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--nt-space-3);
+  inline-size: 100%;
+
+  // Jeder Markdown-Absatz bildet eine eigene Gruppe.
+  > p {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--nt-space-3);
+    margin: 0;
+  }
+
+  > p > .btn {
+    --nt-btn-padding-y: var(--nt-space-3);
+    width: 100%;
+    min-inline-size: 0;
+    margin: 0;
+    gap: var(--nt-space-2);
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  > p > .btn > nte-icon {
+    --nte-icon-size: 1.8rem;
+    flex: none;
+  }
+
+  // Alle Absätze übernehmen die Höhe der höchsten Button-Reihe.
+  &.desktop {
+    grid-auto-rows: 1fr;
+  }
+
+  &.desktop > p {
+    flex-direction: row;
+
+    > .btn {
+      width: auto;
+      flex: 1 1 0;
+      flex-direction: column;
+    }
+  }
+}

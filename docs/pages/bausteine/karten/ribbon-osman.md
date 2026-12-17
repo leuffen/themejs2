@@ -1,8 +1,8 @@
 ---
-layout: website-default
+layout_override:
+  header: none
 title: Ribbon im Theme Osman
 body_class: "variant-osman color-osman font-osman"
-show_title: false
 ---
 
 # Ribbon im Theme Osman

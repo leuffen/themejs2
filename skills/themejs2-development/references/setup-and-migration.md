@@ -21,7 +21,7 @@ Migration der Body-Klassen:
 | `variant-dommer` | `variant-dommer color-dommer font-dommer` |
 | `variant-osman` | `variant-osman color-osman font-osman` |
 | `variant-epraxis` | `variant-epraxis color-epraxis font-epraxis` |
-| `variant-unify` | `variant-unify color-unify font-unify` |
+| `variant-leuffen` | `variant-leuffen color-leuffen font-leuffen` |
 
 Kundenprojekte und Layout-Kette prüfen; alte Müller-Klasse entfällt.
 Ohne aktive Profile gelten gemeinsame Element-Basis und Nextrap-Defaults.

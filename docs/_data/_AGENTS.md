@@ -1,0 +1,49 @@
+# Zentrale Website-Daten
+
+- Praxisstammdaten, Standorte und Branding: `general.yml`.
+- Öffnungszeiten, Urlaubs- und Vertretungsmeldungen: `openhours.yml`.
+- Vor Änderungen die zur Datei gehörenden Sidecars vollständig lesen:
+  `general.yml.d.json` bzw. `openhours.yml.d.json`. Schlüssel, Datentypen
+  und Datenstruktur erhalten.
+
+## general.yml
+
+- pagebuilder_link löschen - ist nur für testzwecke da
+- subscription_id: Anpassen an die, die vom Pagebuilder mitgeliefert wird
+- site_base_url: Wenn keine Domain angegeben: https://www.unknown-domain.de
+
+## Logo
+
+`general.yml` steuert das Branding von Navbar und Loader über drei
+zusammenhängende Felder. Beide verwenden `fragments/logo.html`.
+
+| Feld | Funktion |
+| --- | --- |
+| `logoimg` | Bild-URL oder relativer Bildpfad; leer oder null = kein Bild. |
+| `logoalt` | Titel; bei reinem Bildlogo dessen Alt-Text. |
+| `logosub` | Optionale Subline; mit Bild aktiviert sie zusätzlich den Text. |
+
+### Textlogo ohne Bild
+
+- Wenn `logoimg` leer ist, `logoalt` und `logosub` beide befüllen.
+- `logoalt` wird groß dargestellt: eine sinnvolle Oberzeile mit möglichst höchstens
+  15 Zeichen wählen. Längere Praxisnamen an einer Wortgrenze aufteilen, nicht
+  abschneiden. `logosub` nimmt den restlichen Praxisnamen, den Namen der
+  behandelnden Person oder die bestätigte Berufsbezeichnung auf.
+- Beispiele (`logoalt` / `logosub`): „Neurologische“ / „Gemeinschaftspraxis Wiehl“
+  oder „Hausarztpraxis“ / bestätigter Name bzw. Berufsbezeichnung.
+
+### Varianten
+
+| logoimg | logoalt | logosub | Darstellung |
+| --- | --- | --- | --- |
+| /assets/logo.svg | Musterpraxis | null | Nur Bild mit Alt-Text. |
+| /assets/signet.svg | Musterpraxis | Orthopädie | Bild links, Titel und Subline rechts. |
+| null | Musterpraxis | Orthopädie | Titel und Subline ohne Bild. |
+
+Leere Felder erzeugen keine leeren Elemente. Ohne Bild und Subline
+erscheint nur der Titel. Sind alle Felder leer, entfällt das Branding.
+Bei Bild und sichtbarem Titel bleibt das Bild-Alt-Attribut leer, um
+doppelte Screenreader-Ausgaben zu vermeiden. Die Bildpfade in den
+Beispielen sind Platzhalter; nur vorhandene Bilder oder gültige URLs
+eintragen. `standorte.*.name` bleibt unabhängig vom Branding.

@@ -1,0 +1,44 @@
+{%- comment -%}
+  Gemeinsames Logo für Navbar und Loader. Die Business-Navigation übergibt eine Wortmarke.
+{%- endcomment -%}
+{%- if include.wordmark -%}
+  <a slot="start" class="brand-logo brand-wordmark" href="{{ include.href | escape }}" aria-label="{{ include.wordmark | escape }} Startseite">
+    <span class="brand-mark" aria-hidden="true">{{ include.wordmark | slice: 0 | escape }}</span><span>{{ include.wordmark | slice: 1, include.wordmark.size | escape }}</span>
+  </a>
+{%- else -%}
+{%- assign logo_img = site.data.general.logoimg | default: '' | strip -%}
+{%- assign logo_alt = site.data.general.logoalt | default: '' | strip -%}
+{%- assign logo_sub = site.data.general.logosub | default: '' | strip -%}
+{%- if logo_img != empty or logo_alt != empty or logo_sub != empty -%}
+  {%- if include.href -%}
+    <a slot="start" class="brand-logo brand-logo-element" href="{{ include.href | escape }}">
+  {%- else -%}
+    <div class="brand-logo-element">
+  {%- endif -%}
+    {%- if logo_img != empty -%}
+      {%- assign logo_img_prefix = logo_img | slice: 0, 2 -%}
+      {%- unless logo_img contains '://' or logo_img_prefix == '//' -%}
+        {%- assign logo_img = logo_img | relative_url -%}
+      {%- endunless -%}
+      <img src="{{ logo_img | escape }}" alt="{% if logo_sub == empty %}{{ logo_alt | escape }}{% endif %}"
+           loading="eager"{% if include.fetchpriority %} fetchpriority="{{ include.fetchpriority | escape }}"{% endif %}>
+    {%- endif -%}
+    {%- if logo_img == empty or logo_sub != empty -%}
+      {%- if logo_alt != empty or logo_sub != empty -%}
+        <span class="brand-logo-text">
+          {%- if logo_alt != empty -%}
+            <span class="brand-logo-title">{{ logo_alt | escape }}</span>
+          {%- endif -%}
+          {%- if logo_sub != empty -%}
+            <span class="brand-logo-sub">{{ logo_sub | escape }}</span>
+          {%- endif -%}
+        </span>
+      {%- endif -%}
+    {%- endif -%}
+  {%- if include.href -%}
+    </a>
+  {%- else -%}
+    </div>
+  {%- endif -%}
+{%- endif -%}
+{%- endif -%}

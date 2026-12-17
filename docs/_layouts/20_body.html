@@ -3,7 +3,7 @@ layout: 10_blanc
 ---
 
 
-<!-- Übernimmt die Body Classes direkt aus dem Front Matter. -->
+<!-- Die Demo übernimmt das Profil der jeweiligen Beispielseite. -->
 <body class="{{ page.body_class | escape }}">
 {% include fragments/loader.html %}
 <tj-loader>
@@ -15,17 +15,25 @@ layout: 10_blanc
 </tj-loader>
 <tj-loader-scroll-restore></tj-loader-scroll-restore>
 
-<!-- Schaltet die vorhandenen Theme-Profile unabhängig am Body um. -->
+<!-- Ein gemeinsamer Switcher für Variant, Markenpalette und Schriftfamilie. -->
 <nte-theme-switcher
-    data-variant="variant-default variant-dommer variant-epraxis variant-osman variant-raven variant-unify"
-    data-color="color-default color-dommer color-epraxis color-mueller color-osman color-raven color-unify
+    data-variant="variant-default variant-dommer variant-epraxis variant-osman variant-raven variant-leuffen"
+    data-color="color-default color-dommer color-epraxis color-mueller color-osman color-raven color-leuffen
                 color-petrol color-terracotta color-violet color-nord-dark
                 color-pink color-tropical color-electric color-saffron"
-    data-font="font-default font-dommer font-epraxis font-mueller font-osman font-raven font-unify
+    data-font="font-default font-dommer font-epraxis font-mueller font-osman font-raven font-leuffen
                font-editorial font-organic font-digital font-minimal
-               font-classic font-heritage font-modern">
+               font-classic font-heritage font-modern"
+    target="body">
 </nte-theme-switcher>
 <nte-feedback></nte-feedback>
+
+{% comment %}
+Aktiviert den seitlichen Doctolib-Schnellzugriff. Vor dem Entfernen dieses Kommentarblocks
+im Include den Platzhalter des Nachrichtenlinks durch die URL des Doctolib-Profils ersetzen.
+Der Terminlink führt zentral auf /misc/termin-redirect.html.
+{% include vendor/doctolib/doctolib-button-sidebar.html %}
+{% endcomment %}
 
 <!-- Stellt die bisherigen seitenweiten Meldungen nach dem Inhalt bereit. -->
 <leuffen-vacation-modal></leuffen-vacation-modal>

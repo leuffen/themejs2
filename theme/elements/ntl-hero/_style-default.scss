@@ -2,8 +2,51 @@
 
 // Registriert die vollständige Komposition am gewählten Element.
 @mixin style-default() {
-  // Lädt die native Standarddarstellung.
   ntl-hero.style-default {
     @include hero.default-style($background: var(--nt-surface-muted));
+
+    // Das Bild füllt den Hero. Die Box im Grid darf ihn über die Viewporthöhe hinaus vergrößern.
+    &:has(> .hero-box) {
+      &::part(root) {
+        height: auto;
+        min-height: clamp(var(--min-height), 100vh - var(--height-offset, 0px), var(--max-height));
+        max-height: none;
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      &::part(wrapper) {
+        max-width: 100%;
+      }
+
+      > .hero-box {
+        box-sizing: border-box;
+        overflow-wrap: anywhere;
+      }
+
+      // Im mobilen Modus folgen Bild und Box standardmäßig im normalen Fluss.
+      &[mode="mobile"]:not(.default-box-overlay) {
+        &::part(root) {
+          display: flex;
+          flex-direction: column;
+          min-height: 0;
+        }
+
+        &::part(background) {
+          position: static;
+          height: auto;
+        }
+
+        > p[slot="bg"] {
+          margin: 0;
+          height: auto;
+
+          > img {
+            display: block;
+            height: auto;
+            aspect-ratio: 1.36;
+          }
+        }
+      }
+    }
   }
 }

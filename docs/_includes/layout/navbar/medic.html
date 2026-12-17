@@ -1,0 +1,49 @@
+<nte-navbar id="navbar" class="style-default default-sticky -default-dark -default-border -default-overlay"
+            style="--brand-height: 75px" style-xl="--brand-height: 100px">
+  <div id="topbar">
+    <div class="announcement-line topline">
+      <div class="announcement-line-content">
+        <leuffen-announcements class="style-single-line" type="vacation" display-mode="title"></leuffen-announcements>
+        <button type="button" class="close-btn" aria-label="Meldungen schließen" onclick="this.closest('.announcement-line').hidden = true"></button>
+      </div>
+    </div>
+  </div>
+
+  <nte-navbar-line class="style-topbar with-collapse-on-scroll -with-shrink-on-scroll -hide-on-scroll"
+                   style="--height: 40px">
+    <a slot="start" href="tel:{{ location.phone1 | escape }}">
+      <nte-icon class="bi bi-telephone" aria-hidden="true"></nte-icon> {{ location.phone1_text | default: location.phone1 | escape }}
+    </a>
+    <a slot="start" href="mailto:{{ location.email | escape }}" class="d-none">
+      <nte-icon class="bi bi-envelope" aria-hidden="true"></nte-icon> {{ location.email | escape }}
+    </a>
+    <a slot="start" href="{{ location.map_link | escape }}" class="d-none"
+       target="_blank" rel="noopener" aria-label="Praxisstandort in Google Maps öffnen">
+      <nte-icon class="bi bi-geo-alt" aria-hidden="true"></nte-icon>
+      {{ location.street | escape }} {{ location.zip | escape }} {{ location.city | escape }}
+    </a>
+    <a slot="end" href="{{ '/misc/termin-redirect.html' | relative_url }}" class="btn btn-primary btn-sm">
+      <nte-icon class="bi bi-calendar-check" aria-hidden="true"></nte-icon> Termin online buchen
+    </a>
+  </nte-navbar-line>
+
+  <nte-navbar-line class="navbar-line" style="--height: 75px" style-xl="--height: 100px">
+    {% include fragments/logo.html href=brand_url %}
+    <nte-nav id="nav-horizontal" slot="end" class="nav-horizontal -default-dark"
+             aria-label="Hauptnavigation" style="--nte-nav-flow: row; --nte-nav-align: stretch; width: auto">
+      {% include components/navigation/main.html tag="nav" root=demo_navigation_root %}
+      {% if demo_navigation_root != empty %}
+        <nte-nav-item href="{{ '/' | relative_url }}" style="--order: 90">Alle Demos</nte-nav-item>
+      {% endif %}
+    </nte-nav>
+    <nte-burger slot="end" aria-label="Navigation öffnen"
+                aria-controls="navigation-sidebar" static-state
+                onclick="document.getElementById('navigation-sidebar')?.toggle()"
+                style="display: block" style-xl="display: none"></nte-burger>
+  </nte-navbar-line>
+</nte-navbar>
+
+<nte-offcanvas id="navigation-sidebar" aria-label="Mobile Hauptnavigation">
+  <nte-nav id="nav-vertical" class="style-default nav-vertical" aria-label="Mobile Hauptnavigation" style="--nte-nav-flow: column; --nte-nav-align: stretch"></nte-nav>
+  <tj-element-relocator source="#nav-horizontal" target="#nav-vertical" class="-xl:relocate"></tj-element-relocator>
+</nte-offcanvas>

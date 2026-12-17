@@ -19,7 +19,7 @@ Funktions-/Kompositionsbeispiel begründen. Farbvariation → Color.
 - `_style-default.scss`: Default; NTE/NTL aktivieren ihn automatisch.
   Pro Instanz höchstens eine `style-*`-Klasse.
 - `classes/`: gemeinsame, style-unabhängige Klassen; flach, auf Elternelement
-  scoped, Präfix ohne Komponentenpräfix (`.hero-box`, `.hero-button-bar`).
+  scoped, Präfix ohne Komponentenpräfix (`.hero-box`).
   Über `<element>.scss` einbinden. Style-spezifische Regeln im Style belassen.
 - Vorhandene Nextrap-Mixins und `--nt-*` nutzen. Direkte Werte nur ohne
   passende Variable/Mixin; Palette aus Color. Responsive: [§ 4.2.2](4_Libraries.md#-422-responsive).
@@ -101,7 +101,7 @@ Funktionale Styles nach Elements. Vorhandene Nextrap `--nt-*` verwenden;
 keine neue Token-Skala. Neue `--theme-*` nur mit Entwicklerfreigabe.
 `variant-default` enthält die verallgemeinerte bisherige Müller-Gestaltung;
 ohne Variant gilt die gemeinsame Element-Basis. Raven und Dommer bleiben
-eigene Profile; Osman, ePraxis und Unify sind getrennte Bestandsprofile.
+eigene Profile; Osman, ePraxis und Leuffen sind getrennte Bestandsprofile.
 [Variant-Beispiel](references/2_Theme/_variant-demonstration.scss).
 
 ### § 2.2.1 `theme/colors/`
@@ -113,7 +113,7 @@ Layout-, Sizing-, Positioning- oder Spacing-Overrides. Vorhandene
 Nextrap Color Tokens bevorzugen; dokumentierte Component Color Tokens
 sind zulässig. Keine eigene Color Scale.
 `color-default` ist leer und übernimmt die Nextrap Color Defaults. Profile:
-Müller, Raven, Dommer; zusätzlich Osman, ePraxis, Unify (Bestand).
+Müller, Raven, Dommer; zusätzlich Osman, ePraxis, Leuffen (Bestand).
 `data-nt-scheme` für Light/Dark bleibt unabhängig.
 
 ### § 2.2.2 `theme/fonts/`
@@ -125,7 +125,7 @@ nur für Typography und ohne Abhängigkeit von Content oder einer bestimmten
 Variant. Keine Color-, Layout-, Spacing- oder Positioning-Overrides.
 Font-Dateien einmal zentral laden.
 `font-default` ist leer und übernimmt die Nextrap Typography Defaults.
-Profile: Müller, Raven, Dommer; zusätzlich Osman, ePraxis, Unify (Bestand).
+Profile: Müller, Raven, Dommer; zusätzlich Osman, ePraxis, Leuffen (Bestand).
 
 ### § 2.2.3 Kombination und Scope
 
