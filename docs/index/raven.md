@@ -7,6 +7,10 @@ description: "Dr. med. Tim Raven – Facharzt für Orthopädie und Unfallchirurg
 ptags: [arzt, nav, footer-nav]
 pid: site
 navigation_root: themes/raven
+permalink: /themes/raven/raven-start.html
+brand_url: /themes/raven/raven-start.html
+body_class: "variant-raven color-raven font-raven"
+nav_title: Raven
 short_title: Startseite
 order: 0
 ---

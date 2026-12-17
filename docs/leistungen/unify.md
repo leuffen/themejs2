@@ -6,6 +6,10 @@ description: "Unify-Services-Demo mit editierbaren Nextstrap-Layouts nach der Un
 ptags: [business, services, nav, footer-nav]
 pid: site
 navigation_root: themes/unify
+permalink: /themes/unify/unify-services.html
+brand_url: /themes/unify/unify-start.html
+body_class: "variant-unify color-unify font-unify"
+nav_title: Unify
 short_title: Services
 order: 20
 ---

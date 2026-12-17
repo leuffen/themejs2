@@ -6,6 +6,10 @@ description: "Unify-Demo für moderne Business-, Agentur- und Beratungsseiten mi
 ptags: [business, nav, footer-nav]
 pid: site
 navigation_root: themes/unify
+permalink: /themes/unify/unify-start.html
+brand_url: /themes/unify/unify-start.html
+body_class: "variant-unify color-unify font-unify"
+nav_title: Unify
 short_title: Startseite
 order: 0
 ---

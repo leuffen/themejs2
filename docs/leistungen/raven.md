@@ -7,6 +7,10 @@ description: "Raven-Leistungsseite mit medizinischen Schwerpunkten und Kontaktak
 ptags: [arzt, nav, footer-nav]
 pid: raven-subpage
 navigation_root: themes/raven
+permalink: /themes/raven/raven-leistungen.html
+brand_url: /themes/raven/raven-start.html
+body_class: "variant-raven color-raven font-raven"
+nav_title: Raven
 short_title: Leistungen
 order: 10
 ---

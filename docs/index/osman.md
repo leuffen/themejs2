@@ -5,6 +5,10 @@ title: Osman Startseite
 ptags: [arzt, nav, footer-nav]
 pid: site
 navigation_root: themes/osman
+permalink: /themes/osman/osman-start.html
+brand_url: /themes/osman/osman-start.html
+body_class: "variant-osman color-osman font-osman"
+nav_title: Osman
 short_title: Startseite
 order: 0
 ---
@@ -83,61 +87,7 @@ Unsere Augenpraxis in der Wiesbadener Innenstadt empfängt Sie in einer modernen
 ![Fachärztliche Augenuntersuchung](https://cdn.leuffen.de//leu-stock/v2/79/95-71_gfedcba/AdobeStock_284428528.webp)
 {: layout="nte-image" .aside .content-stack }
 
----
-{: layout="1.5;ntl-card-row.default-content-only.align-buttons" section-style="--cols: 6"}
-
-### <nte-icon class="bi bi-clipboard2-pulse feature-icon" aria-hidden="true"></nte-icon> Diagnostik
-{: .header .icon-heading}
-
-Wir bieten moderne, individuell angepasste Diagnostik für eine präzise Beurteilung Ihrer Augen.
-
-[Mehr erfahren](https://www.augenarzt-osman.de/leistungen/diagnostik.html){: .btn .btn-primary  .w-100 }
-{: .footer .content-footer }
-
----
-{: layout="nte-accordion"}
-
-#### Netzhauterkrankungen (Medical Retina)
-
-Moderne Bildgebung mit OCT (Optischer Kohärenztomographie), Fluoreszenzangiographie und Fundusfotografie ermöglicht die Vorsorge, Diagnose und Verlaufskontrolle bei Makulaerkrankungen, diabetischer Retinopathie, Gefäßverschlüssen, epiretinaler Gliose und anderen Netzhautpathologien.
-
-#### Glaukom (Grüner Star)
-
-Zur umfassenden Diagnostik zählen die Messung des Augeninnendrucks, Gesichtsfelduntersuchung, Hornhautdickenmessung (Pachymetrie), Gonioskopie sowie die OCT-Analyse der Sehnervenpapille – für eine präzise Beurteilung und langfristige Verlaufskontrolle.
-
-#### Katarakt (Grauer Star) und Nachstar
-
-Wir beraten Sie umfassend und klären mit moderner Diagnostik, ob und wann eine weiterführende Behandlung sinnvoll ist.
-
-
-
-
-
-### <nte-icon class="bi bi-eye feature-icon" aria-hidden="true"></nte-icon> Therapie
-{: .header .icon-heading}
-
-Ergänzend zu unseren konservativen Behandlungen bieten wir – je nach Bedarf – folgende mikroinvasive Therapieverfahren an:
-
-[Mehr erfahren](https://www.augenarzt-osman.de/leistungen/therapien.html){: .btn .btn-primary  .w-100 }
-{: .footer .content-footer }
-
----
-{: layout="nte-accordion"}
-
-#### Behandlung von Makula- und Netzhauterkrankungen
-
-Bei altersbedingter Makuladegeneration (AMD), diabetischer Retinopathie und Gefäßverschlüssen mittels intravitrealer Injektionen, Implantaten und Lasertherapie. Zudem führen wir Laserretinopexien (gezielte Laserfixation der Netzhaut) bei Netzhautdegenerationen, Rissen und Netzhautlöchern durch.
-
-#### Glaukombehandlung (Grüner Star)
-
-Dazu zählen unter anderem die selektive Lasertrabekuloplastik (SLT) beim Offenwinkelglaukom sowie die YAG-Laser-Iridotomie beim Engwinkelglaukom.
-
-#### YAG-Laser-Kapsulotomie bei sekundären Linsentrübung (Nachstar)
-
-
-
-
-{: .w-100 }
+{% include themes/osman/leistungen.md %}
 
 ---
 {: layout="1.5;#notfall" section-style="--cols: 6"}
