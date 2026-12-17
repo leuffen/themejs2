@@ -1,4 +1,4 @@
-@use "@nextrap/style-elements" as flow;
+@use "@nextrap/style-shared" as flow;
 
 // Stapelt vorhandene Inhaltsblöcke, ohne die semantische Slot-Klasse aside zu verändern.
 .content-stack {

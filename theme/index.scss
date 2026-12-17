@@ -2,6 +2,7 @@
 @use "@nextrap/style-base" as base;
 @use "@nextrap/style-reset" as reset;
 @use "@nextrap/style-elements" as elements;
+@use "@nextrap/style-shared" as shared;
 @use "@nextrap/style-typography" as typography;
 @use "@nextrap/style-button" as button;
 @use "@nextrap/style-utils" as utils;
@@ -99,6 +100,7 @@ $profile-scopes: ".variant-default, .variant-raven, .variant-dommer, .variant-os
   }
 
   @layer themes.elements {
+    @include shared.style-shared();
     @include elements.style-elements();
     @include meta.load-css("./elements/id_footer/id_footer");
     @include meta.load-css("./elements/id_header/id_header");

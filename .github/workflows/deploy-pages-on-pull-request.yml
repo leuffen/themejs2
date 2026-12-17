@@ -51,6 +51,11 @@ jobs:
       - name: Install pinned npm
         run: npm install --global npm@11.19.0
 
+      # Die neue Shared-API ist bis zum Nextrap-Release nur im PR-Workspace verfügbar.
+      - name: Exclude unpublished preview dependency from registry install
+        if: github.event.pull_request.head.ref == 'refactor/content-flow'
+        run: npm pkg delete 'dependencies.@nextrap/style-shared'
+
       # Installiert die veröffentlichten Projektabhängigkeiten ohne lokale Workspace-Verknüpfungen.
       - name: Install dependencies
         run: |
@@ -66,7 +71,7 @@ jobs:
         uses: actions/checkout@v7
         with:
           repository: nextrap/nextrap-monorepo
-          ref: 6ae09f1c677c00f564189d4ffa95573b7f4ab299
+          ref: e2b70f8b28c67f1cac0210c5acaf02285664b6df
           path: workspaces/nextrap-monorepo
           persist-credentials: false
 
@@ -77,7 +82,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          for package in style-elements style-typography ntl-2col ntl-columns ntl-card-row ntl-card-grid ntl-hero ntl-image-gallery nte-card nte-accordion nte-consent-blocker nte-offcanvas nte-slider; do
+          for package in style-shared style-elements style-typography ntl-2col ntl-columns ntl-card-row ntl-card-grid ntl-hero ntl-image-gallery nte-card nte-accordion nte-consent-blocker nte-offcanvas nte-slider; do
             source=""
             for group in nextrap-styles nextrap-layout nextrap-elements; do
               candidate="workspaces/nextrap-monorepo/$group/$package"
@@ -85,7 +90,13 @@ jobs:
             done
             target="node_modules/@nextrap/$package"
             test -n "$source"
-            test -d "$target"
+            # Das neue Sass-only-Package besitzt noch kein Registry-Gegenstück.
+            if [ "$package" = style-shared ]; then
+              mkdir -p "$target"
+              cp "$source/package.json" "$target/package.json"
+            else
+              test -d "$target"
+            fi
             cp "$source/index.scss" "$target/index.scss"
             if [ -f "$source/default.scss" ]; then cp "$source/default.scss" "$target/default.scss"; fi
             while IFS= read -r -d '' file; do
@@ -94,6 +105,7 @@ jobs:
               cp "$file" "$target/$relative"
             done < <(find "$source/src" -type f -name '*.scss' -print0)
           done
+          npm pkg set 'dependencies.@nextrap/style-shared=^1.0.0'
 
       # Erzeugt die aktuellen JavaScript- und CSS-Assets vor dem statischen Jekyll-Build.
       - name: Build frontend assets
