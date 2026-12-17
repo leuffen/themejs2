@@ -12,13 +12,13 @@ layout_override:
 ---
 
 ---
-{: layout="2;ntl-hero.style-image-text.image-text-glass"}
+{: layout="2;ntl-hero"}
 
 ![](https://cdn.leuffen.de//leu-stock/v2/31/c_gfedcba/AdobeStock_114414482.webp)
 {: slot="bg"}
 
 ---
-{: layout="2.5;.box.-lg:w-100"}
+{: layout="2.5;.hero-box"}
 
 **Arztpraxis Dr. med. Max Mustermann**
 

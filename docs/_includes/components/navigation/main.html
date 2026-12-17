@@ -63,6 +63,10 @@ Optional:
     {%- if current_level < max_render_level -%}
         {%- assign child_prefix = node_key | append: '/' -%}
         {%- capture child_items -%}
+            {%- comment -%}Der Dropdown-Schalter öffnet nur das Menü. Der erste Link führt optional zur Übersicht.{%- endcomment -%}
+            {%- if node.submenu_title -%}
+                <nte-nav-item href="{{ node.url }}" style="--order: 0">{{ node.submenu_title | escape }}</nte-nav-item>
+            {%- endif -%}
             {%- for child in tree_pages -%}
                 {%- assign child_matches_ptag = true -%}
                 {%- if include.tag -%}

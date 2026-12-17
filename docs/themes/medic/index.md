@@ -18,13 +18,13 @@ shiller:
   source: mueller/index.md
 ---
 ---
-{: layout="2;ntl-hero"}
+{: layout="2;ntl-hero.default-box-overlay"}
 
 ![](https://cdn.leuffen.de//leu-stock/v2/212/125-58_gfedcba/AdobeStock_437404171.webp)
 {: slot="bg"}
 
 ---
-{: layout="2.5;.hero-box.-lg:w-100"}
+{: layout="2.5;.hero-box"}
 
 # Augenarzt<br>Erika Musterfrau
 {: .section-h3 layout="3" .sec-box .sec-slide}
