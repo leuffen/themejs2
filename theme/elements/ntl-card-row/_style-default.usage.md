@@ -66,3 +66,26 @@ Eine ausführliche Einführung.
 ![Einblick](/assets/einblick.jpg)
 Eine ergänzende Perspektive.
 ```
+
+## Bildformat und Fläche der direkten Karten
+
+```markdown
+## Unsere Leistungen
+{: layout="ntl-card-row" section-style="--card-image-aspect-ratio: 4 / 3;" }
+
+### Beratung
+![Beratung](/assets/beratung.jpg)
+
+### Behandlung
+{: section-style="--image-aspect-ratio: 1 / 1;" }
+![Behandlung](/assets/behandlung.jpg)
+```
+
+Im Styler die Reihe auswählen und `--card-image-aspect-ratio` setzen.
+Der Wert gilt auch mobil. Eine Karte kann mit `--image-aspect-ratio`
+abweichen. Das leere Feld übernimmt wieder die Reihe. Ohne Vorgabe gilt
+standardmäßig 16:9, mobil 1:1. Verschachtelte Reihen beginnen neu.
+
+`--card-background`, `--card-border`, `--card-radius` und `--card-shadow`
+gestalten die Karten. Die Reihe selbst verwendet `--container-background`,
+`--container-border` und `--container-border-radius`.

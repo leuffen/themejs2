@@ -10,7 +10,7 @@ title: Raven – Kontakt & Termin
 
 <!-- Der bestehende Raven-Kontakt wird als eigene Demo-Seite gezeigt. -->
 ## Kontakt & Anfahrt
-{: .kicker-line layout="ntl-2col.with-justify-top.surface-white.default-open" data-kicker="Musterzentrum für Orthopädie" section-style="--cols: 5;" }
+{: .kicker-line layout="ntl-2col.with-justify-top.default-framed" data-kicker="Musterzentrum für Orthopädie" section-style="--cols: 5;" }
 
 **Musterzentrum für Orthopädie**  
 Dr. med. Max Mustermann  

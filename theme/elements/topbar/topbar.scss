@@ -18,7 +18,8 @@
 }
 
 // Überlagert nur den Bild-Hero, nicht den optionalen separaten Seitentitel.
-.topbar:has(~ main tj-content-pane > ntl-hero.style-dommer:first-child):not(:has(~ #header)) > #navbar {
+:is(.variant-dommer .topbar:has(~ main tj-content-pane > ntl-hero.style-default:first-child),
+    .topbar:has(~ main tj-content-pane > ntl-hero.style-dommer:first-child)):not(:has(~ #header)) > #navbar {
   position: relative;
   z-index: 2;
   margin-block-end: calc(-1 * var(--brand-height, 75px));

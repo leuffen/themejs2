@@ -38,3 +38,6 @@ Montag bis Freitag nach Vereinbarung.
 Für ein überlappendes Band lautet der Layout-Selector beispielsweise
 `ntl-card-row.style-ribbon.ribbon-content-only.ribbon-overlap`.
 Die Überlappung ist unabhängig von der seitenweiten Farb-Variant.
+
+Raven verwendet automatisch das dunkle Band. Für Bildformat, Rahmen,
+Fläche und Schatten gelten die [Optionen der Reihe](./_style-default.usage.md).

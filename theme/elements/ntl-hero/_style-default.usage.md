@@ -33,3 +33,7 @@ Buttonzeilen wächst der Hero mit der Box. Ohne `.hero-box` gilt die
 native Höhensteuerung der Komponente.
 
 Die Startseiten von Müller und Medic zeigen beide Einstellungen.
+
+Für kurze Unterseitentitel `ntl-hero.default-compact` wählen. Breite und
+Position der direkten `.hero-box` folgen dem Profil. In Mobile und Tablet
+steht sie ohne Overlay unter dem Bild. Ohne Bild bleibt nur die Inhaltsbox.

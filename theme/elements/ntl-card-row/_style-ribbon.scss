@@ -1,5 +1,6 @@
 @use "@nextrap/ntl-card-row" as cardRow;
 @use "@nextrap/nte-card" as card;
+@use "../nte-card/baseline";
 
 // Verbindet kompakte Informationskarten zu einem durchgehenden Band.
 @mixin style-ribbon() {
@@ -38,6 +39,9 @@
       );
       @include card.with-region-bleed(image);
 
+      --background-color: var(--card-background, transparent);
+      --border: var(--card-border, 0);
+      --border-radius: var(--card-radius, 0);
       color: inherit;
 
       &::part(wrapper) {
@@ -78,7 +82,8 @@
     }
 
     // Schaltet vorhandene Farbrollen um; Struktur und Mobile-Stack bleiben gleich.
-    &.ribbon-dark {
+    &.ribbon-dark,
+    .variant-raven & {
       color: var(--nt-text-on-secondary);
       background: var(--nt-secondary);
       --item-separator-color: color-mix(in srgb, var(--nt-text-on-secondary) 24%, transparent);
@@ -97,10 +102,7 @@
       }
     }
 
-    // Das schmale Band behält quadratische Medien und die Komponenten-Trenner.
-    &[mode="mobile"] > nte-card {
-      --image-aspect-ratio: 1;
-    }
+    @include baseline.row-images();
 
     // Überlappung ist eine gewählte Kompositionsoption, kein Effekt der Farb-Variant.
     &.ribbon-overlap:not([mode="mobile"]) {

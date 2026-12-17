@@ -7,11 +7,15 @@
       $innerPadding: var(--nt-spacing-text),
       $gap: var(--nt-spacing-layout),
       $background: var(--nt-standard-surface-background, transparent),
+      $wrapper-bg-color: var(--background),
       $border: var(--nt-standard-surface-border, 0),
       $border-radius: var(--nt-border-radius),
       $objectFit: cover,
       $justify: none
     );
+
+    --wrapper-shadow: none;
+    &::part(wrapper) { box-shadow: var(--wrapper-shadow); }
 
     // Einzelmedien reichen an den Rahmen; Text behält den gemeinsamen Innenabstand.
     @include twoCol.with-media-frame($enabled: false);
@@ -42,15 +46,16 @@
     }
 
     &.default-framed {
-      @include twoCol.with-wrapper-bg-color(var(--nt-surface-raised));
+      --background: var(--nt-surface-raised);
     }
 
     &.default-featured {
-      @include twoCol.with-wrapper-bg-color(var(--nt-primary-subtle));
+      --background: var(--nt-primary-subtle);
     }
 
     // Getönte Textspalten verwenden den öffentlichen Divider ohne eigene Gap-Logik.
     &.default-primary {
+      --background: transparent;
       @include twoCol.with-background-and-divider(
         $gap: var(--nt-spacing-layout),
         $background: var(--nt-primary-subtle),
@@ -84,12 +89,14 @@
         min-height: clamp(18rem, 25vw, 22rem);
       }
 
-      &:not(:has(> p[slot="aside"].auto, > :is(img, nte-image, nte-consent-blocker)[slot="aside"])):not(.default-primary, .default-open) {
+      &:not(:has(> p[slot="aside"].auto, > :is(img, nte-image, nte-consent-blocker)[slot="aside"])):not(.default-primary, .default-open, .default-framed, .default-featured) {
         @include twoCol.with-background-and-divider(
           $gap: var(--nt-spacing-layout),
           $background: null,
           $divider-color: var(--nt-border)
         );
+        // Das Divider-Mixin setzt den Rahmen zurück.
+        --border: var(--nt-standard-surface-border, 0);
       }
     }
   }

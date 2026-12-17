@@ -1,3 +1,16 @@
-// Reserviert das Dommer-Layoutprofil; derzeit keine eigenen Layout-Overrides.
+@use "../elements/ntl-hero/style-dommer" as dommer;
+
+// Die Box bleibt auch beim Wechsel des Profils im selben Slot.
 @mixin variant-dommer() {
+  .variant-dommer {
+    --nt-spacing-section: var(--nt-space-6);
+    --nt-standard-surface-border: var(--nt-border-width) solid var(--nt-border);
+    --nt-standard-surface-background: var(--nt-surface-raised);
+    @include dommer.panel();
+  }
+
+  .variant-dommer ntl-hero.style-default:not(.default-compact):has(> .hero-box) {
+    --min-height: 25rem;
+    --max-height: 32rem;
+  }
 }

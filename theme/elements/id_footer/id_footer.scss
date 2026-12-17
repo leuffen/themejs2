@@ -1,4 +1,8 @@
 @use "style-default" as s-default;
 
+@use "style-raven" as raven;
+
 // Gibt alle dokumentierten Styles dieses Elements gemeinsam aus.
 @include s-default.style-default();
+
+@include raven.style-raven();

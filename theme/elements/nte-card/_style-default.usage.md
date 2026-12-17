@@ -43,3 +43,8 @@ Ein kurzer Text auf dem Bild.
 [Die Geschichte lesen](/einblicke/projekt.html)
 {: slot="footer" }
 ```
+
+Mit `--image-aspect-ratio`, `--background-color`, `--border`,
+`--border-radius` und `--card-shadow` nur die Einzelkarte anpassen.
+Für mehrere Karten die [Reihe](../ntl-card-row/_style-default.usage.md)
+auswählen. Die automatisch gesetzte Klasse `style-parent` erhalten.

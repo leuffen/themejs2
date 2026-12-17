@@ -12,7 +12,7 @@ pid: site
 
 
 ---
-{: layout="2;ntl-hero.style-image-text" }
+{: layout="2;ntl-hero" }
 
 ![](https://cdn.leuffen.de//leu-stock/v2/99/c_gfedcba/AdobeStock_472045717.webp)
 {: slot="bg"}
@@ -20,7 +20,7 @@ pid: site
 
 
 # Ihr Augenarzt in Musterstadt
-{: layout="3;.box" }
+{: layout="3;.hero-box" }
 
 **professionell, menschlich, modern**
 {: .text-primary }
@@ -143,7 +143,7 @@ Eine vertrauensvolle Betreuung unserer Patienten, eine offene Kommunikation und 
 
 <!-- Ergänzt Kontakt und Anfahrt aus der OSMan-Elementübersicht direkt im Startseitenvergleich. -->
 ## Hier finden Sie uns
-{: #osman-start-anfahrt layout="ntl-2col" data-kicker="Kontakt & Anfahrt"}
+{: #osman-start-anfahrt layout="ntl-2col.default-framed" data-kicker="Kontakt & Anfahrt"}
 
 
 <nte-consent-blocker class="google-maps-consent" slot="top" style="--default-template-selector:#google-maps-template">

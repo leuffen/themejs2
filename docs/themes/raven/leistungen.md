@@ -25,7 +25,7 @@ Die Unterseiten nutzen dieselbe klare medizinische Sprache wie die Startseite, b
 
 <!-- Zeigt den wiederkehrenden Artikelaufbau aus Bild, Leitgedanke, Fließtext und nachgelagerten Detailpunkten. -->
 ## Orthopädie, Unfallchirurgie und Sporttraumatologie
-{: #sporttraumatologie .kicker-line layout="ntl-2col.with-justify-top.surface-white.default-open" section-style="--cols: 7;" data-kicker="Beispiel: Artikelabschnitt" }
+{: #sporttraumatologie .kicker-line layout="ntl-2col.with-justify-top" section-style="--cols: 7;" data-kicker="Beispiel: Artikelabschnitt" }
 
 Eine fundierte Therapie beginnt mit einer präzisen medizinischen Einordnung.
 {: .lead-serif }
@@ -104,7 +104,7 @@ Funktionelle Orthopädie als Grundlage präziser Diagnostik und individualisiert
 
 <!-- Demonstriert lange strukturierte Profildaten seitlich neben dem einordnenden Text statt als nachgelagerten Vollbreitenblock. -->
 ## Werdegang und fachlicher Hintergrund
-{: .kicker-line layout="ntl-2col.with-justify-top.surface-white.default-open" section-style="--cols: 5;" data-kicker="Beispiel: strukturierte Daten" }
+{: .kicker-line layout="ntl-2col.with-justify-top" section-style="--cols: 5;" data-kicker="Beispiel: strukturierte Daten" }
 
 Universitäre Ausbildung und klinische Erfahrung in Orthopädie, Unfallchirurgie und Sportmedizin.
 {: .lead-serif }

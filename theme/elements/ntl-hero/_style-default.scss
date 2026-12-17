@@ -2,11 +2,16 @@
 
 // Registriert die vollständige Komposition am gewählten Element.
 @mixin style-default() {
-  ntl-hero.style-default {
+  ntl-hero:is(.style-default, .style-dommer) {
     @include hero.default-style($background: var(--nt-surface-muted));
 
+    &.default-compact, &.style-dommer.dommer-inner {
+      --min-height: 18rem;
+      --max-height: 25rem;
+    }
+
     // Das Bild füllt den Hero. Die Box im Grid darf ihn über die Viewporthöhe hinaus vergrößern.
-    &:has(> .hero-box) {
+    &:has(> .hero-box), &.style-dommer:has(> .box) {
       &::part(root) {
         height: auto;
         min-height: clamp(var(--min-height), 100vh - var(--height-offset, 0px), var(--max-height));
@@ -18,13 +23,32 @@
         max-width: 100%;
       }
 
-      > .hero-box {
+      &:not([mode="mobile"], [mode="tablet"])::part(wrapper) {
+        padding-block: var(--hero-panel-offset, var(--top-offset)) var(--nt-spacing-text);
         box-sizing: border-box;
-        overflow-wrap: anywhere;
       }
 
       // Im mobilen Modus folgen Bild und Box standardmäßig im normalen Fluss.
-      &[mode="mobile"]:not(.default-box-overlay) {
+      &:is([mode="mobile"], [mode="tablet"]):not(.default-box-overlay),
+      &:not(:has(> [slot="bg"])) {
+        > :is(.hero-box, .box) {
+          --hero-panel-surface: var(--nt-surface-raised);
+          --hero-panel-text: var(--nt-text);
+          --hero-panel-shadow: none;
+          --hero-panel-filter: none;
+          --hero-panel-start: 0;
+          --hero-panel-width: 100%;
+        }
+
+        &::part(wrapper), &::part(content) {
+          height: auto;
+          min-height: 0;
+          flex: none;
+          padding-block: 0;
+        }
+
+        &:not(:has(> [slot="bg"]))::part(background) { display: none; }
+
         &::part(root) {
           display: flex;
           flex-direction: column;
@@ -33,15 +57,18 @@
 
         &::part(background) {
           position: static;
+          inset: auto;
           height: auto;
         }
 
-        > p[slot="bg"] {
+        > [slot="bg"] {
           margin: 0;
           height: auto;
 
-          > img {
+          &:is(img), > img {
             display: block;
+            width: 100%;
+            object-fit: cover;
             height: auto;
             aspect-ratio: 1.36;
           }

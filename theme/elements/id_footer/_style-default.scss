@@ -1,9 +1,55 @@
-// Gibt dem einfachen Footer eine gemeinsame Farbrolle unabhängig vom Seitenprofil.
+// Layout und Abspann teilen eine Kante. Das Profil liefert nur die Vorgaben.
 @mixin style-default() {
-  #footer.style-default {
-    background: var(--nt-primary);
-    color: var(--nt-text-on-primary);
+  #footer:is(.style-default, .style-raven) {
+    --footer-background: var(--nt-primary);
+    --footer-text-color: var(--nt-text-on-primary);
+    --footer-border: 0;
+    --footer-gap: var(--nt-space-3);
+    background: var(--footer-background);
+    color: var(--footer-text-color);
+    border-block-start: var(--footer-border);
+    overflow-wrap: anywhere;
 
-    a { color: inherit; }
+    a:not(.btn) { color: inherit; }
+    a:is(:hover, :focus-visible) { text-decoration: underline; }
+
+    .footer-groups, .leuffen-footer__content {
+      inline-size: min(100%, var(--nt-container-width));
+      margin-inline: auto;
+      box-sizing: border-box;
+    }
+
+    .footer-groups {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: var(--footer-gap);
+      padding-block: var(--nt-space-3);
+
+      &.desktop {
+        flex-direction: row;
+        justify-content: space-between;
+        text-align: start;
+      }
+
+      &.site-footer__content.desktop { flex-direction: row-reverse; }
+    }
+
+    .raven-footer__section-title {
+      margin: 0 0 var(--nt-space-3);
+      color: inherit;
+      font-size: var(--nt-font-size-small);
+      text-transform: uppercase;
+      letter-spacing: .12em;
+    }
+
+    .raven-footer__links {
+      display: grid;
+      gap: var(--nt-space-2);
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
   }
 }

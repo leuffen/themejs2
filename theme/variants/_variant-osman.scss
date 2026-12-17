@@ -1,7 +1,14 @@
 // Erhält die Layout- und Formparameter des Osman-Bestandsprofils.
 @mixin variant-osman() {
   .variant-osman {
+    --hero-panel-width: min(45rem, 70%);
+    --hero-panel-surface: var(--nt-surface-raised);
+    --hero-panel-text: var(--nt-primary);
+    --nt-standard-surface-background: var(--nt-surface-muted);
     --nt-radius: .5rem;
     --nt-container-max: 1320px;
+  }
+  .variant-osman ntl-2col.style-default:not(.default-open, .default-framed, .default-featured, .default-primary):has(> [slot="aside"]:not(.auto, img, nte-image, nte-consent-blocker)) {
+    --background: var(--nt-primary-subtle);
   }
 }

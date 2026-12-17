@@ -43,3 +43,8 @@ Ausrichtung bleiben die Spalten unzentriert; bei Bedarf beispielsweise
 `breakout-*` sind dokumentierte Ausnahmen vom Style-Präfix.
 
 [Zugehöriger Style](_style-default.scss)
+
+Auf dem Host steuern `--background`, `--border`, `--border-radius`
+und `--wrapper-shadow` die gemeinsame Fläche beider Spalten.
+Für Kontakt mit Anfahrtskarte `default-framed` verwenden. Der Rahmen
+bleibt damit auch bei einem Wechsel auf eine offene Variant erhalten.

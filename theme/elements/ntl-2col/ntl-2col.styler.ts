@@ -6,19 +6,27 @@ const discover: DiscoverElement = element => {
 
   return {
     label: "ntl-2col",
+    exclusiveModifiers: [
+      ["reverse", "reverse-desktop", "reverse-mobile"],
+      ["breakout-start", "breakout-end"],
+      ["with-justify-top", "with-justify-center", "with-justify-bottom"],
+      ["default-open", "default-framed", "default-featured", "default-primary"],
+    ],
     modifiers: [
       "reverse", "reverse-desktop", "reverse-mobile", "breakout-start", "breakout-end",
       "with-justify-top", "with-justify-center", "with-justify-bottom", "with-main-sticky-top",
     ],
     variables: [
       "--cols", "--breakpoint", "--container-width", "--gap", "--gap-mobile",
-      "--inner-padding", "--main-sticky-top", "--border", "--border-radius",
+      "--inner-padding", "--border", "--border-radius",
+      ...(element.matches(".with-main-sticky-top") ? ["--main-sticky-top"] as const : []),
     ],
     styles: {
       "style-default": {
+        variables: ["--background", "--wrapper-shadow"],
         modifiers: [
           "default-open", "default-framed", "default-featured", "default-primary",
-          "default-text-first",
+          ...(element.querySelector(':scope > p[slot="aside"].auto') ? ["default-text-first"] : []),
         ],
       },
       "style-card": {},

@@ -1,0 +1,37 @@
+// Derselbe Aufbau für die Profilvorgabe und die lokal fixierte Variante.
+@mixin style-raven() {
+  :is(.variant-raven, .variant-dommer) #footer.style-default:not(.default-compact),
+  #footer.style-raven {
+    --footer-background: var(--nt-secondary);
+    --footer-text-color: var(--nt-text-on-secondary);
+    --footer-border: var(--nt-border-width) solid var(--nt-border);
+    --footer-gap: var(--nt-spacing-layout);
+
+    .footer-groups {
+      display: grid;
+      padding-block: var(--nt-space-7);
+      align-items: start;
+      text-align: start;
+
+      &.desktop {
+        grid-auto-flow: column;
+        grid-auto-columns: minmax(0, 1fr);
+
+        &:has(> :nth-child(3):last-child) {
+          grid-template-columns: minmax(0, 1.2fr) repeat(2, minmax(0, .8fr));
+        }
+      }
+    }
+
+    .raven-footer__brand strong {
+      display: block;
+      margin-block-end: var(--nt-space-3);
+      font-size: var(--nt-fs-h3);
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .raven-footer__links a { text-decoration: none; }
+    .raven-footer__links a:is(:hover, :focus-visible) { text-decoration: underline; }
+  }
+}

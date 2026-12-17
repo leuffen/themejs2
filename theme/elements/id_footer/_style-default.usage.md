@@ -15,3 +15,9 @@ Markup; andere vollständige Frames können eigene Styles wählen.
   </div>
 </footer>
 ```
+
+Mit `style-default` folgt der Footer dem Profil. `default-compact`
+hält die Gruppen auch unter Dommer und Raven kompakt.
+`--footer-background`, `--footer-text-color`, `--footer-border` und
+`--footer-gap` am Footer überschreiben Fläche, Text, obere Linie und
+Gruppenabstand. Die Linkziele bleiben in den Includes.

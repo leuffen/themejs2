@@ -1,0 +1,36 @@
+@use "@nextrap/nte-card" as card;
+
+// Einzelkarte, Grid und Reihe verwenden dieselben Flächen und Abstände.
+@mixin surface($row: false) {
+  @include card.default-style(
+    $innerPadding: var(--nt-spacing-component),
+    $gap: var(--nt-spacing-text),
+    $background-color: var(--nt-standard-surface-background, var(--nt-surface-raised)),
+    $border: var(--nt-standard-surface-border, var(--nt-border-width) solid var(--nt-border)),
+    $border-radius: var(--nt-radius)
+  );
+  @include card.with-region-bleed(image);
+  @if not $row {
+    --card-shadow: none;
+    &::part(wrapper) { box-shadow: var(--card-shadow); }
+  }
+}
+
+// Vererbung stoppt an verschachtelten Reihen. Die Card bleibt lokal einstellbar.
+@mixin row-images() {
+  --card-image-aspect-ratio: initial;
+  --card-background: initial;
+  --card-border: initial;
+  --card-radius: initial;
+  --card-shadow: none;
+
+  > nte-card {
+    --image-aspect-ratio: var(--card-image-aspect-ratio, var(--aspect-ratio, 16 / 9));
+    --card-shadow: inherit;
+    &::part(wrapper) { box-shadow: var(--card-shadow); }
+  }
+
+  &[mode="mobile"] > nte-card {
+    --image-aspect-ratio: var(--card-image-aspect-ratio, 1);
+  }
+}

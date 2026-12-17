@@ -9,7 +9,7 @@ shiller:
   target: kontakt-anfahrt.md
 ---
 ## Ihre Hausarztpraxis in Musterstadt.
-{: layout="ntl-2col" data-kicker="Hier finden Sie uns" }
+{: layout="ntl-2col.default-framed" data-kicker="Hier finden Sie uns" }
 <nte-consent-blocker class="google-maps-consent" slot="top">
   <template>
     <iframe src="{{ site.data.general.standorte.default.map_url }}" title="Anfahrt zur Praxis" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>

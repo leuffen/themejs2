@@ -1,6 +1,6 @@
 @use "@nextrap/ntl-card-row" as cardRow;
 @use "@nextrap/nte-card" as card;
-@use "sass:string";
+@use "../nte-card/baseline";
 
 // Teilt die Card-Baseline über alle visuellen Variants und optionalen Modifier.
 @mixin style-default() {
@@ -11,8 +11,8 @@
       $cols: 4,
       $gap: var(--nt-spacing-layout),
       $inner-padding: 0,
-      $container-background: var(--nt-standard-surface-background, transparent),
-      $container-border: var(--nt-standard-surface-border, 0),
+      $container-background: transparent,
+      $container-border: 0,
       $container-border-radius: 0
     );
 
@@ -29,17 +29,12 @@
 
     // Konfiguriert nur direkte Cards; verschachtelte Karten behalten ihren eigenen Style.
     > nte-card {
-      @include card.default-style(
-        $innerPadding: var(--nt-spacing-component),
-        $border: var(--nt-standard-surface-border, var(--nt-border-width) solid var(--nt-border)),
-        $background-color: var(--nt-standard-surface-background, var(--nt-surface-raised)),
-        $border-radius: var(--nt-radius),
-        $image-aspect-ratio: string.unquote("16 / 9"),
-        $gap: var(--nt-spacing-text)
-      );
-      @include card.with-region-bleed(image);
+      @include baseline.surface($row: true);
 
       align-self: stretch;
+      --background-color: var(--card-background, var(--nt-standard-surface-background, var(--nt-surface-raised)));
+      --border: var(--card-border, var(--nt-standard-surface-border, var(--nt-border-width) solid var(--nt-border)));
+      --border-radius: var(--card-radius, var(--nt-radius));
       color: var(--nt-text);
 
       // Verlinkte und unverlinkte Cards füllen dieselbe Zeilenhöhe.
@@ -68,7 +63,7 @@
 
       // Eine redaktionelle Nebenkarte bleibt eine normale Card mit sekundärer Fläche.
       &.aside {
-        --background-color: var(--nt-surface-muted);
+        --background-color: var(--card-background, var(--nt-surface-muted));
       }
     }
 
@@ -80,8 +75,8 @@
       }
 
       > nte-card {
-        --border: 0;
-        --border-radius: 0;
+        --border: var(--card-border, 0);
+        --border-radius: var(--card-radius, 0);
       }
     }
 
@@ -95,10 +90,7 @@
       @include card.with-image-overlay();
     }
 
-    // Mobile Bildkarten verwenden einen kompakten Ausschnitt ohne neue Spaltenlogik.
-    &[mode="mobile"] > nte-card {
-      --image-aspect-ratio: 1;
-    }
+    @include baseline.row-images();
 
     // Der Desktop-Content darf wachsen; die Breite bleibt beim Zwölfspaltenmodell.
     &[mode="desktop"] > nte-card {

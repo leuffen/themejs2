@@ -1,8 +1,10 @@
 // Bildet den dunklen, mehrspaltigen Business-Footer der Leuffen-Vorlage für den vorhandenen mehrspaltigen Website-Frame.
 .leuffen-business-footer {
   width: 100%;
-  color: color-mix(in srgb, var(--nt-text-on-secondary) 65%, transparent);
-  background: var(--nt-secondary);
+  --footer-background: var(--nt-secondary);
+  --footer-text-color: var(--nt-text-on-secondary);
+  background: var(--footer-background);
+  color: var(--footer-text-color);
   font-size: var(--nt-font-size-small);
 }
 
@@ -20,7 +22,7 @@
   gap: var(--nt-space-5);
   align-items: center;
   padding-block: var(--nt-space-8);
-  border-bottom: 1px solid color-mix(in srgb, var(--nt-text-on-secondary) 12%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--footer-text-color, var(--nt-text-on-secondary)) 12%, transparent);
 }
 
 .leuffen-business-footer__cta.desktop {
@@ -29,13 +31,13 @@
 
 .leuffen-business-footer__cta p {
   margin: 0;
-  color: var(--nt-text-on-secondary);
+  color: var(--footer-text-color, var(--nt-text-on-secondary));
   font-size: clamp(1.25rem, 2.5vw, 1.75rem);
   line-height: 1.3;
 }
 
 .leuffen-business-footer__cta strong {
-  color: var(--nt-text-on-secondary);
+  color: var(--footer-text-color, var(--nt-text-on-secondary));
 }
 
 .leuffen-business-footer__cta .btn {
@@ -51,7 +53,7 @@
 .leuffen-business-footer__links {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--nt-space-7) var(--nt-space-5);
+  gap: var(--footer-gap, var(--nt-space-7)) var(--nt-space-5);
   padding-block: var(--nt-space-8);
 }
 
@@ -61,7 +63,7 @@
 
 .leuffen-business-footer__column h2 {
   margin: 0 0 var(--nt-space-4);
-  color: var(--nt-text-on-secondary);
+  color: var(--footer-text-color, var(--nt-text-on-secondary));
   font-size: .8125rem;
   font-weight: 600;
   line-height: 1.4;
@@ -76,18 +78,18 @@
 }
 
 .leuffen-business-footer a {
-  color: color-mix(in srgb, var(--nt-text-on-secondary) 65%, transparent);
+  color: color-mix(in srgb, var(--footer-text-color, var(--nt-text-on-secondary)) 65%, transparent);
   text-decoration: none;
 }
 
 .leuffen-business-footer a:hover,
 .leuffen-business-footer a:focus-visible {
-  color: var(--nt-text-on-secondary);
+  color: var(--footer-text-color, var(--nt-text-on-secondary));
   text-decoration: none;
 }
 
 .leuffen-business-footer__link-accent {
-  color: var(--nt-primary) !important;
+  text-decoration: underline;
   font-weight: 600;
 }
 
@@ -99,7 +101,7 @@
   align-items: center;
   justify-content: space-between;
   padding-block: var(--nt-space-5);
-  border-top: 1px solid color-mix(in srgb, var(--nt-text-on-secondary) 12%, transparent);
+  border-top: 1px solid color-mix(in srgb, var(--footer-text-color, var(--nt-text-on-secondary)) 12%, transparent);
 }
 
 .leuffen-business-footer__meta,

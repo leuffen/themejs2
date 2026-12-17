@@ -9,13 +9,13 @@ layout_override:
 ---
 
 ---
-{: layout="2;ntl-hero.style-dommer.dommer-inner"}
+{: layout="2;ntl-hero.default-compact"}
 
 ![](https://cdn.leuffen.de//leu-stock/v2/25/c_gfedcba/AdobeStock_277374944.webp)
 {: slot="bg"}
 
 ---
-{: layout="2.5;.box.-lg:w-100"}
+{: layout="2.5;.hero-box"}
 
 # {{ page.title }}
 {: .section-h3 layout="3" .sec-box .sec-slide}

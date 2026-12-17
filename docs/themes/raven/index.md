@@ -31,7 +31,7 @@ Dr. med. Max Mustermann verbindet orthopädische Expertise mit sportmedizinische
 ![Platzhalter für das Arztporträt](https://cdn.leuffen.de//leu-stock/v2/164/107-92_ba/default-person-male.webp)
 
 ---
-{: layout="2;ntl-card-row.style-ribbon.ribbon-dark" section-style="--cols: 2;" }
+{: layout="2;ntl-card-row.style-ribbon" section-style="--cols: 2;" }
 
 ### News
 {: section-style="--cols: 4;" }
@@ -55,7 +55,7 @@ Sporttraumatologie und Return to Sport.
 Ärztlich tätig im Musterzentrum für Orthopädie.
 
 ## Präzision statt Standard&shy;therapie.
-{: .kicker-line layout="ntl-2col.reverse.with-justify-top.surface-white.default-open" .aside data-kicker="Medizinischer Ansatz" section-style="--cols: 7;" }
+{: .kicker-line layout="ntl-2col.reverse.with-justify-top" .aside data-kicker="Medizinischer Ansatz" section-style="--cols: 7;" }
 
 Im Mittelpunkt steht nicht das möglichst schnelle Anwenden einer Methode, sondern die saubere medizinische Einordnung der Beschwerde – auf Grundlage von Funktion, Belastung, Biomechanik und aktueller Evidenz.
 {: .lead-serif }
@@ -122,7 +122,7 @@ Dr. Mustermann verbindet die fachärztliche Perspektive aus Orthopädie und Unfa
 ![Platzhalter für das Arztporträt](https://cdn.leuffen.de//leu-stock/v2/164/107-92_ba/default-person-male.webp)
 
 ## Kompetenz rund um Bewegung und Belast&shy;barkeit.
-{: .kicker-line layout="ntl-2col.reverse.with-justify-bottom.surface-white.default-open" .aside data-kicker="Medizinische Schwerpunkte" section-style="--cols: 7;" }
+{: .kicker-line layout="ntl-2col.reverse.with-justify-bottom" .aside data-kicker="Medizinische Schwerpunkte" section-style="--cols: 7;" }
 
 Schwerpunkte in Diagnostik, Therapieeinordnung und belastungsorientierter Betreuung des Bewegungsapparates.
 
@@ -150,7 +150,7 @@ Strukturierte Belastungssteuerung für eine sichere, nachvollziehbare Rückkehr 
 Moderne konservative Orthopädie mit Fokus auf Funktionserhalt, Bewegungsqualität und langfristige Belastbarkeit.
 
 ## Aktuell tätig im Musterzentrum für Orthopädie.
-{: .kicker-line layout="ntl-2col.reverse.with-justify-top.surface-white.default-open" .aside data-kicker="Aktuelle Tätigkeit" section-style="--cols: 7;" }
+{: .kicker-line layout="ntl-2col.reverse.with-justify-top" .aside data-kicker="Aktuelle Tätigkeit" section-style="--cols: 7;" }
 
 Aktuell ist Dr. Mustermann im Musterzentrum für Orthopädie tätig. Termine und organisatorische Rückfragen erfolgen über den dortigen Praxisstandort.
 {: .lead-serif }
@@ -193,7 +193,7 @@ Terminvereinbarungen und organisatorische Rückfragen erfolgen aktuell über das
 [Termin buchen](/themes/raven/kontakt.html){: .btn .btn-accent .btn-lead .btn-glow .btn-glow-on-view }
 
 ## Häufig gestellte Fragen
-{: .kicker-line layout="ntl-2col.reverse.with-justify-top.surface-white.default-open" .aside data-kicker="FAQ" section-style="--cols: 6;" }
+{: .kicker-line layout="ntl-2col.reverse.with-justify-top" .aside data-kicker="FAQ" section-style="--cols: 6;" }
 
 ---
 {: layout="nte-accordion.style-faq[exclusive]" }
@@ -215,7 +215,7 @@ Bewegung, Stabilität, Kraft, Belastung und biomechanische Zusammenhänge werden
 Regenerative Therapieansätze werden wissenschaftlich und indikationsbezogen eingeordnet. Welche Behandlung sinnvoll ist, richtet sich nach Diagnose, Befund und individueller Situation.
 
 ## Kontakt & Anfahrt
-{: .kicker-line layout="ntl-2col.with-justify-top.surface-white.default-open" data-kicker="Musterzentrum für Orthopädie" section-style="--cols: 5;" }
+{: .kicker-line layout="ntl-2col.with-justify-top.default-framed" data-kicker="Musterzentrum für Orthopädie" section-style="--cols: 5;" }
 
 **Musterzentrum für Orthopädie**  
 Dr. med. Max Mustermann  
