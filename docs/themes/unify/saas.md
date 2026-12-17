@@ -18,8 +18,8 @@ Hand-picked professionals and expertly crafted components, designed for any kind
 
 [Request a demo](/themes/unify/#kontakt){: .btn .btn-primary }
 
-- <span class="review-stars">★★★★★</span> **4.6 / 5** — from 12k reviews<br>![Google](https://static.leanea.de/uni-v3.0-docs/assets/svg/brands/google-dark.svg)
-- <span class="review-stars">★★★★½</span> **4.8 / 5** — from 5k reviews<br>![Forbes](https://static.leanea.de/uni-v3.0-docs/assets/svg/brands/forbes-dark.svg)
+- <span class="review-stars">★★★★★</span> **4.6 / 5** — from 12k reviews<br>![](https://cdn.leuffen.de//leu-stock/v2/211/167-69_gfedcba/AdobeStock_412929752.webp)
+- <span class="review-stars">★★★★½</span> **4.8 / 5** — from 5k reviews<br>![](https://cdn.leuffen.de//leu-stock/v2/210/c_gfedcba/AdobeStock_285562393.webp)
 {: .saas-reviews }
 
 ## Simple pricing
@@ -61,7 +61,7 @@ Some product ideas come easily, while others take some work to find.
 
 [Explore this step](/themes/unify/services.html#leistungen)
 
-![Product planning interface](https://static.leanea.de/uni-v3.0-docs/assets/img/mockups/img1.png)
+![](https://cdn.leuffen.de//leu-stock/v2/58/140-89_gfedcba/calendar-2022-11-14-06-54-22-utc.webp)
 
 <!-- Wiederholt die Step-Komposition für Markttest und Promotion. -->
 ## Test the market
@@ -81,7 +81,7 @@ Learn how to start marketing your products so that it works for you.
 
 [Explore this step](/themes/unify/services.html#leistungen)
 
-![Market testing interface](https://static.leanea.de/uni-v3.0-docs/assets/img/mockups/img2.png)
+![](https://cdn.leuffen.de//leu-stock/v2/115/91-51_gfedcba/AdobeStock_611165970.webp)
 
 <!-- Schließt den Guide mit der wiederverwendbaren Brand- und Website-Komposition ab. -->
 ## Build and brand your site
@@ -101,7 +101,7 @@ Make a strong first impression on your customers.
 
 [Explore this step](/themes/unify/services.html#leistungen)
 
-![Site building interface](https://static.leanea.de/uni-v3.0-docs/assets/img/mockups/img3.png)
+![](https://cdn.leuffen.de//leu-stock/v2/85/75-58_gfedcba/AdobeStock_188302167.webp)
 
 <!-- Stellt die drei Leistungskennzahlen als inhaltlich austauschbare Cards dar. -->
 ## Proven results
@@ -129,7 +129,7 @@ this year alone
 ## For people and companies who have a story to tell
 {: layout="ntl-2col.style-feature-grid" section-style="--cols: 5;" }
 
-<img class="feature-plane" src="https://static.leanea.de/uni-v3.0-docs/assets/svg/illustrations/plane.svg" alt="" aria-hidden="true">
+<img class="feature-plane" src="https://cdn.leuffen.de//leu-stock/v2/103/51-23_gfedcba/AdobeStock_615106897.webp" alt="" aria-hidden="true">
 
 - ◎ **Built for you**<br>Telling your story in the best way possible.
 - ◌ **Built with creativity**<br>We embrace and drive change in our industry.
@@ -145,7 +145,7 @@ Need a new website? Unify is quick, affordable, and ready to tell your story. Wa
 {: .header }
 
 <figure class="video-stage bottom">
-  <img src="https://static.leanea.de/uni-v3.0-docs/assets/img/900x600/img1.jpg" alt="Team discussing a digital product">
+  <img src="https://cdn.leuffen.de//leu-stock/v2/87/c_gfedcba/AdobeStock_500877419.webp" alt="">
   <figcaption><strong>How does Unify work?</strong><br>Learn more about Unify.<br><a href="https://www.youtube.com/watch?v=d4eDWc8g0e0">▶ Watch our story</a></figcaption>
 </figure>
 
@@ -153,33 +153,33 @@ Need a new website? Unify is quick, affordable, and ready to tell your story. Wa
 ## Loved by businesses and individuals across the globe
 {: layout="ntl-card-row.style-testimonial.testimonial-list" section-style="--cols: 7;" }
 
-### Nicole Grazioso
+### Erika Musterfrau
 
-![Nicole Grazioso](https://static.leanea.de/uni-v3.0-docs/assets/img/160x160/img3.jpg)
+![Portrait placeholder](https://cdn.leuffen.de//leu-stock/v2/165/91-87_ba/default-person-female.webp)
 
 > Unify is by far one of the most solid themes out there. I have nothing but praise.
 
-Director Payments & Risk \| HubSpot
+Director Payments & Risk \| Example Software
 
-### Josh Tyson
+### Max Mustermann
 
-![Josh Tyson](https://static.leanea.de/uni-v3.0-docs/assets/img/160x160/img5.jpg)
+![Portrait placeholder](https://cdn.leuffen.de//leu-stock/v2/164/107-92_ba/default-person-male.webp)
 
 > Great design and thorough documentation, all backed with amazing support.
 
-Product Manager \| Capsule
+Product Manager \| Example Solutions
 
-### Luisa Martinez
+### Anna Beispiel
 
-![Luisa Martinez](https://static.leanea.de/uni-v3.0-docs/assets/img/160x160/img9.jpg)
+![Portrait placeholder](https://cdn.leuffen.de//leu-stock/v2/165/91-87_ba/default-person-female.webp)
 
 > It is a breeze to work with, and I love the snippets for shaping a focused design.
 
-Senior Director of Operations \| Fitbit
+Senior Director of Operations \| Example Fitness
 
-### Alisa Williams
+### Lea Muster
 
-![Alisa Williams](https://static.leanea.de/uni-v3.0-docs/assets/img/160x160/img10.jpg)
+![Portrait placeholder](https://cdn.leuffen.de//leu-stock/v2/165/91-87_ba/default-person-female.webp)
 
 > Truly great agency and customer support—the best team I have ever worked with.
 
@@ -189,15 +189,15 @@ Entrepreneur \| Happy customer
 ## Trusted by Open Source, enterprise, and more than 37,000 customers
 {: layout="ntl-2col.style-logo-cloud" .header }
 
-- ![Amazon](https://static.leanea.de/uni-v3.0-docs/assets/svg/brands/amazon-dark.svg)
-- ![Kaplan](https://static.leanea.de/uni-v3.0-docs/assets/svg/brands/kaplan-dark.svg)
-- ![Google](https://static.leanea.de/uni-v3.0-docs/assets/svg/brands/google-dark.svg)
-- ![Airbnb](https://static.leanea.de/uni-v3.0-docs/assets/svg/brands/airbnb-dark.svg)
-- ![Shopify](https://static.leanea.de/uni-v3.0-docs/assets/svg/brands/shopify-dark.svg)
-- ![Vidados](https://static.leanea.de/uni-v3.0-docs/assets/svg/brands/vidados-dark.svg)
-- ![Capsule](https://static.leanea.de/uni-v3.0-docs/assets/svg/brands/capsule-dark.svg)
-- ![Forbes](https://static.leanea.de/uni-v3.0-docs/assets/svg/brands/forbes-dark.svg)
-- ![Business Insider](https://static.leanea.de/uni-v3.0-docs/assets/svg/brands/business-insider-dark.svg)
-- ![HubSpot](https://static.leanea.de/uni-v3.0-docs/assets/svg/brands/hubspot-dark.svg)
-- ![Sass](https://static.leanea.de/uni-v3.0-docs/assets/svg/brands/sass-dark.svg)
+- ![Demo partner 1](https://cdn.leuffen.de//leu-stock/v2/24/c_gfedcba/AdobeStock_570703983.webp)
+- ![Demo partner 2](https://cdn.leuffen.de//leu-stock/v2/24/c_gfedcba/AdobeStock_570703983.webp)
+- ![Demo partner 3](https://cdn.leuffen.de//leu-stock/v2/24/c_gfedcba/AdobeStock_570703983.webp)
+- ![Demo partner 4](https://cdn.leuffen.de//leu-stock/v2/24/c_gfedcba/AdobeStock_570703983.webp)
+- ![Demo partner 5](https://cdn.leuffen.de//leu-stock/v2/24/c_gfedcba/AdobeStock_570703983.webp)
+- ![Demo partner 6](https://cdn.leuffen.de//leu-stock/v2/24/c_gfedcba/AdobeStock_570703983.webp)
+- ![Demo partner 7](https://cdn.leuffen.de//leu-stock/v2/24/c_gfedcba/AdobeStock_570703983.webp)
+- ![Demo partner 8](https://cdn.leuffen.de//leu-stock/v2/24/c_gfedcba/AdobeStock_570703983.webp)
+- ![Demo partner 9](https://cdn.leuffen.de//leu-stock/v2/24/c_gfedcba/AdobeStock_570703983.webp)
+- ![Demo partner 10](https://cdn.leuffen.de//leu-stock/v2/24/c_gfedcba/AdobeStock_570703983.webp)
+- ![Demo partner 11](https://cdn.leuffen.de//leu-stock/v2/24/c_gfedcba/AdobeStock_570703983.webp)
 {: .logo-cloud .bottom }

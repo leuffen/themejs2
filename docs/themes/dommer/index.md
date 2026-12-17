@@ -4,14 +4,14 @@ ptags: [nav, footer-nav]
 order: 2
 nav_title: Dommer
 short_title: Startseite
-description: Zahnarzt Dr. Karsten Dommer in Osnabrück-Westerberg. Informationen zu
-  Zahnersatz, Prothetik und Implantatprothetik sowie zu unserer Praxis am Lieneschweg.
+description: Zahnarzt Dr. Max Mustermann in Musterstadt. Informationen zu
+  Zahnersatz, Prothetik und Implantatprothetik sowie zu unserer Praxis am Beispielweg.
 location_id: dommer
 layout_override:
   footer: raven
   header: none
 published: true
-title: Zahnarzt Osnabrück-Westerberg | Dr. Karsten Dommer
+title: Zahnarzt Musterstadt | Dr. Max Mustermann
 shiller:
   tags:
   - mueller
@@ -21,13 +21,13 @@ shiller:
 ---
 {: layout="2;ntl-hero.style-dommer.dommer-home"}
 
-![](https://cdn.leuffen.de//k-dommer-k207/v2/2/c_gfedcba/IMG_6511.webp)
+![](https://cdn.leuffen.de//leu-stock/v2/25/c_gfedcba/AdobeStock_277374944.webp)
 {: slot="bg"}
 
 ---
 {: layout="2.5;.box.-lg:w-100"}
 
-# <small class="fs-4">Ihr Zahnarzt in Osnabrück-Westerberg</small><br>Dr. med. dent. Karsten Dommer
+# <small class="fs-4">Ihr Zahnarzt in Musterstadt</small><br>Dr. med. dent. Max Mustermann
 {: .section-h3 layout="3" .sec-box .sec-slide}
 
 ---
@@ -40,9 +40,9 @@ shiller:
 
 <leuffen-announcements class="style-full-output-box" type="info" display-mode="full"></leuffen-announcements>
 
-## Ihr Zahnarzt in Osnabrück-Westerberg
+## Ihr Zahnarzt in Musterstadt
 
-In unserer Zahnarztpraxis am Lieneschweg 57 liegen die Schwerpunkte auf Zahnersatz und Implantatprothetik. Dazu gehören Kronen, Brücken, Prothesen und implantatgetragene Versorgungen.
+In unserer Zahnarztpraxis am Beispielweg liegen die Schwerpunkte auf Zahnersatz und Implantatprothetik. Dazu gehören Kronen, Brücken, Prothesen und implantatgetragene Versorgungen.
 
 [Unsere Leistungen]({{ '/themes/dommer/leistungen.html' | relative_url }}){: .btn .btn-accent .rounded-pill}
 

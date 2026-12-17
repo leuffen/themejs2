@@ -2,11 +2,11 @@
 {: layout="1.5;ntl-card-row.default-content-only.align-buttons" section-style="--cols: 6"}
 
 ### <nte-icon class="bi bi-clipboard2-pulse feature-icon" aria-hidden="true"></nte-icon> Diagnostik
-{: .header .icon-heading}
+{: #diagnostik .header .icon-heading}
 
 Wir bieten moderne, individuell angepasste Diagnostik für eine präzise Beurteilung Ihrer Augen.
 
-[Mehr erfahren](https://www.augenarzt-osman.de/leistungen/diagnostik.html){: .btn .btn-primary  .w-100 }
+[Mehr erfahren](/themes/osman/leistungen.html#diagnostik){: .btn .btn-primary  .w-100 }
 {: .footer .content-footer }
 
 ---
@@ -29,11 +29,11 @@ Wir beraten Sie umfassend und klären mit moderner Diagnostik, ob und wann eine 
 
 
 ### <nte-icon class="bi bi-eye feature-icon" aria-hidden="true"></nte-icon> Therapie
-{: .header .icon-heading}
+{: #therapie .header .icon-heading}
 
 Ergänzend zu unseren konservativen Behandlungen bieten wir – je nach Bedarf – folgende mikroinvasive Therapieverfahren an:
 
-[Mehr erfahren](https://www.augenarzt-osman.de/leistungen/therapien.html){: .btn .btn-primary  .w-100 }
+[Mehr erfahren](/themes/osman/leistungen.html#therapie){: .btn .btn-primary  .w-100 }
 {: .footer .content-footer }
 
 ---

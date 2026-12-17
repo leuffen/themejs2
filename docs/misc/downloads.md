@@ -1,7 +1,7 @@
 ---
 ptags: [nav]
 order: 50
-meta-description: "Entdecken Sie unsere moderne Kinderarztpraxis in Plauen \U0001F476\U0001F33C
+meta-description: "Entdecken Sie unsere moderne Kinderarztpraxis in Musterstadt \U0001F476\U0001F33C
   – freundliches Team, barrierefreier Zugang & umfassende Betreuung für Kinder & Jugendliche!"
 published: true
 title: Downloads

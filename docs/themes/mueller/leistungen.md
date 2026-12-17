@@ -8,7 +8,6 @@ layout_override:
   header: none
 ---
 
-<!-- Die Übersicht zeigt die drei Leistungen aus der Scheche-Referenz. -->
 # Unsere Behandlungen
 {: layout="ntl-2col.default-framed" }
 
@@ -34,9 +33,9 @@ Begleitung bei konservativer und chirurgischer Therapie sowie Vor- und Nachsorge
 
 
 ## Zahnmedizinisches Leistungsspektrum
-{: layout="ntl-2col.default-framed" data-kicker="Beispiel: Praxis Dommer" }
+{: layout="ntl-2col.default-framed" data-kicker="Beispiel: Musterzahnarztpraxis" }
 
-Die Dommer-Leistungsseite zeigt Zahnmedizin für Kinder und Erwachsene. Ein
+Das Beispiel zeigt Zahnmedizin für Kinder und Erwachsene. Ein
 Schwerpunkt ist Zahnersatz, auch auf Implantaten. Zum Leistungsspektrum gehören:
 
 - Prophylaxe und professionelle Zahnreinigung
@@ -48,7 +47,7 @@ Schwerpunkt ist Zahnersatz, auch auf Implantaten. Zum Leistungsspektrum gehören
 ![](https://cdn.leuffen.de//leu-stock/v2/195/c_gfedcba/AdobeStock_513258614.webp)
 
 ## Kronen, Brücken und Prothesen
-{: layout="ntl-2col.reverse-desktop.default-framed" data-kicker="Versorgungsmöglichkeiten bei Dommer" }
+{: layout="ntl-2col.reverse-desktop.default-framed" data-kicker="Versorgungsmöglichkeiten für Zahnersatz" }
 
 Kronen können stark geschädigte Zähne überdecken und ergänzen. Brücken ersetzen
 fehlende Zähne und können auf geeigneten natürlichen Zähnen oder Implantaten
@@ -62,7 +61,7 @@ Mund nehmen. Welche Versorgung geeignet ist, richtet sich nach dem Befund.
 
 Implantate sind künstliche Zahnwurzeln, die als Grundlage für Kronen, Brücken
 oder Prothesen dienen können. Die implantatprothetische Versorgung ist ein
-Schwerpunkt der Praxis Dommer. Das chirurgische Einsetzen der Implantate ist
+Schwerpunkt der Musterzahnarztpraxis. Das chirurgische Einsetzen der Implantate ist
 ein eigener Behandlungsschritt und wird dort nicht als Praxisleistung beschrieben.
 
 ![](https://cdn.leuffen.de//leu-stock/v2/12/c_gfedcba/smiling-dentist-explaining-tooth-implantation-2021-09-24-03-53-51-utc.webp)
@@ -70,13 +69,13 @@ ein eigener Behandlungsschritt und wird dort nicht als Praxisleistung beschriebe
 ---
 {: layout="2;ntl-2col.style-testimonial"}
 
-![Bild Portrait Arzt](https://cdn.leuffen.de//k-dommer-k207/v2/3/a_fedcba/Dommer-K-080926-1x1.webp)
+![Platzhalter für das Arztporträt](https://cdn.leuffen.de//leu-stock/v2/164/107-92_ba/default-person-male.webp)
 
 Unsere Tätigkeitsschwerpunkte sind Prothetik und Implantatprothetik. Zu unserem
 Angebot gehören festsitzender und herausnehmbarer Zahnersatz sowie Kronen,
 Brücken und Prothesen auf Implantaten.
 
-— Dr. med. dent. Karsten Dommer
+— Dr. med. dent. Max Mustermann
 
 ## Sie haben Fragen? Wir helfen gerne weiter
 {: layout="ntl-2col.style-cta" section-style="--cols: 12;" }

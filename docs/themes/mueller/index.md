@@ -11,7 +11,6 @@ layout_override:
   header: none
 ---
 
-<!-- Das Scheche-Seitenmuster demonstriert die Müller-Komposition. -->
 ---
 {: layout="2;ntl-hero.style-image-text.image-text-glass"}
 
@@ -21,9 +20,9 @@ layout_override:
 ---
 {: layout="2.5;.box.-lg:w-100"}
 
-**Arztpraxis Dr. med. Elmar Scheche**
+**Arztpraxis Dr. med. Max Mustermann**
 
-# Ihre Praxis für Innere Medizin und Diabetologie in Norden
+# Ihre Praxis für Innere Medizin und Diabetologie in Musterstadt
 {: layout="3"}
 
 [Jetzt Termin online vereinbaren]({{ '/themes/mueller/kontakt.html' | relative_url }}){: .btn .btn-primary .btn-lg}
@@ -49,7 +48,7 @@ Außerhalb der Öffnungszeiten erreichen Sie den Notdienst unter [112](tel:112).
 <leuffen-announcements class="container style-full-output-box" type="info" display-mode="full"></leuffen-announcements>
 
 ## Ein Herz für Sie und Ihre Gesundheit
-{: layout="ntl-2col.default-framed" data-kicker="Arztpraxis Dr. med. Elmar Scheche in Norden" }
+{: layout="ntl-2col.default-framed" data-kicker="Arztpraxis Dr. med. Max Mustermann in Musterstadt" }
 
 Wir bieten erstklassige medizinische Leistungen auf höchstem Niveau im Bereich
 Innere Medizin und Diabetologie. Professionelle Betreuung,
@@ -95,7 +94,7 @@ Wir sind spezialisiert in der Versorgung und Betreuung von Diabetespatienten.
 
 ![](https://cdn.leuffen.de//leu-stock/v2/91/71-24_gfedcba/obese-woman-with-fat-belly-in-dieting-concept-2023-01-18-01-36-31-utc.webp)
 
-Wir sind Mitglied im Adipositaszentrum Nordwest und bieten Ihnen eine umfassende
+Wir bieten Ihnen eine umfassende
 Betreuung und Unterstützung auf Ihrem Weg zur Gewichtsreduktion.
 
 - Konservative Therapie
@@ -108,7 +107,7 @@ Betreuung und Unterstützung auf Ihrem Weg zur Gewichtsreduktion.
 ---
 {: layout="2;ntl-2col.style-testimonial"}
 
-![Portrait Dr. med. Elmar Scheche](https://cdn.leuffen.de//scheche-k30/v2/5/164-163_ba/scheche-portrait1.webp)
+![Platzhalter für das Arztporträt](https://cdn.leuffen.de//leu-stock/v2/164/107-92_ba/default-person-male.webp)
 
 „Zuwendung, Vertrauen und Einfühlung bilden die Grundpfeiler meiner Praxis. Ich
 kümmere mich nicht nur um Ihre Gesundheit, sondern begleite Sie auch mit
@@ -118,12 +117,12 @@ Geborgenheit, in der Sie sich rundum wohlfühlen können. Ihre Gesundheit steht 
 mir im Mittelpunkt. Vertrauen Sie auf meine Expertise und lassen Sie sich
 einfühlsam behandeln.“
 
-— Dr. med. Elmar Scheche
+— Dr. med. Max Mustermann
 
 ## Ein Team mit Herz
 {: layout="ntl-2col.default-framed" data-kicker="Ein kompetentes Team für moderne Medizin" }
 
-![Praxisteam](https://cdn.leuffen.de//scheche-k30/v2/4/76-51_gfedcba/IMG_3388-mod.webp)
+![Symbolbild eines Praxisteams](https://cdn.leuffen.de//leu-stock/v2/14/251-167_gfedcba/professional-team-of-dentists-and-assistants-posin-2022-05-30-22-50-17-utc.webp)
 
 
 

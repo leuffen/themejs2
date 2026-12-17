@@ -10,18 +10,18 @@ title: Raven – Kontakt & Termin
 
 <!-- Der bestehende Raven-Kontakt wird als eigene Demo-Seite gezeigt. -->
 ## Kontakt & Anfahrt
-{: .kicker-line layout="ntl-2col.with-justify-top.surface-white.default-open" data-kicker="OCP Darmstadt" section-style="--cols: 5;" }
+{: .kicker-line layout="ntl-2col.with-justify-top.surface-white.default-open" data-kicker="Musterzentrum für Orthopädie" section-style="--cols: 5;" }
 
-**OCP Darmstadt**  
-Dres. Behr, Erben, Primbs, Rau  
-Rheinstraße 97  
-64295 Darmstadt
+**Musterzentrum für Orthopädie**  
+Dr. med. Max Mustermann  
+Musterstraße 44  
+12345 Musterstadt
 
-Telefon: (06151) 780750
+Telefon: {{ site.data.general.standorte.default.phone1_text }}
 
 <nte-consent-blocker class="style-default aside">
   <template>
-    <iframe src="https://www.google.com/maps?q=Rheinstra%C3%9Fe%2097%2C%2064295%20Darmstadt&output=embed" title="Karte zum OCP Darmstadt" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    <iframe src="{{ site.data.general.standorte.default.map_url }}" title="Karte zum Musterzentrum für Orthopädie" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
   </template>
 </nte-consent-blocker>
 
@@ -30,7 +30,7 @@ Telefon: (06151) 780750
 
 ### Anreise mit Bus und Bahn
 
-Für die Anreise mit öffentlichen Verkehrsmitteln nutzen Sie bitte die aktuellen Verbindungen zur Rheinstraße 97 in Darmstadt.
+Für die Anreise mit öffentlichen Verkehrsmitteln nutzen Sie bitte die aktuellen Verbindungen zur Musterstraße 44 in Musterstadt.
 
 ### Anreise mit dem Auto
 

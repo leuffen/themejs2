@@ -19,24 +19,24 @@ erfahrene Fachärztin für Innere Medizin und Diabetologie. Unterstützt wird si
 ein intensiv geschultes und langjährig erfahrenes Team von medizinischen
 Fachangestellten, spezialisiert auf die Behandlung von Adipositas und Diabetes.
 
-## Facharzt für Innere Medizin und Diabetologie
+## Fachärztin für Innere Medizin und Diabetologie
 {: layout="ntl-2col" data-kicker="Erika Musterfrau" }
 
 ![Personenplatzhalter](https://cdn.leuffen.de//leu-stock/v2/165/91-87_ba/default-person-female.webp)
 
-Als Facharzt für Innere Medizin und Diabetologie führe ich eine spezialisierte
+Als Fachärztin für Innere Medizin und Diabetologie führe ich eine spezialisierte
 Praxis in Musterstadt. Ihre Gesundheit ist bei uns in sicheren Händen. In meiner Praxis
 bieten wir neben dem allgemeinen Spektrum auch eine professionelle Behandlung von
 Adipositas und Diabetes.
 
 | --- | --- |
-| seit 15.12.1994  | Niedergelassen in eigene Praxis in der Musterstraße 44 in Musterstadt |
-| seit 2000  | Kooperationspartner des Adipostiaszentrums Nordwest |
-| 1994-heute         | Tätigkeit als Facharzt für Innere Medizin und Diabetologie |
-|  1990-1994        | Ausbildung zum Facharzt, Friederikenstift Hannover |
-|  1990       | Promotion zum Dr. med. |
-|  1987-1990        | Ausbildung zum Facharzt, Krankenhaus Johanneum, Wildeshausen |
-|  1981-1987             |  Studium der Humanmedizin, Medizinische Hochschule Hannover |
+| seit 2020 | Eigene Praxis in Musterstadt |
+| seit 2018 | Kooperation mit dem Musterzentrum |
+| 2016–2020 | Fachärztin für Innere Medizin und Diabetologie |
+| 2013–2016 | Weiterbildung am Klinikum Musterstadt |
+| 2012 | Promotion zum Dr. med. |
+| 2010–2013 | Weiterbildung am Beispielkrankenhaus |
+| 2004–2010 | Studium der Humanmedizin an der Universität Musterstadt |
 {: .table}
 
 

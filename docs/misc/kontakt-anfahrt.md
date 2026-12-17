@@ -8,7 +8,7 @@ shiller:
   tags: [mueller]
   target: kontakt-anfahrt.md
 ---
-## Ihre Hausarztpraxis in Neuss Zentrum.
+## Ihre Hausarztpraxis in Musterstadt.
 {: layout="ntl-2col" data-kicker="Hier finden Sie uns" }
 <nte-consent-blocker class="google-maps-consent" slot="top">
   <template>

@@ -42,7 +42,7 @@ standorte:
     zip: "12345"
     city: Musterstadt
     termin_url: "/services/online-termin.html"
-    map_url: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2487.369846283772!2d7.0013947774885725!3d51.4330013717972!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47b8c2d7c6063ab7%3A0xd09cb690f051401c!2sR%C3%BCttenscheider%20Str.%20120%2C%2045131%20Essen-Stadtbezirke%20II!5e0!3m2!1sde!2sde!4v1796213355525!5m2!1sde!2sde"
+    map_url: "https://www.google.com/maps?q=Deutschland&z=5&output=embed"
     map_link: ~
     # Mock-Kontaktdaten für das Template; vor Kundenbetrieb ersetzen.
     phone1_text: "(01234)-57 235 234"

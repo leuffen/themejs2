@@ -35,14 +35,14 @@ Das BFSG gibt Ihnen Zeit zur Anpassung – aber die Fristen laufen. Praxen und m
 
 > „Je früher Sie starten, desto besser sind Sie vorbereitet und vermeiden Stress.“
 >
-> Dr. Meyer Wagenfeld
+> Dr. Erika Musterfrau
 
 ## Welche Praxen unterliegen dem BFSG 
 
 Grundsätzlich sind alle Praxen, die eine Website haben verpflichtet, den Anforderungen des Gesetzes nachzukommen. Es gibt jedoch Ausnahmen, zum Beispiel für Kleinstunternehmer (unter 10 Mitarbeitende, unter 2 Millionen Euro Jahresumsatz). Da digitale Barrierefreiheit aber insgesamt dazu dient, Menschen teilhaben zu lassen, die aufgrund körperlicher Einschränkungen benachteiligt sein könnte, wäre es auch immer zu bedenken, ob sich eine Praxis nicht aus Gründen der Wertschätzung oder der gesellschaftlichen Verantwortung um digitale Barrierefreiheit bemühen sollte.
 
 
-![](https://cdn.leuffen.de//leu-stock-free//v2/54/79-59_d/close-up-eye-scanning.webp)
+![Nahaufnahme eines Auges](https://cdn.leuffen.de//leu-stock/v2/99/c_gfedcba/AdobeStock_472045717.webp)
 Das ist eine Bildunterschrift und beschreibt das abgebildete Foto und gibt weitere Informationen. Der Text kann auch schon mal etwas länger werden. (Foto: Bildnachweis)
 {: .img-caption}
 
@@ -67,8 +67,8 @@ Das ist ein Platzhalter
 {: layout="2;"}
 
 
-![](https://cdn.leuffen.de//leu-stock-free//v2/54/79-59_d/close-up-eye-scanning.webp)
-![](https://cdn.leuffen.de//leu-stock-free//v2/54/79-59_d/close-up-eye-scanning.webp)
+![Blaues Auge](https://cdn.leuffen.de//leu-stock/v2/18/c_gfedcba/close-up-view-of-beautiful-blue-female-eye-2021-08-26-22-25-43-utc.webp)
+![Frau zeigt auf ihr Auge](https://cdn.leuffen.de//leu-stock/v2/77/360-229_gfedcba/AdobeStock_249283116.webp)
 {: .img-grid}
 Das ist eine Bildunterschrift und beschreibt das abgebildete Foto und gibt weitere Informationen. Der Text kann auch schon mal etwas länger werden. (Fotos: Nachweis 1 / Nachweis 2)
 {: .img-caption}
@@ -81,7 +81,7 @@ Zuständig ist hier die **Marktüberwachungsbehörde** der jeweiligen Bundeslän
 
 
 <!-- TODO: Kann ich hier irgendwie einen Slider einbinden?? -->
-![](https://cdn.leuffen.de//leu-stock-free//v2/54/79-59_d/close-up-eye-scanning.webp)
+![Augenuntersuchung](https://cdn.leuffen.de//leu-stock/v2/84/c_gfedcba/AdobeStock_294550992.webp)
 Das ist eine Bildunterschrift und beschreibt das abgebildete Foto und gibt weitere Informationen. Der Text kann auch schon mal etwas länger werden. (Fotos: Nachweis 1 / Nachweis 2)
 {: .img-caption}
 

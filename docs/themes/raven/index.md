@@ -8,7 +8,7 @@ layout_override:
   header: none
   footer: raven
 title: Theme Raven
-description: "Dr. med. Tim Raven – Facharzt für Orthopädie und Unfallchirurgie mit Schwerpunkt Sporttraumatologie, funktionelle Orthopädie und regenerative Medizin."
+description: "Dr. med. Max Mustermann – Facharzt für Orthopädie und Unfallchirurgie mit Schwerpunkt Sporttraumatologie, funktionelle Orthopädie und regenerative Medizin."
 pid: site
 ---
 
@@ -23,12 +23,12 @@ Evidenzbasierte Medizin des Bewegungsapparates – präzise eingeordnet, funktio
 - Regenerative Medizin
 {: .style-specialties .xl:specialties-horizontal aria-label="Medizinische Schwerpunkte" }
 
-Dr. med. Tim Raven verbindet orthopädische Expertise mit sportmedizinischer Einordnung und einem klaren Blick auf langfristige Belastbarkeit.
+Dr. med. Max Mustermann verbindet orthopädische Expertise mit sportmedizinischer Einordnung und einem klaren Blick auf langfristige Belastbarkeit.
 
 [Termin buchen](/themes/raven/kontakt.html){: .btn .btn-primary .btn-lead .btn-glow .btn-glow-on-view  }
 [Medizinischen Ansatz ansehen](/themes/raven/leistungen.html){: .btn .btn-outline-primary }
 
-![](https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=1600&q=80)
+![Platzhalter für das Arztporträt](https://cdn.leuffen.de//leu-stock/v2/164/107-92_ba/default-person-male.webp)
 
 ---
 {: layout="2;ntl-card-row.style-ribbon.ribbon-dark" section-style="--cols: 2;" }
@@ -44,7 +44,7 @@ Orthopädie und Unfallchirurgie mit deutscher Approbation.
 
 ### Universitäre Ausbildung
 
-Studium und Promotion an der Universität Heidelberg.
+Studium und Promotion an der Universität Musterstadt.
 
 ### Sport&shy;medizinischer Fokus
 
@@ -52,7 +52,7 @@ Sporttraumatologie und Return to Sport.
 
 ### Aktuelle Tätigkeit
 
-Ärztlich tätig im OCP Darmstadt.
+Ärztlich tätig im Musterzentrum für Orthopädie.
 
 ## Präzision statt Standard&shy;therapie.
 {: .kicker-line layout="ntl-2col.reverse.with-justify-top.surface-white.default-open" .aside data-kicker="Medizinischer Ansatz" section-style="--cols: 7;" }
@@ -104,22 +104,22 @@ Klinischer Befund, Bildgebung und weitere Diagnostik werden im Gesamtzusammenhan
 
 Aus der Diagnose entsteht ein nachvollziehbarer Plan – konservativ, regenerativ, operativ oder interdisziplinär.
 
-## Dr. med. Tim Raven
+## Dr. med. Max Mustermann
 {: .kicker-line layout="ntl-2col.reverse-desktop.default-open" data-kicker="Fachärztliche Perspektive" section-style="--cols: 7;" }
 
 „Mein Ziel ist eine Medizin, die präzise erklärt, nachvollziehbar entscheidet und die langfristige Funktion in den Mittelpunkt stellt.“
 {: .profile-quote }
 
-Dr. Raven verbindet die fachärztliche Perspektive aus Orthopädie und Unfallchirurgie mit sporttraumatologischer Erfahrung und einem besonderen Interesse an funktioneller Diagnostik und regenerativen Therapieansätzen.
+Dr. Mustermann verbindet die fachärztliche Perspektive aus Orthopädie und Unfallchirurgie mit sporttraumatologischer Erfahrung und einem besonderen Interesse an funktioneller Diagnostik und regenerativen Therapieansätzen.
 
 | Station | Details |
 | --- | --- |
-| Studium & Promotion | Ruprecht-Karls-Universität Heidelberg |
-| Facharztausbildung | Universitätsklinikum Heidelberg · Klinikum Aschaffenburg-Alzenau · Universitätsklinikum Frankfurt |
-| Mitgliedschaften | DGOU · GOTS · DGMSM · DGSP · humedica e. V. |
+| Studium & Promotion | Universität Musterstadt |
+| Facharztausbildung | Universitätsklinikum Musterstadt · Beispielklinik für Unfallchirurgie |
+| Mitgliedschaften | Fachgesellschaften für Orthopädie und Sportmedizin |
 {: .style-timeline .xl:timeline-horizontal }
 
-![](https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=1600&q=80)
+![Platzhalter für das Arztporträt](https://cdn.leuffen.de//leu-stock/v2/164/107-92_ba/default-person-male.webp)
 
 ## Kompetenz rund um Bewegung und Belast&shy;barkeit.
 {: .kicker-line layout="ntl-2col.reverse.with-justify-bottom.surface-white.default-open" .aside data-kicker="Medizinische Schwerpunkte" section-style="--cols: 7;" }
@@ -149,20 +149,20 @@ Strukturierte Belastungssteuerung für eine sichere, nachvollziehbare Rückkehr 
 
 Moderne konservative Orthopädie mit Fokus auf Funktionserhalt, Bewegungsqualität und langfristige Belastbarkeit.
 
-## Aktuell tätig im OCP Darmstadt.
+## Aktuell tätig im Musterzentrum für Orthopädie.
 {: .kicker-line layout="ntl-2col.reverse.with-justify-top.surface-white.default-open" .aside data-kicker="Aktuelle Tätigkeit" section-style="--cols: 7;" }
 
-Aktuell ist Dr. Raven im OCP Darmstadt tätig. Termine und organisatorische Rückfragen erfolgen über den dortigen Praxisstandort.
+Aktuell ist Dr. Mustermann im Musterzentrum für Orthopädie tätig. Termine und organisatorische Rückfragen erfolgen über den dortigen Praxisstandort.
 {: .lead-serif }
 
 ---
 {: layout=".card-grid" .xl:desktop }
 
-### OCP Darmstadt
+### Musterzentrum für Orthopädie
 
-Dres. Behr, Erben, Primbs, Rau  
-Rheinstraße 97  
-64295 Darmstadt
+Dr. med. Max Mustermann  
+Musterstraße 44  
+12345 Musterstadt
 
 [Zur Terminvereinbarung](/themes/raven/kontakt.html){: .btn .btn-outline-primary .btn-lead .btn-glow }
 
@@ -184,10 +184,10 @@ Rheinstraße 97
 | Freitag | 08:00&#8288;–&#8288;13:00 |
 {: .style-open-hours .bottom aria-label="Sprechzeiten" }
 
-## Termin&shy;vereinbarung über das OCP Darmstadt.
+## Termin&shy;vereinbarung über das Musterzentrum für Orthopädie.
 {: .kicker-line layout="ntl-2col.style-card.reverse" .aside data-kicker="Termin & Kontakt" section-style="--cols: 5;" }
 
-Terminvereinbarungen und organisatorische Rückfragen erfolgen aktuell über das OCP Darmstadt. Dort erhalten Sie alle Informationen zu Sprechzeiten, Anfahrt und Zugang.
+Terminvereinbarungen und organisatorische Rückfragen erfolgen aktuell über das Musterzentrum für Orthopädie. Dort erhalten Sie alle Informationen zu Sprechzeiten, Anfahrt und Zugang.
 {: .lead-serif }
 
 [Termin buchen](/themes/raven/kontakt.html){: .btn .btn-accent .btn-lead .btn-glow .btn-glow-on-view }
@@ -200,7 +200,7 @@ Terminvereinbarungen und organisatorische Rückfragen erfolgen aktuell über das
 
 ### Wie vereinbare ich einen Termin?
 
-Termine und organisatorische Rückfragen werden aktuell über das OCP Darmstadt koordiniert.
+Termine und organisatorische Rückfragen werden aktuell über das Musterzentrum für Orthopädie koordiniert.
 
 ### Welche Beschwerden werden orthopädisch eingeordnet?
 
@@ -215,19 +215,19 @@ Bewegung, Stabilität, Kraft, Belastung und biomechanische Zusammenhänge werden
 Regenerative Therapieansätze werden wissenschaftlich und indikationsbezogen eingeordnet. Welche Behandlung sinnvoll ist, richtet sich nach Diagnose, Befund und individueller Situation.
 
 ## Kontakt & Anfahrt
-{: .kicker-line layout="ntl-2col.with-justify-top.surface-white.default-open" data-kicker="OCP Darmstadt" section-style="--cols: 5;" }
+{: .kicker-line layout="ntl-2col.with-justify-top.surface-white.default-open" data-kicker="Musterzentrum für Orthopädie" section-style="--cols: 5;" }
 
-**OCP Darmstadt**  
-Dres. Behr, Erben, Primbs, Rau  
-Rheinstraße 97  
-64295 Darmstadt
+**Musterzentrum für Orthopädie**  
+Dr. med. Max Mustermann  
+Musterstraße 44  
+12345 Musterstadt
 
-Termine und organisatorische Rückfragen erfolgen über den Praxisstandort des OCP Darmstadt.
+Termine und organisatorische Rückfragen erfolgen über den Praxisstandort des Musterzentrums für Orthopädie.
 
-<!-- Hält die Darmstadt-Karte bis zur ausdrücklichen Zustimmung inaktiv und verwendet dafür ein lokales inertes Template. -->
+<!-- Hält die Standortkarte bis zur ausdrücklichen Zustimmung inaktiv und verwendet dafür ein lokales inertes Template. -->
 <nte-consent-blocker class="style-default aside">
   <template>
-    <iframe src="https://www.google.com/maps?q=Rheinstra%C3%9Fe%2097%2C%2064295%20Darmstadt&output=embed" title="Karte zum OCP Darmstadt" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    <iframe src="{{ site.data.general.standorte.default.map_url }}" title="Karte zum Musterzentrum für Orthopädie" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
   </template>
 </nte-consent-blocker>
 
@@ -236,7 +236,7 @@ Termine und organisatorische Rückfragen erfolgen über den Praxisstandort des O
 
 ### Anreise mit Bus und Bahn
 
-Für die Anreise mit öffentlichen Verkehrsmitteln nutzen Sie bitte die aktuellen Verbindungen zum Standort Rheinstraße 97 in Darmstadt. Die passende Verbindung richtet sich nach Ihrem Startpunkt und dem aktuellen Fahrplan.
+Für die Anreise mit öffentlichen Verkehrsmitteln nutzen Sie bitte die aktuellen Verbindungen zum Standort Musterstraße 44 in Musterstadt. Die passende Verbindung richtet sich nach Ihrem Startpunkt und dem aktuellen Fahrplan.
 
 ### Anreise mit dem Auto
 

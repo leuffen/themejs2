@@ -90,9 +90,9 @@ Dies ist ein Typoblindtext. An ihm kann man sehen, ob alle Buchstaben da sind un
 
 [Alle Top-Artikel anzeigen](/themes/epraxis/artikel.html)
 
-![](https://images.pexels.com/photos/3845807/pexels-photo-3845807.jpeg)
-![](https://picsum.photos/1155/775?seed=1)
-![](https://picsum.photos/1155/775?seed=2)
+![Beratung in der Zahnarztpraxis](https://cdn.leuffen.de//leu-stock/v2/12/c_gfedcba/smiling-dentist-explaining-tooth-implantation-2021-09-24-03-53-51-utc.webp)
+![Digitaler Zahnabdruck](https://cdn.leuffen.de//leu-stock/v2/261/c_gfedcba/AdobeStock_524673460.webp)
+![Röntgenuntersuchung](https://cdn.leuffen.de//leu-stock/v2/11/188-133_gfedcba/female-dentist-and-patient-using-x-ray-machine-2022-03-13-03-47-25-utc.webp)
 {: layout="nte-image.aside" data-features="slideshow arrows indicators fullsize round-borders" interval="4000"}
 
 

@@ -16,11 +16,11 @@ pid: site
 
 > Amazing people to work with. Very fast and professional partner.
 
-**Nicole Grazioso**  
-Director Payments & Risk \| Airbnb
+**Erika Musterfrau**  
+Director Payments & Risk \| Example Travel
 
-![Team planning a digital service](https://static.leanea.de/uni-v3.0-docs/assets/img/950x950/img4.jpg)
-![Colleagues shaping the service experience](https://static.leanea.de/uni-v3.0-docs/assets/img/950x950/img5.jpg)
+![](https://cdn.leuffen.de//leu-stock/v2/87/c_gfedcba/AdobeStock_500877419.webp)
+![](https://cdn.leuffen.de//leu-stock/v2/66/88-59_gfedcba/AdobeStock_80589382.webp)
 {: .feature-media .dots-end .dots-warning .lg:desktop }
 
 <!-- Nutzt die vorhandene Zweispalten-Baseline für Werkzeugauswahl und editierbares Produktbild. -->
@@ -37,7 +37,7 @@ We enrich human lives through the thoughtful application of design and technolog
 - [**Powerful features** — Reduce the effort required to create a modern service experience.](/themes/unify/services.html#leistungen)
 {: .list-checked }
 
-![Smart service dashboard](https://static.leanea.de/uni-v3.0-docs/assets/img/mockups/img7.png)
+![](https://cdn.leuffen.de//leu-stock/v2/103/51-23_gfedcba/AdobeStock_615106897.webp)
 
 <!-- Schließt den visuellen Werkzeugüberblick an das bestehende neutrale Kartenraster des Themes an. -->
 ## Explore tools
@@ -48,19 +48,19 @@ The powerful and flexible theme for all kinds of businesses.
 
 ### Responsive
 
-![Responsive service teams](https://static.leanea.de/uni-v3.0-docs/assets/img/580x480/img3.jpg)
+![](https://cdn.leuffen.de//leu-stock/v2/65/91-54_gfedcba/AdobeStock_263023711.webp)
 
 ### Customizable
 
-![Customizable workflows](https://static.leanea.de/uni-v3.0-docs/assets/img/350x700/img2.jpg)
+![](https://cdn.leuffen.de//leu-stock/v2/58/140-89_gfedcba/calendar-2022-11-14-06-54-22-utc.webp)
 
 ### 24/7 Support
 
-![Continuous collaboration](https://static.leanea.de/uni-v3.0-docs/assets/img/400x700/img2.jpg)
+![](https://cdn.leuffen.de//leu-stock/v2/85/75-58_gfedcba/AdobeStock_188302167.webp)
 
 ### Built for growth
 
-![Scalable service delivery](https://static.leanea.de/uni-v3.0-docs/assets/img/500x650/img5.jpg)
+![](https://cdn.leuffen.de//leu-stock/v2/138/75-32_gfedcba/AdobeStock_133673854.webp)
 
 <!-- Verdichtet acht austauschbare Servicevorteile mit einer flachen, wiederverwendbaren Feature-Liste. -->
 ## Everything teams need to move faster
@@ -124,12 +124,12 @@ Use robust components that support iteration and learning.
 Have apps your team relies on every day? Bring them together in a few clicks.
 {: .header }
 
-- ![Jira](https://static.leanea.de/uni-v3.0-docs/assets/svg/brands/jira-icon.svg) **Jira**
-- ![Google](https://static.leanea.de/uni-v3.0-docs/assets/svg/brands/google-icon.svg) **Google**
-- ![Asana](https://static.leanea.de/uni-v3.0-docs/assets/svg/brands/asana-icon.svg) **Asana**
-- ![Slack](https://static.leanea.de/uni-v3.0-docs/assets/svg/brands/slack-icon.svg) **Slack**
-- ![Dropbox](https://static.leanea.de/uni-v3.0-docs/assets/svg/brands/dropbox-icon.svg) **Dropbox**
-- ![More integrations](https://static.leanea.de/uni-v3.0-docs/assets/svg/components/plus-icon.svg)
+- ![](https://cdn.leuffen.de//leu-stock/v2/24/c_gfedcba/AdobeStock_570703983.webp) **Projects**
+- ![](https://cdn.leuffen.de//leu-stock/v2/24/c_gfedcba/AdobeStock_570703983.webp) **Search**
+- ![](https://cdn.leuffen.de//leu-stock/v2/24/c_gfedcba/AdobeStock_570703983.webp) **Tasks**
+- ![](https://cdn.leuffen.de//leu-stock/v2/24/c_gfedcba/AdobeStock_570703983.webp) **Chat**
+- ![](https://cdn.leuffen.de//leu-stock/v2/24/c_gfedcba/AdobeStock_570703983.webp) **Storage**
+- ![More integrations](https://cdn.leuffen.de//leu-stock/v2/24/c_gfedcba/AdobeStock_570703983.webp)
 {: .logo-cloud .with-labels .bottom }
 
 [See all integrations](/themes/unify/services.html#leistungen){: .btn .btn-primary }
@@ -139,33 +139,33 @@ Have apps your team relies on every day? Bring them together in a few clicks.
 ## Loved by business and individuals across the globe
 {: layout="ntl-card-row.style-testimonial.testimonial-dark.with-horizontal-flow" section-style="--cols: 4; --visible-cols-mobile: 1.15;" }
 
-### Nicole Grazioso
+### Erika Musterfrau
 
-![Nicole Grazioso](https://static.leanea.de/uni-v3.0-docs/assets/img/160x160/img7.jpg)
+![Portrait placeholder](https://cdn.leuffen.de//leu-stock/v2/165/91-87_ba/default-person-female.webp)
 
 > The care and attention to detail make Unify an essential partner for our team.
 
-Director Payments & Risk \| HubSpot
+Director Payments & Risk \| Example Software
 
-### Josh Tyson
+### Max Mustermann
 
-![Josh Tyson](https://static.leanea.de/uni-v3.0-docs/assets/img/160x160/img6.jpg)
+![Portrait placeholder](https://cdn.leuffen.de//leu-stock/v2/164/107-92_ba/default-person-male.webp)
 
 > We can track performance in detail and focus our energy on growing the business.
 
-Product Manager \| Capsule
+Product Manager \| Example Solutions
 
-### Luisa Martinez
+### Anna Beispiel
 
-![Luisa Martinez](https://static.leanea.de/uni-v3.0-docs/assets/img/160x160/img10.jpg)
+![Portrait placeholder](https://cdn.leuffen.de//leu-stock/v2/165/91-87_ba/default-person-female.webp)
 
 > The system stays consistent through every update and remains a pleasure to use.
 
-Senior Director of Operations \| Fitbit
+Senior Director of Operations \| Example Fitness
 
-### Alisa Williams
+### Lea Muster
 
-![Alisa Williams](https://static.leanea.de/uni-v3.0-docs/assets/img/160x160/img9.jpg)
+![Portrait placeholder](https://cdn.leuffen.de//leu-stock/v2/165/91-87_ba/default-person-female.webp)
 
 > Refreshing typography and thoughtful details changed the way we approach service design.
 
@@ -203,7 +203,7 @@ Start with proven patterns, then customize them to fit your style and profession
 ### A customer experience that scales
 {: .is-featured section-style="--cols: 12;" }
 
-![Team shaping a global service](https://static.leanea.de/uni-v3.0-docs/assets/img/950x950/img2.jpg)
+![](https://cdn.leuffen.de//leu-stock/v2/31/c_gfedcba/AdobeStock_114414482.webp)
 
 Millions of people expect a great customer experience. A shared design language makes the work behind it easier to scale while keeping every interaction recognizable.
 
@@ -211,19 +211,19 @@ Millions of people expect a great customer experience. A shared design language 
 
 ### Making tracks with global payments
 
-![Team discussing a service concept](https://static.leanea.de/uni-v3.0-docs/assets/img/580x480/img1.jpg)
+![](https://cdn.leuffen.de//leu-stock/v2/115/91-51_gfedcba/AdobeStock_611165970.webp)
 
 [Read customer story](/themes/unify/services.html#referenzen){: .footer }
 
 ### The road to global expansion
 
-![Colleagues reviewing a product](https://static.leanea.de/uni-v3.0-docs/assets/img/580x480/img2.jpg)
+![](https://cdn.leuffen.de//leu-stock/v2/225/91-51_gfedcba/AdobeStock_746751829.webp)
 
 [Read customer story](/themes/unify/services.html#referenzen){: .footer }
 
 ### Four questions with a service leader
 
-![Founder working on a growth plan](https://static.leanea.de/uni-v3.0-docs/assets/img/580x480/img4.jpg)
+![](https://cdn.leuffen.de//leu-stock/v2/31/c_gfedcba/AdobeStock_114414482.webp)
 
 [Read customer story](/themes/unify/services.html#referenzen){: .footer }
 

@@ -10,6 +10,9 @@ sass:
 
 livereload: false
 exclude:
+    # Originalentwürfe und Kundenlogo gehören nicht in die öffentliche Demo.
+    - "design-templates"
+    - "assets/osman-logo.svg"
     - "AGENTS.md"
     - "*.bak"
     - ".*"

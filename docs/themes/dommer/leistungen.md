@@ -9,7 +9,7 @@ layout_override:
   footer: raven
   header: none
 title: Leistungen
-description: Zahnersatz und Implantatprothetik bei Dr. Karsten Dommer in Osnabrück-Westerberg.
+description: Zahnersatz und Implantatprothetik bei Dr. Max Mustermann in Musterstadt.
   Informationen zu Kronen, Brücken und herausnehmbaren Prothesen.
 shiller:
   tags:
@@ -21,7 +21,7 @@ shiller:
 ---
 {: layout="2;ntl-hero.style-dommer.dommer-inner"}
 
-![](https://cdn.leuffen.de//k-dommer-k207/v2/2/c_gfedcba/IMG_6511.webp)
+![](https://cdn.leuffen.de//leu-stock/v2/25/c_gfedcba/AdobeStock_277374944.webp)
 {: slot="bg"}
 
 ---
@@ -40,12 +40,12 @@ häusliche Zahnpflege: Dabei werden auch Beläge an schwer erreichbaren Stellen
 entfernt. Sie ersetzt nicht das tägliche Zähneputzen und die Reinigung der
 Zahnzwischenräume.
 
-## Zahnmedizinische Leistungen in Osnabrück-Westerberg
+## Zahnmedizinische Leistungen in Musterstadt
 {: data-kicker="Unsere Schwerpunkte" }
 
 ![](https://cdn.leuffen.de//leu-stock/v2/195/c_gfedcba/AdobeStock_513258614.webp)
 
-Unsere Zahnarztpraxis in Osnabrück-Westerberg bietet Zahnmedizin für Kinder
+Unsere Zahnarztpraxis in Musterstadt bietet Zahnmedizin für Kinder
 und Erwachsene. Unser Schwerpunkt ist Zahnersatz, auch auf Implantaten.
 
 ### Parodontologie
@@ -118,13 +118,13 @@ Zahnersatzes geeignet ist, richtet sich nach dem individuellen Befund.
 ---
 {: layout="2;ntl-2col.style-testimonial"}
 
-![Bild Portrait Arzt](https://cdn.leuffen.de//k-dommer-k207/v2/3/a_fedcba/Dommer-K-080926-1x1.webp)
+![Platzhalter für das Arztporträt](https://cdn.leuffen.de//leu-stock/v2/164/107-92_ba/default-person-male.webp)
 
 Unsere Tätigkeitsschwerpunkte sind Prothetik und Implantatprothetik. Zu unserem
 Angebot gehören festsitzender und herausnehmbarer Zahnersatz sowie Kronen,
 Brücken und Prothesen auf Implantaten.
 
-— Dr. med. dent. Karsten Dommer
+— Dr. med. dent. Max Mustermann
 
 ---
 {: layout="1.5;ntl-columns.dommer-intro.dommer-services" section-class="xl:preserve-empty" section-style="--start-cols: 2.5; --center-cols: 6; --end-cols: 2.25;"}

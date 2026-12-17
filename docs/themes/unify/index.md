@@ -18,10 +18,10 @@ pid: site
 # Turn online shoppers into **lifetime customers**
 {: layout="3;.hero-copy" data-kicker="Small business solutions" }
 
-![Kundin](https://static.leanea.de/uni-v3.0-docs/assets/img/160x160/img10.jpg)
-![Kunde](https://static.leanea.de/uni-v3.0-docs/assets/img/160x160/img3.jpg)
-![Kundin](https://static.leanea.de/uni-v3.0-docs/assets/img/160x160/img9.jpg)
-![Kunde](https://static.leanea.de/uni-v3.0-docs/assets/img/160x160/img8.jpg) **7k+**
+![Portrait placeholder](https://cdn.leuffen.de//leu-stock/v2/165/91-87_ba/default-person-female.webp)
+![Portrait placeholder](https://cdn.leuffen.de//leu-stock/v2/164/107-92_ba/default-person-male.webp)
+![Portrait placeholder](https://cdn.leuffen.de//leu-stock/v2/165/91-87_ba/default-person-female.webp)
+![Portrait placeholder](https://cdn.leuffen.de//leu-stock/v2/164/107-92_ba/default-person-male.webp) **7k+**
 {: .trust-list .sm:desktop aria-label="Auswahl zufriedener Kunden" }
 
 **Trust pilot**<br>
@@ -51,8 +51,8 @@ Analytic dashboards, platforms, and social networks – we have strong cases in 
 
 [Learn more](/themes/unify/services.html#leistungen){: .btn .btn-primary }
 
-![Arbeitsplatz mit digitalem Produkt](https://static.leanea.de/uni-v3.0-docs/assets/img/500x650/img1.jpg)
-![Oberfläche eines Analyse-Dashboards](https://static.leanea.de/uni-v3.0-docs/assets/img/mockups/img4.png)
+![](https://cdn.leuffen.de//leu-stock/v2/87/c_gfedcba/AdobeStock_500877419.webp)
+![](https://cdn.leuffen.de//leu-stock/v2/103/51-23_gfedcba/AdobeStock_615106897.webp)
 {: .feature-media .dots-start .dots-success .lg:desktop }
 
 <!-- Nutzt dieselbe Standardvariante mit der bestehenden Surface-Utility für einen kontrastreichen 5-zu-7-Abschnitt. -->
@@ -68,8 +68,8 @@ Connect with your customers better by giving them an excellent post-purchase exp
 
 [Learn more](/themes/unify/services.html#leistungen){: .btn .btn-primary }
 
-![Kundin bei einer digitalen Beratung](https://static.leanea.de/uni-v3.0-docs/assets/img/500x650/img2.jpg)
-![Auswahlansicht eines digitalen Shops](https://static.leanea.de/uni-v3.0-docs/assets/img/mockups/img5.png)
+![](https://cdn.leuffen.de//leu-stock/v2/65/91-54_gfedcba/AdobeStock_263023711.webp)
+![](https://cdn.leuffen.de//leu-stock/v2/115/91-51_gfedcba/AdobeStock_611165970.webp)
 {: .feature-media .dots-end .dots-warning .lg:desktop }
 
 <!-- Wiederholt das Feature-Muster im 7-zu-5-Raster mit einem editierbaren Linkangebot in der Textspalte. -->
@@ -86,8 +86,8 @@ We help agencies and designers **transform concepts into digital products** that
 - [Retirement savings](/themes/unify/services.html#leistungen)
 {: .feature-links }
 
-![Designer bei der Arbeit](https://static.leanea.de/uni-v3.0-docs/assets/img/500x650/img3.jpg)
-![Komponentenübersicht eines Designsystems](https://static.leanea.de/uni-v3.0-docs/assets/img/mockups/img6.png)
+![](https://cdn.leuffen.de//leu-stock/v2/66/88-59_gfedcba/AdobeStock_80589382.webp)
+![](https://cdn.leuffen.de//leu-stock/v2/85/75-58_gfedcba/AdobeStock_188302167.webp)
 {: .feature-media .dots-start .dots-neutral .lg:desktop }
 
 <!-- Demonstriert die Timeline-Variante mit sechs austauschbaren Zeitpunkten, Titeln und Beschreibungen. -->
@@ -127,7 +127,7 @@ Sales engagement tools expand to include native email functionality.
 **Official beta launch**
 {: .timeline-title }
 
-We release the Sales Marketplace, allowing clients to discover and hire directly from Overpass.
+We release the Sales Marketplace, allowing clients to discover and hire directly from our platform.
 {: .timeline-copy }
 
 ### March
@@ -173,15 +173,15 @@ Research begins on refining our vision into a platform for communication and rem
 > To say that switching to Unify has been life-changing is an understatement. My business has tripled and I got my life back.
 {: .testimonial-quote }
 
-**Nicole Grazioso**
+**Erika Musterfrau**
 {: .testimonial-person }
 
-Director Payments & Risk \| Airbnb
+Director Payments & Risk \| Example Travel
 {: .testimonial-role }
 
 [Read the story](/themes/unify/services.html#referenzen){: .btn .btn-secondary }
 
-![Porträt einer Kundin](https://static.leanea.de/uni-v3.0-docs/assets/img/500x650/img4.jpg)
+![Portrait placeholder](https://cdn.leuffen.de//leu-stock/v2/165/91-87_ba/default-person-female.webp)
 
 <!-- Demonstriert die Pricing-Variante für zwei vergleichbare, in Markdown pflegbare Angebote. -->
 ## Für Einzelpersonen, Agenturen und Teams

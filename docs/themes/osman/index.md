@@ -10,17 +10,16 @@ title: Osman Startseite
 pid: site
 ---
 
-<!-- Vollständiger Startseiten-Inhalt aus dermatthes/leu-web-osman2/docs/index.md, Commit 8441247e38e9dda403b42a41f45446b48bd7dd07. Nur Demo-Frontmatter, aufgelöste Öffnungszeiten und absolute Kundenlinks weichen ab. -->
 
 ---
 {: layout="2;ntl-hero.style-image-text" }
 
-![](https://cdn.leuffen.de/osman-k21///v2/51/c_f/251017-51.webp)
+![](https://cdn.leuffen.de//leu-stock/v2/99/c_gfedcba/AdobeStock_472045717.webp)
 {: slot="bg"}
 
 
 
-# Ihr Augenarzt in Wiesbaden
+# Ihr Augenarzt in Musterstadt
 {: layout="3;.box" }
 
 **professionell, menschlich, modern**
@@ -31,7 +30,6 @@ pid: site
 
 ### Sprechstundenzeiten
 
-<!-- Statische Ausgabe von components/site/opening-hours.html mit docs/_data/openhours.yml aus dem Quellcommit. -->
 <table class="style-open-hours open-hours-compact open-hours-dividers">
   <tbody>
     <tr><th scope="row">Mo, Di, Do</th><td>08:00 - 15:30</td></tr>
@@ -39,14 +37,14 @@ pid: site
   </tbody>
 </table>
 
-[Termin online buchen](https://termine.augenarzt-osman.de/appointment/search){: .btn .btn-primary .w-100 target="_blank" rel="noopener"}
+[Termin online buchen](/services/online-termin.html){: .btn .btn-primary .w-100}
 {: .footer .content-footer }
 
 ### Spezielle Makulauntersuchungen
 
 Hinweis - Spezielle Makulauntersuchung für Privatpatienten und Selbstzahler.
 
-[Privattermin buchen](https://www.jameda.de/bassel-osman/augenarzt/wiesbaden){: .btn .btn-primary .w-100 target="_blank" rel="noopener"}
+[Privattermin buchen](/services/online-termin.html){: .btn .btn-primary .w-100}
 {: .footer .content-footer }
 
 ### Aktuelle Meldungen
@@ -55,7 +53,7 @@ Hinweis - Spezielle Makulauntersuchung für Privatpatienten und Selbstzahler.
 
 <p class="text-strong">Ihre Meinung ist uns wichtig!</p>
 
-[Online bewerten](https://g.page/r/CYxj2x5Bp8TsEBM/review){: .btn .btn-primary .w-100 target="_blank" rel="noopener"}
+[Online bewerten](/services/online-bewertung.html){: .btn .btn-primary .w-100}
 {: .footer .content-footer }
 
 ---
@@ -63,10 +61,10 @@ Hinweis - Spezielle Makulauntersuchung für Privatpatienten und Selbstzahler.
 
 <leuffen-announcements class="container style-full-output-box" type="info" display-mode="full"></leuffen-announcements>
 
-## Herzlich Willkommen in der Augenpraxis Osman
+## Herzlich Willkommen in der Augenpraxis Musterstadt
 {: layout="ntl-2col"}
 
-Moderne Augenheilkunde in Wiesbaden –
+Moderne Augenheilkunde in Musterstadt –
 für den Erhalt Ihrer Augengesundheit und Sehkraft durch Erfahrung, Präzision und neueste Technologie.
 
 - Abklärung von Sehminderungen und Sehstörungen
@@ -77,10 +75,10 @@ für den Erhalt Ihrer Augengesundheit und Sehkraft durch Erfahrung, Präzision u
 {: .list .list-diamond }
 
 
-Unsere Augenpraxis in der Wiesbadener Innenstadt empfängt Sie in einer modernen und angenehmen Atmosphäre. Unser engagiertes Team steht Ihnen telefonisch, online und vor Ort jederzeit kompetent und vertrauensvoll zur Seite.
+Unsere Augenpraxis im Zentrum von Musterstadt empfängt Sie in einer modernen und angenehmen Atmosphäre. Unser engagiertes Team steht Ihnen telefonisch, online und vor Ort jederzeit kompetent und vertrauensvoll zur Seite.
 
 ![Gerät zur modernen Augendiagnostik](https://cdn.leuffen.de//leu-stock/v2/80/77-51_gfedcba/AdobeStock_386634192_Editorial_Use_Only.webp)
-![Augenuntersuchung in der Augenpraxis Osman](https://cdn.leuffen.de//osman-k21/v2/15/c_gfedcba/DSC05900.webp)
+![Augenärztliche Untersuchung](https://cdn.leuffen.de//leu-stock/v2/84/c_gfedcba/AdobeStock_294550992.webp)
 ![Fachärztliche Augenuntersuchung](https://cdn.leuffen.de//leu-stock/v2/79/95-71_gfedcba/AdobeStock_284428528.webp)
 {: layout="nte-image" .aside .content-stack }
 
@@ -113,23 +111,21 @@ In akuten Notfällen außerhalb der Sprechzeiten wenden Sie sich bitte an den ä
 
 Für eine optimale medizinische Versorgung arbeiten wir eng mit renommierten Augenkliniken der Region zusammen:
 
-- Universitäts-Augenklinik, Mainz
-- Artemis Augenzentrum, Wiesbaden
-- HSK Augenklinik, Wiesbaden
-- Universitäts-Augenklinik, Frankfurt
-- Augenklinik, Frankfurt-Höchst
+- Augenklinik Musterstadt
+- Augenzentrum am Beispielweg
+- Universitätsklinikum Musterstadt
 {: .list .list-diamond }
 
-### Mitgliedschaften
+### Einblicke in die Augenheilkunde
 {: section-class="aside content-stack" }
 
 
-![Bundesverband Deutscher Ophthalmochirurgen (BDOC)](https://cdn.leuffen.de//osman-k21/v2/63/57-13_a/01Bundesverband-Deutscher-Ophthalmochirurgen-BDOC.webp)
-![Euretina](https://cdn.leuffen.de//osman-k21/v2/62/144-73_cba/02Euretina.webp)
-![Berufsverband der Augenärzte Deutschlands (BVA)](https://cdn.leuffen.de//osman-k21/v2/61/128-41_edcba/03Berufsverband-der-Augenaerzte-Deutschlands-BVA.webp)
-![Deutsche Retinologische Gesellschaft](https://cdn.leuffen.de//osman-k21/v2/60/374-133_cba/04Deutche-Retinologische-Gesellschaft.webp)
-![Deutsche Ophthalmologische Gesellschaft (DOG)](https://cdn.leuffen.de//osman-k21/v2/59/64-33_dcba/05Deutsche-Ophthalmologische-Gesellschaft-DOG.webp)
-![European Society of Cataract and Refractive Surgeons (ESCRS)](https://cdn.leuffen.de//osman-k21/v2/58/337-202_cba/06European-Society-of-Cataract-and-Refractive-Surgeons-ESCRS.webp)
+![Netzhaut](https://cdn.leuffen.de//leu-stock/v2/100/113-120_gfedcba/AdobeStock_331242303.webp)
+![Augentropfen](https://cdn.leuffen.de//leu-stock/v2/88/c_gfedcba/AdobeStock_141288425.webp)
+![Nahaufnahme eines Auges](https://cdn.leuffen.de//leu-stock/v2/18/c_gfedcba/close-up-view-of-beautiful-blue-female-eye-2021-08-26-22-25-43-utc.webp)
+![Frau zeigt auf ihr Auge](https://cdn.leuffen.de//leu-stock/v2/77/360-229_gfedcba/AdobeStock_249283116.webp)
+![Wartezimmer](https://cdn.leuffen.de//leu-stock/v2/32/304-205_gfedcba/AdobeStock_138200241.webp)
+![Empfang](https://cdn.leuffen.de//leu-stock/v2/38/c_gfedcba/AdobeStock_103737562.webp)
 {: .icon-grid style="--icon-grid-cell-min: 10rem; --icon-grid-item-max-width: 11rem;"}
 
 
@@ -137,30 +133,23 @@ Für eine optimale medizinische Versorgung arbeiten wir eng mit renommierten Aug
 ## Über uns – Modifier `with-justify-center`
 {: layout="ntl-2col.reverse.with-justify-center"}
 
-![](https://cdn.leuffen.de//osman-k21///v2/18/c_g/DSC06603.webp)
+![Platzhalter für das Arztporträt](https://cdn.leuffen.de//leu-stock/v2/164/107-92_ba/default-person-male.webp)
 
-Ihr kompetentes und eingespieltes Praxisteam in Wiesbaden
+Ihr kompetentes und eingespieltes Praxisteam in Musterstadt
 
 Eine vertrauensvolle Betreuung unserer Patienten, eine offene Kommunikation und ein freundliches Miteinander liegen uns besonders am Herzen. Wir nehmen uns sehr gern die Zeit, um all Ihre Fragen verständlich zu erklären.
 
-[Mehr erfahren](https://www.augenarzt-osman.de/ueber-uns/){: .btn .btn-primary }
+[Mehr erfahren](/misc/ueber-uns.html){: .btn .btn-primary }
 
 <!-- Ergänzt Kontakt und Anfahrt aus der OSMan-Elementübersicht direkt im Startseitenvergleich. -->
 ## Hier finden Sie uns
 {: #osman-start-anfahrt layout="ntl-2col" data-kicker="Kontakt & Anfahrt"}
 
 
-<!-- Hält das Karten-iframe im direkten Template des Privacy-Wrappers bis zur Zustimmung inaktiv. -->
-<nte-consent-blocker class="google-maps-consent" slot="top" style="--default-template-selector:#google-maps-default">
+<nte-consent-blocker class="google-maps-consent" slot="top" style="--default-template-selector:#google-maps-template">
 </nte-consent-blocker>
 
-<!-- Statische Ausgabe des Address-Includes mit den Standortdaten des Quellcommits. -->
-<p>Augenpraxis Osman<br>
-Rheinstr. 59<br>
-65185 Wiesbaden<br><br>
-<span>Telefon:</span> <b><a href="tel:+49611303048" title="Telefon" class="text-decoration-none">(0611) 30 30 48</a></b><br>
-<span>Telefax:</span> <b>(0611) 16 66 690</b><br>
-<span>E-Mail:</span> <a href="mailto:info@augenarzt-osman.de" title="E-Mail" class="text-decoration-none">info@augenarzt-osman.de</a><br></p>
+{% include components/contact/address.html %}
 
 Der Zugang zur Praxis ist über unseren Aufzug **barrierefrei** möglich.
 
@@ -168,12 +157,11 @@ Der Zugang zur Praxis ist über unseren Aufzug **barrierefrei** möglich.
 {: layout=".aside.content-stack" }
 
 
-Sie erreichen uns mit den **Buslinien 6, 16, 3, 33, 28, 22 und N10** (Haltestelle Landesbibliothek).
+Sie erreichen uns mit dem Bus über die Haltestelle Musterplatz.
 
 **Parkhäuser in der Nähe:**
-- Luisenplatz
-- Luisenforum
-- Rhein Main Congress Center
+- Parkhaus am Musterplatz
+- Parkhaus am Beispielweg
 {: .list .list-diamond }
 
 <!-- Zeigt das vollständige Kontaktformular einschließlich Footer; der abbrechbare Submit bleibt lokal. -->
@@ -183,12 +171,12 @@ Sie erreichen uns mit den **Buslinien 6, 16, 3, 33, 28, 22 und N10** (Haltestell
 
 Für Rückfragen und Terminwünsche sind wir gerne für Sie da. Nutzen Sie die für Sie passende Kontaktmöglichkeit.
 
-- **Telefon:** [(0611) 30 30 48](tel:+49611303048)
+- **Telefon:** [{{ site.data.general.standorte.default.phone1_text }}](tel:{{ site.data.general.standorte.default.phone1 }})
 - **E-Mail:** bitte nutzen Sie untenstehendes Kontaktformular.
 - **Online-Terminvergabe:** schnell und bequem über unsere Praxisseite
 {: .list .list-diamond }
 
-[Termin online buchen](https://termine.augenarzt-osman.de/appointment/search){: .btn .btn-primary target="_blank" rel="noopener"}
+[Termin online buchen](/services/online-termin.html){: .btn .btn-primary}
 
 
 ---

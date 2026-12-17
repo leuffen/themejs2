@@ -111,12 +111,12 @@ Universitäre Ausbildung und klinische Erfahrung in Orthopädie, Unfallchirurgie
 
 | Station | Details |
 | --- | --- |
-| Aktuelle Tätigkeit | OCP Darmstadt, Rheinstraße 97, 64295 Darmstadt |
+| Aktuelle Tätigkeit | Musterzentrum für Orthopädie, Musterstraße 44, 12345 Musterstadt |
 | Berufsbezeichnung | Facharzt für Orthopädie und Unfallchirurgie |
-| Approbation | Baden-Württemberg, Deutschland |
-| Studium & Promotion | Ruprecht-Karls-Universität Heidelberg |
-| Facharztausbildung | Universitätsklinikum Heidelberg · Klinikum Aschaffenburg-Alzenau · Universitätsklinikum Frankfurt |
-| Fachgesellschaften | DGOU · GOTS · DGMSM · DGSP · humedica e. V. |
+| Approbation | Deutschland |
+| Studium & Promotion | Universität Musterstadt |
+| Facharztausbildung | Universitätsklinikum Musterstadt · Beispielklinik für Unfallchirurgie |
+| Fachgesellschaften | Fachgesellschaften für Orthopädie und Sportmedizin |
 {: .style-timeline .aside }
 
 <!-- Übernimmt die kompakte organisatorische Informationsform der Kontakt-Unterseite als normale Markdown-Liste. -->

@@ -17,7 +17,7 @@ shiller:
 Wenn Sie mit unserem Service zufrieden waren, freuen wir uns über Ihre Bewertung bei Google. Ihre positive Rückmeldung hilft uns, anderen Patienten zu zeigen, dass sie bei uns in guten Händen sind.
 
 
-[![](https://cdn.leuffen.de//leu-stock-free/v2/68/a_ba/google_g_icon_download.webp){: style="height:30px;width:auto" .keep} Jetzt bei Google bewerten]({{ site.data.general.google_rating_link }}){: .btn .btn-primary .btn-lg}
+[![](https://cdn.leuffen.de//leu-stock/v2/211/167-69_gfedcba/AdobeStock_412929752.webp){: style="height:30px;width:auto" .keep} Jetzt bei Google bewerten]({{ site.data.general.google_rating_link }}){: .btn .btn-primary .btn-lg}
 
 
 ### Kritik oder Verbesserungs&shy;vorschläge?

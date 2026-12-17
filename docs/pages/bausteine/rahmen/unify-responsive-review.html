@@ -1,14 +1,14 @@
 ---
 layout: null
-title: Unify – responsiver Vorlagenvergleich
+title: Unify – responsiver Breitenvergleich
 ---
 <!doctype html>
 <html lang="de">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Unify – responsiver Vorlagenvergleich</title>
+<title>Unify – responsiver Breitenvergleich</title>
 <style>
-/* Feste Inhaltsbreiten prüfen die echten responsiven Zustände beider Websites. */
+/* Feste Inhaltsbreiten prüfen die echten responsiven Zustände der Demo. */
 body { margin: 16px; font: 14px system-ui; background: #edf0f3; color: #263348; }
 nav { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; }
 main { display: flex; flex-wrap: wrap; gap: 24px; align-items: start; }
@@ -17,22 +17,22 @@ h1 { font-size: 20px; } h2 { font-size: 16px; }
 iframe { display: block; border: 0; height: 780px; background: white; }
 a { color: #176238; }
 </style>
-<h1>Unify: Vorlage und Theme</h1>
+<h1>Unify: Breitenvergleich</h1>
 <nav aria-label="Vergleichsansicht"></nav>
 <main>
-<section><h2>Vorlage</h2><iframe id="reference" title="Originalvorlage"></iframe></section>
+<section><h2>Vergleichsbreite</h2><iframe id="reference" title="Unify bei einer zweiten Bildschirmbreite"></iframe></section>
 <section><h2>ThemeJS2</h2><iframe id="theme" title="Unify Theme"></iframe></section>
 </main>
 <script>
 // Seiten- und Breitenwahl bleiben als URL reproduzierbar und verändern keine gespeicherten Inhalte.
 const params = new URLSearchParams(location.search);
-const pages = {saas: 'saas', services: 'services', start: 'business'};
-const page = Object.hasOwn(pages, params.get('page')) ? params.get('page') : 'saas';
+const pages = ['saas', 'services', 'start'];
+const page = pages.includes(params.get('page')) ? params.get('page') : 'saas';
 const width = [320, 375, 768, 1200].includes(Number(params.get('width'))) ? Number(params.get('width')) : 375;
 const stress = params.get('stress') === '1';
 const nav = document.querySelector('nav');
 for (const [label, query] of [
-  ...Object.keys(pages).map(p => [p, {page:p, width}]),
+  ...pages.map(p => [p, {page:p, width}]),
   ...[320,375,768,1200].map(w => [`${w} px`, {page,width:w}]),
   [stress ? 'Originaltexte' : 'Lange Texte', {page,width,stress:stress ? 0 : 1}]
 ]) {
@@ -43,9 +43,12 @@ for (const [label, query] of [
 }
 const theme = document.querySelector('#theme');
 const reference = document.querySelector('#reference');
-for (const frame of [theme, reference]) frame.width = width;
-reference.src = `https://static.leanea.de/uni-v3.0-docs/landing-${pages[page]}.html`;
+theme.width = width;
+reference.width = width === 375 ? 320 : 375;
+reference.previousElementSibling.textContent = `Unify · ${reference.width} px`;
+theme.previousElementSibling.textContent = `Unify · ${width} px`;
 theme.src = `{{ '/themes/unify/' | relative_url }}${page === 'start' ? '' : page + '.html'}?review={{ site.time | date: '%s' }}`;
+reference.src = theme.src;
 // Die optionale Belastungsprobe verlängert nur sichtbaren Text im lokalen Vorschau-Frame.
 theme.addEventListener('load', async () => {
   if (!stress) return;

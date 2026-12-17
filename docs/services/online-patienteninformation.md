@@ -12,7 +12,7 @@ shiller:
 ## Arzt-Direkt-App
 {: layout="ntl-2col"}
 
-![](https://cdn.leuffen.de//hausarztpraxis-hallepape-k113/v2/1/a_cba/Instagram-Post-arzt-direkt_1.webp){: onclick="window.open('https://www.arzt-direkt.de/')" style="cursor: pointer;"}
+[![Terminplanung mit Arzt-Direkt](https://cdn.leuffen.de//leu-stock/v2/58/140-89_gfedcba/calendar-2022-11-14-06-54-22-utc.webp)](https://www.arzt-direkt.de/)
 
 
 arzt-direkt App ist die Lösung für eine reibungslose und effiziente Kommunikation mit unserer Hausarztpraxis. Mit dieser App verbessern Sie nicht nur Ihre Arztbesuche, sondern erleichtern auch den Praxisalltag erheblich.
@@ -34,13 +34,13 @@ Sparen Sie Papier und Zeit! Arzt-direkt ermöglicht den sicheren Austausch von D
 Nie wieder einen Termin verpassen! Arzt-direkt sendet Ihnen rechtzeitig Erinnerungen an bevorstehende Arztbesuche.
 
 
-## Hier finden Sie alle wichtigen Dokumente zum Download
-{: layout="ntl-2col" data-kicker="Dokumente & Download" }
+## Beispieldokumente für Patienten
+{: layout="ntl-2col" data-kicker="Dokumentenvorschau" }
 ---
 {: layout="ntl-card-row"}
 
-[![](https://cdn.leuffen.de//hausarztpraxis-hallepape-k113/v2/3/75-106_cba/Erklarung-DSGVO.webp){: .keep}**Patienteninformation zum Datenschutz**](https://cdn.leuffen.de//hausarztpraxis-hallepape-k113/d/3/Erklarung-DSGVO.pdf)
-[![](https://cdn.leuffen.de//hausarztpraxis-hallepape-k113/v2/2/75-106_cba/Ubernahmeerklarung.webp){: .keep}**Übernahmeerklärung**](https://cdn.leuffen.de//hausarztpraxis-hallepape-k113/d/2/Ubernahmeerklarung.pdf)
+![Vorschau](https://cdn.leuffen.de//leu-stock/v2/24/c_gfedcba/AdobeStock_570703983.webp){: .keep} **Patienteninformation zum Datenschutz**
+![Symbolbild zur Übergabe eines Dokuments](https://cdn.leuffen.de//leu-stock/v2/62/c_gfedcba/AdobeStock_57857048.webp){: .keep} **Übernahmeerklärung**
 
 
 ## Notfallinformationen
@@ -87,7 +87,7 @@ Nach Art. 32 DSGVO haben Verantwortliche, wie z.B. Ärzte, technische und organi
 ### Wie kann ich ein Rezept, Überweisung, etc. bestellen?
 Für eine Rezept-/Überweisungsbestellung können Sie die Arzt-direkt-App nutzen. Voraussetzung ist dabei, dass Sie das Medikament oder die Überweisung schon einmal bei uns erhalten haben und Ihre Versichertenkarte in diesem Quartal schon bei uns eingelesen wurde. Andernfalls ist eine Rezept-/Überweisungsbestellung leider nicht möglich. Rezepte für gesetzlich Versicherte stellen wir als E-Rezepte aus, die wir auf den Server der Gematik hochladen. Sie können dann in einer Apotheke Ihres Vertrauens das E-Rezept durch Vorlage Ihrer Versichertenkarte einlösen. Bitte haben Sie Verständnis, dass wir zur Prüfung und Bearbeitung Ihrer Rezept-/Überweisungsbestellung bis zu zwei Tage Zeit benötigen. In der Regel sind die Bestellungen aber am Folgetag ab 10 Uhr abholbereit.
 
-### Werden die PatientInnen von Stefan Vollrath übernommen?
+### Werden die PatientInnen der Vorgängerpraxis übernommen?
 Ja, alle PatientInnen, die bleiben möchten, werden übernommen. Wir bitten daher darum, sich im Dezember nur bei medizinischer Notwendigkeit vorzustellen, da es natürlich sehr zeitaufwendig wird, Sie und Ihre Krankengeschichte kennenzulernen und Ihre Akten zu digitalisieren.
 
 ### Werden neue PatientInnen aufgenommen?
