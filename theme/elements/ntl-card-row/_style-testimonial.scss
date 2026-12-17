@@ -82,17 +82,7 @@
     }
 
     // Die dunkle Bühne verändert nur die vorhandenen Flächen- und Kontrastrollen.
-    &.is-dark {
-      color: var(--nt-text-on-secondary);
-      background: var(--nt-secondary);
-
-      --region-gap: var(--nt-space-6);
-      &::part(header) {
-        color: inherit;
-        text-align: start;
-        margin-inline: 0;
-      }
-    }
+    &.is-dark { @include cardRow.is-dark(testimonial); }
 
     // Die vertikale Folge verwendet denselben Zitatvertrag und eine schmalere Lesefläche.
     &.is-list { @include cardRow.is-list(); }

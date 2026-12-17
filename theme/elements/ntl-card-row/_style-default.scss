@@ -1,5 +1,4 @@
 @use "@nextrap/ntl-card-row" as cardRow;
-@use "@nextrap/nte-card" as card;
 @use "../nte-card/baseline";
 
 // Teilt die Card-Baseline über alle visuellen Variants und optionalen Modifier.
@@ -80,9 +79,7 @@
     }
 
     // Das erste Bild bleibt eine normale Card; weitere Bilder tragen den Text als Overlay.
-    &.is-featured[mode="desktop"] > nte-card:not(:first-of-type) {
-      @include card.with-image-overlay();
-    }
+    &.is-featured { @include cardRow.is-featured(); }
 
     @include baseline.row-images();
 

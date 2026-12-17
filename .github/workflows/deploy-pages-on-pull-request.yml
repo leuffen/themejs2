@@ -76,7 +76,7 @@ jobs:
         uses: actions/checkout@v7
         with:
           repository: nextrap/nextrap-monorepo
-          ref: ${{ github.head_ref == 'refactor/mobile-first-modifiers' && '0408d2b5533bdd7a8c03e32024513203fad42767' || '17f18828042a8e1ffcdf32777eec839dda498138' }}
+          ref: ${{ github.head_ref == 'refactor/mobile-first-modifiers' && '0b5292d501318a51d4fd0d82463019d6a68d9546' || '17f18828042a8e1ffcdf32777eec839dda498138' }}
           path: workspaces/nextrap-monorepo
           persist-credentials: false
 

@@ -80,16 +80,7 @@
 
     // Schaltet vorhandene Farbrollen um; Struktur und Mobile-Stack bleiben gleich.
     &.is-dark,
-    .variant-raven & {
-      color: var(--nt-text-on-secondary);
-      background: var(--nt-secondary);
-      --item-separator-color: color-mix(in srgb, var(--nt-text-on-secondary) 24%, transparent);
-
-      &::part(header),
-      > nte-card a {
-        color: inherit;
-      }
-    }
+    .variant-raven & { @include cardRow.is-dark(ribbon); }
 
     // Ein explizites Inhaltsband kann auf eigene Row-Einleitung und Row-Footer verzichten.
     &.is-content-only { @include cardRow.is-content-only(); }
