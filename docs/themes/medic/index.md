@@ -30,15 +30,15 @@ shiller:
 {: .section-h3 layout="3" .sec-box .sec-slide}
 
 ---
-{: .section-h4 layout="3;.hero-button-bar"}
+{: .section-h4 layout="3;.hero-button-bar" section-class="xl:desktop"}
 
-[<nte-icon class="bi bi-house-add-fill" aria-hidden="true"></nte-icon> Jetzt als **neuer Patient** anmelden](/services/online-anmeldung.html){: .btn .btn-primary}
-[<nte-icon class="bi bi-calendar-plus-fill" aria-hidden="true"></nte-icon> Jetzt **Termin** vereinbaren](/misc/termin-redirect.html){: .btn .btn-primary}
-[<nte-icon class="bi bi-people-fill" aria-hidden="true"></nte-icon> **Infos für Zuweiser**](/services/online-zuweiser.html){: .btn .btn-primary}
+[<nte-icon class="bi bi-house-add-fill" aria-hidden="true"></nte-icon> <span>Jetzt als <strong>neuer Patient</strong> anmelden</span>](/services/online-anmeldung.html){: .btn .btn-primary}
+[<nte-icon class="bi bi-calendar-plus-fill" aria-hidden="true"></nte-icon> <span>Jetzt <strong>Termin</strong> vereinbaren</span>](/misc/termin-redirect.html){: .btn .btn-primary}
+[<nte-icon class="bi bi-people-fill" aria-hidden="true"></nte-icon> <span><strong>Infos für Zuweiser</strong></span>](/services/online-zuweiser.html){: .btn .btn-primary}
 
-[<nte-icon class="bi bi-card-heading" aria-hidden="true"></nte-icon> **Rezept** online anfragen](/services/online-rezept.html){: .btn .btn-primary}
-[<nte-icon class="bi bi-box-arrow-up-right" aria-hidden="true"></nte-icon> **Überweisung** an Facharzt](/services/online-ueberweisung.html){: .btn .btn-primary}
-[<nte-icon class="bi bi-camera-video-fill" aria-hidden="true"></nte-icon> **Videosprechstunde**](/services/online-videosprechstunde.html){: .btn .btn-primary}
+[<nte-icon class="bi bi-card-heading" aria-hidden="true"></nte-icon> <span><strong>Rezept</strong> online anfragen</span>](/services/online-rezept.html){: .btn .btn-primary}
+[<nte-icon class="bi bi-box-arrow-up-right" aria-hidden="true"></nte-icon> <span><strong>Überweisung</strong> an Facharzt</span>](/services/online-ueberweisung.html){: .btn .btn-primary}
+[<nte-icon class="bi bi-camera-video-fill" aria-hidden="true"></nte-icon> <span><strong>Videosprechstunde</strong></span>](/services/online-videosprechstunde.html){: .btn .btn-primary}
 
 
 

@@ -19,7 +19,7 @@ Funktions-/Kompositionsbeispiel begründen. Farbvariation → Color.
 - `_style-default.scss`: Default; NTE/NTL aktivieren ihn automatisch.
   Pro Instanz höchstens eine `style-*`-Klasse.
 - `classes/`: gemeinsame, style-unabhängige Klassen; flach, auf Elternelement
-  scoped, Präfix ohne Komponentenpräfix (`.hero-box`, `.hero-button-bar`).
+  scoped, Präfix ohne Komponentenpräfix (`.hero-box`).
   Über `<element>.scss` einbinden. Style-spezifische Regeln im Style belassen.
 - Vorhandene Nextrap-Mixins und `--nt-*` nutzen. Direkte Werte nur ohne
   passende Variable/Mixin; Palette aus Color. Responsive: [§ 4.2.2](4_Libraries.md#-422-responsive).

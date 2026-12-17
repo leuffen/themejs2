@@ -33,6 +33,7 @@ Element-Usage verlinkt, jeweilige Sidecar vor Nutzung lesen.
 | [ntl-card-row](../../../theme/elements/ntl-card-row/ntl-card-row.usage.md) | `style-default`, `style-feature-list`, `style-footer`, `style-metrics`, `style-pricing`, `style-ribbon`, `style-stories`, `style-testimonial`, `style-timeline`, `style-tool-gallery` |
 | [ntl-columns](../../../theme/elements/ntl-columns/ntl-columns.usage.md) | `style-default` |
 | [ntl-image-gallery](../../../theme/elements/ntl-image-gallery/ntl-image-gallery.usage.md) | `style-default`, `style-masonry`, `style-bento`, `style-justified`; `with-zoom`, `with-motion`, `with-grayscale`, `with-lightbox` |
-| [ntl-hero](../../../theme/elements/ntl-hero/ntl-hero.usage.md) | `style-campaign`, `style-default`, `style-dommer`, `style-editorial`, `style-image-text`; [.hero-box](../../../theme/elements/ntl-hero/classes/_hero-box.usage.md), [.hero-button-bar](../../../theme/elements/ntl-hero/classes/_hero-button-bar.usage.md) |
+| [ntl-hero](../../../theme/elements/ntl-hero/ntl-hero.usage.md) | `style-campaign`, `style-default`, `style-dommer`, `style-editorial`, `style-image-text`; [.hero-box](../../../theme/elements/ntl-hero/classes/_hero-box.usage.md) |
+| [.hero-button-bar](../../../theme/elements/hero-button-bar/hero-button-bar.usage.md) | Ein Absatz pro Gruppe, optional `xl:desktop` für gleich breite Buttons mit Icon oben |
 
 [Hero-Komposition](hero-and-composition.md).
