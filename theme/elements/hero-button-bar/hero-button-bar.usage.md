@@ -15,9 +15,8 @@ Breite gleichmäßig und zeigen das Icon über dem Text. Die höchste
 Beschriftung bestimmt die Höhe aller Buttons über alle Absätze hinweg.
 Eine Leerzeile beginnt eine neue Reihe. Ein einzelner Button füllt die Reihe.
 
-Die Button-Bar nutzt die gesamte Breite ihres Elterncontainers. In Medic
-setzt `layout="2.5;.hero-box.w-100"` die umgebende Box auf die volle
-Breite des Hero-Inhalts.
+In Medic bleibt die `.hero-box` auf dem Desktop schmal. Jede Button-Reihe
+füllt die gesamte Innenbreite der Box aus.
 
 ```markdown
 ---
