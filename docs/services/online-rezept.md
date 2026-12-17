@@ -28,8 +28,8 @@ Mit unserem Online-Rezeptformular können Sie bequem von zu Hause aus ein neues 
 #[nte-input.hoverlabel type="text" name="geburtsdatum" label="Geburtsdatum" required]
 #[nte-input.hoverlabel type="email" name="email" label="E-Mail" required]
 #[nte-input.hoverlabel type="tel" name="telefon" label="Telefon" required]
-#[nte-input.hoverlabel type="textarea" minlength="50" maxlength="250" name="medikament" label="Medikament mit Dosierung" required]
-#[nte-input.hoverlabel type="textarea" minlength="50" maxlength="250" name="nachricht" label="Ihre Nachricht (optional)" style="height: 120px;"]
+#[nte-input.hoverlabel type="textarea" maxlength="250" name="medikament" label="Medikament mit Dosierung" required]
+#[nte-input.hoverlabel type="textarea" maxlength="250" name="nachricht" label="Ihre Nachricht (optional)" style="height: 120px;"]
 #[nte-input type="checkbox" name="datenschutz" label="Ich habe die Datenschutzerklärung zur Kenntnis genommen. Meine Angaben, einschließlich gegebenenfalls enthaltener Gesundheitsdaten, werden zur Bearbeitung und Beantwortung meines Anliegens verarbeitet." required]
 #[button type="submit" class="btn btn-primary" > Absenden]
 ## Fragen? Wir sind für Sie da!

@@ -33,7 +33,7 @@ Wir werden uns umgehend mit Ihnen oder Ihrem Patienten in Verbindung setzen, um 
 #[nte-input.hoverlabel type="text" name="patientenname" label="Patientenname"]
 #[nte-input.hoverlabel type="tel" name="patienten_telefon" label="Patienten-Telefon"]
 #[nte-input.hoverlabel type="select" name="arzt" label="Mit Arzt" data-options="Frau Schröder;Herr Schott" required]
-#[nte-input.hoverlabel type="textarea" minlength="50" maxlength="250" name="nachricht" label="Ihre Nachricht" style="height: 120px;"]
+#[nte-input.hoverlabel type="textarea" maxlength="250" name="nachricht" label="Ihre Nachricht" style="height: 120px;"]
 #[nte-input type="checkbox" name="datenschutz" label="Ich habe die Datenschutzerklärung zur Kenntnis genommen. Meine Angaben, einschließlich gegebenenfalls enthaltener Gesundheitsdaten, werden zur Bearbeitung und Beantwortung meines Anliegens verarbeitet." required]
 #[button type="submit" class="btn btn-primary" > Absenden]
 ## Erfahren Sie mehr über uns

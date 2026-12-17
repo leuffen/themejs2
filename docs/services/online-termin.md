@@ -25,7 +25,7 @@ Bitte nutzen Sie unser Terminformular für Ihre Anfrage:
 #[nte-input.hoverlabel type="tel" name="telefon" label="Telefon" required]
 #[nte-input.hoverlabel type="select" name="termingrund" label="Termingrund" data-options="Vorsorgekoloskopie;Koloskopie;Gastroskopie;Sprechstunde und Beratung;Sonografie;Lebersprechstunde;Sprechstunde für chronisch entzündliche Darmerkrankungen;Allgemeine gastroenterologische Sprechstunde" required]
 #[nte-input.hoverlabel type="select" name="ueberweisung_hausarzt" label="Überweisung vom Hausarzt" data-options="Ja;Nein" required]
-#[nte-input.hoverlabel type="textarea" minlength="50" maxlength="250" name="nachricht" label="Ihre Nachricht" style="height: 120px;"]
+#[nte-input.hoverlabel type="textarea" maxlength="250" name="nachricht" label="Ihre Nachricht" style="height: 120px;"]
 
 #[nte-input type="checkbox" name="datenschutz" label="Ich habe die Datenschutzerklärung zur Kenntnis genommen. Meine Angaben, einschließlich gegebenenfalls enthaltener Gesundheitsdaten, werden zur Bearbeitung und Beantwortung meines Anliegens verarbeitet." required]
 #[button type="submit" class="btn btn-primary" > Absenden]

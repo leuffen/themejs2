@@ -31,7 +31,7 @@ Bitte nutzen Sie das untenstehende Formular, um uns Ihre Anregungen mitzuteilen.
 {: layout="tj-form"}
 
 #[input type="hidden" name="type" value="Bewertung"]
-#[nte-input.hoverlabel type="textarea" minlength="50" maxlength="250" name="verbesserungsvorschlag" label="Ihr Verbesserungsvorschlag" required style="height: 120px;"]
+#[nte-input.hoverlabel type="textarea" maxlength="250" name="verbesserungsvorschlag" label="Ihr Verbesserungsvorschlag" required style="height: 120px;"]
 #[button type="submit" class="btn btn-primary" > Absenden]
 
 

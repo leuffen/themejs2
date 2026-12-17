@@ -31,7 +31,7 @@ So funktioniert's:
 #[nte-input.hoverlabel type="date" name="geburtsdatum" label="Geburtsdatum" required]
 #[nte-input.hoverlabel type="email" name="email" label="E-Mail" required]
 #[nte-input.hoverlabel type="tel" name="telefon" label="Telefon" required]
-#[nte-input.hoverlabel type="textarea" minlength="50" maxlength="250" name="nachricht" label="Ihre Nachricht (optional)" style="height: 120px;"]
+#[nte-input.hoverlabel type="textarea" maxlength="250" name="nachricht" label="Ihre Nachricht (optional)" style="height: 120px;"]
 #[nte-input type="checkbox" name="datenschutz" label="Ich habe die Datenschutzerklärung zur Kenntnis genommen. Meine Angaben, einschließlich gegebenenfalls enthaltener Gesundheitsdaten, werden zur Bearbeitung und Beantwortung meines Anliegens verarbeitet." required]
 #[button type="submit" class="btn btn-primary" > Absenden]
 ## Erfahren Sie mehr über uns
