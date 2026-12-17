@@ -1,4 +1,4 @@
-@use "@nextrap/style-shared" as flow;
+@use "@nextrap/style-flow" as flow;
 
 // Der Pane besitzt den äußeren Rhythmus; verschachtelte Content-Container besitzen ihren eigenen.
 @mixin style-default() {
