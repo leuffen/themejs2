@@ -1,0 +1,48 @@
+<nte-navbar id="navbar" class="style-business with-shadow-on-scroll" style="--nte-navbar-position: sticky; --nte-navbar-scroll-threshold: 12">
+    <nte-navbar-line class="with-shrink-on-scroll" style="--height: 75px; --height-scrolled: 60px">
+        {% include fragments/logo.html href=brand_url wordmark="Leuffen" %}
+
+        <nte-nav
+            id="nav-horizontal"
+            class="nav-horizontal default-compact"
+            slot="center"
+            aria-label="Hauptnavigation"
+            style="--nte-nav-flow: row; --nte-nav-align: stretch"
+        >
+            {% include components/navigation/main.html tag="nav" root=demo_navigation_root %}
+            {% if demo_navigation_root != empty %}
+              <nte-nav-item href="{{ '/' | relative_url }}" style="--order: 90">Alle Demos</nte-nav-item>
+            {% endif %}
+        </nte-nav>
+
+        <div slot="end" class="navbar-actions navbar-control" style="display: none" style-xl="display: flex">
+            <a href="{{ brand_url | escape }}#kontakt" class="btn btn-secondary">Kontakt</a>
+        </div>
+
+        <nte-burger
+            slot="end"
+            aria-label="Navigation öffnen"
+            aria-controls="navigation-sidebar"
+            static-state
+            onclick="document.getElementById('navigation-sidebar')?.toggle()"
+            style="display: block"
+            style-xl="display: none"
+        ></nte-burger>
+    </nte-navbar-line>
+</nte-navbar>
+
+<!-- Überführt dieselben Navigationspunkte auf kleinen Ansichten in das bestehende Offcanvas-Muster. -->
+<nte-offcanvas id="navigation-sidebar" aria-label="Mobile Hauptnavigation">
+    <div slot="header"><strong>Navigation</strong></div>
+    <nte-nav
+        id="nav-vertical"
+        class="nav-vertical default-compact"
+        aria-label="Mobile Hauptnavigation"
+        style="--nte-nav-flow: column; --nte-nav-align: stretch"
+    ></nte-nav>
+    <tj-element-relocator
+        source="#nav-horizontal"
+        target="#nav-vertical"
+        class="-xl:relocate"
+    ></tj-element-relocator>
+</nte-offcanvas>

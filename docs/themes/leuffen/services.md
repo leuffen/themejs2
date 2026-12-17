@@ -4,7 +4,9 @@ ptags: [business, services, nav, footer-nav]
 order: 20
 short_title: Services
 layout_override:
+  navbar: leuffen
   header: none
+  footer: leuffen
 title: Theme Leuffen Services
 description: "Leuffen-Services-Demo mit editierbaren Nextstrap-Layouts nach der Leuffen-Services-Landingpage."
 pid: site

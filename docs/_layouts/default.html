@@ -1,9 +1,9 @@
 ---
 layout: blank
 # Website-Defaults. none oder null blendet den jeweiligen Bereich aus.
-navbar: medic   # medic | none
+navbar: medic   # medic | leuffen | none
 header: dommer  # dommer
-footer: medic   # medic | raven
+footer: medic   # medic | raven | leuffen | none
 ---
 {% comment %}Nur Demo-Seiten überschreiben einzelne Werte. Explizites null bleibt erhalten.{% endcomment %}
 {% assign navbar = layout.navbar %}
@@ -23,6 +23,8 @@ footer: medic   # medic | raven
 <div{% unless header == 'dommer' %} class="dommer-frame-landing"{% endunless %}>
 {% if navbar == 'medic' %}
   {% include layout/navbar/medic.html %}
+{% elsif navbar == 'leuffen' %}
+  {% include layout/navbar/leuffen.html %}
 {% endif %}
 
 {% comment %}Rechtslayouts geben den Titel im eigenen Inhalt aus.{% endcomment %}
@@ -41,5 +43,7 @@ footer: medic   # medic | raven
   {% include layout/footer/medic.html %}
 {% elsif footer == 'raven' %}
   {% include layout/footer/raven.html %}
+{% elsif footer == 'leuffen' %}
+  {% include layout/footer/leuffen.html %}
 {% endif %}
 </div>

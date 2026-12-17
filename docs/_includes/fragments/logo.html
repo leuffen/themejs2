@@ -1,6 +1,11 @@
 {%- comment -%}
-  Shared branding for navbar (href) and loader (optional fetchpriority).
+  Gemeinsames Logo für Navbar und Loader. Die Business-Navigation übergibt eine Wortmarke.
 {%- endcomment -%}
+{%- if include.wordmark -%}
+  <a slot="start" class="brand-logo brand-wordmark" href="{{ include.href | escape }}" aria-label="{{ include.wordmark | escape }} Startseite">
+    <span class="brand-mark" aria-hidden="true">{{ include.wordmark | slice: 0 | escape }}</span><span>{{ include.wordmark | slice: 1, include.wordmark.size | escape }}</span>
+  </a>
+{%- else -%}
 {%- assign logo_img = site.data.general.logoimg | default: '' | strip -%}
 {%- assign logo_alt = site.data.general.logoalt | default: '' | strip -%}
 {%- assign logo_sub = site.data.general.logosub | default: '' | strip -%}
@@ -35,4 +40,5 @@
   {%- else -%}
     </div>
   {%- endif -%}
+{%- endif -%}
 {%- endif -%}

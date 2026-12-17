@@ -5,7 +5,9 @@ order: 7
 nav_title: Leuffen
 short_title: Startseite
 layout_override:
+  navbar: leuffen
   header: none
+  footer: leuffen
 title: Theme Leuffen
 description: "Leuffen-Demo für moderne Business-, Agentur- und Beratungsseiten mit Nextstrap-Layouts."
 pid: site

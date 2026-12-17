@@ -4,7 +4,7 @@ Navbar, Header und Footer oben in `default.html` wählen. Die Kommentare
 nennen die verfügbaren Varianten. `none` oder YAML-`null` blendet einen Bereich aus.
 Die Includes liegen unter `_includes/layout/<bereich>/<variante>.html`.
 
-Alle Seiten verwenden die gemeinsame Navbar in `_includes/layout/navbar/medic.html`.
+Standard ist die gemeinsame Navbar in `_includes/layout/navbar/medic.html`.
 `nte-navbar#navbar` umschließt die drei Zeilen. Zuerst kommt `#topbar` mit
 den Meldungen, dann folgen die beiden `nte-navbar-line` für Kontakt und
 Hauptnavigation. Das Offcanvas bleibt ein Geschwisterelement der Navbar.
@@ -29,6 +29,20 @@ layout_override:
   header: none
   footer: raven
 ```
+
+Die Leuffen-Beispiele verwenden die kompakte Business-Navigation und
+den fünfspaltigen Footer. Jede Seite enthält bereits einen eigenen Hero.
+
+```yaml
+layout_override:
+  navbar: leuffen
+  header: none
+  footer: leuffen
+```
+
+Die Wortmarke nutzt `fragments/logo.html` mit `wordmark="Leuffen"`.
+Navbar und Footer verwenden `brand_url` für die Startseite der Demo
+und `demo_navigation_root` für die lokale Seitenauswahl.
 
 ## Theme-Profile
 

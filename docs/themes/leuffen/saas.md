@@ -4,7 +4,9 @@ ptags: [business, saas, nav, footer-nav]
 order: 10
 short_title: SaaS
 layout_override:
+  navbar: leuffen
   header: none
+  footer: leuffen
 title: Theme Leuffen SaaS
 description: "Leuffen-SaaS-Demo mit editierbaren Nextstrap-Layouts nach der Leuffen-Landingpage."
 pid: site
