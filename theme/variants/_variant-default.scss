@@ -75,7 +75,7 @@
     }
   }
 
-  .variant-default ntl-hero + ntl-card-row.style-ribbon:not(.ribbon-overlap) {
+  .variant-default ntl-hero + ntl-card-row.style-ribbon:not(.is-overlapping) {
     margin-block-start: 0;
   }
 

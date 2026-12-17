@@ -18,7 +18,7 @@ shiller:
   source: mueller/index.md
 ---
 ---
-{: layout="2;ntl-hero.default-box-overlay"}
+{: layout="2;ntl-hero.with-box-overlay"}
 
 ![](https://cdn.leuffen.de//leu-stock/v2/212/125-58_gfedcba/AdobeStock_437404171.webp)
 {: slot="bg"}
@@ -30,7 +30,7 @@ shiller:
 {: .section-h3 layout="3" .sec-box .sec-slide}
 
 ---
-{: .section-h4 layout="3;.hero-button-bar" section-class="xl:desktop"}
+{: .section-h4 layout="3;.hero-button-bar" section-class="xl:is-desktop"}
 
 [<nte-icon class="bi bi-house-add-fill" aria-hidden="true"></nte-icon> <span>Jetzt als <strong>neuer Patient</strong> anmelden</span>](/services/online-anmeldung.html){: .btn .btn-primary}
 [<nte-icon class="bi bi-calendar-plus-fill" aria-hidden="true"></nte-icon> <span>Jetzt <strong>Termin</strong> vereinbaren</span>](/misc/termin-redirect.html){: .btn .btn-primary}
@@ -183,13 +183,13 @@ Wenden Sie sich an den ärztlichen Bereitschaftsdienst unter [116 117](tel:11611
 ## Schreiben Sie uns
 {: layout="2.1;ntl-2col.style-cta" .top }
 
-#[nte-input.style-default.hoverlabel type="text" name="name" label="Name" required]
-#[nte-input.style-default.hoverlabel type="email" name="email" label="E-Mail" required]
-#[nte-input.style-default.hoverlabel type="text" name="telefon" label="Telefon"]
+#[nte-input.style-default.with-hoverlabel type="text" name="name" label="Name" required]
+#[nte-input.style-default.with-hoverlabel type="email" name="email" label="E-Mail" required]
+#[nte-input.style-default.with-hoverlabel type="text" name="telefon" label="Telefon"]
 
 ---
 {: layout=".aside" }
 
-#[nte-input.style-default.hoverlabel type="textarea" minlength="50" maxlength="250" name="nachricht" label="Nachricht" required]
+#[nte-input.style-default.with-hoverlabel type="textarea" minlength="50" maxlength="250" name="nachricht" label="Nachricht" required]
 #[nte-input.style-default type="checkbox" name="datenschutz" label="Ich habe die Datenschutzerklärung zur Kenntnis genommen. Meine Angaben, einschließlich gegebenenfalls enthaltener Gesundheitsdaten, werden zur Bearbeitung und Beantwortung meines Anliegens verarbeitet." required]
 #[button type="submit" class="btn btn-primary" > Absenden]

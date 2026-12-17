@@ -5,9 +5,9 @@ description: Stellt kurze Schwerpunkte als Liste oder als durch Punkte getrennte
 # Schwerpunkte
 
 `style-specialties` gehört auf eine normale `ul`-Liste.
-Der Modifier `specialties-horizontal` ordnet die Einträge in einer
+Der Modifier `is-horizontal` ordnet die Einträge in einer
 umbruchfähigen Zeile mit dekorativen Trennpunkten an. Über
-`xl:specialties-horizontal` aktiviert das vorhandene TrunkJS Responsive
+`xl:is-horizontal` aktiviert das vorhandene TrunkJS Responsive
 dieselbe Darstellung erst ab XL.
 
 ## Markdown
@@ -19,7 +19,7 @@ dieselbe Darstellung erst ab XL.
 - Beratung
 - Diagnostik
 - Begleitung
-{: .style-specialties .xl:specialties-horizontal }
+{: .style-specialties .xl:is-horizontal }
 ```
 
 Die Liste eignet sich auch für kurze Produktmerkmale oder Fachgebiete.

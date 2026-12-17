@@ -1,8 +1,6 @@
-ntl-hero:has(> .hero-box)::part(content),
-ntl-hero.style-dommer:has(> .box)::part(content) { inline-size: 100%; }
+ntl-hero:has(> .hero-box)::part(content) { inline-size: 100%; }
 
-ntl-hero > .hero-box,
-ntl-hero.style-dommer > .box {
+ntl-hero > .hero-box {
   box-sizing: border-box;
   overflow-wrap: anywhere;
   --_panel-size: min(100%, var(--hero-box-width, var(--hero-panel-width, 66.67%)));

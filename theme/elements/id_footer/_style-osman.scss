@@ -23,7 +23,7 @@
         gap: var(--footer-gap);
       }
 
-      &.desktop:has(> nav + nav) {
+      &.is-desktop:has(> nav + nav) {
         display: grid;
         grid-template-columns: minmax(0, 1fr) auto;
         align-items: center;

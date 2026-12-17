@@ -46,7 +46,7 @@
     }
 
     // Das Band schließt direkt ans Bild an. Nur die inneren Nextrap-Trenner bleiben.
-    ntl-hero + ntl-card-row.style-ribbon:not(.ribbon-overlap) {
+    ntl-hero + ntl-card-row.style-ribbon:not(.is-overlapping) {
       margin-block-start: 0;
       padding-block-start: 0;
     }
@@ -56,7 +56,7 @@
       --container-border: 0;
       border: 0;
 
-      &:not(.ribbon-dark) { background: transparent; }
+      &:not(.is-dark) { background: transparent; }
 
       > nte-card {
         --inner-padding: var(--nt-space-4);
@@ -65,12 +65,12 @@
       }
     }
 
-    ntl-2col.style-default:not(.default-primary, .default-framed, .default-featured, .default-open) {
+    ntl-2col.style-default:not(.is-primary, .with-frame, .is-featured, .is-open) {
       &::part(wrapper) { padding-inline: 0; }
       &::part(aside)::after { content: none; }
     }
 
-    ntl-card-row.style-default.default-content-only > nte-card {
+    ntl-card-row.style-default.is-content-only > nte-card {
       --inner-padding: var(--nt-spacing-text);
       &::part(wrapper) { padding-inline: 0; }
     }

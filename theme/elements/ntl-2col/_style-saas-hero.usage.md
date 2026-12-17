@@ -37,6 +37,6 @@ Geeignet für Softwaretarife oder gestufte Serviceangebote.
 Die Kindklassen `saas-reviews`, `review-stars`, `plan-options` und
 `plan-contact` kennzeichnen Bewertungen, Auswahl und Kontaktinhalt.
 Mobile und mittlere Modi stapeln Aussage und Tarifkarte. Keine eigenen
-Host-Modifier; `reverse-desktop` ist eine Nextrap-Ausnahme.
+Host-Modifier; `is-reversed-desktop` ist eine Nextrap-Ausnahme.
 
 [Zugehöriger Style](_style-saas-hero.scss)

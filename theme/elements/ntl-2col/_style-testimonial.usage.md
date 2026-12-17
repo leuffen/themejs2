@@ -1,5 +1,5 @@
 ---
-description: Zitat mit Urheber und optionalem Porträt; Hochformat über testimonial-portrait.
+description: Zitat mit Urheber und optionalem Porträt; Hochformat über with-portrait.
 ---
 
 # Testimonial
@@ -29,13 +29,13 @@ Markdown-Bildabsatz wird `aside`. Ein Porträt ist optional. Die Baseline
 zeigt ein Rundporträt, das mobil die Fläche überlappt. Ohne Bild entsteht
 kein Bildüberstand. Auch bestehende normale Zitatabsätze bleiben nutzbar.
 
-Der Modifier `testimonial-portrait` verwendet dieselben Inhalte mit einer
+Der Modifier `with-portrait` verwendet dieselben Inhalte mit einer
 Hochformat-Bildbühne und ohne Rundbild-Überlappung. Beispielsweise können
 Kundenstimmen und persönliche Erfahrungsberichte dieselbe Komposition nutzen.
 
 ```markdown
 ## Aus unserem Projekt
-{: layout="ntl-2col.style-testimonial.testimonial-portrait.reverse-desktop" }
+{: layout="ntl-2col.style-testimonial.with-portrait.is-reversed-desktop" }
 
 > Wir konnten den neuen Ablauf gemeinsam erfolgreich einführen.
 {: .testimonial-quote }
@@ -52,7 +52,7 @@ Teamleitung
 ```
 
 Pro Instanz bleibt genau eine `style-*`-Klasse gesetzt.
-`reverse-desktop` ist die dokumentierte Nextrap-Ausnahme für die
+`is-reversed-desktop` ist die dokumentierte Nextrap-Ausnahme für die
 Desktop-Reihenfolge; mobil steht das Hochformat immer vor dem Zitat.
 
 [Zugehöriger Style](_style-testimonial.scss)

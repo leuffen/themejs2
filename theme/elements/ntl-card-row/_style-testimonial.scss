@@ -82,7 +82,7 @@
     }
 
     // Die dunkle Bühne verändert nur die vorhandenen Flächen- und Kontrastrollen.
-    &.testimonial-dark {
+    &.is-dark {
       color: var(--nt-text-on-secondary);
       background: var(--nt-secondary);
 
@@ -95,27 +95,10 @@
     }
 
     // Die vertikale Folge verwendet denselben Zitatvertrag und eine schmalere Lesefläche.
-    &.testimonial-list {
-      --container-width: min(var(--nt-container-width), 52rem);
-      --gutter-y: var(--nt-space-6);
-
-      > nte-card {
-        &::part(image),
-        > [slot="image"] {
-          width: var(--nt-space-8);
-          height: var(--nt-space-8);
-        }
-
-        blockquote {
-          font-style: italic;
-        }
-      }
-    }
+    &.is-list { @include cardRow.is-list(); }
 
     // Auf schmalen Ansichten bleibt der vorhandene Mobile-Stack oder Horizontal-Flow zuständig.
     &[mode="mobile"] {
-      &::part(header) {
-      }
 
       > nte-card::part(content) {
         min-width: 0;
@@ -124,25 +107,5 @@
     }
 
     // Eine dekorative Führung verbindet die versetzten Stimmen ohne feste Kartenanzahl.
-    &.testimonial-list[mode="desktop"] {
-      &::part(main) {
-        position: relative;
-        isolation: isolate;
-      }
-
-      &::part(main)::before {
-        position: absolute;
-        z-index: -1;
-        inset-block: 0;
-        inset-inline-start: 50%;
-        border-inline-start: var(--nt-space-1) dashed var(--nt-accent);
-        content: "";
-        pointer-events: none;
-      }
-
-      > nte-card:nth-of-type(even) {
-        margin-inline-start: auto;
-      }
-    }
   }
 }

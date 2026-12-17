@@ -31,13 +31,13 @@
       align-items: center;
       text-align: center;
 
-      &.desktop {
+      &.is-desktop {
         flex-flow: row wrap;
         justify-content: space-between;
         text-align: start;
       }
 
-      &.desktop:has(> address:first-child) { flex-direction: row-reverse; }
+      &.is-desktop:has(> address:first-child) { flex-direction: row-reverse; }
 
       > section > :is(h2, h3) {
         margin: 0 0 var(--nt-space-3);
@@ -72,7 +72,7 @@
       strong { color: inherit; }
       .btn { justify-self: start; }
 
-      &.desktop {
+      &.is-desktop {
         grid-template-columns: minmax(0, 1fr) auto;
         .btn { justify-self: end; }
       }

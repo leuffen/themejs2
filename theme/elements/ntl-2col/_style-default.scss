@@ -31,73 +31,30 @@
       overflow: hidden;
     }
 
-    // Rahmenlose Inhalte benötigen keinen zusätzlichen Innenrand.
-    &.default-open {
-      --inner-padding: 0px;
-      --background: transparent;
-      --border: 0;
-    }
+    &.is-open { @include twoCol.is-open(); }
+    &.with-frame { @include twoCol.with-frame(); }
+    &.is-featured { @include twoCol.is-featured(); }
+    &.is-primary { @include twoCol.is-primary(); }
+    &.is-text-first { @include twoCol.is-text-first(); }
 
-    // Rahmen und Hervorhebung teilen dieselbe Geometrie und lassen alle Slots sichtbar.
-    &:is(.default-framed, .default-featured) {
-      --inner-padding: var(--nt-spacing-component);
-      --border: var(--nt-border-width) solid var(--nt-border);
-      --border-radius: var(--nt-border-radius-xl);
-    }
-
-    &.default-framed {
-      --background: var(--nt-surface-raised);
-    }
-
-    &.default-featured {
-      --background: var(--nt-primary-subtle);
-    }
-
-    // Getönte Textspalten verwenden den öffentlichen Divider ohne eigene Gap-Logik.
-    &.default-primary {
-      --background: transparent;
-      @include twoCol.with-background-and-divider(
-        $gap: var(--nt-spacing-layout),
-        $background: var(--nt-primary-subtle),
-        $divider-color: var(--nt-border)
-      );
-    }
-
-    // Das Bild steht mobil regulär zuerst; der dokumentierte Modifier wählt Text zuerst.
-    &[mode="mobile"] {
-      &:has(> p[slot="aside"].auto)::part(aside) {
-        aspect-ratio: 7 / 5;
-      }
-
-      &.default-text-first:has(> p[slot="aside"].auto)::part(main) {
-        order: 1;
-      }
-
-      &.default-text-first:has(> p[slot="aside"].auto)::part(aside) {
-        order: 2;
-        margin-block-start: 0;
-      }
-
-      &.default-text-first:has(> p[slot="aside"].auto):not(:has(> [slot="bottom"]))::part(aside) {
-        margin-block-end: calc(-1 * var(--inner-padding));
-      }
+    &#{twoCol.$mode-mobile}:has(> p[slot="aside"].auto)::part(aside) {
+      aspect-ratio: 7 / 5;
     }
 
     // Text/Text-Kompositionen behalten den Trenner; Medien verwenden ihren eigenen Rand.
-    &[mode="desktop"] {
+    &#{twoCol.$mode-desktop} {
       &:has(> p[slot="aside"].auto)::part(aside) {
         min-height: clamp(18rem, 25vw, 22rem);
       }
+    }
 
-      &:not(:has(> p[slot="aside"].auto, > :is(img, nte-image, nte-consent-blocker)[slot="aside"])):not(.default-primary, .default-open, .default-framed, .default-featured) {
-        @include twoCol.with-background-and-divider(
-          $gap: var(--nt-spacing-layout),
-          $background: null,
-          $divider-color: var(--nt-border)
-        );
-        // Das Divider-Mixin setzt den Rahmen zurück.
-        --border: var(--nt-standard-surface-border, 0);
-      }
+    &:not(:has(> p[slot="aside"].auto, > :is(img, nte-image, nte-consent-blocker)[slot="aside"])):not(.is-primary, .is-open, .with-frame, .is-featured) {
+      @include twoCol.with-background-and-divider(
+        $gap: null,
+        $reset-border: false,
+        $background: null,
+        $divider-color: var(--nt-border)
+      );
     }
   }
 }

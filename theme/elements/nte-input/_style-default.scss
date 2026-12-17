@@ -15,9 +15,8 @@
     @include input.default-style($field-style);
 
     // Schwebende Labels bleiben eine Option am einzelnen Feld.
-    &.hoverlabel {
-      @include input.floating-labels();
+    &.with-hoverlabel {
+      @include input.with-hoverlabel();
     }
-
   }
 }

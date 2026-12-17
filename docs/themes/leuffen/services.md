@@ -23,11 +23,11 @@ Director Payments & Risk \| Example Travel
 
 ![](https://cdn.leuffen.de//leu-stock/v2/87/c_gfedcba/AdobeStock_500877419.webp)
 ![](https://cdn.leuffen.de//leu-stock/v2/66/88-59_gfedcba/AdobeStock_80589382.webp)
-{: .feature-media .dots-end .dots-warning .lg:desktop }
+{: .feature-media .is-dots-end .dots-warning .lg:is-desktop }
 
 <!-- Nutzt die vorhandene Zweispalten-Baseline für Werkzeugauswahl und editierbares Produktbild. -->
 ## Fast and easy
-{: layout="ntl-2col.reverse-desktop.style-feature" .header .text-center section-style="--cols: 6;" }
+{: layout="ntl-2col.is-reversed-desktop.style-feature" .header .text-center section-style="--cols: 6;" }
 
 We enrich human lives through the thoughtful application of design and technology.
 {: .header .text-center }
@@ -139,7 +139,7 @@ Have apps your team relies on every day? Bring them together in a few clicks.
 
 <!-- Ordnet Kundenstimmen mit der vorhandenen Testimonial-Variante als responsive Vertrauenskette an. -->
 ## Loved by business and individuals across the globe
-{: layout="ntl-card-row.style-testimonial.testimonial-dark.with-horizontal-flow" section-style="--cols: 4; --visible-cols-mobile: 1.15;" }
+{: layout="ntl-card-row.style-testimonial.is-dark.with-horizontal-flow" section-style="--cols: 4; --visible-cols-mobile: 1.15;" }
 
 ### Erika Musterfrau
 
@@ -175,7 +175,7 @@ Entrepreneur \| Happy customer
 
 <!-- Übernimmt die flache Kennzahlenkomposition des bestehenden Themes für die drei Referenzmetriken. -->
 ## Service results
-{: layout="ntl-card-row.style-metrics.metrics-dark" section-style="--cols: 4;" }
+{: layout="ntl-card-row.style-metrics.is-dark" section-style="--cols: 4;" }
 
 ### Accuracy rate
 
@@ -236,7 +236,7 @@ Millions of people expect a great customer experience. A shared design language 
 ---
 {: layout="3;.hero-form.aside" }
 
-#[nte-input.hoverlabel type="email" name="email" label="Enter email" required]
+#[nte-input.with-hoverlabel type="email" name="email" label="Enter email" required]
 #[button type="submit" class="btn btn-primary" > Subscribe]
 
 [Create a free account](/themes/leuffen/#kontakt){: .subscribe-account }

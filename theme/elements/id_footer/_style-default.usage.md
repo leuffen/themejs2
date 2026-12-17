@@ -16,7 +16,7 @@ Im Styler am Footer genau einen Style wählen. Nur die Klasse wechselt.
 Die Inhalte in `.footer-groups`, optionale Aktionen und der Abspann bleiben
 erhalten. `style-default` nutzt Osman unter Osman, Raven unter Raven und Dommer, Leuffen unter
 Leuffen und sonst die kompakte Darstellung. Für eine feste kompakte Ansicht
-ersetzt `style-medic` die bisherige Kombination `style-default default-compact`.
+ersetzt `style-medic` die bisherige Kombination `style-default is-compact`.
 
 `--footer-background`, `--footer-text-color`, `--footer-border` und
 `--footer-gap` überschreiben Fläche, Text, obere Linie und Gruppenabstand.

@@ -10,11 +10,11 @@ der anderen Footer.
 
 ```html
 <footer id="footer" class="style-leuffen">
-  <div class="cta xl:desktop">
+  <div class="cta xl:is-desktop">
     <p>Gemeinsam den nächsten Schritt gehen.</p>
     <a class="btn btn-primary" href="/kontakt">Kontakt</a>
   </div>
-  <nav class="footer-groups xl:desktop" aria-label="Footer">
+  <nav class="footer-groups xl:is-desktop" aria-label="Footer">
     <section>
       <h2>Informationen</h2>
       <ul class="links"><li><a href="/kontakt">Kontakt</a></li></ul>
@@ -26,6 +26,6 @@ der anderen Footer.
 </footer>
 ```
 
-`xl:desktop` nutzt das registrierte TrunkJS Responsive.
+`xl:is-desktop` nutzt das registrierte TrunkJS Responsive.
 Texte, Ziele und Linkgruppen bleiben im HTML beziehungsweise in den
 vorhandenen Includes; der Style enthält keine Website-Daten.

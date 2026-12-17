@@ -42,7 +42,7 @@ Belegte Schritte.
 Belegte Antwort.
 ```
 
-Nur dokumentierte Modifier (z. B. reverse-desktop).
+Nur dokumentierte Modifier (z. B. is-reversed-desktop).
 [Bilder](../../page-specific-rules/references/images.md); CTA nach Seitenregeln.
 
 [Ärzte-Katalog](../../../../../docs/content/aerzte/__INDEX.md),

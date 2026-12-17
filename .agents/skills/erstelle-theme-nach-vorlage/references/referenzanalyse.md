@@ -51,5 +51,5 @@ Miss markante Anker: linke und rechte Containerkante, Baselines von Überschrift
 - Timeline: `ntl-card-row` ist passend; horizontales Mobile-Scrolling ist gemeinsames Layoutverhalten und kein theme-spezifischer Card-Hack.
 - Testimonial: Quote, Attribution und CTA als Content; Bild/Text-Gap darf nicht durch Umdeutung des allgemeinen Content-Paddings erzeugt werden.
 - Pricing: gleiche Card-Geometrie, Featured-Zustand, Badge, CTA-Reihenfolge sowie verfügbare/nicht verfügbare Features semantisch ausdrücken.
-- FAQ: Seitentitel kann in `aside`, Accordion in `main` liegen; `reverse` und Justify-Modifier sind besser als eine CSS-seitige Neuordnung von Wrapper und Header.
+- FAQ: Seitentitel kann in `aside`, Accordion in `main` liegen; `is-reversed` und Justify-Modifier sind besser als eine CSS-seitige Neuordnung von Wrapper und Header.
 

@@ -1,6 +1,6 @@
 // Derselbe Aufbau für die Profilvorgabe und die lokal fixierte Variante.
 @mixin style-raven() {
-  :is(.variant-raven, .variant-dommer) #footer.style-default:not(.default-compact),
+  :is(.variant-raven, .variant-dommer) #footer.style-default:not(.is-compact),
   #footer.style-raven {
     --footer-background: var(--nt-secondary);
     --footer-text-color: var(--nt-text-on-secondary);
@@ -13,7 +13,7 @@
       align-items: start;
       text-align: start;
 
-      &.desktop {
+      &.is-desktop {
         grid-auto-flow: column;
         grid-auto-columns: minmax(0, 1fr);
 

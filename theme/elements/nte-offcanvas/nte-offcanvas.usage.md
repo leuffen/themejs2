@@ -14,8 +14,8 @@ Offcanvas- und Nav-Komponenten sowie das vorhandene `tj-responsive` voraus.
 Der Auslöser öffnet das Menü über die öffentliche `open()`- oder `toggle()`-API.
 
 ```html
-<nte-offcanvas id="navigation" class="-lg:default-full-width" aria-label="Navigation">
-  <nte-nav class="nav-vertical" aria-label="Seiten">
+<nte-offcanvas id="navigation" class="-lg:is-full-width" aria-label="Navigation">
+  <nte-nav class="is-vertical" aria-label="Seiten">
     <nte-nav-item href="/">Start</nte-nav-item>
   </nte-nav>
 </nte-offcanvas>

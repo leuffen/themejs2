@@ -24,7 +24,7 @@ const discover: DiscoverElement = element => {
   }
   if (parent?.matches("ntl-card-row")) {
     if (!parent.matches('[mode="mobile"]')) variables.unshift("--cols");
-    modifiers.push("highlight");
+    modifiers.push("is-highlighted");
     if (parent.matches(".style-default")) modifiers.push("aside");
     if (parent.matches(".style-pricing, .style-stories")) modifiers.push("is-featured");
   }

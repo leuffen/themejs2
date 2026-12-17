@@ -82,8 +82,8 @@
     }
 
     // Stapelt Bühne und Karten auf kleinen Ansichten ohne horizontalen Dokument-Overflow.
-    &[mode="mobile"],
-    &[mode="tablet"] {
+    &#{twoCol.$mode-mobile},
+    &#{twoCol.$mode-tablet} {
       --cols: 12;
 
       .feature-card-grid {
@@ -92,7 +92,7 @@
     }
 
     // Entfernt auf sehr schmalen Ansichten übermäßigen Bühnenraum und sichert lange Begriffe ab.
-    &[mode="mobile"] {
+    &#{twoCol.$mode-mobile} {
       &::part(wrapper) {
         padding: var(--nt-space-5);
       }
@@ -109,7 +109,7 @@
     }
 
     // Zeigt die dekorative Illustration nur in der großzügigen Desktop-Geometrie der Komposition.
-    &[mode="desktop"] {
+    &#{twoCol.$mode-desktop} {
       > .feature-plane {
         display: block;
       }

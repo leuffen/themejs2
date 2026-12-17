@@ -4,7 +4,7 @@
 }
 
 // Aktiviert die großzügige Pfeilrahmung nur im vom Responsive-System gesetzten Desktop-Zustand.
-.hero-arrows.desktop {
+.hero-arrows.is-desktop {
   position: absolute;
   top: 50%;
   z-index: 0;

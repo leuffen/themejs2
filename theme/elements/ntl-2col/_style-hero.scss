@@ -29,7 +29,7 @@
       box-shadow: 0 var(--nt-space-6) var(--nt-space-10) color-mix(in srgb, var(--nt-black) 11%, transparent);
     }
 
-    &[mode="mobile"] {
+    &#{twoCol.$mode-mobile} {
       --gap: var(--nt-space-6);
       --inner-padding: var(--nt-space-7) 0px;
 

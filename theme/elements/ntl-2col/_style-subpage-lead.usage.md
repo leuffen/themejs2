@@ -24,7 +24,7 @@ die Einleitungsspalte. Die Komposition eignet sich für Leistungsseiten
 und redaktionelle Themeneinstiege. Das Bild steht unter dem
 Einleitungstext, mobil werden beide Spalten gestapelt.
 
-Keine eigenen Modifier. `reverse-desktop` ist eine dokumentierte
+Keine eigenen Modifier. `is-reversed-desktop` ist eine dokumentierte
 Nextrap-Ausnahme für eine gespiegelte Desktop-Anordnung.
 
 [Zugehöriger Style](_style-subpage-lead.scss)

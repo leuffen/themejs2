@@ -20,7 +20,7 @@ Prüfe vor jeder CSS-Regel:
 1. Liegt der Content im richtigen dokumentierten Slot?
 2. Reicht eine Instanzvariable wie `--cols`, `--gap` oder ein vorhandenes Token?
 3. Reicht eine vorhandene Utility?
-4. Reicht ein vorhandener Modifier wie `reverse`, `breakout-*`, `with-*` oder ein Justify-Modifier?
+4. Reicht ein vorhandener Modifier wie `is-reversed`, `breakout-*`, `with-*` oder ein Justify-Modifier?
 5. Ist es ein allgemeines Light-DOM-Muster für Standard-Markdown?
 6. Braucht die Komponente tatsächlich eine neue, wiederverwendbare `style-*`-Baseline?
 

@@ -5,7 +5,7 @@ description: Bildet editierbare Informationsgruppen mit Trennlinien und optional
 # Informationsraster
 
 Das vorhandene Markdown-Muster `card-grid` hält Gruppen aus Überschrift und
-Text zusammen. `xl:desktop` aktiviert über TrunkJS zwei Spalten. Das Muster
+Text zusammen. `xl:is-desktop` aktiviert über TrunkJS zwei Spalten. Das Muster
 bleibt unter Misc, weil sein Inhalt aus normalen Sections besteht.
 
 ```markdown
@@ -13,7 +13,7 @@ bleibt unter Misc, weil sein Inhalt aus normalen Sections besteht.
 {: layout="ntl-2col" }
 
 ---
-{: layout=".card-grid" .xl:desktop }
+{: layout=".card-grid" .xl:is-desktop }
 
 #### Adresse
 

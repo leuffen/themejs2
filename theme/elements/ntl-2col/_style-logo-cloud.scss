@@ -104,7 +104,7 @@
     }
 
     // Verdichtet die Logo-Cloud auf schmalen Ansichten, ohne die Icon-Kacheln zu strecken.
-    &[mode="mobile"] {
+    &#{twoCol.$mode-mobile} {
       padding-block: var(--nt-space-7);
 
       .logo-cloud {
@@ -135,7 +135,7 @@
     }
 
     // Die mittlere Ansicht bleibt kompakt und bricht die sechs Einträge in zwei ruhige Reihen um.
-    &[mode="tablet"] .logo-cloud.with-labels li {
+    &#{twoCol.$mode-tablet} .logo-cloud.with-labels li {
       width: calc((100% - 2 * var(--nt-space-5)) / 3);
     }
   }

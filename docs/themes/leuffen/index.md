@@ -24,25 +24,25 @@ pid: site
 ![Portrait placeholder](https://cdn.leuffen.de//leu-stock/v2/164/107-92_ba/default-person-male.webp)
 ![Portrait placeholder](https://cdn.leuffen.de//leu-stock/v2/165/91-87_ba/default-person-female.webp)
 ![Portrait placeholder](https://cdn.leuffen.de//leu-stock/v2/164/107-92_ba/default-person-male.webp) **7k+**
-{: .trust-list .sm:desktop aria-label="Auswahl zufriedener Kunden" }
+{: .trust-list .sm:is-desktop aria-label="Auswahl zufriedener Kunden" }
 
 **Trust pilot**<br>
 Rated best over 37k reviews
-{: .trust-copy .sm:desktop }
+{: .trust-copy .sm:is-desktop }
 
-![Dekorative Pfeile](/assets/leuffen/three-arrows-2.svg){: .hero-arrows .hero-arrows-start .md:desktop aria-hidden="true" }
-![Dekorative Pfeile](/assets/leuffen/three-arrows-1.svg){: .hero-arrows .hero-arrows-end .md:desktop aria-hidden="true" }
+![Dekorative Pfeile](/assets/leuffen/three-arrows-2.svg){: .hero-arrows .hero-arrows-start .md:is-desktop aria-hidden="true" }
+![Dekorative Pfeile](/assets/leuffen/three-arrows-1.svg){: .hero-arrows .hero-arrows-end .md:is-desktop aria-hidden="true" }
 
 ---
-{: layout="4;.hero-form" section-id="kontakt" .sm:desktop }
+{: layout="4;.hero-form" section-id="kontakt" .sm:is-desktop }
 
-#[nte-input.hoverlabel type="text" name="name" label="Your name" required]
-#[nte-input.hoverlabel type="email" name="email" label="Your email" required]
+#[nte-input.with-hoverlabel type="text" name="name" label="Your name" required]
+#[nte-input.with-hoverlabel type="email" name="email" label="Your email" required]
 #[button type="submit" class="btn btn-primary" > Get started]
 
 <!-- Zeigt die Standard-2Col-Variante als helle Produkt- oder Leistungssektion im 7-zu-5-Raster. -->
 ## Interfaces – our core skill
-{: layout="ntl-2col.reverse.style-feature" section-style="--cols: 5;" }
+{: layout="ntl-2col.is-reversed.style-feature" section-style="--cols: 5;" }
 
 Analytic dashboards, platforms, and social networks – we have strong cases in **edtech, recruitment, data privacy**, and finance.
 
@@ -55,11 +55,11 @@ Analytic dashboards, platforms, and social networks – we have strong cases in 
 
 ![](https://cdn.leuffen.de//leu-stock/v2/87/c_gfedcba/AdobeStock_500877419.webp)
 ![](https://cdn.leuffen.de//leu-stock/v2/103/51-23_gfedcba/AdobeStock_615106897.webp)
-{: .feature-media .dots-start .dots-success .lg:desktop }
+{: .feature-media .is-dots-start .dots-success .lg:is-desktop }
 
 <!-- Nutzt dieselbe Standardvariante mit der bestehenden Surface-Utility für einen kontrastreichen 5-zu-7-Abschnitt. -->
 ## Drive maximum customer-satisfaction
-{: layout="ntl-2col.surface-secondary.style-feature" section-style="--cols: 5;" }
+{: layout="ntl-2col.is-secondary.style-feature" section-style="--cols: 5;" }
 
 Connect with your customers better by giving them an excellent post-purchase experience. Engage customers, reduce queries and build trust with automated tracking notifications and custom branded tracking page.
 
@@ -72,11 +72,11 @@ Connect with your customers better by giving them an excellent post-purchase exp
 
 ![](https://cdn.leuffen.de//leu-stock/v2/65/91-54_gfedcba/AdobeStock_263023711.webp)
 ![](https://cdn.leuffen.de//leu-stock/v2/115/91-51_gfedcba/AdobeStock_611165970.webp)
-{: .feature-media .dots-end .dots-warning .lg:desktop }
+{: .feature-media .is-dots-end .dots-warning .lg:is-desktop }
 
 <!-- Wiederholt das Feature-Muster im 7-zu-5-Raster mit einem editierbaren Linkangebot in der Textspalte. -->
 ## Developing all things digital for designers and agencies.
-{: section-id="produkte" layout="ntl-2col.reverse.style-feature" section-style="--cols: 5;" }
+{: section-id="produkte" layout="ntl-2col.is-reversed.style-feature" section-style="--cols: 5;" }
 
 We help agencies and designers **transform concepts into digital products** that stand the test of time.
 
@@ -90,7 +90,7 @@ We help agencies and designers **transform concepts into digital products** that
 
 ![](https://cdn.leuffen.de//leu-stock/v2/66/88-59_gfedcba/AdobeStock_80589382.webp)
 ![](https://cdn.leuffen.de//leu-stock/v2/85/75-58_gfedcba/AdobeStock_188302167.webp)
-{: .feature-media .dots-start .dots-neutral .lg:desktop }
+{: .feature-media .is-dots-start .dots-neutral .lg:is-desktop }
 
 <!-- Demonstriert die Timeline-Variante mit sechs austauschbaren Zeitpunkten, Titeln und Beschreibungen. -->
 ## A brief history of Leuffen
@@ -170,7 +170,7 @@ Research begins on refining our vision into a platform for communication and rem
 
 <!-- Zeigt die Testimonial-Variante mit austauschbarer Person, Quelle, CTA und frei editierbarem Blockquote. -->
 ## Featured client
-{: layout="ntl-2col.style-testimonial.reverse.testimonial-portrait" section-style="--cols: 6;" }
+{: layout="ntl-2col.style-testimonial.is-reversed.with-portrait" section-style="--cols: 6;" }
 
 > To say that switching to Leuffen has been life-changing is an understatement. My business has tripled and I got my life back.
 {: .testimonial-quote }
@@ -229,10 +229,10 @@ Für wachsende Agenturen und Produktteams.
 
 <!-- Kombiniert ein bestehendes NTL mit dem vorhandenen NTE-Accordion für eine responsive FAQ-Sektion. -->
 ## Häufig gestellte Fragen
-{: section-id="fragen" layout="ntl-2col.reverse.with-justify-top.style-feature" .aside section-style="--cols: 8;" }
+{: section-id="fragen" layout="ntl-2col.is-reversed.is-aligned-top.style-feature" .aside section-style="--cols: 8;" }
 
 ---
-{: layout="3;nte-accordion.marker-plus.marker-start" initial-open-index="0" exclusive }
+{: layout="3;nte-accordion.with-marker-plus.with-marker-start" initial-open-index="0" exclusive }
 
 #### Welche Inhalte können wir selbst bearbeiten?
 

@@ -234,6 +234,6 @@ Wichtig: Auch diese Dateien werden immer über den Parent geladen und bleiben da
 
 - Klasse auf dem Element selbst: `_style-default.scss` → `&.style-default`
 - Modifier auf dem Element selbst: `_with-bg-primary.scss` → `&.with-bg-primary`
-- Einfacher Modifier: `_reverse.scss` → `&.reverse`
+- Einfacher Modifier: `_reverse.scss` → `&.is-reversed`
 - Child in Parent-Style: `<child>/_in-style-ribbon.scss` → `&.style-ribbon { <child> { ... } }`
 - Datei und Selector müssen gleich heißen: `_style-no-border.scss` → `&.style-no-border`

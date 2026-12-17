@@ -29,11 +29,11 @@
   }
 
   // Alle Absätze übernehmen die Höhe der höchsten Button-Reihe.
-  &.desktop {
+  &.is-desktop {
     grid-auto-rows: 1fr;
   }
 
-  &.desktop > p {
+  &.is-desktop > p {
     flex-direction: row;
 
     > .btn {

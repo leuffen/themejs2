@@ -27,6 +27,6 @@ Das funktioniert für Produktvorteile und Dienstleistungsschwerpunkte.
 
 Eine optionale Illustration mit `feature-plane` ist rein dekorativ und
 wird nur auf Desktop angezeigt. Keine eigenen Host-Modifier;
-`reverse-desktop` bleibt eine dokumentierte Nextrap-Ausnahme.
+`is-reversed-desktop` bleibt eine dokumentierte Nextrap-Ausnahme.
 
 [Zugehöriger Style](_style-feature-grid.scss)

@@ -19,7 +19,7 @@ const discover: DiscoverElement = element => {
     ],
     styles: {
       "style-default": {
-        modifiers: ["default-sticky", "default-border", "default-dark", "default-overlay"],
+        modifiers: ["is-sticky", "with-border", "is-dark", "with-overlay"],
         variables: ["--brand-height", "--nte-navbar-background", "--nte-navbar-background-at-top"],
       },
       "style-business": {},

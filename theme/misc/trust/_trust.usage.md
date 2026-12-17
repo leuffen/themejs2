@@ -6,7 +6,7 @@ description: Verbindet eine kompakte Avatargruppe mit einem editierbaren Vertrau
 
 `trust-list` gestaltet einen Markdown-Absatz mit Bildern als überlappende
 Avatargruppe. `trust-copy` ist der folgende Textabsatz.
-Beide verwenden denselben Responsive-Zustand, etwa `sm:desktop`.
+Beide verwenden denselben Responsive-Zustand, etwa `sm:is-desktop`.
 
 ```markdown
 ## Gemeinsam erfolgreich
@@ -14,11 +14,11 @@ Beide verwenden denselben Responsive-Zustand, etwa `sm:desktop`.
 
 ![Kundin](/assets/avatar-a.webp)
 ![Kunde](/assets/avatar-b.webp)
-{: .trust-list .sm:desktop }
+{: .trust-list .sm:is-desktop }
 
 **Persönliche Erfahrungen**  
 Rückmeldungen unserer Kundinnen und Kunden
-{: .trust-copy .sm:desktop }
+{: .trust-copy .sm:is-desktop }
 ```
 
 Die Bilder und Aussagen kommen aus dem Content. Das Pattern ergänzt keine

@@ -64,7 +64,7 @@ Gehe für jede Darstellung in dieser Reihenfolge vor:
 1. dokumentierte Standard-Slots und Default-Komposition der Komponente;
 2. vorhandene CSS-Variablen auf der konkreten Instanz;
 3. vorhandene Utilities wie `.surface-*`, `.bg-*`, Border oder eine bewusst lokale Spacing-Ausnahme;
-4. vorhandene Modifier wie `.reverse`, `.breakout-*` oder `.with-*`;
+4. vorhandene Modifier wie `.is-reversed`, `.breakout-*` oder `.with-*`;
 5. eine wiederverwendbare semantische Light-DOM-Class für ein eigenständiges Content-Muster;
 6. erst danach eine weitere vollständige `style-*`-Baseline.
 
@@ -74,7 +74,7 @@ Der wiederkehrende vertikale Rhythmus zwischen direkten Layout-Kindern eines `tj
 
 Der Theme-Content-Flow steuert den Section-Abstand am Layout-Host. Eine NTL-Variante steuert nur ihre internen Parts, Slots und Gaps sowie bewusst variant-spezifisches Padding. Scope Content-Flow-Regeln auf direkte Layout-Kinder, damit verschachtelte Layouts keinen zusätzlichen Section-Abstand erhalten.
 
-Für `ntl-2col` gilt standardmäßig: Hauptinhalt nach `main`, zweite Spalte nach `aside`, `top`/`bottom` über die volle Wrapperbreite und `header`/`footer` über die volle Containerbreite. Soll nur eine Überschrift seitlich stehen, ordne sie `aside` zu und verwende `.reverse` beziehungsweise `.reverse-desktop`; verschiebe nicht `header` und `wrapper` per Theme-CSS in Spalten. Setze `--cols` normalerweise pro Instanz über Content Pane `section-style`.
+Für `ntl-2col` gilt standardmäßig: Hauptinhalt nach `main`, zweite Spalte nach `aside`, `top`/`bottom` über die volle Wrapperbreite und `header`/`footer` über die volle Containerbreite. Soll nur eine Überschrift seitlich stehen, ordne sie `aside` zu und verwende `.is-reversed` beziehungsweise `.is-reversed-desktop`; verschiebe nicht `header` und `wrapper` per Theme-CSS in Spalten. Setze `--cols` normalerweise pro Instanz über Content Pane `section-style`.
 
 ### Kramdown-Content-Vertrag
 
@@ -194,7 +194,7 @@ Jeder neue oder aktualisierte interne Pull Request löst `.github/workflows/depl
 
 - Verwende die API `mode="mobile|tablet|desktop"` aus `@trunkjs/responsive`; ergänze keine Media Queries.
 - Bevorzuge Lösungen, die ganz ohne breakpoint-spezifische Zusatzklassen auskommen.
-- Wenn eine eigene Theme-Klasse dennoch ein responsives Verhalten braucht, aktiviere dieses über die vorhandene responsive Klassenlogik im Markup statt über Media Queries, z. B. `hero__specialties xl:desktop`. Die Theme-Klasse enthält die Baseline; die responsive Klasse schaltet nur den zusätzlichen Desktop-Zustand zu.
+- Wenn eine eigene Theme-Klasse dennoch ein responsives Verhalten braucht, aktiviere dieses über die vorhandene responsive Klassenlogik im Markup statt über Media Queries, z. B. `hero__specialties xl:is-desktop`. Die Theme-Klasse enthält die Baseline; die responsive Klasse schaltet nur den zusätzlichen Desktop-Zustand zu.
 - Verwende dieses Muster nur für eigene Theme-Klassen oder Light-DOM-Strukturen, nicht für `ntl-*`-Elemente mit eigener Breakpoint-Logik. Bei `ntl-*`-Komponenten bleiben responsive Regeln an deren dokumentiertem `mode`-Attribut und Parts gescoped.
 - Folge dem Ablauf für responsive und visuelle Prüfung aus [references/theme-file-contract.md](references/theme-file-contract.md).
 - Lege den Vorschlag vor und frage nach, bevor du mehr als fünf Dateien änderst oder das Ergebnis eine neue Token-Kategorie beziehungsweise Header-/Footer-Arbeit benötigt.

@@ -4,7 +4,7 @@ description: Öffnungszeiten-Tabelle mit Zeilenüberschriften, Trennlinien und o
 
 # Öffnungszeiten
 
-`style-open-hours` am table; `open-hours-dark` optional.
+`style-open-hours` am table; `is-dark` optional.
 
 ## Markdown
 
@@ -13,7 +13,7 @@ description: Öffnungszeiten-Tabelle mit Zeilenüberschriften, Trennlinien und o
 | --- | --- |
 | Montag | 09:00–17:00 Uhr |
 | Dienstag | 09:00–15:00 Uhr |
-{: .style-open-hours .open-hours-dark }
+{: .style-open-hours .is-dark }
 ```
 
 ## HTML mit Zeilenüberschrift

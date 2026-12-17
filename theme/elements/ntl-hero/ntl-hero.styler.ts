@@ -7,7 +7,7 @@ const discover: DiscoverElement = element => {
   const background = element.querySelector(':scope > [slot="bg"]');
   const box = element.querySelector(":scope > .hero-box");
   const stacked = box && (!background ||
-    element.matches(':is([mode="mobile"], [mode="tablet"]):not(.default-box-overlay)'));
+    element.matches(':is([mode="mobile"], [mode="tablet"]):not(.with-box-overlay)'));
   const sizing: `--${string}`[] = ["--container-width"];
   if (!stacked) sizing.push("--min-height", "--max-height");
   if (background) sizing.push("--bg-color");
@@ -15,14 +15,14 @@ const discover: DiscoverElement = element => {
   return {
     label: "ntl-hero",
     variables: ["--breakpoint"],
-    exclusiveModifiers: [["image-text-glass", "image-text-overlap"]],
+    exclusiveModifiers: [["with-glass", "is-overlapping"]],
     styles: {
       "style-default": {
-        modifiers: box && background ? ["default-box-overlay", "default-compact"] : [],
+        modifiers: box && background ? ["with-box-overlay", "is-compact"] : [],
         variables: sizing,
       },
       "style-image-text": {
-        modifiers: ["image-text-glass", "image-text-overlap", "image-text-compact"],
+        modifiers: ["with-glass", "is-overlapping", "is-compact"],
         variables: ["--container-width", "--top-offset"],
       },
       "style-editorial": { variables: ["--min-height", "--max-height", "--container-width", "--bg-color"] },

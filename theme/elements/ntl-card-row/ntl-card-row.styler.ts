@@ -23,24 +23,24 @@ const discover: DiscoverElement = element => {
   return {
     label: "ntl-card-row",
     modifiers: element.matches(".style-footer")
-      ? ["with-horizontal-flow"] : ["with-horizontal-flow", "footer-separators"],
+      ? ["with-horizontal-flow"] : ["with-horizontal-flow", "with-footer-separators"],
     variables,
     suggestions: { "--card-image-aspect-ratio": ["1 / 1", "4 / 3", "3 / 2", "16 / 9"] },
     styles: {
       "style-default": {
         variables: cards,
-        modifiers: ["default-content-only", "default-separated", "default-featured"],
+        modifiers: ["is-content-only", "with-item-separators", "is-featured"],
       },
       "style-ribbon": {
-        modifiers: ["ribbon-dark", "ribbon-content-only", "ribbon-overlap"],
+        modifiers: ["is-dark", "is-content-only", "is-overlapping"],
         variables: [...cards, "--item-separator-color"],
       },
       "style-footer": {},
       "style-feature-list": {},
-      "style-metrics": { modifiers: ["metrics-dark"] },
+      "style-metrics": { modifiers: ["is-dark"] },
       "style-pricing": {},
       "style-stories": {},
-      "style-testimonial": { modifiers: ["testimonial-dark", "testimonial-list"] },
+      "style-testimonial": { modifiers: ["is-dark", "is-list"] },
       "style-timeline": {},
       "style-tool-gallery": {},
     },

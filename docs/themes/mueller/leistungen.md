@@ -9,7 +9,7 @@ layout_override:
 ---
 
 # Unsere Behandlungen
-{: layout="ntl-2col.default-framed" }
+{: layout="ntl-2col.with-frame" }
 
 Innere Medizin, Diabetologie und Adipositasbehandlung bilden das
 Leistungsspektrum dieser Referenzpraxis.
@@ -33,7 +33,7 @@ Begleitung bei konservativer und chirurgischer Therapie sowie Vor- und Nachsorge
 
 
 ## Zahnmedizinisches Leistungsspektrum
-{: layout="ntl-2col.default-framed" data-kicker="Beispiel: Musterzahnarztpraxis" }
+{: layout="ntl-2col.with-frame" data-kicker="Beispiel: Musterzahnarztpraxis" }
 
 Das Beispiel zeigt Zahnmedizin für Kinder und Erwachsene. Ein
 Schwerpunkt ist Zahnersatz, auch auf Implantaten. Zum Leistungsspektrum gehören:
@@ -47,7 +47,7 @@ Schwerpunkt ist Zahnersatz, auch auf Implantaten. Zum Leistungsspektrum gehören
 ![](https://cdn.leuffen.de//leu-stock/v2/195/c_gfedcba/AdobeStock_513258614.webp)
 
 ## Kronen, Brücken und Prothesen
-{: layout="ntl-2col.reverse-desktop.default-framed" data-kicker="Versorgungsmöglichkeiten für Zahnersatz" }
+{: layout="ntl-2col.is-reversed-desktop.with-frame" data-kicker="Versorgungsmöglichkeiten für Zahnersatz" }
 
 Kronen können stark geschädigte Zähne überdecken und ergänzen. Brücken ersetzen
 fehlende Zähne und können auf geeigneten natürlichen Zähnen oder Implantaten
@@ -57,7 +57,7 @@ Mund nehmen. Welche Versorgung geeignet ist, richtet sich nach dem Befund.
 ![](https://cdn.leuffen.de//leu-stock/v2/134/c_gfedcba/AdobeStock_631666941.webp)
 
 ## Implantatprothetik
-{: layout="ntl-2col.default-framed" data-kicker="Gut zu wissen" }
+{: layout="ntl-2col.with-frame" data-kicker="Gut zu wissen" }
 
 Implantate sind künstliche Zahnwurzeln, die als Grundlage für Kronen, Brücken
 oder Prothesen dienen können. Die implantatprothetische Versorgung ist ein

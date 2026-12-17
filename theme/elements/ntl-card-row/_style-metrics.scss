@@ -44,7 +44,7 @@
     }
 
     // Verbindet Kennzahlen optisch mit einer benachbarten dunklen Testimonial-Fläche.
-    &.metrics-dark {
+    &.is-dark {
       box-sizing: border-box;
       padding-block-start: 0;
       color: color-mix(in srgb, var(--nt-text-on-secondary) 72%, transparent);
@@ -98,7 +98,7 @@
     }
 
     // Bewahrt Wertkontrast und sekundäre Textrollen auf der dunklen Services-Bühne.
-    &.metrics-dark > nte-card {
+    &.is-dark > nte-card {
       color: color-mix(in srgb, var(--nt-text-on-secondary) 72%, transparent);
 
       &::part(header) {
