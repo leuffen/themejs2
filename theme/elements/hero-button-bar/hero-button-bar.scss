@@ -1,6 +1,6 @@
 .hero-button-bar {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--nt-space-3);
   inline-size: 100%;
 
@@ -16,6 +16,7 @@
   > p > .btn {
     --nt-btn-padding-y: var(--nt-space-3);
     min-inline-size: 0;
+    margin: 0;
     gap: var(--nt-space-2);
     white-space: normal;
     overflow-wrap: anywhere;
@@ -26,7 +27,11 @@
     flex: none;
   }
 
-  // Die längste Beschriftung bestimmt die Höhe der jeweiligen Zeile.
+  // Alle Absätze übernehmen die Höhe der höchsten Button-Reihe.
+  &.desktop {
+    grid-auto-rows: 1fr;
+  }
+
   &.desktop > p {
     flex-direction: row;
 

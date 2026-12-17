@@ -24,7 +24,7 @@ shiller:
 {: slot="bg"}
 
 ---
-{: layout="2.5;.hero-box"}
+{: layout="2.5;.hero-box.w-100"}
 
 # Augenarzt<br>Erika Musterfrau
 {: .section-h3 layout="3" .sec-box .sec-slide}
