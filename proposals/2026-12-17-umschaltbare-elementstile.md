@@ -4,6 +4,7 @@
 |---|---|---|
 | 2026-12-17 | dermatthes | §§ 1–8: Proposal angelegt |
 | 2026-12-17 | dermatthes | § 7.1, § 8: Bildformat der Reihe und lokale Ausnahmen ergänzt |
+| 2026-12-17 | dermatthes | § 4.1: Klassenmigration, verbleibende Styles und Modifier je Element ergänzt |
 
 ## § 1 Was ein Wechsel leisten soll
 
@@ -111,6 +112,170 @@ SCSS-Baustein für diese Parameter verwenden. Bildformat, Bleed, gleiche Höhe
 und Footer-Ausrichtung bleiben am direkten Row-Kind. `style-parent` erhalten.
 Die Reihe selbst bleibt transparent und rahmenlos, solange die Cards den
 Rahmen tragen. So entsteht auch außerhalb von `variant-default` kein Doppelrand.
+
+### § 4.1 Klassenübersicht für den Styler [neu]
+
+```text
+ENTFÄLLT NACH MIGRATION                      ERSATZ
+ntl-hero
+  style-dommer dommer-home                  → style-default unter variant-dommer
+  style-dommer dommer-inner                 → style-default default-compact unter variant-dommer
+  .box.-lg:w-100 (Dommer)                   → .hero-box
+  style-image-text + .box (Osman Standard)  → style-default + .hero-box unter variant-osman
+.topbar
+  :has(… ntl-hero.style-dommer:first-child) → Pairing mit style-default unter variant-dommer
+
+NUR AUS DEM DEMO-MARKUP ENTFERNEN           KLASSE BLEIBT VERFÜGBAR
+ntl-2col
+  surface-white default-open (Raven)        → Profilvorgabe für normale Abschnitte
+  surface-white default-open (Kontakt)      → default-framed
+ntl-card-row
+  ribbon-dark (Raven)                       → Profilvorgabe für style-ribbon
+
+NUR EINE SCHREIBWEISE IM STYLER             NEXTRAP-ALIASE BLEIBEN KOMPATIBEL
+ntl-2col
+  with-reverse                              → reverse
+  with-desktop-reverse desktop-reverse      → reverse-desktop
+  with-mobile-reverse mobile-reverse        → reverse-mobile
+  with-breakout-start / with-breakout-end   → breakout-start / breakout-end
+  with-justify                              → with-justify-center
+nte-card
+  img-fullsize / img-overlay                → with-image-fullsize / with-image-overlay
+
+ERST NACH VERGLEICH ABLÖSEN                 BIS DAHIN BEHALTEN
+ntl-hero
+  image-text-glass                          → Glas über Profil und .hero-box
+  image-text-overlap + image-text-compact   → Überlappung prüfen, dann default-compact
+  style-image-text                          → erst nach Migration aller drei Modifier
+ntl-2col
+  style-card                                → default-featured, falls CTA und Verlauf gleichwertig
+ntl-card-row
+  align-buttons                             → erst nach Prüfung der Button-Ausrichtung
+
+ZIELAUSWAHL                                 MODIFIER (+ neu, / Alternativen, — keine eigenen)
+body
+  variant-default / variant-dommer / variant-raven / variant-osman / variant-epraxis / variant-leuffen
+
+ntl-hero
+  style-default                             default-box-overlay  +default-compact
+  style-image-text                          image-text-glass  image-text-overlap
+    nur mit image-text-overlap              image-text-compact
+  style-editorial                           —
+  style-campaign                            —
+.hero-button-bar
+  ohne style-*                              desktop (z. B. xl:desktop)
+
+ntl-2col
+  alle Styles · Reihenfolge                 reverse / reverse-desktop / reverse-mobile
+  alle Styles · Ausbruch                    breakout-start / breakout-end
+  alle Styles · Ausrichtung                 with-justify-top / with-justify-center / with-justify-bottom
+  alle Styles · Position                    with-main-sticky-top
+  style-default                             default-open / default-framed / default-featured / default-primary
+    zusätzlich bei Auto-Bild                default-text-first
+  style-card                                —
+  style-cta                                 —
+  style-faq                                 —
+  style-feature                             surface-secondary
+  style-feature-grid                        —
+  style-form                                —
+  style-hero                                —
+  style-logo-cloud                          —
+  style-saas-hero                           —
+  style-step                                —
+  style-subpage-lead                        —
+  style-subscribe                           —
+  style-testimonial                         testimonial-portrait
+  style-video                               —
+
+ntl-card-row
+  alle Styles                               with-horizontal-flow
+  außer style-footer                        footer-separators
+  style-default                             default-content-only  default-separated  default-featured
+  style-ribbon                              ribbon-dark  ribbon-content-only  ribbon-overlap
+  style-footer                              — (Inhaltsband, Trenner bereits aktiv)
+  style-feature-list                        —
+  style-metrics                             metrics-dark
+  style-pricing                             —
+  style-stories                             —
+  style-testimonial                         testimonial-dark  testimonial-list
+  style-timeline                            —
+  style-tool-gallery                        —
+  Bildformat Default / Ribbon               --card-image-aspect-ratio (Variable, § 7.1)
+
+nte-card
+  style-default                             — (Einzelkarte)
+  style-parent                              — (automatisch, kein Umschalter)
+  beide · Bild                              with-image-fullsize  with-image-overlay
+  beide · Randlos                           with-image-bleed  with-header-bleed  with-content-bleed  with-footer-bleed
+  direkt in ntl-card-row                    highlight
+  direkt in style-default der Row           aside
+  direkt in style-pricing / style-stories    is-featured
+
+ntl-card-grid
+  style-default                             —
+ntl-columns
+  style-default                             —
+ntl-image-gallery
+  alle Styles                               with-zoom  with-motion  with-grayscale  with-lightbox
+  style-default                             —
+  style-masonry                             —
+  style-bento                               —
+  style-justified                           —
+
+#header
+  style-default                             —
+nte-navbar
+  alle Styles                               with-shadow  with-shadow-on-scroll  with-transparent-at-top  with-overlay-at-top
+  style-default                             default-sticky  default-border  default-dark  default-overlay
+  style-business                            —
+nte-nav
+  style-default                             nav-horizontal / nav-vertical  default-dark  default-compact
+nte-offcanvas
+  style-default                             default-full-width
+#footer
+  style-default                             +default-compact (Profil sonst automatisch)
+  +style-raven                              — (lokal fixiert)
+.leuffen-footer
+  style-light                               —
+  style-dark                                —
+
+nte-accordion
+  style-default                             details-end  marker-plus  marker-start
+  style-faq                                 details-end (Plus und Start bereits aktiv)
+  style-process                             details-end  marker-plus  marker-start
+nte-accordion-item
+  style-summary-end                         —
+nte-consent-blocker
+  style-default                             —
+nte-input
+  style-default                             hoverlabel
+nte-download
+  style-default                             —
+  style-card                                —
+  style-preview                             —
+  style-featured                            —
+nte-downloads
+  style-default                             —
+  style-cards                               —
+  style-preview                             —
+  style-featured                            —
+nte-slider
+  style-editorial                           —
+leuffen-announcements
+  style-default                             —
+  style-banner                              —
+  style-single-line                         —
+  style-full-output-box                     —
+tj-content-pane
+  style-default                             —
+table
+  style-default                             —
+  style-open-hours                          open-hours-compact  open-hours-dividers
+  style-timeline                            timeline-horizontal
+ul
+  style-default                             —
+  style-specialties                         specialties-horizontal
+```
 
 ## § 5 Drei konkrete Fehlerbilder
 
@@ -278,10 +443,10 @@ Im Row-Styler unter **Kartenbilder → Seitenverhältnis** „Automatisch“,
 `1 / 1`, `4 / 3`, `3 / 2`, `16 / 9` und ein freies positives Verhältnis
 anbieten. Die Vorschau aktualisiert alle direkten Bildkarten, auch später
 erzeugte Cards. Im Card-Styler bedeutet „Von Reihe übernehmen“, den lokalen
-Wert zu entfernen. [neu]
+Wert zu entfernen.
 
 Beispiel für den vorgeschlagenen Export. Eine Zeile im Markdown reicht für
-alle Bilder der Reihe. [neu]
+alle Bilder der Reihe.
 
 ```markdown
 ## Unsere Leistungen
@@ -292,11 +457,11 @@ Das [Nextrap-Mixin](https://github.com/nextrap/nextrap-monorepo/blob/main/nextra
 setzt `--image-aspect-ratio` auf jeder Card neu. Dieselbe Property am Parent
 allein erreicht die Bilder daher nicht. Das vorhandene `--aspect-ratio` kann
 vererbt werden, wirkt aber auch auf verschachtelte Elemente. Default und
-Ribbon setzen mobil zudem fest `--image-aspect-ratio: 1`. [neu]
+Ribbon setzen mobil zudem fest `--image-aspect-ratio: 1`.
 
 Eine auf die Reihe begrenzte Property in den bestehenden Mixins auf die
 Card-Property abbilden. Die bisherige mobile Zuweisung dabei ersetzen.
-`initial` unterbricht die Vererbung an der nächsten Reihe. [neu]
+`initial` unterbricht die Vererbung an der nächsten Reihe.
 
 ```scss
 ntl-card-row:is(.style-default, .style-ribbon) {
@@ -315,14 +480,14 @@ ntl-card-row:is(.style-default, .style-ribbon) {
 Ein explizites `--image-aspect-ratio` an der Card gewinnt per Instanz-Style
 oder im Layer `website`. Danach gilt die Row-Vorgabe in allen Modi. Ohne
 Row-Wert bleibt der bisherige responsive Default erhalten. Der Styler
-exportiert nur den gesetzten Row-Wert und tatsächliche Card-Ausnahmen. [neu]
+exportiert nur den gesetzten Row-Wert und tatsächliche Card-Ausnahmen.
 
 Mit Default und Ribbon beginnen. Das Feld nur bei wirksamen Bildregionen
 anzeigen. Bei [Stories](../theme/elements/ntl-card-row/_style-stories.scss)
 setzen Regeln direkt am Image-Part `16 / 9` bzw. `auto`. Dort erst nach
 Anbindung des Parts anbieten. Bei gemischten Reihen kenntlich machen, welche
 Bilder folgen. Dasselbe Prinzip für gemeinsame Card-Rahmen, Flächen, Radien
-und Schatten prüfen. Den Rahmen der Reihe separat benennen. [neu]
+und Schatten prüfen. Den Rahmen der Reihe separat benennen.
 
 ## § 8 Migration und Abnahme
 
@@ -345,7 +510,7 @@ und Schatten prüfen. Den Rahmen der Reihe separat benennen. [neu]
 | Light und Dark über `data-nt-scheme`, dazu `color-nord-dark` und gemischte Profile | Fläche, Text, Link, Hover, Fokus und Rahmen zusammen prüfen. Semantische Paare wie `--nt-primary` und `--nt-text-on-primary` verwenden. Keine feste weiße Fläche oder festes Raven-Schwarz. |
 | 360, 768, 1440 px und direkt beidseits des konfigurierten Breakpoints | Müller stapelt ohne Bild hinter der Box und ohne Leerhöhe. Medic behält Overlay. Lange Texte und mehrzeilige Buttons bleiben sichtbar. |
 | Eine und mehrere Cards, Band, Timeline, verschachtelte Row | Linke und rechte Containerkante weichen höchstens 1 CSS-Pixel vom Referenzcontainer ab. Nur die horizontale Row scrollt intern. |
-| Bildformat der Reihe [neu] | Drei Bildkarten, eine Textkarte und eine verschachtelte Reihe. Row auf 4:3, zweite Card auf 1:1 setzen. Mobil und Desktop zeigen 4:3, 1:1, 4:3. Textkarte und innere Reihe bleiben unverändert. Erst Card zurücksetzen → 4:3, dann Row → 16:9 am Desktop und 1:1 mobil bei Standardwerten. |
+| Bildformat der Reihe | Drei Bildkarten, eine Textkarte und eine verschachtelte Reihe. Row auf 4:3, zweite Card auf 1:1 setzen. Mobil und Desktop zeigen 4:3, 1:1, 4:3. Textkarte und innere Reihe bleiben unverändert. Erst Card zurücksetzen → 4:3, dann Row → 16:9 am Desktop und 1:1 mobil bei Standardwerten. |
 | Kontakt in Müller, Raven, Osman und allgemeiner Demo | Genau ein sichtbarer Außenrahmen, gleiche Fläche vor und nach Consent. Offene Nachbarabschnitte bleiben offen. |
 | Footer mit einer, zwei und drei Gruppen, langen Links und deaktiviertem Footer | Kein leeres Raster, keine doppelte Navigation, keine verlorenen Kontaktlinks. `style-raven` bleibt beim Profilwechsel fixiert. |
 | Jede sichtbare Styler-Option | Wert ändern und berechnete Ziel-Property am betroffenen Part oder Kind vergleichen. Export anwenden, Profil wechseln, Reset prüfen. Keine Änderung an Geschwistern. |
