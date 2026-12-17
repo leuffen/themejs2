@@ -56,10 +56,10 @@ jobs:
         if: github.event.pull_request.head.ref == 'refactor/content-flow'
         run: npm pkg delete 'dependencies.@nextrap/style-flow'
 
-      # Die Modifier-Vorschau bezieht beide unveröffentlichten Pakete aus #261.
+      # Die Modifier-Vorschau bezieht unveröffentlichte Pakete aus #261.
       - name: Use workspace packages for the modifier preview
         if: github.head_ref == 'refactor/mobile-first-modifiers'
-        run: npm pkg delete 'dependencies.@nextrap/style-flow' 'dependencies.@nextrap/nte-downloads'
+        run: npm pkg delete 'dependencies.@nextrap/style-flow' 'dependencies.@nextrap/nte-downloads' 'dependencies.@nextrap/ntl-columns' 'dependencies.@nextrap/ntl-image-gallery'
 
       # Installiert die veröffentlichten Projektabhängigkeiten ohne lokale Workspace-Verknüpfungen.
       - name: Install dependencies
@@ -76,7 +76,7 @@ jobs:
         uses: actions/checkout@v7
         with:
           repository: nextrap/nextrap-monorepo
-          ref: ${{ github.head_ref == 'refactor/mobile-first-modifiers' && '05cb0b883a235042fa5909bf46ebcc34741ddfb5' || '17f18828042a8e1ffcdf32777eec839dda498138' }}
+          ref: ${{ github.head_ref == 'refactor/mobile-first-modifiers' && '0408d2b5533bdd7a8c03e32024513203fad42767' || '17f18828042a8e1ffcdf32777eec839dda498138' }}
           path: workspaces/nextrap-monorepo
           persist-credentials: false
 
@@ -100,7 +100,7 @@ jobs:
             target="node_modules/@nextrap/$package"
             test -n "$source"
             # Das neue Sass-only-Package besitzt noch kein Registry-Gegenstück.
-            if [[ "$package" == style-flow || "$package" == nte-downloads ]]; then
+            if [[ "$package" == style-flow || "$package" == nte-downloads || "$package" == ntl-columns || "$package" == ntl-image-gallery ]]; then
               mkdir -p "$target"
               cp "$source/package.json" "$target/package.json"
             else
