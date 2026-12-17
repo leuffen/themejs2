@@ -5,6 +5,10 @@ nennen die verfügbaren Varianten. `none` oder YAML-`null` blendet einen Bereich
 Die Includes liegen unter `_includes/layout/<bereich>/<variante>.html`.
 
 Alle Seiten verwenden die gemeinsame Navbar in `_includes/layout/navbar/medic.html`.
+`nte-navbar#navbar` umschließt die drei Zeilen. Zuerst kommt `#topbar` mit
+den Meldungen, dann folgen die beiden `nte-navbar-line` für Kontakt und
+Hauptnavigation. Das Offcanvas bleibt ein Geschwisterelement der Navbar.
+
 Kontaktleiste, Logo und Modifier direkt dort anpassen. Für E-Mail und Kartenlink
 die Liquid-Kommentare um den jeweiligen Block entfernen. `navbar: none` blendet
 die gesamte Navigation einschließlich Meldungszeile und mobilem Menü aus.
