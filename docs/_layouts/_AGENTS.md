@@ -9,10 +9,11 @@ Alle Seiten verwenden die gemeinsame Navbar in `_includes/layout/navbar/medic.ht
 den Meldungen, dann folgen die beiden `nte-navbar-line` für Kontakt und
 Hauptnavigation. Das Offcanvas bleibt ein Geschwisterelement der Navbar.
 
-Kontaktleiste, Logo, Modifier und den Link „Alle Demos“ direkt im Include
-bearbeiten. Keine zusätzlichen Navbar-Schalter in `_config.yml` oder im
-Seiten-Frontmatter anlegen. Für E-Mail und Kartenlink
-die Liquid-Kommentare um den jeweiligen Block entfernen. `navbar: none` blendet
+Kontaktlinks und Modifier direkt im Include bearbeiten. E-Mail und Kartenlink
+durch Entfernen von `style="display: none"` einblenden. Für das Logo nur
+`fragments/logo.html` verwenden. Die einzige Liquid-Bedingung im Navbar-Include
+zeigt „Alle Demos“ bei gesetztem `navigation_root`. Keine zusätzlichen Schalter
+oder auskommentierten Alternativen anlegen. `navbar: none` blendet
 die gesamte Navigation einschließlich Meldungszeile und mobilem Menü aus.
 
 `layout` bleibt für Jekyll reserviert. `_config.yml` weist Seiten das Layout

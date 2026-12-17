@@ -8,6 +8,11 @@
   @import "variables";
   @import "custom-variant";
 
+  // Leere Standortdaten dürfen keine fokussierbaren Kontaktlinks erzeugen.
+  #navbar > .style-topbar > a:is([href="tel:"], [href="mailto:"], [href=""]) {
+    display: none;
+  }
+
   body.variant-dommer #navbar #nav-horizontal > nte-nav-item::part(link),
   body.variant-dommer #navbar #nav-horizontal > nte-nav-item::part(disclosure) {
     color: var(--nt-white, #fff);
