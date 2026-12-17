@@ -1,6 +1,6 @@
-// Erhält die Layout- und Formparameter des Unify-Bestandsprofils.
-@mixin variant-unify() {
-  .variant-unify {
+// Erhält die Layout- und Formparameter des Leuffen-Bestandsprofils.
+@mixin variant-leuffen() {
+  .variant-leuffen {
     --nt-radius: .8125rem;
     --nt-container-max: 1140px;
     --nt-container-gutter: clamp(var(--nt-space-3), 3vw, var(--nt-space-6));

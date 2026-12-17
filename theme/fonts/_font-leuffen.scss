@@ -1,6 +1,6 @@
-// Erhält die Typografie des Unify-Bestandsprofils.
-@mixin font-unify() {
-  .font-unify {
+// Erhält die Typografie des Leuffen-Bestandsprofils.
+@mixin font-leuffen() {
+  .font-leuffen {
     --nt-font-family: "Inter", "Ubuntu", sans-serif;
     --nt-font-family-header: var(--nt-font-family);
     --nt-font-size: 1rem;

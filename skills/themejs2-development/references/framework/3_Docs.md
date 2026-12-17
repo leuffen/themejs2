@@ -61,7 +61,7 @@ Mapping, Fallback oder zusätzliche Profile-Logik.
 
 `docs/_layouts/website-default.html`: Dommer-Frame ohne festes Profil;
 [Frame-Referenz](references/3_Docs/_layouts/website-default.html).
-`website-osman`, `website-mueller`, `website-raven`, `website-unify`:
+`website-osman`, `website-mueller`, `website-raven`:
 abweichende Frames direkt im Layout; keine alten Frame-Includes/reduzierten
 Layouts. Auswahl per `layout: website-default` (ohne .html) im Front Matter
 oder Config-Defaults, nicht Includes.

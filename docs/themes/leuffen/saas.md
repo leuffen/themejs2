@@ -1,12 +1,12 @@
 ---
-demo_navigation_root: themes/unify
+demo_navigation_root: themes/leuffen
 ptags: [business, saas, nav, footer-nav]
 order: 10
 short_title: SaaS
 layout_override:
   header: none
-title: Theme Unify SaaS
-description: "Unify-SaaS-Demo mit editierbaren Nextstrap-Layouts nach der Unify-Landingpage."
+title: Theme Leuffen SaaS
+description: "Leuffen-SaaS-Demo mit editierbaren Nextstrap-Layouts nach der Leuffen-Landingpage."
 pid: site
 ---
 
@@ -16,7 +16,7 @@ pid: site
 
 Hand-picked professionals and expertly crafted components, designed for any kind of entrepreneur.
 
-[Request a demo](/themes/unify/#kontakt){: .btn .btn-primary }
+[Request a demo](/themes/leuffen/#kontakt){: .btn .btn-primary }
 
 - <span class="review-stars">★★★★★</span> **4.6 / 5** — from 12k reviews<br>![](https://cdn.leuffen.de//leu-stock/v2/211/167-69_gfedcba/AdobeStock_412929752.webp)
 - <span class="review-stars">★★★★½</span> **4.8 / 5** — from 5k reviews<br>![](https://cdn.leuffen.de//leu-stock/v2/210/c_gfedcba/AdobeStock_285562393.webp)
@@ -30,10 +30,10 @@ Hand-picked professionals and expertly crafted components, designed for any kind
 - <input type="radio" name="saas-plan" id="plan-enterprise" value="enterprise"><label for="plan-enterprise">Enterprise<strong>$59.99</strong><small>Advanced features for scaling your business</small></label>
 {: .plan-options .aside }
 
-[Try free for 14 days](/themes/unify/#kontakt){: .btn .btn-primary }
+[Try free for 14 days](/themes/leuffen/#kontakt){: .btn .btn-primary }
 {: .aside }
 
-Need a custom plan? [Contact sales](/themes/unify/#kontakt)
+Need a custom plan? [Contact sales](/themes/leuffen/#kontakt)
 {: .aside .plan-contact }
 
 <!-- Leitet den wiederverwendbaren Drei-Schritt-Guide mit einer zentrierten Inhaltsüberschrift ein. -->
@@ -59,7 +59,7 @@ Some product ideas come easily, while others take some work to find.
 - How to **source a product**
 {: .list-checked }
 
-[Explore this step](/themes/unify/services.html#leistungen)
+[Explore this step](/themes/leuffen/services.html#leistungen)
 
 ![](https://cdn.leuffen.de//leu-stock/v2/58/140-89_gfedcba/calendar-2022-11-14-06-54-22-utc.webp)
 
@@ -76,10 +76,10 @@ Learn how to start marketing your products so that it works for you.
 
 - Marketing basics
 - Different methods of **promotion**
-- Unify site **marketing setup**
+- Leuffen site **marketing setup**
 {: .list-checked }
 
-[Explore this step](/themes/unify/services.html#leistungen)
+[Explore this step](/themes/leuffen/services.html#leistungen)
 
 ![](https://cdn.leuffen.de//leu-stock/v2/115/91-51_gfedcba/AdobeStock_611165970.webp)
 
@@ -96,10 +96,10 @@ Make a strong first impression on your customers.
 
 - Naming and **branding**
 - Product descriptions and pricing
-- A walkthrough of Unify **site building**
+- A walkthrough of Leuffen **site building**
 {: .list-checked }
 
-[Explore this step](/themes/unify/services.html#leistungen)
+[Explore this step](/themes/leuffen/services.html#leistungen)
 
 ![](https://cdn.leuffen.de//leu-stock/v2/85/75-58_gfedcba/AdobeStock_188302167.webp)
 
@@ -117,7 +117,7 @@ in fulfilling orders
 
 **2,000+**
 
-partner with Unify
+partner with Leuffen
 
 ### Happy customers
 
@@ -125,7 +125,7 @@ partner with Unify
 
 this year alone
 
-<!-- Verbindet Einleitung und vier Nutzenkarten in einer responsiven Unify-Bühne. -->
+<!-- Verbindet Einleitung und vier Nutzenkarten in einer responsiven Leuffen-Bühne. -->
 ## For people and companies who have a story to tell
 {: layout="ntl-2col.style-feature-grid" section-style="--cols: 5;" }
 
@@ -138,15 +138,15 @@ this year alone
 {: .feature-card-grid .aside }
 
 <!-- Nutzt Header und Bottom für eine breite Medienfläche mit semantischem Figcaption. -->
-## Unify in **60** seconds
+## Leuffen in **60** seconds
 {: layout="ntl-2col.style-video" .header }
 
-Need a new website? Unify is quick, affordable, and ready to tell your story. Watch the overview to see how it works.
+Need a new website? Leuffen is quick, affordable, and ready to tell your story. Watch the overview to see how it works.
 {: .header }
 
 <figure class="video-stage bottom">
   <img src="https://cdn.leuffen.de//leu-stock/v2/87/c_gfedcba/AdobeStock_500877419.webp" alt="">
-  <figcaption><strong>How does Unify work?</strong><br>Learn more about Unify.<br><a href="https://www.youtube.com/watch?v=d4eDWc8g0e0">▶ Watch our story</a></figcaption>
+  <figcaption><strong>How does Leuffen work?</strong><br>Learn more about Leuffen.<br><a href="https://www.youtube.com/watch?v=d4eDWc8g0e0">▶ Watch our story</a></figcaption>
 </figure>
 
 <!-- Ordnet vier austauschbare Stimmen als versetzte, responsive Vertrauenskette an. -->
@@ -157,7 +157,7 @@ Need a new website? Unify is quick, affordable, and ready to tell your story. Wa
 
 ![Portrait placeholder](https://cdn.leuffen.de//leu-stock/v2/165/91-87_ba/default-person-female.webp)
 
-> Unify is by far one of the most solid themes out there. I have nothing but praise.
+> Leuffen is by far one of the most solid themes out there. I have nothing but praise.
 
 Director Payments & Risk \| Example Software
 

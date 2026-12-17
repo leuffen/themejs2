@@ -25,7 +25,7 @@ Abgeleitete Tokens nicht pauschal überschreiben.
 | Color | `color-default`, `color-mueller`, `color-raven`, `color-dommer` |
 | Font | `font-default`, `font-mueller`, `font-raven`, `font-dommer` |
 
-Osman, ePraxis und Unify bleiben je Profile Axis verfügbar.
+Osman, ePraxis und Leuffen bleiben je Profile Axis verfügbar.
 
 | Color Profile | Charakter |
 | --- | --- |

@@ -177,11 +177,9 @@ Die [Agent-Regeln](prompts/project.md) beschreiben, wie `theme-develop` mit
 Layouts und Markdown-Vorlagen arbeitet. Die Auswahl von Farbvariablen und
 anderen Theme-Tokens ist im [Projektentwicklungs-Skill](../skills/themejs2-development/SKILL.md) beschrieben.
 
-Dommer nutzt für Start- und Leistungsseite `website-default`. Alle
-`website-*`-Layouts erben über `blank` von `20_body` und enthalten ihren Frame
-direkt. Die Website-Beispiele liegen unter `docs/themes/<name>/`; Unify behält
-die Namen `unify-start`, `unify-saas` und `unify-services`. Seiten mit eigenem
-Hero setzen `show_title: false`, damit kein zusätzlicher Page-Header erscheint.
+Die Beispiele verwenden das gemeinsame Layout `default`. Unter
+`docs/themes/leuffen/` liegen `index.md`, `saas.md` und `services.md`.
+Bei eigenem Hero blendet `layout_override.header: none` den Seitenkopf aus.
 
 Die Dommer-Beispiele setzen Navigationswurzel und Standort im Front Matter.
 Der manuelle Link „Zurück“ auf `/` in der horizontalen Navigation zeigt, wie

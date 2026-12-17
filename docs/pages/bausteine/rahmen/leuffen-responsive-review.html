@@ -1,12 +1,12 @@
 ---
 layout: null
-title: Unify – responsiver Breitenvergleich
+title: Leuffen – responsiver Breitenvergleich
 ---
 <!doctype html>
 <html lang="de">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Unify – responsiver Breitenvergleich</title>
+<title>Leuffen – responsiver Breitenvergleich</title>
 <style>
 /* Feste Inhaltsbreiten prüfen die echten responsiven Zustände der Demo. */
 body { margin: 16px; font: 14px system-ui; background: #edf0f3; color: #263348; }
@@ -17,11 +17,11 @@ h1 { font-size: 20px; } h2 { font-size: 16px; }
 iframe { display: block; border: 0; height: 780px; background: white; }
 a { color: #176238; }
 </style>
-<h1>Unify: Breitenvergleich</h1>
+<h1>Leuffen: Breitenvergleich</h1>
 <nav aria-label="Vergleichsansicht"></nav>
 <main>
-<section><h2>Vergleichsbreite</h2><iframe id="reference" title="Unify bei einer zweiten Bildschirmbreite"></iframe></section>
-<section><h2>ThemeJS2</h2><iframe id="theme" title="Unify Theme"></iframe></section>
+<section><h2>Vergleichsbreite</h2><iframe id="reference" title="Leuffen bei einer zweiten Bildschirmbreite"></iframe></section>
+<section><h2>ThemeJS2</h2><iframe id="theme" title="Leuffen Theme"></iframe></section>
 </main>
 <script>
 // Seiten- und Breitenwahl bleiben als URL reproduzierbar und verändern keine gespeicherten Inhalte.
@@ -45,9 +45,9 @@ const theme = document.querySelector('#theme');
 const reference = document.querySelector('#reference');
 theme.width = width;
 reference.width = width === 375 ? 320 : 375;
-reference.previousElementSibling.textContent = `Unify · ${reference.width} px`;
-theme.previousElementSibling.textContent = `Unify · ${width} px`;
-theme.src = `{{ '/themes/unify/' | relative_url }}${page === 'start' ? '' : page + '.html'}?review={{ site.time | date: '%s' }}`;
+reference.previousElementSibling.textContent = `Leuffen · ${reference.width} px`;
+theme.previousElementSibling.textContent = `Leuffen · ${width} px`;
+theme.src = `{{ '/themes/leuffen/' | relative_url }}${page === 'start' ? '' : page + '.html'}?review={{ site.time | date: '%s' }}`;
 reference.src = theme.src;
 // Die optionale Belastungsprobe verlängert nur sichtbaren Text im lokalen Vorschau-Frame.
 theme.addEventListener('load', async () => {

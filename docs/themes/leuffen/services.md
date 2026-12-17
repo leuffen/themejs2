@@ -1,17 +1,17 @@
 ---
-demo_navigation_root: themes/unify
+demo_navigation_root: themes/leuffen
 ptags: [business, services, nav, footer-nav]
 order: 20
 short_title: Services
 layout_override:
   header: none
-title: Theme Unify Services
-description: "Unify-Services-Demo mit editierbaren Nextstrap-Layouts nach der Unify-Services-Landingpage."
+title: Theme Leuffen Services
+description: "Leuffen-Services-Demo mit editierbaren Nextstrap-Layouts nach der Leuffen-Services-Landingpage."
 pid: site
 ---
 
 <!-- Erweitert die bestehende Bild-/Text-Komposition zu einem Services-Einstieg mit editierbarem Kundenbeleg. -->
-# Start your journey with **Unify**
+# Start your journey with **Leuffen**
 {: layout="ntl-2col.style-feature" section-style="--cols: 6; --breakpoint: sm;" }
 
 > Amazing people to work with. Very fast and professional partner.
@@ -32,9 +32,9 @@ We enrich human lives through the thoughtful application of design and technolog
 
 ### Fully customizable rules to match your unique needs
 
-- [**Advanced tools** — Use thoroughly considered libraries to manage your business.](/themes/unify/services.html#leistungen)
-- [**Smart dashboards** — Combine proven components and get started quickly.](/themes/unify/services.html#leistungen)
-- [**Powerful features** — Reduce the effort required to create a modern service experience.](/themes/unify/services.html#leistungen)
+- [**Advanced tools** — Use thoroughly considered libraries to manage your business.](/themes/leuffen/services.html#leistungen)
+- [**Smart dashboards** — Combine proven components and get started quickly.](/themes/leuffen/services.html#leistungen)
+- [**Powerful features** — Reduce the effort required to create a modern service experience.](/themes/leuffen/services.html#leistungen)
 {: .list-checked }
 
 ![](https://cdn.leuffen.de//leu-stock/v2/103/51-23_gfedcba/AdobeStock_615106897.webp)
@@ -132,7 +132,7 @@ Have apps your team relies on every day? Bring them together in a few clicks.
 - ![More integrations](https://cdn.leuffen.de//leu-stock/v2/24/c_gfedcba/AdobeStock_570703983.webp)
 {: .logo-cloud .with-labels .bottom }
 
-[See all integrations](/themes/unify/services.html#leistungen){: .btn .btn-primary }
+[See all integrations](/themes/leuffen/services.html#leistungen){: .btn .btn-primary }
 {: .footer }
 
 <!-- Ordnet Kundenstimmen mit der vorhandenen Testimonial-Variante als responsive Vertrauenskette an. -->
@@ -143,7 +143,7 @@ Have apps your team relies on every day? Bring them together in a few clicks.
 
 ![Portrait placeholder](https://cdn.leuffen.de//leu-stock/v2/165/91-87_ba/default-person-female.webp)
 
-> The care and attention to detail make Unify an essential partner for our team.
+> The care and attention to detail make Leuffen an essential partner for our team.
 
 Director Payments & Risk \| Example Software
 
@@ -185,7 +185,7 @@ in fulfilling orders
 
 **2,000+**
 
-partner with Unify
+partner with Leuffen
 
 ### Happy customer
 
@@ -207,25 +207,25 @@ Start with proven patterns, then customize them to fit your style and profession
 
 Millions of people expect a great customer experience. A shared design language makes the work behind it easier to scale while keeping every interaction recognizable.
 
-[Read customer story](/themes/unify/services.html#referenzen){: .footer }
+[Read customer story](/themes/leuffen/services.html#referenzen){: .footer }
 
 ### Making tracks with global payments
 
 ![](https://cdn.leuffen.de//leu-stock/v2/115/91-51_gfedcba/AdobeStock_611165970.webp)
 
-[Read customer story](/themes/unify/services.html#referenzen){: .footer }
+[Read customer story](/themes/leuffen/services.html#referenzen){: .footer }
 
 ### The road to global expansion
 
 ![](https://cdn.leuffen.de//leu-stock/v2/225/91-51_gfedcba/AdobeStock_746751829.webp)
 
-[Read customer story](/themes/unify/services.html#referenzen){: .footer }
+[Read customer story](/themes/leuffen/services.html#referenzen){: .footer }
 
 ### Four questions with a service leader
 
 ![](https://cdn.leuffen.de//leu-stock/v2/31/c_gfedcba/AdobeStock_114414482.webp)
 
-[Read customer story](/themes/unify/services.html#referenzen){: .footer }
+[Read customer story](/themes/leuffen/services.html#referenzen){: .footer }
 
 <!-- Beendet den Inhalt mit der kompakten Subscribe-Variante und der vorhandenen Formularsprache. -->
 ## Get industry insights that you won't delete, straight in your inbox
@@ -237,4 +237,4 @@ Millions of people expect a great customer experience. A shared design language 
 #[nte-input.hoverlabel type="email" name="email" label="Enter email" required]
 #[button type="submit" class="btn btn-primary" > Subscribe]
 
-[Create a free account](/themes/unify/#kontakt){: .subscribe-account }
+[Create a free account](/themes/leuffen/#kontakt){: .subscribe-account }

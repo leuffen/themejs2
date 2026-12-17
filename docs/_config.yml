@@ -48,9 +48,9 @@ defaults:
     values:
       body_class: "variant-raven color-raven font-raven"
   - scope:
-      path: "themes/unify"
+      path: "themes/leuffen"
     values:
-      body_class: "variant-unify color-unify font-unify"
+      body_class: "variant-leuffen color-leuffen font-leuffen"
 
 collections:
     elements:

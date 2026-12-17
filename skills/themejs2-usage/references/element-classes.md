@@ -45,4 +45,4 @@ Usage: `theme/misc/<bereich>/_<name>.usage.md`.
 - `hero-arrows/`: `hero-arrows`.
 - `hero-form/`: `hero-form`.
 - `trust/`: `trust`.
-- `unify/`: `site-footer`.
+- `leuffen/`: `site-footer`.

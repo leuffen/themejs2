@@ -1,13 +1,13 @@
 ---
-demo_navigation_root: themes/unify
+demo_navigation_root: themes/leuffen
 ptags: [business, nav, footer-nav]
 order: 7
-nav_title: Unify
+nav_title: Leuffen
 short_title: Startseite
 layout_override:
   header: none
-title: Theme Unify
-description: "Unify-Demo für moderne Business-, Agentur- und Beratungsseiten mit Nextstrap-Layouts."
+title: Theme Leuffen
+description: "Leuffen-Demo für moderne Business-, Agentur- und Beratungsseiten mit Nextstrap-Layouts."
 pid: site
 ---
 
@@ -28,8 +28,8 @@ pid: site
 Rated best over 37k reviews
 {: .trust-copy .sm:desktop }
 
-![Dekorative Pfeile](/assets/unify/three-arrows-2.svg){: .hero-arrows .hero-arrows-start .md:desktop aria-hidden="true" }
-![Dekorative Pfeile](/assets/unify/three-arrows-1.svg){: .hero-arrows .hero-arrows-end .md:desktop aria-hidden="true" }
+![Dekorative Pfeile](/assets/leuffen/three-arrows-2.svg){: .hero-arrows .hero-arrows-start .md:desktop aria-hidden="true" }
+![Dekorative Pfeile](/assets/leuffen/three-arrows-1.svg){: .hero-arrows .hero-arrows-end .md:desktop aria-hidden="true" }
 
 ---
 {: layout="4;.hero-form" section-id="kontakt" .sm:desktop }
@@ -49,7 +49,7 @@ Analytic dashboards, platforms, and social networks – we have strong cases in 
 - 165 Countries served **globally**
 {: .list-checked }
 
-[Learn more](/themes/unify/services.html#leistungen){: .btn .btn-primary }
+[Learn more](/themes/leuffen/services.html#leistungen){: .btn .btn-primary }
 
 ![](https://cdn.leuffen.de//leu-stock/v2/87/c_gfedcba/AdobeStock_500877419.webp)
 ![](https://cdn.leuffen.de//leu-stock/v2/103/51-23_gfedcba/AdobeStock_615106897.webp)
@@ -66,7 +66,7 @@ Connect with your customers better by giving them an excellent post-purchase exp
 - FREE Email & SMS notifications
 {: .list-checked }
 
-[Learn more](/themes/unify/services.html#leistungen){: .btn .btn-primary }
+[Learn more](/themes/leuffen/services.html#leistungen){: .btn .btn-primary }
 
 ![](https://cdn.leuffen.de//leu-stock/v2/65/91-54_gfedcba/AdobeStock_263023711.webp)
 ![](https://cdn.leuffen.de//leu-stock/v2/115/91-51_gfedcba/AdobeStock_611165970.webp)
@@ -78,12 +78,12 @@ Connect with your customers better by giving them an excellent post-purchase exp
 
 We help agencies and designers **transform concepts into digital products** that stand the test of time.
 
-- [Unify Wallet app](/themes/unify/services.html#leistungen)
-- [Unify debit card](/themes/unify/services.html#leistungen)
-- [Automatic savings](/themes/unify/services.html#leistungen)
-- [Unify Cashout](/themes/unify/services.html#leistungen)
-- [529 college savings](/themes/unify/services.html#leistungen)
-- [Retirement savings](/themes/unify/services.html#leistungen)
+- [Leuffen Wallet app](/themes/leuffen/services.html#leistungen)
+- [Leuffen debit card](/themes/leuffen/services.html#leistungen)
+- [Automatic savings](/themes/leuffen/services.html#leistungen)
+- [Leuffen Cashout](/themes/leuffen/services.html#leistungen)
+- [529 college savings](/themes/leuffen/services.html#leistungen)
+- [Retirement savings](/themes/leuffen/services.html#leistungen)
 {: .feature-links }
 
 ![](https://cdn.leuffen.de//leu-stock/v2/66/88-59_gfedcba/AdobeStock_80589382.webp)
@@ -91,7 +91,7 @@ We help agencies and designers **transform concepts into digital products** that
 {: .feature-media .dots-start .dots-neutral .lg:desktop }
 
 <!-- Demonstriert die Timeline-Variante mit sechs austauschbaren Zeitpunkten, Titeln und Beschreibungen. -->
-## A brief history of Unify
+## A brief history of Leuffen
 {: section-id="geschichte" layout="ntl-card-row.style-timeline.with-horizontal-flow" section-style="--cols: 2; --visible-cols-mobile: 4.25; --horizontal-flow-gap: 0px; --horizontal-flow-snap: proximity;" }
 
 ### Today
@@ -170,7 +170,7 @@ Research begins on refining our vision into a platform for communication and rem
 ## Featured client
 {: layout="ntl-2col.style-testimonial.reverse.testimonial-portrait" section-style="--cols: 6;" }
 
-> To say that switching to Unify has been life-changing is an understatement. My business has tripled and I got my life back.
+> To say that switching to Leuffen has been life-changing is an understatement. My business has tripled and I got my life back.
 {: .testimonial-quote }
 
 **Erika Musterfrau**
@@ -179,7 +179,7 @@ Research begins on refining our vision into a platform for communication and rem
 Director Payments & Risk \| Example Travel
 {: .testimonial-role }
 
-[Read the story](/themes/unify/services.html#referenzen){: .btn .btn-secondary }
+[Read the story](/themes/leuffen/services.html#referenzen){: .btn .btn-secondary }
 
 ![Portrait placeholder](https://cdn.leuffen.de//leu-stock/v2/165/91-87_ba/default-person-female.webp)
 
@@ -202,7 +202,7 @@ Alles, was kleine Teams für den Einstieg brauchen.
 - <span class="is-unavailable">Produkt-Support</span>
 - <span class="is-unavailable">Aktivitätsberichte</span>
 
-<small>Jederzeit kündbar.<br>Keine Kreditkarte erforderlich.</small> [Kostenlos testen](/themes/unify/#kontakt){: .btn .btn-light }
+<small>Jederzeit kündbar.<br>Keine Kreditkarte erforderlich.</small> [Kostenlos testen](/themes/leuffen/#kontakt){: .btn .btn-light }
 {: .footer }
 
 ### Teams
@@ -222,7 +222,7 @@ Für wachsende Agenturen und Produktteams.
 - Produkt-Support
 - Aktivitätsberichte
 
-<small>Jederzeit kündbar.<br>Keine Kreditkarte erforderlich.</small> [Kostenlos testen](/themes/unify/#kontakt){: .btn .btn-primary }
+<small>Jederzeit kündbar.<br>Keine Kreditkarte erforderlich.</small> [Kostenlos testen](/themes/leuffen/#kontakt){: .btn .btn-primary }
 {: .footer }
 
 <!-- Kombiniert ein bestehendes NTL mit dem vorhandenen NTE-Accordion für eine responsive FAQ-Sektion. -->

@@ -5,25 +5,24 @@ description: Erhält den vorhandenen mehrspaltigen Footer mit CTA, Linkgruppen u
 # Bestehender mehrspaltiger Footer
 
 Dieses Pattern gehört ausschließlich zum editierbaren HTML-Frame.
-Es erhält die bestehenden `unify-footer*`-Klassen des Layouts
-`website-unify.html`. Die paletteunabhängige Komposition kann von einem
-anderen Frame mit derselben Struktur verwendet werden.
+Die Klassen `leuffen-business-footer*` gestalten die mehrspaltige Fußzeile.
+Die gemeinsame Markenleiste verwendet unabhängig davon `.leuffen-footer`.
 
 ```html
-<footer id="footer" class="style-default unify-footer">
-  <div class="unify-footer__container">
-    <div class="unify-footer__cta xl:desktop">
+<footer id="footer" class="style-default leuffen-business-footer">
+  <div class="leuffen-business-footer__container">
+    <div class="leuffen-business-footer__cta xl:desktop">
       <p>Gemeinsam den nächsten Schritt gehen.</p>
       <a class="btn btn-primary" href="/kontakt">Kontakt</a>
     </div>
-    <nav class="unify-footer__links xl:desktop" aria-label="Footer">
-      <section class="unify-footer__column">
+    <nav class="leuffen-business-footer__links xl:desktop" aria-label="Footer">
+      <section class="leuffen-business-footer__column">
         <h2>Informationen</h2>
         <ul><li><a href="/kontakt">Kontakt</a></li></ul>
       </section>
     </nav>
-    <div class="unify-footer__bottom">
-      <div class="unify-footer__meta">Kontakt und rechtliche Hinweise</div>
+    <div class="leuffen-business-footer__bottom">
+      <div class="leuffen-business-footer__meta">Kontakt und rechtliche Hinweise</div>
     </div>
   </div>
 </footer>

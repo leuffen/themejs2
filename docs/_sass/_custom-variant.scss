@@ -1,6 +1,6 @@
 // Eigene Varianten
 
 // Die SaaS-Demo lädt auch die Dekoration aus dem Bildkatalog.
-body.variant-unify ntl-2col.style-saas-hero::part(aside)::after {
+body.variant-leuffen ntl-2col.style-saas-hero::part(aside)::after {
   background-image: url("https://cdn.leuffen.de//leu-stock/v2/115/91-51_gfedcba/AdobeStock_611165970.webp");
 }
