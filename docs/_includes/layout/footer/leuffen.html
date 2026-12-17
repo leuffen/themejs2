@@ -1,4 +1,4 @@
-{% capture footer_groups %}
+<footer id="footer" class="style-default leuffen-business-footer">
   <div class="leuffen-business-footer__container">
     <div class="leuffen-business-footer__cta xl:desktop">
       <p>Werden Sie Teil einer wachsenden<br><strong>digitalen Erfolgsgeschichte.</strong></p>
@@ -57,5 +57,5 @@
       {% endif %}
     </div>
   </div>
-{% endcapture %}
-{% include layout/footer/frame.html groups=footer_groups classes="leuffen-business-footer" strip="style-dark" %}
+  {% include components/leuffen-footer.html style="style-dark" %}
+</footer>

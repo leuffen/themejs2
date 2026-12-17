@@ -1,4 +1,4 @@
-{% capture footer_groups %}
+<footer id="footer" class="style-default site-footer">
   <div class="site-footer__content footer-groups xl:desktop">
     <address class="small mb-0">{{ location.name | escape }}{% if location.street %} · {{ location.street | escape }}{% endif %}{% if location.city %} · {{ location.zip | escape }} {{ location.city | escape }}{% endif %}</address>
     <nav aria-label="Footer-Navigation">
@@ -11,5 +11,5 @@
       </ul>
     </nav>
   </div>
-{% endcapture %}
-{% include layout/footer/frame.html groups=footer_groups classes="site-footer" strip="style-light" %}
+  {% include components/leuffen-footer.html %}
+</footer>

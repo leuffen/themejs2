@@ -1,4 +1,4 @@
-{% capture footer_groups %}
+<footer id="footer" class="style-default site-footer">
   <div class="raven-footer__top footer-groups xl:desktop">
       <section class="raven-footer__brand" aria-labelledby="footer-raven-brand">
         <strong id="footer-raven-brand">{{ location.name | escape }}</strong>
@@ -31,5 +31,5 @@
         </ul>
       </section>
   </div>
-{% endcapture %}
-{% include layout/footer/frame.html groups=footer_groups classes="site-footer" strip="style-dark" %}
+  {% include components/leuffen-footer.html style="style-dark" %}
+</footer>
