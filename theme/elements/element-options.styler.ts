@@ -6,11 +6,6 @@ type Options = Omit<ElementStyles, "label"> & {
 };
 
 const options: Record<string, Options> = {
-  "#header": {
-    styles: {
-      "style-default": {},
-    },
-  },
   "table": {
     styles: {
       "style-default": {},
@@ -40,6 +35,7 @@ const options: Record<string, Options> = {
   },
   "nte-accordion-item": {
     styles: {
+      "style-default": {},
       "style-summary-end": {},
     },
   },
@@ -48,11 +44,6 @@ const options: Record<string, Options> = {
       "style-default": { modifiers: ["details-end", "marker-start", "marker-plus"] },
       "style-faq": { modifiers: ["details-end"] },
       "style-process": { modifiers: ["details-end", "marker-start", "marker-plus"] },
-    },
-  },
-  "nte-consent-blocker": {
-    styles: {
-      "style-default": {},
     },
   },
   "nte-download": {
@@ -87,21 +78,6 @@ const options: Record<string, Options> = {
       "style-default": { modifiers: ["default-full-width"] },
     },
   },
-  "nte-slider": {
-    styles: {
-      "style-editorial": {},
-    },
-  },
-  "ntl-card-grid": {
-    styles: {
-      "style-default": {},
-    },
-  },
-  "ntl-columns": {
-    styles: {
-      "style-default": {},
-    },
-  },
   "ntl-image-gallery": {
     modifiers: ["with-zoom", "with-motion", "with-grayscale", "with-lightbox"],
     styles: {
@@ -111,25 +87,15 @@ const options: Record<string, Options> = {
       "style-justified": {},
     },
   },
-  "tj-content-pane": {
-    styles: {
-      "style-default": {},
-    },
-  },
 };
 
 const discover: DiscoverElement = element => {
   const key = element.matches("header#header") ? "#header"
     : element.matches(".leuffen-footer") ? ".leuffen-footer" : element.localName;
-  if (!Object.hasOwn(options, key)) return undefined;
+  if (!Object.prototype.hasOwnProperty.call(options, key)) return undefined;
   if (element.matches("ul.list, table.table")) return undefined;
   const definition = options[key];
   if (!definition) return undefined;
-  const styles = definition.styles ?? {};
-  const names = Object.keys(styles);
-  // Kein Panel für ein Element ohne veränderbare Optionen.
-  if (names.length === 1 && element.classList.contains(names[0]!) &&
-      !styles[names[0]!]?.modifiers?.length && !definition.modifiers?.length) return undefined;
   return { label: key, ...definition };
 };
 

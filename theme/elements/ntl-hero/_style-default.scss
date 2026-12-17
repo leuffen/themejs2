@@ -28,7 +28,7 @@
         box-sizing: border-box;
       }
 
-      // Im mobilen Modus folgen Bild und Box standardmäßig im normalen Fluss.
+      // Ohne Bild bleibt auch auf dem Desktop nur die Inhaltsbox.
       &:is([mode="mobile"], [mode="tablet"]):not(.default-box-overlay),
       &:not(:has(> [slot="bg"])) {
         > :is(.hero-box, .box) {
@@ -36,7 +36,7 @@
           --hero-panel-text: var(--nt-text);
           --hero-panel-shadow: none;
           --hero-panel-filter: none;
-          --hero-panel-start: 0;
+          --hero-panel-start: 0px;
           --hero-panel-width: 100%;
         }
 
@@ -62,6 +62,7 @@
         }
 
         > [slot="bg"] {
+          display: block;
           margin: 0;
           height: auto;
 

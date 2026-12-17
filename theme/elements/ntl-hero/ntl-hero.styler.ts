@@ -5,7 +5,8 @@ const discover: DiscoverElement = element => {
   if (!element.matches("ntl-hero")) return undefined;
 
   const background = element.querySelector(':scope > [slot="bg"]');
-  const stacked = element.querySelector(":scope > .hero-box") && (!background ||
+  const box = element.querySelector(":scope > .hero-box");
+  const stacked = box && (!background ||
     element.matches(':is([mode="mobile"], [mode="tablet"]):not(.default-box-overlay)'));
   const sizing: `--${string}`[] = ["--container-width"];
   if (!stacked) sizing.push("--min-height", "--max-height");
@@ -14,9 +15,10 @@ const discover: DiscoverElement = element => {
   return {
     label: "ntl-hero",
     variables: ["--breakpoint"],
+    exclusiveModifiers: [["image-text-glass", "image-text-overlap"]],
     styles: {
       "style-default": {
-        modifiers: ["default-box-overlay", "default-compact"],
+        modifiers: box && background ? ["default-box-overlay", "default-compact"] : [],
         variables: sizing,
       },
       "style-image-text": {

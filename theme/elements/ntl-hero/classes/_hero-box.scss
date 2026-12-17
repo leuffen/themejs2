@@ -5,8 +5,9 @@ ntl-hero > .hero-box,
 ntl-hero.style-dommer > .box {
   box-sizing: border-box;
   overflow-wrap: anywhere;
-  inline-size: min(100%, var(--hero-box-width, var(--hero-panel-width, 66.67%)));
-  margin-inline: var(--hero-panel-start, 0) auto;
+  --_panel-size: min(100%, var(--hero-box-width, var(--hero-panel-width, 66.67%)));
+  inline-size: var(--_panel-size);
+  margin-inline: min(var(--hero-panel-start, 0px), 100% - var(--_panel-size)) auto;
   padding: var(--hero-box-padding, clamp(var(--nt-space-4), 2.5vw, var(--nt-space-6)));
   border: var(--hero-box-border, 0);
   border-radius: var(--hero-box-radius, var(--nt-border-radius));
@@ -22,5 +23,5 @@ ntl-hero.style-dommer > .box {
 
 ntl-hero:is([mode="mobile"], [mode="tablet"]) > .hero-box {
   --hero-panel-width: 100%;
-  --hero-panel-start: 0;
+  --hero-panel-start: 0px;
 }
