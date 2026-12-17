@@ -10,7 +10,7 @@ den Meldungen, dann folgen die beiden `nte-navbar-line` für Kontakt und
 Hauptnavigation. Das Offcanvas bleibt ein Geschwisterelement der Navbar.
 
 Kontaktlinks und Modifier direkt im Include bearbeiten. E-Mail und Kartenlink
-durch Entfernen von `style="display: none"` einblenden. Für das Logo nur
+durch Entfernen der Klasse `d-none` einblenden. Für das Logo nur
 `fragments/logo.html` verwenden. Die einzige Liquid-Bedingung im Navbar-Include
 zeigt „Alle Demos“ bei gesetztem `navigation_root`. Keine zusätzlichen Schalter
 oder auskommentierten Alternativen anlegen. `navbar: none` blendet

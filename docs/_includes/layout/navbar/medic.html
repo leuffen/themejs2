@@ -11,13 +11,20 @@
 
   <nte-navbar-line class="style-topbar with-collapse-on-scroll -with-shrink-on-scroll -hide-on-scroll"
                    style="--height: 40px">
-    <a slot="start" href="tel:{{ location.phone1 | escape }}">{{ location.phone1_text | default: location.phone1 | escape }}</a>
-    <a slot="start" href="mailto:{{ location.email | escape }}" style="display: none">{{ location.email | escape }}</a>
-    <a slot="start" href="{{ location.map_link | escape }}" style="display: none"
+    <a slot="start" href="tel:{{ location.phone1 | escape }}">
+      <nte-icon class="bi bi-telephone" aria-hidden="true"></nte-icon> {{ location.phone1_text | default: location.phone1 | escape }}
+    </a>
+    <a slot="start" href="mailto:{{ location.email | escape }}" class="d-none">
+      <nte-icon class="bi bi-envelope" aria-hidden="true"></nte-icon> {{ location.email | escape }}
+    </a>
+    <a slot="start" href="{{ location.map_link | escape }}" class="d-none"
        target="_blank" rel="noopener" aria-label="Praxisstandort in Google Maps öffnen">
+      <nte-icon class="bi bi-geo-alt" aria-hidden="true"></nte-icon>
       {{ location.street | escape }} {{ location.zip | escape }} {{ location.city | escape }}
     </a>
-    <a slot="end" href="{{ '/termin' | relative_url }}" class="btn btn-primary btn-sm">Termin online buchen</a>
+    <a slot="end" href="{{ '/termin' | relative_url }}" class="btn btn-primary btn-sm">
+      <nte-icon class="bi bi-calendar-check" aria-hidden="true"></nte-icon> Termin online buchen
+    </a>
   </nte-navbar-line>
 
   <nte-navbar-line class="navbar-line" style="--height: 75px" style-xl="--height: 100px">
