@@ -47,7 +47,7 @@ Informationen zu Untersuchungen und ihrem Ablauf.
 ---
 {: layout="3.5;.hero-button-bar" section-class="xl:is-desktop" }
 
-[<nte-icon class="bi bi-droplet" aria-hidden="true"></nte-icon> Laborpakete](#laborpakete){: .btn .btn-primary }
+[<nte-icon class="bi bi-droplet" aria-hidden="true"></nte-icon> Laborpakete]({{ page.url | relative_url }}#laborpakete){: .btn .btn-primary }
 [<nte-icon class="bi bi-heart-pulse" aria-hidden="true"></nte-icon> Diagnostik](/leistungen/innere-medizin.html){: .btn .btn-primary }
 
 ---
@@ -55,6 +55,8 @@ Informationen zu Untersuchungen und ihrem Ablauf.
 ```
 
 Der Ausschnitt steht in einer vorhandenen `ntl-card-row`. Die Linkziele
-müssen zur jeweiligen Website gehören. Für reine Informationen ohne
+müssen zur jeweiligen Website gehören. Sprunglinks erhalten die aktuelle
+Seiten-URL über `page.url | relative_url`, damit der vorhandene Base-URL-Vertrag
+sie nicht zur Startseite umleitet. Für reine Informationen ohne
 Linkziel eine normale Liste verwenden. Im Styler lassen sich die Gruppe,
 ihre Buttons und Icons auch außerhalb des Hero auswählen.

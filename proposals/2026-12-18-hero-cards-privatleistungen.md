@@ -4,6 +4,7 @@
 |---|---|---|
 | 2026-12-18 | dermatthes | §§ 1–12: Style Guide, Markdown, mobile Komposition, Styler und Medic-Seitenplan angelegt |
 | 2026-12-18 | dermatthes | §§ 1, 2.2, 3, 5, 7.1, 10–12: Implementierungsstand klargestellt; natürliche Headerhöhen ohne Messcontroller und ohne Grid-Umbau festgelegt |
+| 2026-12-18 | dermatthes | § 8.1: Labor-Sprunglink mit aktueller Seiten-URL für den Base-URL-Vertrag korrigiert |
 
 ## § 1 Ziel und Umfang
 
@@ -14,13 +15,13 @@ würden ihre Pflege erschweren. Ziel ist eine kleine gemeinsame Komposition,
 die Autoren über Markdown verwenden und im Styler einstellen können.
 
 **Die Umsetzung ergänzt zwei auswählbare Darstellungen und keine Element-Tags.**
-Card-Header, Preisangebote und Listen erweitern die vorhandenen Bausteine. [geändert]
+Card-Header, Preisangebote und Listen erweitern die vorhandenen Bausteine.
 
 | Anwendungsfall | Entscheidung | Status |
 |---|---|---|
 | Geschwungener Bild-Hero | `ntl-hero.with-curve` mit vorhandener `.hero-box` | Neuer Modifier |
 | Icon, Titel und Untertitel im Card-Header | Bestehenden `header`-Slot und `.header` verwenden; Komposition automatisch erkennen | Bestehenden Card-Style ergänzen |
-| Headerhöhen mehrerer Cards | Natürliche Höhe je Card; keine automatische Synchronisierung | Angleichung entfällt gemäß Nutzerentscheidung [geändert] |
+| Headerhöhen mehrerer Cards | Natürliche Höhe je Card; keine automatische Synchronisierung | Angleichung entfällt gemäß Nutzerentscheidung |
 | Kompaktes Band mit Icon und Aktion | `ntl-2col.style-flowline` | Neuer Style |
 | Labor- und Leistungspakete | `ntl-card-row.style-pricing` | Vorhandenen Style verbessern |
 | Alters-/Nummernkarte | Gleicher Card-Header mit `.badge.rounded-circle` | Vorhandene Klassen kombinieren |
@@ -31,7 +32,7 @@ Dieses Proposal dokumentiert die freigegebene Umsetzung in
 [ThemeJS2-PR #135][implementation-pr]. Der PR enthält inzwischen Styles,
 Styler-Anpassungen und die neue Privatleistungen-Seite. Die drei
 hochgeladenen Grafiken bleiben Designreferenzen; ihre Leistungsangaben,
-Altersregeln und Preise dienen als Beispieldaten. [geändert]
+Altersregeln und Preise dienen als Beispieldaten.
 
 ## § 2 Gestaltung und vorhandene Basis
 
@@ -71,7 +72,7 @@ Vorlagen begründen keinen globalen Farbwechsel aller Medic-Seiten.
 |---|---|
 | Default-Hero mit direkter `.hero-box` stapelt das Bild in Mobile/Tablet bereits vor die Box | Vorhandenen mobilen Flow weiterverwenden |
 | Card hat `header`, `image`, Content und `footer` | Icon, Titel und Kurztext gemeinsam in den Header; kein Icon im Bild-Slot |
-| Card-Row verwendet Flex-Wrap und streckt äußere Cards; Header bleiben unabhängig | Flex-/Zwölfspaltenmodell erhalten und natürliche Headerhöhen zulassen [geändert] |
+| Card-Row verwendet Flex-Wrap und streckt äußere Cards; Header bleiben unabhängig | Flex-/Zwölfspaltenmodell erhalten und natürliche Headerhöhen zulassen |
 | `style-pricing` besitzt eigene große Außenabstände und zweispaltige Desktoplisten | Für kompakte Paketreihen Rhythmus und Listenbreite überarbeiten |
 | `style-cta` ist zentriert oder mit Aside gleichmäßig zweispaltig | Die kompakte Flowline als eigenen funktionalen Style ergänzen |
 | Button-Bar funktioniert außerhalb des Hero; ihr Styler sucht derzeit nur innerhalb des Hero | Discovery erweitern |
@@ -87,7 +88,7 @@ Das folgende Beispiel zeigt den ersten Teil der freigegebenen Seite:
 Hero, zwei Cards und ein Aktionsband. `with-curve`, `style-flowline` und die
 CSS-Komposition des Card-Headers sind im Implementierungs-PR enthalten.
 Sie verwenden die vorhandene Slot- und Layout-Syntax; der Frame stellt
-`tj-content-pane` mit Text-Block-Pre-Parser bereit. [geändert]
+`tj-content-pane` mit Text-Block-Pre-Parser bereit.
 
 Als Hintergrund dient ein vorhandenes Medic-Bild. Das Stethoskop-/EKG-Foto
 der Vorlage liegt nicht als separates Asset vor; die endgültige Bildauswahl
@@ -203,7 +204,7 @@ Zweiter Einsatzfall: Einstiegsbereich einer Karriereseite mit Teamfoto,
 Oberbegriff, Titel und kurzem Einführungstext. Inhalt und Bild bleiben im
 Markdown; der Hero enthält keine medizinische Sonderlogik.
 
-## § 5 Card-Header mit Icon und natürlichen Kopfbereichen [geändert]
+## § 5 Card-Header mit Icon und natürlichen Kopfbereichen
 
 ### § 5.1 Autorenvertrag
 
@@ -250,22 +251,22 @@ Kopfbereiche unnötig verlängern. Bei langen Wörtern erhalten die
 Markdown-Titel gezielte `&shy;`-Trennstellen. Bei 320 CSS-Pixeln und
 vergrößerter Schrift muss der Text vollständig sichtbar bleiben.
 
-### § 5.3 Entscheidung zur Headerhöhe [geändert]
+### § 5.3 Entscheidung zur Headerhöhe
 
 Verbindlicher Stand nach der Nutzerentscheidung vom 18. Dezember 2026:
 Jede Card behält ihre natürliche Headerhöhe. Marker, Titel, Kurztext und
 Abstände bestimmen den Platzbedarf; bei längeren Texten kann der Content
 benachbarter Cards unterschiedlich hoch beginnen. Die automatische
-Angleichung je Kartenreihe entfällt. [geändert]
+Angleichung je Kartenreihe entfällt.
 
 | Fall | Verbindliches Verhalten |
 |---|---|
-| Zwei/drei Cards nebeneinander | Jeder Header folgt seinem Inhalt; keine gemeinsame Contentkante zugesichert [geändert] |
-| Vier Cards mit Umbruch | Bestehendes Flex-Wrap und Zwölfspaltenbreiten bleiben erhalten [geändert] |
-| Eine Card pro Zeile | Natürliche Headerhöhe ohne reservierte Leerfläche [geändert] |
-| Fontwechsel, längerer Kurztext, Größenänderung | Normaler CSS-Reflow ohne Messung oder Höhenzuweisung [geändert] |
-| Versteckte oder entfernte Card | Vorhandener Layout-Flow; keine gespeicherten Mindesthöhen [geändert] |
-| Verschachtelte Row | Unabhängige Komposition mit natürlichen Headerhöhen [geändert] |
+| Zwei/drei Cards nebeneinander | Jeder Header folgt seinem Inhalt; keine gemeinsame Contentkante zugesichert |
+| Vier Cards mit Umbruch | Bestehendes Flex-Wrap und Zwölfspaltenbreiten bleiben erhalten |
+| Eine Card pro Zeile | Natürliche Headerhöhe ohne reservierte Leerfläche |
+| Fontwechsel, längerer Kurztext, Größenänderung | Normaler CSS-Reflow ohne Messung oder Höhenzuweisung |
+| Versteckte oder entfernte Card | Vorhandener Layout-Flow; keine gespeicherten Mindesthöhen |
+| Verschachtelte Row | Unabhängige Komposition mit natürlichen Headerhöhen |
 
 Ein durchgängiger Grid-/Subgrid-Aufbau könnte gemeinsame Headertracks
 bereitstellen. Dafür müssten das Row-Flexlayout sowie die Kette aus
@@ -273,14 +274,14 @@ Card-Host, optionalem Link-Wrapper und Card-Wrapper umgestellt werden.
 Min-/Max-Breiten, Umbrüche, zentrierte unvollständige Reihen und leere
 Bild-/Footerregionen bräuchten einen neuen Layoutvertrag. Dieser Umbau ist
 nach der Nutzerentscheidung nicht Teil des Auftrags.
-[Row-Layout][row-css] · [Card-Struktur][card-source] [geändert]
+[Row-Layout][row-css] · [Card-Struktur][card-source]
 
 Die CSS-Komposition für Icon beziehungsweise Badge neben Titel und
 Kurztext aus § 5.2 bleibt bestehen. Der
 `CardHeaderAlignmentController`, das Mixin `with-aligned-headers()`
 und ihre Theme-Einbindung entfallen. Die Headerkoordinierung aus
 [Nextrap-PR #263][withdrawn-alignment-pr] gehört nicht mehr zur Umsetzung;
-eine neue Equal-Header-API wird nicht benötigt. [geändert]
+eine neue Equal-Header-API wird nicht benötigt.
 
 ## § 6 Flowline für Beratung und Stellenanzeigen
 
@@ -391,14 +392,14 @@ Wir beraten Sie zur Auswahl und besprechen die Ergebnisse mit Ihnen.
 {: .aside }
 ```
 
-Anpassungen an `style-pricing` im Implementierungs-PR: [geändert]
+Anpassungen an `style-pricing` im Implementierungs-PR:
 
 - Getönter Header mit ruhiger, zur Card passender Rundung; Titel links,
   Marker in derselben führenden Position wie bei Informationskarten.
   Die rechte Iconposition der Vorlage benötigt keinen Sonderstil.
 - Preis deutlich hervorheben; Preis und Leistungslisten schließen an den
   natürlichen Header der jeweiligen Card an. Mehrzeilige Titel dürfen den
-  Contentstart verschieben; feste Headerhöhen werden nicht gesetzt. [geändert]
+  Contentstart verschieben; feste Headerhöhen werden nicht gesetzt.
 - Für die kompakten Pakete Listen einspaltig halten. Die heutige allein am
   Desktop-Modus aktivierte Zweispaltigkeit passt nicht zu schmalen
   Drittel-Cards.
@@ -451,13 +452,15 @@ mit gemeinsamem Höhenbedarf. Eine weitere Button-Group ist unnötig.
 [Button-Bar-Vertrag][button-bar-usage]
 
 Dieser Ausschnitt ersetzt den normalen Inhalt der Diagnostik-Card aus § 3.
-Der Laborlink zielt auf § 7, der zweite Link auf eine vorhandene Detailseite:
+Der Laborlink enthält die URL der aktuellen Seite und zielt auf § 7;
+dadurch bleibt er auch mit dem vorhandenen Base-URL-Vertrag auf dieser Seite.
+Der zweite Link führt zu einer vorhandenen Detailseite: [geändert]
 
 ```markdown
 ---
 {: layout="3.5;.hero-button-bar" section-class="xl:is-desktop" }
 
-[<nte-icon class="bi bi-droplet" aria-hidden="true"></nte-icon> Laborpakete](#laborpakete){: .btn .btn-primary }
+[<nte-icon class="bi bi-droplet" aria-hidden="true"></nte-icon> Laborpakete]({{ page.url | relative_url }}#laborpakete){: .btn .btn-primary }
 [<nte-icon class="bi bi-heart-pulse" aria-hidden="true"></nte-icon> Untersuchungen]({{ '/themes/medic/leistungen/innere-medizin.html' | relative_url }}){: .btn .btn-primary }
 
 ---
@@ -556,34 +559,34 @@ CSS-Block mit Selector, Klassen separat als `class="…"`. Berechnete
 Profilwerte und interne Zustände werden nicht exportiert. Reset stellt
 die ursprünglichen Instanzwerte wieder her.
 [Card-Styler][card-styler] · [Row-Styler][row-styler] ·
-[Bestehendes Styler-Proposal, § 7](2026-12-17-umschaltbare-elementstile.md) [geändert]
+[Bestehendes Styler-Proposal, § 7](2026-12-17-umschaltbare-elementstile.md)
 
 ## § 11 Umsetzungsschritte und Zuständigkeiten
 
-### § 11.1 Gemeinsame Komponenten beibehalten [geändert]
+### § 11.1 Gemeinsame Komponenten beibehalten
 
 | Bestehende Komponente | Verwendung in dieser Umsetzung | Grenze |
 |---|---|---|
-| NTE `nte-card` | Vorhandene Slots und Parts für die CSS-Headerkomposition verwenden; Link-, Empty- und Bleed-Semantik erhalten | Keine gemeinsame Headerhöhe oder neue Messlogik [geändert] |
-| NTL `ntl-card-row` | Bestehendes Flex-Wrap mit Zwölfspaltenbreiten und natürlichen Card-Headern weiterverwenden | Kein Grid-Umbau für die entfallene Angleichung [geändert] |
+| NTE `nte-card` | Vorhandene Slots und Parts für die CSS-Headerkomposition verwenden; Link-, Empty- und Bleed-Semantik erhalten | Keine gemeinsame Headerhöhe oder neue Messlogik |
+| NTL `ntl-card-row` | Bestehendes Flex-Wrap mit Zwölfspaltenbreiten und natürlichen Card-Headern weiterverwenden | Kein Grid-Umbau für die entfallene Angleichung |
 
 Die Änderung bleibt in den Theme-Styles. Der Autorenvertrag verwendet
 weiterhin das Kramdown aus §§ 3 und 5. Für die Headerdarstellung wird
 keine zusätzliche Nextrap-Funktion übernommen; die Entscheidung aus
-§ 5.3 ersetzt die zuvor vorgesehene Headerkoordinierung. [geändert]
+§ 5.3 ersetzt die zuvor vorgesehene Headerkoordinierung.
 
-### § 11.2 ThemeJS2-Dateien im Implementierungs-PR [geändert]
+### § 11.2 ThemeJS2-Dateien im Implementierungs-PR
 
 Die Tabelle beschreibt den freigegebenen Umfang von PR #135 einschließlich
 der ausdrücklich späteren Seitenkonsolidierung. Styles, Styler-Anpassungen
 und Landingpage sind inzwischen im PR enthalten; die Headerkoordination
-wird gemäß § 5.3 zurückgenommen. [geändert]
+wird gemäß § 5.3 zurückgenommen.
 
 | Bereich | Konkrete Dateien | Änderung |
 |---|---|---|
 | Hero | `theme/elements/ntl-hero/_with-curve.scss` und `_with-curve.usage.md`; `ntl-hero.scss`; `ntl-hero.styler.ts` | Modifier, Vertrag, Einbindung und wirksame Optionen |
-| Card | `theme/elements/nte-card/_baseline.scss`; `_header.scss`; `_style-default.usage.md`; `nte-card.styler.ts` | Header-Grid für Icon/Badge mit natürlicher Höhe, gemeinsame Icongrößen und Slot-Beispiele [geändert] |
-| Default-Row | `theme/elements/ntl-card-row/_style-default.scss` und `_style-default.usage.md` | Headerkomposition mit natürlichen Höhen anbinden; Flexlayout erhalten [geändert] |
+| Card | `theme/elements/nte-card/_baseline.scss`; `_header.scss`; `_style-default.usage.md`; `nte-card.styler.ts` | Header-Grid für Icon/Badge mit natürlicher Höhe, gemeinsame Icongrößen und Slot-Beispiele |
+| Default-Row | `theme/elements/ntl-card-row/_style-default.scss` und `_style-default.usage.md` | Headerkomposition mit natürlichen Höhen anbinden; Flexlayout erhalten |
 | Pricing | `theme/elements/ntl-card-row/_style-pricing.scss` und `_style-pricing.usage.md`; `ntl-card-row.styler.ts` | Gemeinsame Header-/Card-Basis, einspaltige Paketlisten und Row-Controls |
 | Flowline | `theme/elements/ntl-2col/_style-flowline.scss` und `_style-flowline.usage.md`; `ntl-2col.scss`; `ntl-2col.styler.ts` | Komposition, Mobile-Stack, Registrierung und Optionen |
 | Listen | `theme/elements/element-options.styler.ts` | Vorhandene Listenklassen statt pauschalem Ausschluss anbieten |
@@ -595,27 +598,27 @@ Vorhandene Entries laden die Ergänzungen; neue globale Profile,
 Frame-Includes oder neue Custom Elements werden nicht benötigt.
 Die Headerdarstellung verwendet vorhandene Nextrap-Slots und Parts.
 Sie benötigt weder eine neue Nextrap-API noch Messlogik im Theme oder
-auf einzelnen Seiten. [geändert]
+auf einzelnen Seiten.
 
 ### § 11.3 Abgewogene Alternativen
 
 | Alternative | Bewertung |
 |---|---|
-| Nur bestehende Kompositionen unverändert einsetzen | Kleine Arbeit, erreicht Kurvenfläche, kompakte Line und Icon-/Text-Header jedoch nicht [geändert] |
+| Nur bestehende Kompositionen unverändert einsetzen | Kleine Arbeit, erreicht Kurvenfläche, kompakte Line und Icon-/Text-Header jedoch nicht |
 | Für jede Vorlage eigene Card-/Hero-/CTA-Varianten anlegen | Mehr Auswahl und Pflege; dieselben Slots und Flächen würden mehrfach definiert |
 | Neue `ntl-flowline`- oder Spezial-Card-Komponenten bauen | Für den gezeigten Content-Vertrag unnötig; vorhandene Slots genügen |
 | Zwei neue Darstellungen plus gezielte Bestandsverbesserung | Empfohlen; Autoren wählen nur Kurven-Hero und Flowline zusätzlich |
 
 ## § 12 Prüfung, Grenzen und Entscheidungsstand
 
-### § 12.1 Abnahmekriterien für die Umsetzung [geändert]
+### § 12.1 Abnahmekriterien für die Umsetzung
 
 | Prüfung | Erwartung |
 |---|---|
 | 320, 390, 768 und 1440 CSS-Pixel; zusätzlich direkt vor/nach den tatsächlichen Breakpoints | Kein Seitenoverflow, Text und Fokusrahmen sichtbar, CTA auf schmalen Flächen unter dem Text |
-| Zwei/drei Cards, vier Cards mit Umbruch, eine Card | Natürliche Headerhöhen; unveränderte Flexbreiten und Umbrüche; keine reservierte Leerhöhe oder synchronisierten Contentstarts [geändert] |
+| Zwei/drei Cards, vier Cards mit Umbruch, eine Card | Natürliche Headerhöhen; unveränderte Flexbreiten und Umbrüche; keine reservierte Leerhöhe oder synchronisierten Contentstarts |
 | Ein-/dreizeilige Titel, ein-/zweizeilige Einleitung, fehlender Kurztext, große Icons | Header wächst aus Inhalt; Marker bleibt proportional und ohne Verzerrung |
-| Font-/Profilwechsel, verspätetes Laden der Icon-/Textfonts | CSS-Reflow passt die natürlichen Größen an; keine abgeschnittenen Inhalte [geändert] |
+| Font-/Profilwechsel, verspätetes Laden der Icon-/Textfonts | CSS-Reflow passt die natürlichen Größen an; keine abgeschnittenen Inhalte |
 | Cards mit Link, Footer, Bild, leeren Slots und verschachtelten Reihen | Bestehende Klick-, Bleed- und Slot-Verträge bleiben erhalten |
 | Pricing mit zwei bisherigen und drei neuen Paketen | Preis, Liste und Footer bleiben lesbar; keine doppelten Marker oder Spacing-Sprünge |
 | Flowline mit/ohne Icon und Aktion, langem Buttonlabel und 200 % Textvergrößerung | Text bleibt vollständig, Aktion bricht um beziehungsweise steht darunter |
@@ -630,12 +633,12 @@ Styler-Discovery und der Medic-Seitenbestand. Die Markdown-Beispiele
 wurden gegen den vorhandenen Content-Pane- und Slot-Vertrag abgeglichen.
 Hero, Flowline, CSS-Card-Header und Privatleistungen-Seite sind in PR #135
 implementiert. Die endgültige Build- und Browserabnahme wird am bereinigten
-PR-Stand ohne Headerkoordinierung dokumentiert. [geändert]
+PR-Stand ohne Headerkoordinierung dokumentiert.
 
 Beim Gegenlesen wurden das Header-Routing über `.header`, die Grenzen
 der verschachtelten Button-Gruppe und die getrennte Behandlung von
 Kassen-Check-up und Privatleistungen geprüft. Die zuvor vorgesehene
-Headerkoordinierung wird gemäß § 5.3 nicht übernommen. [geändert]
+Headerkoordinierung wird gemäß § 5.3 nicht übernommen.
 
 Quellstand der ursprünglichen Bestandsanalyse: ThemeJS2
 `5d8c691a686ade358813a9b0af60c8a52ca2b755`, Nextrap
@@ -644,12 +647,12 @@ Die eingebundenen Skills-Submodule entsprachen bei diesem Abgleich den
 Remote-Ständen. Diese Revision berücksichtigt die Implementierung in
 ThemeJS2-PR #135 am Commit `e1bcde5c4886f3dea3f524156cbab4b2ae578c3c`
 und die anschließende Nutzerentscheidung gegen die Headerkoordinierung.
-Paketstand, Build und betroffene Demos sind am bereinigten PR-Head zu prüfen. [geändert]
+Paketstand, Build und betroffene Demos sind am bereinigten PR-Head zu prüfen.
 
 **Freigegeben sind zwei neue Darstellungen, die CSS-Komposition des
 Card-Headers mit natürlicher Höhe und eine zusätzliche Privatleistungen-Seite.**
 Die automatische Headerkoordinierung entfällt. Die Konsolidierung von
-Behandlungen bleibt eine Empfehlung für den späteren Seitenumbau. [geändert]
+Behandlungen bleibt eine Empfehlung für den späteren Seitenumbau.
 
 [theme-config]: ../docs/_config.yml
 [base-styles]: ../skills/themejs2-usage/references/base-styles.md

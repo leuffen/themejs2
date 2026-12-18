@@ -50,7 +50,7 @@ Informationen zu Untersuchungen und ihrem Ablauf.
 ---
 {: layout="3.5;.hero-button-bar" section-class="xl:is-desktop" }
 
-[<nte-icon class="bi bi-droplet" aria-hidden="true"></nte-icon> Laborpakete](#laborpakete){: .btn .btn-primary }
+[<nte-icon class="bi bi-droplet" aria-hidden="true"></nte-icon> Laborpakete]({{ page.url | relative_url }}#laborpakete){: .btn .btn-primary }
 [<nte-icon class="bi bi-heart-pulse" aria-hidden="true"></nte-icon> Untersuchungen]({{ '/themes/medic/leistungen/innere-medizin.html' | relative_url }}){: .btn .btn-primary }
 
 ---
