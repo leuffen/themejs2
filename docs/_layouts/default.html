@@ -3,7 +3,7 @@ layout: blank
 # Website-Defaults. none oder null blendet den jeweiligen Bereich aus.
 navbar: medic   # medic | leuffen | none
 header: dommer  # dommer
-footer: medic   # medic | raven | leuffen | none
+footer: medic   # medic | osman | raven | leuffen | none
 ---
 {% comment %}Nur Demo-Seiten überschreiben einzelne Werte. Explizites null bleibt erhalten.{% endcomment %}
 {% assign navbar = layout.navbar %}
@@ -41,6 +41,8 @@ footer: medic   # medic | raven | leuffen | none
 
 {% if footer == 'medic' %}
   {% include layout/footer/medic.html %}
+{% elsif footer == 'osman' %}
+  {% include layout/footer/osman.html %}
 {% elsif footer == 'raven' %}
   {% include layout/footer/raven.html %}
 {% elsif footer == 'leuffen' %}

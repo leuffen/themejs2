@@ -1,4 +1,4 @@
-<nte-navbar id="navbar" class="style-default default-sticky -default-dark -default-border -default-overlay"
+<nte-navbar id="navbar" class="style-default is-sticky"
             style="--brand-height: 75px" style-xl="--brand-height: 100px">
   <div id="topbar">
     <div class="announcement-line topline">
@@ -9,7 +9,7 @@
     </div>
   </div>
 
-  <nte-navbar-line class="style-topbar with-collapse-on-scroll -with-shrink-on-scroll -hide-on-scroll"
+  <nte-navbar-line class="style-topbar with-collapse-on-scroll"
                    style="--height: 40px">
     <a slot="start" href="tel:{{ location.phone1 | escape }}">
       <nte-icon class="bi bi-telephone" aria-hidden="true"></nte-icon> {{ location.phone1_text | default: location.phone1 | escape }}
@@ -29,7 +29,7 @@
 
   <nte-navbar-line class="navbar-line" style="--height: 75px" style-xl="--height: 100px">
     {% include fragments/logo.html href=brand_url %}
-    <nte-nav id="nav-horizontal" slot="end" class="nav-horizontal -default-dark"
+    <nte-nav id="nav-horizontal" slot="end" class="is-horizontal"
              aria-label="Hauptnavigation" style="--nte-nav-flow: row; --nte-nav-align: stretch; width: auto">
       {% include components/navigation/main.html tag="nav" root=demo_navigation_root %}
       {% if demo_navigation_root != empty %}
@@ -44,6 +44,6 @@
 </nte-navbar>
 
 <nte-offcanvas id="navigation-sidebar" aria-label="Mobile Hauptnavigation">
-  <nte-nav id="nav-vertical" class="style-default nav-vertical" aria-label="Mobile Hauptnavigation" style="--nte-nav-flow: column; --nte-nav-align: stretch"></nte-nav>
+  <nte-nav id="nav-vertical" class="style-default is-vertical" aria-label="Mobile Hauptnavigation" style="--nte-nav-flow: column; --nte-nav-align: stretch"></nte-nav>
   <tj-element-relocator source="#nav-horizontal" target="#nav-vertical" class="-xl:relocate"></tj-element-relocator>
 </nte-offcanvas>

@@ -19,19 +19,19 @@ shiller:
   source: mueller/index.md
 ---
 ---
-{: layout="2;ntl-hero.style-dommer.dommer-home"}
+{: layout="2;ntl-hero"}
 
 ![](https://cdn.leuffen.de//leu-stock/v2/25/c_gfedcba/AdobeStock_277374944.webp)
 {: slot="bg"}
 
 ---
-{: layout="2.5;.box.-lg:w-100"}
+{: layout="2.5;.hero-box"}
 
 # <small class="fs-4">Ihr Zahnarzt in Musterstadt</small><br>Dr. med. dent. Max Mustermann
 {: .section-h3 layout="3" .sec-box .sec-slide}
 
 ---
-{: layout="1.5;ntl-columns.dommer-intro.dommer-start-content" section-class="md:desktop xl:preserve-empty" section-style="--start-cols: 2.5; --center-cols: 6; --end-cols: 2.25;"}
+{: layout="1.5;ntl-columns.dommer-intro.dommer-start-content" section-class="md:is-desktop xl:with-empty-columns" section-style="--start-cols: 2.5; --center-cols: 6; --end-cols: 2.25;"}
 
 ---
 {: layout="2;section.dommer-intro-main"}

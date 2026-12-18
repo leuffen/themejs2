@@ -1,5 +1,6 @@
 @use "@nextrap/ntl-card-row" as cardRow;
 @use "@nextrap/nte-card" as card;
+@use "../nte-card/baseline";
 
 // Verbindet kompakte Informationskarten zu einem durchgehenden Band.
 @mixin style-ribbon() {
@@ -32,9 +33,9 @@
       @include card.default-style(
         $innerPadding: var(--nt-spacing-component),
         $gap: var(--nt-spacing-text),
-        $border: 0,
-        $background-color: transparent,
-        $border-radius: 0
+        $border: var(--card-border, 0),
+        $background-color: var(--card-background, transparent),
+        $border-radius: var(--card-radius, 0)
       );
       @include card.with-region-bleed(image);
 
@@ -78,35 +79,15 @@
     }
 
     // Schaltet vorhandene Farbrollen um; Struktur und Mobile-Stack bleiben gleich.
-    &.ribbon-dark {
-      color: var(--nt-text-on-secondary);
-      background: var(--nt-secondary);
-      --item-separator-color: color-mix(in srgb, var(--nt-text-on-secondary) 24%, transparent);
-
-      &::part(header),
-      > nte-card a {
-        color: inherit;
-      }
-    }
+    &.is-dark,
+    .variant-raven & { @include cardRow.is-dark(ribbon); }
 
     // Ein explizites Inhaltsband kann auf eigene Row-Einleitung und Row-Footer verzichten.
-    &.ribbon-content-only {
-      &::part(header),
-      &::part(footer) {
-        display: none;
-      }
-    }
+    &.is-content-only { @include cardRow.is-content-only(); }
 
-    // Das schmale Band behält quadratische Medien und die Komponenten-Trenner.
-    &[mode="mobile"] > nte-card {
-      --image-aspect-ratio: 1;
-    }
+    @include baseline.row-images();
 
     // Überlappung ist eine gewählte Kompositionsoption, kein Effekt der Farb-Variant.
-    &.ribbon-overlap:not([mode="mobile"]) {
-      position: relative;
-      z-index: 3;
-      margin-block-start: calc(-1 * var(--nt-space-8));
-    }
+    &.is-overlapping { @include cardRow.is-overlapping(); }
   }
 }

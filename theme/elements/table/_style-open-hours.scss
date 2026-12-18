@@ -24,7 +24,7 @@
     }
 
     // Verdichtet dieselbe Tabelle für kleine Kontakt- und Ribbon-Bereiche.
-    &.open-hours-compact {
+    &.is-compact {
       th,
       td {
         padding-block: 0;
@@ -32,7 +32,7 @@
     }
 
     // Trennt auf Wunsch die einzelnen Tage ohne einen zusätzlichen Tabellenstil.
-    &.open-hours-dividers {
+    &.with-dividers {
       tr:not(:last-child) > * {
         border-block-end: var(--nt-border-width) solid var(--nt-border);
       }

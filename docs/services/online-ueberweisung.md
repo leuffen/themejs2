@@ -24,13 +24,13 @@ Ganz einfach online eine Überweisung zu einem Facharzt bestellen! Bitte beachte
 {: layout="tj-form"}
 
 #[input type="hidden" name="type" value="Überweisung"]
-#[nte-input.hoverlabel type="text" name="name" label="Name" required]
-#[nte-input.hoverlabel type="text" name="geburtsdatum" label="Geburtsdatum" required]
-#[nte-input.hoverlabel type="email" name="email" label="E-Mail" required]
-#[nte-input.hoverlabel type="tel" name="telefon" label="Telefon" required]
-#[nte-input.hoverlabel type="select" name="ueberweisung_an" label="Überweisung an" data-options="Gastroenterologie;Kardiologe;Dermatologe;Gefäßchirurg;Psychiater;Gastroenterologe;Urologe;HNO;Augenarzt;Neurologe;Orthopäde;Chirurg;Proktologe;Endokrinologe;Hämatologe/Onkologe;Angiologe;Diabetologe;Nephrologe;Pneumologe" required]
-#[nte-input.hoverlabel type="text" name="grund" label="Grund der Überweisung" required]
-#[nte-input.hoverlabel type="textarea" maxlength="250" name="nachricht" label="Ihre Nachricht (optional)" style="height: 120px;"]
+#[nte-input.with-hoverlabel type="text" name="name" label="Name" required]
+#[nte-input.with-hoverlabel type="text" name="geburtsdatum" label="Geburtsdatum" required]
+#[nte-input.with-hoverlabel type="email" name="email" label="E-Mail" required]
+#[nte-input.with-hoverlabel type="tel" name="telefon" label="Telefon" required]
+#[nte-input.with-hoverlabel type="select" name="ueberweisung_an" label="Überweisung an" data-options="Gastroenterologie;Kardiologe;Dermatologe;Gefäßchirurg;Psychiater;Gastroenterologe;Urologe;HNO;Augenarzt;Neurologe;Orthopäde;Chirurg;Proktologe;Endokrinologe;Hämatologe/Onkologe;Angiologe;Diabetologe;Nephrologe;Pneumologe" required]
+#[nte-input.with-hoverlabel type="text" name="grund" label="Grund der Überweisung" required]
+#[nte-input.with-hoverlabel type="textarea" maxlength="250" name="nachricht" label="Ihre Nachricht (optional)" style="height: 120px;"]
 #[nte-input type="checkbox" name="datenschutz" label="Ich habe die Datenschutzerklärung zur Kenntnis genommen. Meine Angaben, einschließlich gegebenenfalls enthaltener Gesundheitsdaten, werden zur Bearbeitung und Beantwortung meines Anliegens verarbeitet." required]
 #[button type="submit" class="btn btn-primary" > Absenden]
 ## Fragen? Wir sind für Sie da!

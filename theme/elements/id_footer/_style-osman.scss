@@ -1,0 +1,54 @@
+// Die feste Auswahl und das Osman-Profil teilen sich die gleichen Footer-Regeln.
+@mixin style-osman() {
+  .variant-osman #footer.style-default,
+  #footer.style-osman {
+    --footer-background: light-dark(#f3f3f3, var(--nt-surface-muted));
+    --footer-text-color: var(--nt-text);
+    --footer-border: var(--nt-border-width) solid var(--nt-border);
+    --footer-gap: var(--nt-space-3);
+    margin-block-start: var(--nt-spacing-section);
+
+    > .footer-groups {
+      align-items: stretch;
+      gap: 0;
+      padding-block: 0;
+
+      > nav, > .social { padding-block: var(--footer-gap); }
+      > nav + nav { border-block-start: var(--footer-border); }
+
+      > .social {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: var(--footer-gap);
+      }
+
+      &.is-desktop:has(> nav + nav) {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: center;
+        column-gap: var(--footer-gap);
+
+        > :not(.social) { grid-column: 1; }
+        > nav > .links { justify-content: start; }
+
+        > .social {
+          grid-column: 2;
+          grid-row: 1 / 3;
+        }
+      }
+    }
+
+    > .leuffen-footer {
+      --leuffen-footer-background: transparent;
+      --leuffen-footer-color: inherit;
+      --leuffen-footer-logo-filter: brightness(0) invert(0.5);
+      border-block-start: var(--footer-border);
+
+      @container (width > 36rem) {
+        .brand { order: -1; justify-self: start; }
+        .copyright { text-align: center; }
+      }
+    }
+  }
+}

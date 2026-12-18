@@ -5,6 +5,8 @@
   ntl-hero.style-default {
     @include hero.default-style($background: var(--nt-surface-muted));
 
+    &.is-compact { @include hero.is-compact(); }
+
     // Das Bild füllt den Hero. Die Box im Grid darf ihn über die Viewporthöhe hinaus vergrößern.
     &:has(> .hero-box) {
       &::part(root) {
@@ -18,13 +20,32 @@
         max-width: 100%;
       }
 
-      > .hero-box {
+      &:not([mode="mobile"], [mode="tablet"])::part(wrapper) {
+        padding-block: var(--hero-panel-offset, var(--top-offset)) var(--nt-spacing-text);
         box-sizing: border-box;
-        overflow-wrap: anywhere;
       }
 
-      // Im mobilen Modus folgen Bild und Box standardmäßig im normalen Fluss.
-      &[mode="mobile"]:not(.default-box-overlay) {
+      // Ohne Bild bleibt auch auf dem Desktop nur die Inhaltsbox.
+      &:is([mode="mobile"], [mode="tablet"]):not(.with-box-overlay),
+      &:not(:has(> [slot="bg"])) {
+        > .hero-box {
+          --hero-panel-surface: var(--nt-surface-raised);
+          --hero-panel-text: var(--nt-text);
+          --hero-panel-shadow: none;
+          --hero-panel-filter: none;
+          --hero-panel-start: 0px;
+          --hero-panel-width: 100%;
+        }
+
+        &::part(wrapper), &::part(content) {
+          height: auto;
+          min-height: 0;
+          flex: none;
+          padding-block: 0;
+        }
+
+        &:not(:has(> [slot="bg"]))::part(background) { display: none; }
+
         &::part(root) {
           display: flex;
           flex-direction: column;
@@ -33,15 +54,19 @@
 
         &::part(background) {
           position: static;
+          inset: auto;
           height: auto;
         }
 
-        > p[slot="bg"] {
+        > [slot="bg"] {
+          display: block;
           margin: 0;
           height: auto;
 
-          > img {
+          &:is(img), > img {
             display: block;
+            width: 100%;
+            object-fit: cover;
             height: auto;
             aspect-ratio: 1.36;
           }

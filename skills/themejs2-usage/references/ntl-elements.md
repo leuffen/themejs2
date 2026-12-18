@@ -9,7 +9,7 @@ Styles/Modifier. Usage-Vertrag vor Upstream-Beispiel; Paketstand prüfen.
 | [ntl-2col](https://github.com/nextrap/nextrap-monorepo/blob/main/nextrap-layout/ntl-2col/.ai-usage-info.md) | `header`, `top`, Main, `aside`, `bottom`, `footer`; direkte Bildabsätze automatisch Aside, `.keep` verhindert dies. `--cols` = Main-Anteil von 12, `--gap`, `--breakpoint`, `--inner-padding`. |
 | [ntl-card-row](https://github.com/nextrap/nextrap-monorepo/blob/main/nextrap-layout/ntl-card-row/.ai-usage-info.md) | Direkte Sections werden Cards; Header/Footer-Slots; `--cols` = Breite je Card im 12er-Raster, ggf. Card-Override; `--gutter-x/y` mit Einheit, `--breakpoint`, `--min-width`, `--max-width`. Mobile stapelt; horizontale Folge nur bei dokumentiertem Modifier. |
 | [ntl-card-grid](https://github.com/nextrap/nextrap-monorepo/blob/main/nextrap-layout/ntl-card-grid/README.md) | Explizite Cards; `--cols` = Anzahl Grid-Spalten, `--cols-tablet`, `--cols-mobile`; `with-min-width` mit `--min-width` und optional `--max-width`, sofern im verwendeten Style verfügbar. |
-| [ntl-columns](https://github.com/nextrap/nextrap-monorepo/blob/main/nextrap-layout/ntl-columns/.ai-usage-info.md) | Center als Default, Slots `start`, `end`; `.aside` für Auto-End; `--start-cols`, `--center-cols`, `--end-cols`, `--breakpoint`; dokumentierte Klassen `desktop`, `mobile`, `reverse`, `preserve-empty`. |
+| [ntl-columns](https://github.com/nextrap/nextrap-monorepo/blob/main/nextrap-layout/ntl-columns/.ai-usage-info.md) | Center als Default, Slots `start`, `end`; `.aside` für Auto-End; `--start-cols`, `--center-cols`, `--end-cols`, `--breakpoint`; dokumentierte Klassen `is-desktop`, `is-mobile`, `is-reversed`, `with-empty-columns`. |
 | [ntl-image-gallery](https://github.com/nextrap/nextrap-monorepo/blob/main/nextrap-layout/ntl-image-gallery/.ai-usage-info.md) | Direkte Bilder und Markdown-Bildabsätze; `--aspect-ratio`, `--min-image-width`, `--gap`, `--breakpoint`, optional `with-lightbox`. |
 | [ntl-footer](https://github.com/nextrap/nextrap-monorepo/blob/main/nextrap-layout/ntl-footer/README.md) | Footer-Komposition; tatsächliches Website-Layout und Paketquellen prüfen. Keine nicht dokumentierten Optionen annehmen. |
 
@@ -19,10 +19,10 @@ Styles/Modifier. Usage-Vertrag vor Upstream-Beispiel; Paketstand prüfen.
 
 | Style | Modifier/Content-Klassen |
 | --- | --- |
-| Hero image-text | `.box`, `image-text-glass`, `image-text-overlap`, `image-text-compact` |
+| Hero image-text | `.box`, `with-glass`, `is-overlapping`, `is-compact` |
 | Hero campaign | `.hero-copy`, `.trust-list`, `.hero-form` |
-| Card Row ribbon | `ribbon-dark`, `ribbon-content-only`, `ribbon-overlap` (nicht Mobile; passender Vorgänger nötig) |
-| 2col testimonial | `.testimonial-quote`, `.testimonial-person`, `.testimonial-role`; `testimonial-portrait`, `reverse-desktop` |
+| Card Row ribbon | `is-dark`, `is-content-only`, `is-overlapping` (nicht Mobile; passender Vorgänger nötig) |
+| 2col testimonial | `.testimonial-quote`, `.testimonial-person`, `.testimonial-role`; `with-portrait`, `is-reversed-desktop` |
 
 Maximal ein `style-*` je Instanz. Style-Details: `theme/elements/<tag>/_style-<name>.usage.md`;
 Element-Usage verlinkt, jeweilige Sidecar vor Nutzung lesen.
@@ -33,7 +33,7 @@ Element-Usage verlinkt, jeweilige Sidecar vor Nutzung lesen.
 | [ntl-card-row](../../../theme/elements/ntl-card-row/ntl-card-row.usage.md) | `style-default`, `style-feature-list`, `style-footer`, `style-metrics`, `style-pricing`, `style-ribbon`, `style-stories`, `style-testimonial`, `style-timeline`, `style-tool-gallery` |
 | [ntl-columns](../../../theme/elements/ntl-columns/ntl-columns.usage.md) | `style-default` |
 | [ntl-image-gallery](../../../theme/elements/ntl-image-gallery/ntl-image-gallery.usage.md) | `style-default`, `style-masonry`, `style-bento`, `style-justified`; `with-zoom`, `with-motion`, `with-grayscale`, `with-lightbox` |
-| [ntl-hero](../../../theme/elements/ntl-hero/ntl-hero.usage.md) | `style-campaign`, `style-default`, `style-dommer`, `style-editorial`, `style-image-text`; [.hero-box](../../../theme/elements/ntl-hero/classes/_hero-box.usage.md) |
-| [.hero-button-bar](../../../theme/elements/hero-button-bar/hero-button-bar.usage.md) | Ein Absatz pro Gruppe, optional `xl:desktop` für gleich breite Buttons mit Icon oben |
+| [ntl-hero](../../../theme/elements/ntl-hero/ntl-hero.usage.md) | `style-campaign`, `style-default`, `style-editorial`, `style-image-text`; [.hero-box](../../../theme/elements/ntl-hero/classes/_hero-box.usage.md) |
+| [.hero-button-bar](../../../theme/elements/hero-button-bar/hero-button-bar.usage.md) | Ein Absatz pro Gruppe, optional `xl:is-desktop` für gleich breite Buttons mit Icon oben |
 
 [Hero-Komposition](hero-and-composition.md).

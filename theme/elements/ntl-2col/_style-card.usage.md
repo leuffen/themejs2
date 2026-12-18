@@ -28,7 +28,7 @@ direkten Absätze bilden den zweiten Kartenbereich. Die Karte verbindet
 eine Handlungsaufforderung mit Kontaktwegen oder ergänzenden Links.
 Sie nutzt eine dunkle Fläche aus den vorhandenen Primär-/Sekundärrollen.
 
-Keine eigenen Modifier. `reverse` und `reverse-desktop` sind die
+Keine eigenen Modifier. `is-reversed` und `is-reversed-desktop` sind die
 dokumentierten Nextrap-Modifier zum Tauschen der beiden Spalten.
 
 [Zugehöriger Style](_style-card.scss)

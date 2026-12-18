@@ -25,15 +25,15 @@ Wir werden uns umgehend mit Ihnen oder Ihrem Patienten in Verbindung setzen, um 
 {: layout="tj-form"}
 
 #[input type="hidden" name="type" value="Zuweiseranfrage"]
-#[nte-input.hoverlabel type="text" name="name" label="Ihr Name" required]
-#[nte-input.hoverlabel type="email" name="email" label="Ihre E-Mail" required]
+#[nte-input.with-hoverlabel type="text" name="name" label="Ihr Name" required]
+#[nte-input.with-hoverlabel type="email" name="email" label="Ihre E-Mail" required]
 #[nte-input type="radio" name="art_der_anfrage" value="Rückruf bei Arzt erbeten" checked label="Rückruf bei Arzt erbeten" required]
-#[nte-input.hoverlabel type="tel" name="rueckruf_telefon" label="Rückruf-Telefon"]
+#[nte-input.with-hoverlabel type="tel" name="rueckruf_telefon" label="Rückruf-Telefon"]
 #[nte-input type="radio" name="art_der_anfrage" value="Direktkontakt zwecks dringlicher Terminabsprache mit Patienten" checked label="Dringlicher Direktkontakt zwecks Terminabsprache mit Patienten" required]
-#[nte-input.hoverlabel type="text" name="patientenname" label="Patientenname"]
-#[nte-input.hoverlabel type="tel" name="patienten_telefon" label="Patienten-Telefon"]
-#[nte-input.hoverlabel type="select" name="arzt" label="Mit Arzt" data-options="Frau Musterfrau;Herr Mustermann" required]
-#[nte-input.hoverlabel type="textarea" maxlength="250" name="nachricht" label="Ihre Nachricht" style="height: 120px;"]
+#[nte-input.with-hoverlabel type="text" name="patientenname" label="Patientenname"]
+#[nte-input.with-hoverlabel type="tel" name="patienten_telefon" label="Patienten-Telefon"]
+#[nte-input.with-hoverlabel type="select" name="arzt" label="Mit Arzt" data-options="Frau Musterfrau;Herr Mustermann" required]
+#[nte-input.with-hoverlabel type="textarea" maxlength="250" name="nachricht" label="Ihre Nachricht" style="height: 120px;"]
 #[nte-input type="checkbox" name="datenschutz" label="Ich habe die Datenschutzerklärung zur Kenntnis genommen. Meine Angaben, einschließlich gegebenenfalls enthaltener Gesundheitsdaten, werden zur Bearbeitung und Beantwortung meines Anliegens verarbeitet." required]
 #[button type="submit" class="btn btn-primary" > Absenden]
 ## Erfahren Sie mehr über uns

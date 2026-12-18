@@ -1,6 +1,9 @@
 // Erhält die Layout- und Formparameter des Leuffen-Bestandsprofils.
 @mixin variant-leuffen() {
   .variant-leuffen {
+    --hero-panel-width: min(52rem, 75%);
+    --hero-panel-surface: var(--nt-surface);
+    --nt-standard-surface-border: var(--nt-border-width) solid var(--nt-border);
     --nt-radius: .8125rem;
     --nt-container-max: 1140px;
     --nt-container-gutter: clamp(var(--nt-space-3), 3vw, var(--nt-space-6));

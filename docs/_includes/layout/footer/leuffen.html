@@ -1,61 +1,59 @@
-<footer id="footer" class="style-default leuffen-business-footer">
-  <div class="leuffen-business-footer__container">
-    <div class="leuffen-business-footer__cta xl:desktop">
-      <p>Werden Sie Teil einer wachsenden<br><strong>digitalen Erfolgsgeschichte.</strong></p>
-      <a class="btn btn-primary" href="{{ brand_url | escape }}#kontakt">Projekt starten</a>
-    </div>
+<footer id="footer" class="style-leuffen">
+  <div class="cta xl:is-desktop">
+    <p>Werden Sie Teil einer wachsenden<br><strong>digitalen Erfolgsgeschichte.</strong></p>
+    <a class="btn btn-primary" href="{{ brand_url | escape }}#kontakt">Projekt starten</a>
+  </div>
 
-    <nav class="leuffen-business-footer__links xl:desktop" aria-label="Footer Navigation">
-      <section class="leuffen-business-footer__column">
-        <h2>Leuffen</h2>
-        <ul>
-          {% include components/navigation/footer.html tag="footer-nav" root=demo_navigation_root show_icons=false %}
-        </ul>
-      </section>
-      <section class="leuffen-business-footer__column">
-        <h2>Unternehmen</h2>
-        <ul>
-          <li><a href="{{ brand_url | escape }}#geschichte">Über uns</a></li>
-          <li><a href="{{ brand_url | escape }}services.html#referenzen">Referenzen</a></li>
-          <li><a class="leuffen-business-footer__link-accent" href="{{ brand_url | escape }}#kontakt">Kontakt</a></li>
-        </ul>
-      </section>
-      <section class="leuffen-business-footer__column">
-        <h2>Ressourcen</h2>
-        <ul>
-          <li><a href="{{ brand_url | escape }}saas.html#leitfaden">Leitfaden</a></li>
-          <li><a href="{{ brand_url | escape }}#fragen">Häufige Fragen</a></li>
-        </ul>
-      </section>
-      <section class="leuffen-business-footer__column">
-        <h2>Leistungen</h2>
-        <ul>
-          <li><a href="{{ brand_url | escape }}services.html#leistungen">Services</a></li>
-          <li><a href="{{ brand_url | escape }}#produkte">Produkte</a></li>
-        </ul>
-      </section>
-      <section class="leuffen-business-footer__column">
-        <h2>Informationen</h2>
-        <ul>
-          <li><a href="{{ brand_url | escape }}saas.html">SaaS</a></li>
-          <li><a href="{{ brand_url | escape }}#kontakt">Anfrage</a></li>
-        </ul>
-      </section>
-    </nav>
+  <nav class="footer-groups xl:is-desktop" aria-label="Footer Navigation">
+    <section>
+      <h2>Leuffen</h2>
+      <ul class="links">
+        {% include components/navigation/footer.html tag="footer-nav" root=demo_navigation_root show_icons=false %}
+      </ul>
+    </section>
+    <section>
+      <h2>Unternehmen</h2>
+      <ul class="links">
+        <li><a href="{{ brand_url | escape }}#geschichte">Über uns</a></li>
+        <li><a href="{{ brand_url | escape }}services.html#referenzen">Referenzen</a></li>
+        <li><a class="link-accent" href="{{ brand_url | escape }}#kontakt">Kontakt</a></li>
+      </ul>
+    </section>
+    <section>
+      <h2>Ressourcen</h2>
+      <ul class="links">
+        <li><a href="{{ brand_url | escape }}saas.html#leitfaden">Leitfaden</a></li>
+        <li><a href="{{ brand_url | escape }}#fragen">Häufige Fragen</a></li>
+      </ul>
+    </section>
+    <section>
+      <h2>Leistungen</h2>
+      <ul class="links">
+        <li><a href="{{ brand_url | escape }}services.html#leistungen">Services</a></li>
+        <li><a href="{{ brand_url | escape }}#produkte">Produkte</a></li>
+      </ul>
+    </section>
+    <section>
+      <h2>Informationen</h2>
+      <ul class="links">
+        <li><a href="{{ brand_url | escape }}saas.html">SaaS</a></li>
+        <li><a href="{{ brand_url | escape }}#kontakt">Anfrage</a></li>
+      </ul>
+    </section>
+  </nav>
 
-    <div class="leuffen-business-footer__bottom">
-      <div class="leuffen-business-footer__meta">
-        <a href="{{ '/legal/impressum.html' | relative_url }}">Impressum</a>
-        <a href="{{ '/legal/datenschutz.html' | relative_url }}">Datenschutz</a>
-      </div>
-      {% if site.data.general.social_links and site.data.general.social_links != empty %}
-      <div class="leuffen-business-footer__social" aria-label="Social Links">
-        {% for social in site.data.general.social_links %}
-        <a href="{{ social.url | escape }}">{{ social.label | escape }}</a>
-        {% endfor %}
-      </div>
-      {% endif %}
+  <div class="bottom">
+    <div class="meta">
+      <a href="{{ '/legal/impressum.html' | relative_url }}">Impressum</a>
+      <a href="{{ '/legal/datenschutz.html' | relative_url }}">Datenschutz</a>
     </div>
+    {% if site.data.general.social_links and site.data.general.social_links != empty %}
+    <div class="social" aria-label="Social Links">
+      {% for social in site.data.general.social_links %}
+      <a href="{{ social.url | escape }}">{{ social.label | escape }}</a>
+      {% endfor %}
+    </div>
+    {% endif %}
   </div>
   {% include components/leuffen-footer.html style="style-dark" %}
 </footer>

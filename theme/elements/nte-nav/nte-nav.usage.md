@@ -14,7 +14,7 @@ Theme-Basis sowie die registrierten Nav-Komponenten voraus. Die Ausrichtung
 wird an dieser Instanz gewählt; `style-default` ergänzt die Komponente.
 
 ```html
-<nte-nav class="nav-horizontal default-compact" aria-label="Hauptnavigation">
+<nte-nav class="is-horizontal is-compact" aria-label="Hauptnavigation">
   <nte-nav-item href="/">Start</nte-nav-item>
   <nte-nav-item href="/kontakt.html">Kontakt</nte-nav-item>
 </nte-nav>

@@ -24,7 +24,7 @@
       inline-size: 100%;
     }
     // Vermeidet zusätzliche Einrückung gegenüber den übrigen mobilen Inhaltskanten.
-    &[mode="mobile"] {
+    &#{twoCol.$mode-mobile} {
       --inner-padding: 0px;
 
       &::part(container) {

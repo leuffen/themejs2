@@ -44,7 +44,7 @@
     }
 
     // Nutzt mobil die normalen gemeinsamen Außenkanten und eine kompaktere Bildproportion.
-    &[mode="mobile"] {
+    &#{twoCol.$mode-mobile} {
       --gap: var(--nt-space-6);
 
       &::part(container) {

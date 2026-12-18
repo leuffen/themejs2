@@ -12,8 +12,7 @@ vorhandenen Nextrap-Tokens. Das Titelbild reicht bis an die Rahmenkanten.
 Die vorhandenen Nextrap-Modifier `with-image-fullsize`,
 `with-image-overlay`, `with-image-bleed`, `with-header-bleed`,
 `with-content-bleed` und `with-footer-bleed` bleiben verfügbar.
-Die Alias-Klassen `img-fullsize`, `img-overlay` und `with-region-bleed`
-werden durch die Komponenten-API bereitgestellt. Bleed beachtet nur die
+Bleed beachtet nur die
 tatsächlich belegten Slots.
 
 ## Markdown mit Content Pane
@@ -43,3 +42,8 @@ Ein kurzer Text auf dem Bild.
 [Die Geschichte lesen](/einblicke/projekt.html)
 {: slot="footer" }
 ```
+
+Mit `--image-aspect-ratio`, `--background-color`, `--border`,
+`--border-radius` und `--card-shadow` nur die Einzelkarte anpassen.
+Für mehrere Karten die [Reihe](../ntl-card-row/_style-default.usage.md)
+auswählen. Die automatisch gesetzte Klasse `style-parent` erhalten.

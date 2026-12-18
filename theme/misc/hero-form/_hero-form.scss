@@ -42,7 +42,7 @@
 }
 
 // Schaltet das Formular auf Desktop in die 78 Pixel hohe, großzügig getrennte Originalzeile um.
-.hero-form.desktop {
+.hero-form.is-desktop {
   margin-top: var(--nt-space-6);
 
   > p {

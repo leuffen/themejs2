@@ -10,13 +10,17 @@ const discover: DiscoverElement = element => {
       "with-shadow", "with-shadow-on-scroll", "with-transparent-at-top", "with-overlay-at-top",
     ],
     variables: [
-      "--nte-navbar-position", "--nte-navbar-top", "--nte-navbar-shadow",
-      "--nte-navbar-scroll-threshold", "--nte-navbar-overlay-offset",
+      "--nte-navbar-position", "--nte-navbar-top",
+      ...(element.matches(".with-shadow, .with-shadow-on-scroll, .style-default")
+        ? ["--nte-navbar-shadow"] as const : []),
+      ...(element.matches(".with-shadow-on-scroll, .with-transparent-at-top, .with-overlay-at-top")
+        ? ["--nte-navbar-scroll-threshold"] as const : []),
+      ...(element.matches(".with-overlay-at-top") ? ["--nte-navbar-overlay-offset"] as const : []),
     ],
     styles: {
       "style-default": {
-        modifiers: ["default-sticky", "default-border", "default-dark", "default-overlay"],
-        variables: ["--brand-height", "--nte-navbar-background"],
+        modifiers: ["is-sticky", "with-border", "is-dark", "with-overlay"],
+        variables: ["--brand-height", "--nte-navbar-background", "--nte-navbar-background-at-top"],
       },
       "style-business": {},
     },

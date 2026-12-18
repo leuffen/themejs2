@@ -1,8 +1,16 @@
 // Definiert die Layout- und Formparameter des Raven-Profils.
 @mixin variant-raven() {
   .variant-raven {
+    --hero-panel-width: 55%;
+    --hero-panel-surface: var(--nt-surface);
+    --nt-standard-surface-border: 0;
+    --nt-standard-surface-background: var(--nt-surface-raised);
     --nt-radius: .125rem;
     --nt-container-max: 1280px;
     --nt-container-gutter: clamp(var(--nt-space-5), 4vw, var(--nt-space-8));
+  }
+  .variant-raven ntl-2col.style-default:not(.with-frame, .is-featured, .is-primary) {
+    --inner-padding: 0px;
+    --background: transparent;
   }
 }

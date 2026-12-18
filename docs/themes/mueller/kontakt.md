@@ -8,7 +8,7 @@ title: Müller – Kontakt & Anfahrt
 
 ## Unsere Arztpraxis befindet sich in Musterstadt
 
-{: layout="ntl-2col.default-framed" data-kicker="Kontakt & Anfahrt"}
+{: layout="ntl-2col.with-frame" data-kicker="Kontakt & Anfahrt"}
 
 <!-- Das iframe bleibt bis zur Zustimmung im inaktiven Template. -->
 <nte-consent-blocker class="google-maps-consent" slot="top" style="--default-template-selector:#mueller-map">
@@ -29,7 +29,7 @@ E-Mail: [{{ site.data.general.standorte.default.email }}](mailto:{{ site.data.ge
 Barrierefreier Zugang per Aufzug möglich.
 
 ## Kontaktieren Sie uns für einen Termin!
-{: layout="ntl-2col.default-framed" section-style="--cols: 12;"}
+{: layout="ntl-2col.with-frame" section-style="--cols: 12;"}
 
 [Jetzt anrufen](tel:{{ site.data.general.standorte.default.phone1 }}){: .btn .btn-primary}
 

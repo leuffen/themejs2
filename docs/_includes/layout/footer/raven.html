@@ -1,106 +1,35 @@
-<!-- Bewahrt die Raven-Kontaktspalten und die eigene Abschlussleiste. -->
-<style>
-  #footer {
-    --footer-background: #1e1e1e;
-    --footer-text-color: rgba(255, 255, 255, 0.92);
-    --footer-muted-color: rgba(255, 255, 255, 0.64);
-    --footer-border-color: rgba(255, 255, 255, 0.12);
-  }
+<footer id="footer" class="style-raven">
+  <div class="footer-groups xl:is-desktop">
+    <section aria-labelledby="footer-raven-brand">
+      <strong id="footer-raven-brand">{{ location.name | escape }}</strong>
+      {% if location.fachrichtung %}<p class="mb-3">{{ location.fachrichtung | escape }}</p>{% endif %}
+      {% if location.desc %}<p class="mb-3">{{ location.desc | escape }}</p>{% endif %}
+      <p class="mb-0">{{ location.street | escape }}<br>{{ location.zip | escape }} {{ location.city | escape }}</p>
+    </section>
 
-  #footer a {
-    color: inherit;
-    text-decoration: none;
-  }
+    <section aria-labelledby="footer-raven-contact">
+      <h3 id="footer-raven-contact">Kontakt</h3>
+      <div class="links">
+        <a href="{{ '/misc/termin-redirect.html' | relative_url | escape }}">Termin buchen</a>
+        {% if location.phone1 and location.phone1 != empty %}
+        <a href="tel:{{ location.phone1 | escape }}">{{ location.phone1_text | default: location.phone1 | escape }}</a>
+        {% endif %}
+        {% if location.email and location.email != empty %}
+        <a href="mailto:{{ location.email | escape }}">{{ location.email | escape }}</a>
+        {% endif %}
+      </div>
+    </section>
 
-  #footer .raven-footer__top {
-    display: grid;
-    gap: 2rem;
-  }
-
-  #footer .raven-footer__brand strong {
-    display: block;
-    margin-bottom: 0.875rem;
-    color: var(--footer-text-color);
-    font-size: clamp(1.375rem, 2vw, 1.875rem);
-    font-weight: 500;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-  }
-
-  #footer .raven-footer__brand p,
-  #footer .raven-footer__links a,
-  #footer .raven-footer__meta {
-    color: var(--footer-muted-color);
-    line-height: 1.62;
-  }
-
-  #footer .raven-footer__section-title {
-    margin: 0 0 1rem;
-    color: var(--footer-text-color);
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-  }
-
-  #footer .raven-footer__links {
-    display: grid;
-    gap: 0.5rem;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  #footer .raven-footer__links a:hover {
-    color: var(--footer-text-color);
-    text-decoration: underline;
-    text-underline-offset: 0.18em;
-  }
-
-  #footer .raven-footer__links .raven-footer__cta {
-    color: var(--footer-text-color);
-  }
-</style>
-
-<footer
-  id="footer"
-  class="style-default mt-5"
-  style="background:var(--footer-background);color:var(--footer-text-color);border-top:1px solid var(--footer-border-color);"
->
-  <div class="container py-5">
-    <div class="raven-footer__top" style-xl="grid-template-columns: 1.2fr 0.8fr 0.8fr">
-      <section class="raven-footer__brand" aria-labelledby="footer-raven-brand">
-        <strong id="footer-raven-brand">{{ location.name | escape }}</strong>
-        {% if location.fachrichtung %}<p class="mb-3">{{ location.fachrichtung | escape }}</p>{% endif %}
-        {% if location.desc %}<p class="mb-3">{{ location.desc | escape }}</p>{% endif %}
-        <p class="raven-footer__meta mb-0">{{ location.street | escape }}<br>{{ location.zip | escape }} {{ location.city | escape }}</p>
-      </section>
-
-      <section aria-labelledby="footer-raven-contact">
-        <h3 id="footer-raven-contact" class="raven-footer__section-title">Kontakt</h3>
-        <div class="raven-footer__links">
-          <a href="{{ '/misc/termin-redirect.html' | relative_url | escape }}" class="raven-footer__cta">Termin buchen</a>
-          {% if location.phone1 and location.phone1 != empty %}
-          <a href="tel:{{ location.phone1 | escape }}">{{ location.phone1_text | default: location.phone1 | escape }}</a>
-          {% endif %}
-          {% if location.email and location.email != empty %}
-          <a href="mailto:{{ location.email | escape }}">{{ location.email | escape }}</a>
-          {% endif %}
-        </div>
-      </section>
-
-      <section aria-labelledby="footer-raven-legal">
-        <h3 id="footer-raven-legal" class="raven-footer__section-title">Navigation</h3>
-        <ul class="raven-footer__links">
+    <section aria-labelledby="footer-raven-legal">
+      <h3 id="footer-raven-legal">Navigation</h3>
+      <ul class="links">
         {% if demo_navigation_root == empty %}
           {% include components/navigation/footer.html tag="footer-nav" show_icons=false %}
         {% else %}
           {% include components/navigation/footer.html tag="footer-nav" root=demo_navigation_root show_icons=false %}
         {% endif %}
-        </ul>
-      </section>
-    </div>
+      </ul>
+    </section>
   </div>
-
   {% include components/leuffen-footer.html style="style-dark" %}
 </footer>

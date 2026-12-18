@@ -1,0 +1,23 @@
+<footer id="footer" class="style-osman">
+  <div class="footer-groups xl:is-desktop">
+    <nav aria-label="Footer-Navigation">
+      <ul class="links">
+        {% include components/navigation/footer.html tag="footer-nav" root=demo_navigation_root show_icons=false %}
+      </ul>
+    </nav>
+    <nav aria-label="Rechtliches">
+      <ul class="links">
+        <li><a href="{{ '/legal/impressum.html' | relative_url }}">Impressum</a></li>
+        <li><a href="{{ '/legal/datenschutz.html' | relative_url }}">Datenschutz</a></li>
+      </ul>
+    </nav>
+    {% if site.data.general.social_links and site.data.general.social_links != empty %}
+    <div class="social">
+      {% for social in site.data.general.social_links %}
+      <a href="{{ social.url | escape }}">{{ social.label | escape }}</a>
+      {% endfor %}
+    </div>
+    {% endif %}
+  </div>
+  {% include components/leuffen-footer.html %}
+</footer>

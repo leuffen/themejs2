@@ -25,7 +25,7 @@ Viewport-Höhe; mobil folgt das Porträt nach dem Text im Hochformat.
 Geeignet für eine persönliche Vorstellung oder den Einstieg eines
 Beratungsangebots. Der Style funktioniert mit jedem `color-*`-Profil.
 
-Keine eigenen Modifier. Die Nextrap-Modifier `reverse-desktop` und
-`with-justify-*` bleiben als dokumentierte Bibliotheksausnahmen verfügbar.
+Keine eigenen Modifier. Die Nextrap-Modifier `is-reversed-desktop` und
+`is-aligned-top`, `is-centered` und `is-aligned-bottom` bleiben als dokumentierte Nextrap-Modifier verfügbar.
 
 [Zugehöriger Style](_style-hero.scss)

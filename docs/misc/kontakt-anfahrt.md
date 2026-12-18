@@ -9,7 +9,7 @@ shiller:
   target: kontakt-anfahrt.md
 ---
 ## Ihre Hausarztpraxis in Musterstadt.
-{: layout="ntl-2col" data-kicker="Hier finden Sie uns" }
+{: layout="ntl-2col.with-frame" data-kicker="Hier finden Sie uns" }
 <nte-consent-blocker class="google-maps-consent" slot="top">
   <template>
     <iframe src="{{ site.data.general.standorte.default.map_url }}" title="Anfahrt zur Praxis" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
@@ -43,13 +43,13 @@ Anfahrtsbeschreibung mit dem Auto
 ## Schreiben Sie uns
 {: layout="2.1;ntl-2col.style-cta" .top }
 
-#[nte-input.style-default.hoverlabel type="text" name="name" label="Name" required]
-#[nte-input.style-default.hoverlabel type="email" name="email" label="E-Mail" required]
-#[nte-input.style-default.hoverlabel type="text" name="telefon" label="Telefon"]
+#[nte-input.style-default.with-hoverlabel type="text" name="name" label="Name" required]
+#[nte-input.style-default.with-hoverlabel type="email" name="email" label="E-Mail" required]
+#[nte-input.style-default.with-hoverlabel type="text" name="telefon" label="Telefon"]
 
 ---
 {: layout=".aside" }
 
-#[nte-input.style-default.hoverlabel type="textarea" minlength="50" maxlength="250" name="nachricht" label="Nachricht" required]
+#[nte-input.style-default.with-hoverlabel type="textarea" minlength="50" maxlength="250" name="nachricht" label="Nachricht" required]
 #[nte-input.style-default type="checkbox" name="datenschutz" label="Ich habe die Datenschutzerklärung zur Kenntnis genommen. Meine Angaben, einschließlich gegebenenfalls enthaltener Gesundheitsdaten, werden zur Bearbeitung und Beantwortung meines Anliegens verarbeitet." required]
 #[button type="submit" class="btn btn-primary" > Absenden]

@@ -1,8 +1,14 @@
 // Erhält die Layout- und Formparameter des ePraxis-Bestandsprofils.
 @mixin variant-epraxis() {
   .variant-epraxis {
+    --hero-panel-width: 80%;
+    --nt-standard-surface-background: var(--nt-surface-raised);
     --nt-radius: 1.25rem;
     --nt-container-max: 1320px;
     --nt-spacing-section: var(--nt-space-7);
+  }
+  .variant-epraxis ntl-hero.style-default > .hero-box {
+    margin-inline: auto;
+    text-align: center;
   }
 }

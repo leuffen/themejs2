@@ -49,7 +49,7 @@ ntl-columns.style-default.dommer-intro {
   }
 
   // Die bereits vorhandene Columns-API entscheidet über Zeilen- oder Stapellayout.
-  &:not(.mobile):is(.desktop, [mode="desktop"])::part(wrapper) {
+  &:not(.is-mobile):is(.is-desktop, [mode="desktop"])::part(wrapper) {
     align-items: start;
   }
 }

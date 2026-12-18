@@ -1,6 +1,9 @@
 // Definiert die wiederverwendbare Standardgestaltung und Element-Pairings.
 @mixin variant-default() {
   .variant-default {
+    --hero-panel-surface: color-mix(in srgb, var(--nt-surface-raised) 88%, transparent);
+    --hero-panel-filter: blur(40px);
+    --hero-panel-shadow: 0 var(--nt-space-1) var(--nt-space-6) color-mix(in srgb, var(--nt-text) 12%, transparent);
     --nt-radius: .25rem;
     --nt-container-max: 1120px;
     --nt-container-gutter: clamp(var(--nt-space-4), 4vw, var(--nt-space-7));
@@ -11,10 +14,6 @@
 
   .variant-default nte-input::part(control) {
     border: var(--nt-standard-surface-border);
-  }
-
-  .variant-default ntl-2col.style-default:not(.default-open, .default-framed, .default-featured)::part(wrapper) {
-    background-color: var(--nt-standard-surface-background);
   }
 
   .variant-default nte-accordion.style-default {
@@ -60,12 +59,6 @@
     min-height: var(--marker-size);
   }
 
-  .variant-default #footer > .site-footer__content,
-  .variant-default .leuffen-footer__content {
-    inline-size: var(--nt-container-width);
-    margin-inline: auto;
-  }
-
   .variant-default .topbar {
     z-index: 4;
   }
@@ -82,21 +75,7 @@
     }
   }
 
-  .variant-default ntl-card-row:is(.style-default, .style-ribbon) {
-    --container-background: transparent;
-    --container-border: 0;
-  }
-
-  .variant-default ntl-card-row.style-default {
-    background: transparent;
-  }
-
-  .variant-default ntl-card-row.style-default > nte-card {
-    --background-color: var(--nt-standard-surface-background);
-    --border: var(--nt-standard-surface-border);
-  }
-
-  .variant-default ntl-hero + ntl-card-row.style-ribbon {
+  .variant-default ntl-hero + ntl-card-row.style-ribbon:not(.is-overlapping) {
     margin-block-start: 0;
   }
 

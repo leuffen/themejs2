@@ -30,6 +30,6 @@ Passend für Newsletter oder eine kurze Interessentenanmeldung.
 Das Ziel `/anmeldung` ist ein Platzhalter; der Consumer muss einen
 geeigneten Endpoint und die notwendigen Einwilligungen bereitstellen.
 Keine eigenen Host-Modifier. Nextrap-Modifier bleiben dokumentierte
-Bibliotheksausnahmen.
+Nextrap-Modifier.
 
 [Zugehöriger Style](_style-subscribe.scss)

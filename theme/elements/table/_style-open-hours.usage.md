@@ -7,8 +7,8 @@ description: Ordnet Wochentage und Zeiträume als kompakte Öffnungszeiten-Tabel
 Weise `style-open-hours` der Tabelle zu. Die erste Spalte enthält den Tag,
 die letzte den Zeitraum. Mehrere Zeiten und Zeilenumbrüche bleiben möglich.
 
-`open-hours-compact` entfernt den vertikalen Zellenabstand.
-`open-hours-dividers` ergänzt Trennlinien zwischen den Tagen.
+`is-compact` entfernt den vertikalen Zellenabstand.
+`with-dividers` ergänzt Trennlinien zwischen den Tagen.
 Beide Modifier lassen sich kombinieren und ändern keine Daten.
 
 ## Markdown
@@ -21,7 +21,7 @@ Beide Modifier lassen sich kombinieren und ändern keine Daten.
 | --- | --- |
 | Montag | 09:00–13:00 · 14:00–17:00 |
 | Dienstag | 09:00–13:00 |
-{: .style-open-hours .open-hours-compact .open-hours-dividers }
+{: .style-open-hours .is-compact .with-dividers }
 ```
 
 ## HTML mit Zeilenüberschrift

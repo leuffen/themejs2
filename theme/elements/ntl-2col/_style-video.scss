@@ -101,7 +101,7 @@
     }
 
     // Wandelt die Überlagerung mobil in einen stabilen Bild-und-Text-Stack um.
-    &[mode="mobile"] {
+    &#{twoCol.$mode-mobile} {
       padding-block: var(--nt-space-7);
 
       .video-stage {

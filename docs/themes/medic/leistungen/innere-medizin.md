@@ -22,7 +22,7 @@ verstehen, wie innere Erkrankungen entstehen und was Sie selbst tun können, um
 Ihre Gesundheit langfristig zu erhalten.
 
 ## Beratung und Therapie
-{: layout="ntl-2col.reverse-desktop" data-kicker="Vorsorgeuntersuchungen" }
+{: layout="ntl-2col.is-reversed-desktop" data-kicker="Vorsorgeuntersuchungen" }
 
 ![](https://cdn.leuffen.de//leu-stock/v2/5/d_gfedcba/AdobeStock_284541276.webp)
 

@@ -152,43 +152,10 @@
     }
 
     // Verwendet die vorhandene Surface-Utility als dunkle Ausprägung derselben Feature-Struktur.
-    &.surface-secondary {
-      box-sizing: border-box;
-
-      // Übernimmt den beidseitigen 72-Pixel-Überstand und läuft bis zur maximalen Breite bündig an den Viewport.
-      width: min(
-        100%,
-        calc(var(--nt-container-max) + (var(--nt-space-7) * 3))
-      );
-      margin-inline: auto;
-      padding: calc(var(--nt-space-7) + var(--nt-space-5));
-      border-radius: var(--nt-radius);
-      color: color-mix(in srgb, var(--nt-white) 70%, transparent);
-      background: var(--nt-secondary);
-
-      // Entspricht dem 5-zu-7-Raster der Komposition und hält den Text bündig an der inneren Bühnenkante.
-      &::part(main) {
-        padding-inline: 0 var(--nt-space-6);
-      }
-
-      :is(h2, h3, strong) {
-        color: var(--nt-white);
-      }
-
-      // Gibt der primären Aktion Höhe, Gewicht und asymmetrischen Innenraum der Kompositionschaltfläche.
-      .btn {
-        --nt-btn-padding-y: var(--nt-space-3);
-        --nt-btn-padding-x: var(--nt-space-6);
-
-        padding-right: calc(var(--nt-space-6) + var(--nt-space-3));
-        font-size: .9375rem;
-        font-weight: 500;
-        line-height: 1.5;
-      }
-    }
+    &.is-secondary { @include twoCol.is-secondary(); }
 
     // Stapelt die Medienfläche vor den Text und entfernt unnötige Mindesthöhen auf kleinen Displays.
-    &[mode="mobile"] {
+    &#{twoCol.$mode-mobile} {
       --cols: 12;
       --gap: var(--nt-space-7);
 
@@ -213,17 +180,10 @@
       &:has(.feature-media) :is(h2, h3) {
         font-size: 1.625rem;
       }
-
-      &.surface-secondary {
-        --gap: var(--nt-space-6);
-
-        width: calc(100% - var(--nt-space-5));
-        padding: var(--nt-space-5);
-      }
     }
 
     // Behält im mittleren Modus die mobile Lesereihenfolge, aber den großzügigeren Tablet-Innenraum.
-    &[mode="tablet"] {
+    &#{twoCol.$mode-tablet} {
       --cols: 12;
       --gap: var(--nt-space-7);
 
@@ -239,14 +199,8 @@
       }
 
       // Reserviert den negativen Mockup- und Rasterüberstand unterhalb der Fotokante.
-      .feature-media:not(.dots-end) {
+      .feature-media:not(.is-dots-end) {
         padding-bottom: calc(var(--nt-space-7) + var(--nt-space-5));
-      }
-
-      &.surface-secondary {
-        --gap: var(--nt-space-6);
-
-        padding: calc(var(--nt-space-7) + var(--nt-space-2));
       }
     }
   }

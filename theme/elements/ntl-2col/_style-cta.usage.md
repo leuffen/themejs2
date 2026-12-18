@@ -23,7 +23,7 @@ beispielsweise für eine Einladung mit Kontaktformular oder eine Aktion
 mit ergänzenden Informationen. `nte-input` erhält innerhalb dieser
 Komposition die neutrale Eingabefläche.
 
-Keine eigenen Modifier. Nextrap-Modifier wie `reverse-desktop` bleiben
+Keine eigenen Modifier. Nextrap-Modifier wie `is-reversed-desktop` bleiben
 dokumentierte Ausnahmen. Inhalte in `header` oder `footer` bleiben
 außerhalb des Wrappers.
 

@@ -6,7 +6,7 @@ description: Ordnet nummerierte Leistungsgruppen mit Titel, Beschreibung und opt
 
 `focus-list` nimmt normale Content-Pane-Sections auf und nummeriert sie.
 Ein Link in der Unterüberschrift macht die ganze Zeile klickbar.
-`xl:desktop` stellt Titel und Beschreibung nebeneinander dar;
+`xl:is-desktop` stellt Titel und Beschreibung nebeneinander dar;
 `aside` behält die kompakte Darstellung in einer schmalen Spalte.
 
 ```markdown
@@ -14,7 +14,7 @@ Ein Link in der Unterüberschrift macht die ganze Zeile klickbar.
 {: layout="ntl-2col" }
 
 ---
-{: layout=".focus-list" .xl:desktop }
+{: layout=".focus-list" .xl:is-desktop }
 
 #### [Beratung](/beratung)
 

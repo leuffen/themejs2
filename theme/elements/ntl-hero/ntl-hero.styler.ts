@@ -1,24 +1,32 @@
 import type { DiscoverElement } from "@nextrap/nte-theme-switcher";
 
-// Die fünf Styles entsprechen den Mixins in ntl-hero.scss. Slots bleiben unverändert.
+// Die gestapelte Box wächst mit ihrem Inhalt und hat keine Viewport-Höhe.
 const discover: DiscoverElement = element => {
   if (!element.matches("ntl-hero")) return undefined;
 
+  const background = element.querySelector(':scope > [slot="bg"]');
+  const box = element.querySelector(":scope > .hero-box");
+  const stacked = box && (!background ||
+    element.matches(':is([mode="mobile"], [mode="tablet"]):not(.with-box-overlay)'));
+  const sizing: `--${string}`[] = ["--container-width"];
+  if (!stacked) sizing.push("--min-height", "--max-height");
+  if (background) sizing.push("--bg-color");
+
   return {
     label: "ntl-hero",
-    variables: ["--breakpoint", "--min-height", "--max-height", "--container-width"],
+    variables: ["--breakpoint"],
+    exclusiveModifiers: [["with-glass", "is-overlapping"]],
     styles: {
       "style-default": {
-        modifiers: ["default-box-overlay"],
-        variables: ["--bg-color"],
+        modifiers: box && background ? ["with-box-overlay", "is-compact"] : [],
+        variables: sizing,
       },
       "style-image-text": {
-        modifiers: ["image-text-glass", "image-text-overlap", "image-text-compact"],
-        variables: ["--top-offset"],
+        modifiers: ["with-glass", "is-overlapping", "is-compact"],
+        variables: ["--container-width", "--top-offset"],
       },
-      "style-editorial": { variables: ["--bg-color"] },
+      "style-editorial": { variables: ["--min-height", "--max-height", "--container-width", "--bg-color"] },
       "style-campaign": { variables: ["--nt-container-gutter"] },
-      "style-dommer": { modifiers: ["dommer-home", "dommer-inner"] },
     },
   };
 };

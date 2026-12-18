@@ -1,7 +1,104 @@
-// Erhält die Layout- und Formparameter des Osman-Bestandsprofils.
+// Osman nutzt offene Inhaltsflächen. Explizite Rahmen und Hervorhebungen bleiben wählbar.
 @mixin variant-osman() {
   .variant-osman {
+    --nt-standard-surface-background: transparent;
+    --nt-standard-surface-border: 0;
     --nt-radius: .5rem;
     --nt-container-max: 1320px;
+    --nt-container-gutter: max(var(--nt-space-4), 3vw);
+    --nt-spacing-section: clamp(var(--nt-space-6), 5vw, var(--nt-space-9));
+
+    ntl-hero.style-default:has(> .hero-box) {
+      --hero-box-radius: 0;
+      --hero-box-padding: var(--nt-spacing-text);
+
+      > .hero-box {
+        --hero-panel-text: light-dark(var(--nt-primary), var(--nt-primary-emphasis));
+        h1 { font-size: var(--nt-font-size-header, 2rem); }
+      }
+
+      // Nur das Desktop-Overlay verlängert seine Fläche bis zur linken Bildkante.
+      &:not([mode="mobile"], [mode="tablet"]):has(> [slot="bg"]) {
+        --container-width: 100%;
+        --hero-panel-start: 8vw;
+        --hero-panel-width: min(45rem, 84%);
+        --hero-panel-surface: color-mix(in srgb, var(--nt-surface-raised) 76%, transparent);
+        --hero-box-padding: var(--nt-spacing-text) var(--nt-spacing-text) var(--nt-spacing-text) 0;
+        overflow: clip;
+
+        &::part(wrapper) { padding-block-end: 7vw; }
+        &::part(content) { justify-content: flex-end; }
+
+        > .hero-box {
+          position: relative;
+
+          &::before {
+            content: "";
+            position: absolute;
+            inset-block: 0;
+            inset-inline-end: 100%;
+            inline-size: 100vw;
+            background: inherit;
+            pointer-events: none;
+          }
+        }
+      }
+    }
+
+    // Das Band schließt direkt ans Bild an. Nur die inneren Nextrap-Trenner bleiben.
+    ntl-hero + ntl-card-row.style-ribbon:not(.is-overlapping) {
+      margin-block-start: 0;
+      padding-block-start: 0;
+    }
+
+    ntl-card-row.style-ribbon {
+      --row-inner-padding: 0;
+      --container-border: 0;
+      border: 0;
+
+      &:not(.is-dark) { background: transparent; }
+
+      > nte-card {
+        --inner-padding: var(--nt-space-4);
+        &::part(wrapper) { padding-inline: var(--nt-space-5); }
+        > h3 { text-transform: uppercase; }
+      }
+    }
+
+    ntl-2col.style-default:not(.is-primary, .with-frame, .is-featured, .is-open) {
+      &::part(wrapper) { padding-inline: 0; }
+      &::part(aside)::after { content: none; }
+    }
+
+    ntl-card-row.style-default.is-content-only > nte-card {
+      --inner-padding: var(--nt-spacing-text);
+      &::part(wrapper) { padding-inline: 0; }
+    }
+
+    nte-accordion.style-default {
+      --item-gap: 0;
+      --summary-padding: var(--nt-space-3) 0;
+      --content-padding: 0 0 var(--nt-spacing-text);
+      --content-background: transparent;
+      --marker-color: var(--nt-primary);
+      --marker-icon-closed: var(--marker-icon-plus);
+      --marker-icon-open: var(--marker-icon-minus);
+
+      nte-accordion-item > [slot="title"] {
+        font-size: var(--nt-font-size);
+        color: var(--nt-text);
+      }
+
+      nte-accordion-item[open]::part(summary) { background: var(--summary-background); }
+    }
+
+    .icon-grid {
+      --icon-grid-item-max-width: 11rem;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, max(9rem, 30%)), 1fr));
+      justify-items: center;
+      gap: 1.25rem;
+
+      > * { justify-content: center; }
+    }
   }
 }

@@ -1,17 +1,25 @@
-ntl-hero:has(.hero-box)::part(content) {
-  inline-size: 100%;
+ntl-hero:has(> .hero-box)::part(content) { inline-size: 100%; }
+
+ntl-hero > .hero-box {
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+  --_panel-size: min(100%, var(--hero-box-width, var(--hero-panel-width, 66.67%)));
+  inline-size: var(--_panel-size);
+  margin-inline: min(var(--hero-panel-start, 0px), 100% - var(--_panel-size)) auto;
+  padding: var(--hero-box-padding, clamp(var(--nt-space-4), 2.5vw, var(--nt-space-6)));
+  border: var(--hero-box-border, 0);
+  border-radius: var(--hero-box-radius, var(--nt-border-radius));
+  background: var(--hero-box-background, var(--hero-panel-surface, var(--nt-surface-raised)));
+  color: var(--hero-box-color, var(--hero-panel-text, var(--nt-text)));
+  box-shadow: var(--hero-box-shadow, var(--hero-panel-shadow, none));
+  backdrop-filter: var(--hero-panel-filter, none);
+
+  :is(h1, h2, h3, p, small) { color: inherit; }
+  > :first-child { margin-block-start: 0; }
+  > :last-child { margin-block-end: 0; }
 }
 
-ntl-hero .hero-box {
-  inline-size: min(100%, 66.67%);
-  margin-inline-end: auto;
-  padding: clamp(var(--nt-space-4), 2.5vw, var(--nt-space-6));
-  border-radius: var(--nt-border-radius);
-  background: rgb(255 255 255 / .2);
-  box-shadow: 0 4px 30px rgb(0 0 0 / .1);
-  backdrop-filter: blur(40px);
-}
-
-ntl-hero[mode="mobile"] .hero-box {
-  inline-size: 100%;
+ntl-hero:is([mode="mobile"], [mode="tablet"]) > .hero-box {
+  --hero-panel-width: 100%;
+  --hero-panel-start: 0px;
 }

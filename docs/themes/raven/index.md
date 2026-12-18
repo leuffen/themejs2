@@ -21,7 +21,7 @@ Evidenzbasierte Medizin des Bewegungsapparates – präzise eingeordnet, funktio
 - Sporttraumatologie
 - Funktionelle Orthopädie
 - Regenerative Medizin
-{: .style-specialties .xl:specialties-horizontal aria-label="Medizinische Schwerpunkte" }
+{: .style-specialties .xl:is-horizontal aria-label="Medizinische Schwerpunkte" }
 
 Dr. med. Max Mustermann verbindet orthopädische Expertise mit sportmedizinischer Einordnung und einem klaren Blick auf langfristige Belastbarkeit.
 
@@ -31,7 +31,7 @@ Dr. med. Max Mustermann verbindet orthopädische Expertise mit sportmedizinische
 ![Platzhalter für das Arztporträt](https://cdn.leuffen.de//leu-stock/v2/164/107-92_ba/default-person-male.webp)
 
 ---
-{: layout="2;ntl-card-row.style-ribbon.ribbon-dark" section-style="--cols: 2;" }
+{: layout="2;ntl-card-row.style-ribbon" section-style="--cols: 2;" }
 
 ### News
 {: section-style="--cols: 4;" }
@@ -55,13 +55,13 @@ Sporttraumatologie und Return to Sport.
 Ärztlich tätig im Musterzentrum für Orthopädie.
 
 ## Präzision statt Standard&shy;therapie.
-{: .kicker-line layout="ntl-2col.reverse.with-justify-top.surface-white.default-open" .aside data-kicker="Medizinischer Ansatz" section-style="--cols: 7;" }
+{: .kicker-line layout="ntl-2col.is-reversed.is-aligned-top" .aside data-kicker="Medizinischer Ansatz" section-style="--cols: 7;" }
 
 Im Mittelpunkt steht nicht das möglichst schnelle Anwenden einer Methode, sondern die saubere medizinische Einordnung der Beschwerde – auf Grundlage von Funktion, Belastung, Biomechanik und aktueller Evidenz.
 {: .lead-serif }
 
 ---
-{: layout=".card-grid" .xl:desktop }
+{: layout=".card-grid" .xl:is-desktop }
 
 ### Funktionelle Diagnostik
 
@@ -80,7 +80,7 @@ Konservative und funktionserhaltende Möglichkeiten werden differenziert geprüf
 Ziel ist nicht nur kurzfristige Beschwerdefreiheit, sondern die sichere Rückkehr zu Alltag, Training und sportlicher Leistungsfähigkeit.
 
 ## So entsteht die medizinische Ein&shy;ordnung.
-{: .kicker-line layout="ntl-2col.with-justify-top.surface-primary.default-open" data-kicker="Vom Befund zur Entscheidung" section-style="--cols: 5;" }
+{: .kicker-line layout="ntl-2col.is-aligned-top.surface-primary.is-open" data-kicker="Vom Befund zur Entscheidung" section-style="--cols: 5;" }
 
 Ein strukturierter Prozess schafft die Grundlage für nachvollziehbare Therapieentscheidungen – konservativ, regenerativ oder operativ.
 {: .lead-serif }
@@ -105,7 +105,7 @@ Klinischer Befund, Bildgebung und weitere Diagnostik werden im Gesamtzusammenhan
 Aus der Diagnose entsteht ein nachvollziehbarer Plan – konservativ, regenerativ, operativ oder interdisziplinär.
 
 ## Dr. med. Max Mustermann
-{: .kicker-line layout="ntl-2col.reverse-desktop.default-open" data-kicker="Fachärztliche Perspektive" section-style="--cols: 7;" }
+{: .kicker-line layout="ntl-2col.is-reversed-desktop.is-open" data-kicker="Fachärztliche Perspektive" section-style="--cols: 7;" }
 
 „Mein Ziel ist eine Medizin, die präzise erklärt, nachvollziehbar entscheidet und die langfristige Funktion in den Mittelpunkt stellt.“
 {: .profile-quote }
@@ -117,17 +117,17 @@ Dr. Mustermann verbindet die fachärztliche Perspektive aus Orthopädie und Unfa
 | Studium & Promotion | Universität Musterstadt |
 | Facharztausbildung | Universitätsklinikum Musterstadt · Beispielklinik für Unfallchirurgie |
 | Mitgliedschaften | Fachgesellschaften für Orthopädie und Sportmedizin |
-{: .style-timeline .xl:timeline-horizontal }
+{: .style-timeline .xl:is-horizontal }
 
 ![Platzhalter für das Arztporträt](https://cdn.leuffen.de//leu-stock/v2/164/107-92_ba/default-person-male.webp)
 
 ## Kompetenz rund um Bewegung und Belast&shy;barkeit.
-{: .kicker-line layout="ntl-2col.reverse.with-justify-bottom.surface-white.default-open" .aside data-kicker="Medizinische Schwerpunkte" section-style="--cols: 7;" }
+{: .kicker-line layout="ntl-2col.is-reversed.is-aligned-bottom" .aside data-kicker="Medizinische Schwerpunkte" section-style="--cols: 7;" }
 
 Schwerpunkte in Diagnostik, Therapieeinordnung und belastungsorientierter Betreuung des Bewegungsapparates.
 
 ---
-{: layout=".focus-list" section-slot="footer" .xl:desktop }
+{: layout=".focus-list" section-slot="footer" .xl:is-desktop }
 
 ### [Sport&shy;traumatologie](/themes/raven/leistungen.html#sporttraumatologie)
 
@@ -150,13 +150,13 @@ Strukturierte Belastungssteuerung für eine sichere, nachvollziehbare Rückkehr 
 Moderne konservative Orthopädie mit Fokus auf Funktionserhalt, Bewegungsqualität und langfristige Belastbarkeit.
 
 ## Aktuell tätig im Musterzentrum für Orthopädie.
-{: .kicker-line layout="ntl-2col.reverse.with-justify-top.surface-white.default-open" .aside data-kicker="Aktuelle Tätigkeit" section-style="--cols: 7;" }
+{: .kicker-line layout="ntl-2col.is-reversed.is-aligned-top" .aside data-kicker="Aktuelle Tätigkeit" section-style="--cols: 7;" }
 
 Aktuell ist Dr. Mustermann im Musterzentrum für Orthopädie tätig. Termine und organisatorische Rückfragen erfolgen über den dortigen Praxisstandort.
 {: .lead-serif }
 
 ---
-{: layout=".card-grid" .xl:desktop }
+{: layout=".card-grid" .xl:is-desktop }
 
 ### Musterzentrum für Orthopädie
 
@@ -185,7 +185,7 @@ Musterstraße 44
 {: .style-open-hours .bottom aria-label="Sprechzeiten" }
 
 ## Termin&shy;vereinbarung über das Musterzentrum für Orthopädie.
-{: .kicker-line layout="ntl-2col.style-card.reverse" .aside data-kicker="Termin & Kontakt" section-style="--cols: 5;" }
+{: .kicker-line layout="ntl-2col.style-card.is-reversed" .aside data-kicker="Termin & Kontakt" section-style="--cols: 5;" }
 
 Terminvereinbarungen und organisatorische Rückfragen erfolgen aktuell über das Musterzentrum für Orthopädie. Dort erhalten Sie alle Informationen zu Sprechzeiten, Anfahrt und Zugang.
 {: .lead-serif }
@@ -193,7 +193,7 @@ Terminvereinbarungen und organisatorische Rückfragen erfolgen aktuell über das
 [Termin buchen](/themes/raven/kontakt.html){: .btn .btn-accent .btn-lead .btn-glow .btn-glow-on-view }
 
 ## Häufig gestellte Fragen
-{: .kicker-line layout="ntl-2col.reverse.with-justify-top.surface-white.default-open" .aside data-kicker="FAQ" section-style="--cols: 6;" }
+{: .kicker-line layout="ntl-2col.is-reversed.is-aligned-top" .aside data-kicker="FAQ" section-style="--cols: 6;" }
 
 ---
 {: layout="nte-accordion.style-faq[exclusive]" }
@@ -215,7 +215,7 @@ Bewegung, Stabilität, Kraft, Belastung und biomechanische Zusammenhänge werden
 Regenerative Therapieansätze werden wissenschaftlich und indikationsbezogen eingeordnet. Welche Behandlung sinnvoll ist, richtet sich nach Diagnose, Befund und individueller Situation.
 
 ## Kontakt & Anfahrt
-{: .kicker-line layout="ntl-2col.with-justify-top.surface-white.default-open" data-kicker="Musterzentrum für Orthopädie" section-style="--cols: 5;" }
+{: .kicker-line layout="ntl-2col.is-aligned-top.with-frame" data-kicker="Musterzentrum für Orthopädie" section-style="--cols: 5;" }
 
 **Musterzentrum für Orthopädie**  
 Dr. med. Max Mustermann  
@@ -268,6 +268,6 @@ Die Praxis befindet sich im 2. Obergeschoss und ist mit dem Fahrstuhl barrierefr
 
 <!-- Die Schluss-Section bietet einen klaren Kontaktweg im Raven-Theme. -->
 ## Fragen zu Ihren Beschwerden?
-{: .kicker-line layout="ntl-2col.style-card.reverse" .aside data-kicker="Kontakt & Termin" section-style="--cols: 6;" }
+{: .kicker-line layout="ntl-2col.style-card.is-reversed" .aside data-kicker="Kontakt & Termin" section-style="--cols: 6;" }
 
 [Kontakt & Termin]({{ '/themes/raven/kontakt.html' | relative_url }}){: .btn .btn-accent .btn-lead }

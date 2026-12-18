@@ -57,20 +57,20 @@
     }
 
     // Stapelt Text und Formular in den responsiven Komponentenmodi in natürlicher Lesereihenfolge.
-    &[mode="mobile"],
-    &[mode="tablet"] {
+    &#{twoCol.$mode-mobile},
+    &#{twoCol.$mode-tablet} {
       --cols: 12;
     }
 
     // Verdichtet ausschließlich auf kleinen Displays den Innenraum der weichen Fläche.
-    &[mode="mobile"] {
+    &#{twoCol.$mode-mobile} {
       &::part(wrapper) {
         padding: var(--nt-space-5);
       }
     }
 
     // Ordnet genau ein Feld und seine Aktion auf Desktop als flexible gemeinsame Zeile an.
-    &[mode="desktop"] {
+    &#{twoCol.$mode-desktop} {
       .hero-form > p {
         grid-template-columns: minmax(0, 1fr) auto;
       }

@@ -10,20 +10,28 @@ const discover: DiscoverElement = element => {
   ];
   const variables: `--${string}`[] = [
     "--inner-padding", "--gap", "--background-color", "--border", "--border-radius",
-    "--image-aspect-ratio", "--overlay-background",
   ];
 
   // Nur direkte Kinder können Breite und Hervorhebung ihrer Reihe überschreiben.
   const parent = element.parentElement;
+  if (element.matches('[data-card-regions~="image"], :has(> [slot="image"])')) {
+    if (!parent?.matches("ntl-card-row.style-stories")) variables.push("--image-aspect-ratio");
+    if (element.matches(".with-image-overlay")) variables.push("--overlay-background");
+  }
+  if (element.matches(".style-default") ||
+      parent?.matches("ntl-card-grid.style-default, ntl-card-row:is(.style-default, .style-ribbon)")) {
+    variables.push("--card-shadow");
+  }
   if (parent?.matches("ntl-card-row")) {
-    variables.unshift("--cols");
-    modifiers.push("highlight");
+    if (!parent.matches('[mode="mobile"]')) variables.unshift("--cols");
+    modifiers.push("is-highlighted");
     if (parent.matches(".style-default")) modifiers.push("aside");
     if (parent.matches(".style-pricing, .style-stories")) modifiers.push("is-featured");
   }
 
   return {
     label: "nte-card",
+    suggestions: { "--image-aspect-ratio": ["1 / 1", "4 / 3", "3 / 2", "16 / 9"] },
     modifiers,
     variables,
     styles: element.classList.contains("style-parent") ? undefined : { "style-default": {} },

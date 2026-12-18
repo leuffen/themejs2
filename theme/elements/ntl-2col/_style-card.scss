@@ -67,7 +67,7 @@
       align-content: start;
     }
 
-    &[mode="mobile"] {
+    &#{twoCol.$mode-mobile} {
       --gap: var(--nt-space-5);
 
       &::part(container) {

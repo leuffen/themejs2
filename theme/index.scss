@@ -157,7 +157,6 @@ $profile-scopes: ".variant-default, .variant-raven, .variant-dommer, .variant-os
     @include meta.load-css("./misc/hero-arrows/_hero-arrows");
     @include meta.load-css("./misc/hero-form/_hero-form");
     @include meta.load-css("./misc/trust/_trust");
-    @include meta.load-css("./misc/leuffen/_site-footer");
   }
 
   @layer themes.utilities {
