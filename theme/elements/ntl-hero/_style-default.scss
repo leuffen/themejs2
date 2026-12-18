@@ -7,6 +7,10 @@
 
     &.is-compact { @include hero.is-compact(); }
 
+    &.with-box-overlay > nte-image[slot="bg"] {
+      --nte-image-height: 100%;
+    }
+
     // Das Bild füllt den Hero. Die Box im Grid darf ihn über die Viewporthöhe hinaus vergrößern.
     &:has(> .hero-box) {
       &::part(root) {

@@ -37,7 +37,7 @@ const discover: DiscoverElement = element => {
         modifiers: ["is-content-only", "with-item-separators", "is-featured"],
       },
       "style-ribbon": {
-        modifiers: ["is-dark", "is-content-only", "is-overlapping"],
+        modifiers: ["is-dark", "is-transparent", "is-content-only", "is-overlapping"],
         variables: [...cards, "--item-separator-color"],
       },
       "style-footer": {},

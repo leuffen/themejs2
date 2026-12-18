@@ -7,6 +7,7 @@ Required:
 Optional:
 - root: normalized root path; defaults to the site root
 - max_depth: rendered levels; defaults to 2
+- Local pages may set submenu_path to group children under a different path.
 {%- endcomment -%}
 {%- assign requested_ptags = include.tag | default: '' | split: ',' -%}
 {%- assign base_key = include.root | default: '' -%}
@@ -61,10 +62,14 @@ Optional:
 
     {%- assign child_items = '' -%}
     {%- if current_level < max_render_level -%}
-        {%- assign child_prefix = node_key | append: '/' -%}
+        {%- assign child_group = node_key -%}
+        {%- if base_key != empty and node.submenu_path -%}
+            {%- assign child_group = node.submenu_path -%}
+        {%- endif -%}
+        {%- assign child_prefix = child_group | append: '/' -%}
         {%- capture child_items -%}
             {%- comment -%}Der Dropdown-Schalter öffnet nur das Menü. Der erste Link führt optional zur Übersicht.{%- endcomment -%}
-            {%- if node.submenu_title -%}
+            {%- if node.submenu_title and base_key != empty or node.submenu_title and node.submenu_path == nil -%}
                 <nte-nav-item href="{{ node.url }}" style="--order: 0">{{ node.submenu_title | escape }}</nte-nav-item>
             {%- endif -%}
             {%- for child in tree_pages -%}

@@ -3,7 +3,9 @@ demo_navigation_root: themes/medic
 ptags: [nav, footer-nav]
 order: 1
 nav_title: Medic
-short_title: Startseite
+short_title: Startseiten
+submenu_title: Klassisch
+submenu_path: themes/medic/startseiten
 meta-description: "Entdecken Sie die Musterpraxis in Musterstadt. Professionelle medizinische
   Versorgung, Vorsorge, Diagnostik und IGeL-Leistungen. \U0001FA7A\U0001F469‍⚕️ Jetzt
   Termin vereinbaren! \U0001F4DE"
@@ -18,7 +20,7 @@ shiller:
   source: mueller/index.md
 ---
 ---
-{: layout="2;ntl-hero.with-box-overlay"}
+{: layout="2;ntl-hero" section-class="xl:with-box-overlay" }
 
 ![](https://cdn.leuffen.de//leu-stock/v2/212/125-58_gfedcba/AdobeStock_437404171.webp)
 ![](https://cdn.leuffen.de//leu-stock/v2/365/c_gfedcba/AdobeStock_1353436823.webp)
@@ -100,7 +102,9 @@ Wir suchen neue Mitarbeiter für unser Team. Werden Sie Teil unseres Teams und u
 
 
 ## Aktuelle Informationen zum Coronavirus
-{: layout="ntl-2col"}
+{: layout="ntl-2col.style-flowline" }
+
+#[nte-icon.bi.bi-info-circle aria-hidden="true"]
 
 Corona- Test positiv bitte zuerst **NUR** telefonisch melden
 

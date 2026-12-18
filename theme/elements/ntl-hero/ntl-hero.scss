@@ -14,6 +14,7 @@
 @use "with-motion" as with-motion;
 @use "is-image-hidden-mobile" as is-image-hidden-mobile;
 @use "with-background-fade" as with-background-fade;
+@use "../nte-image/no-indicators" as image;
 
 // Gibt alle dokumentierten Styles dieses Elements gemeinsam aus.
 @include s-default.style-default();
@@ -33,3 +34,11 @@
 @include with-motion.with-motion();
 @include is-image-hidden-mobile.is-image-hidden-mobile();
 @include with-background-fade.with-background-fade();
+
+ntl-hero nte-image {
+  @include image.no-indicators();
+
+  &::part(navigation-arrows) {
+    display: none;
+  }
+}

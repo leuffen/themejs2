@@ -66,7 +66,7 @@ Informationen zu Untersuchungen und ihrem Ablauf.
 
 Sprechen Sie uns an – wir beraten Sie zu den passenden Untersuchungen.
 
-[Jetzt Termin vereinbaren]({{ '/misc/termin-redirect.html' | relative_url }}){: .btn .btn-primary }
+[Jetzt Termin vereinbaren]({{ '/misc/termin-redirect.html' | relative_url }}){: .btn .btn-primary .btn-glow .btn-glow-on-view }
 {: .aside }
 
 ## Was gehört zu einem persönlichen Check-up?
@@ -203,4 +203,4 @@ Leistungen können je nach Beratungsbedarf nach GOÄ berechnet werden.
 
 Wir beraten Sie zur Auswahl und besprechen die Ergebnisse mit Ihnen.
 
-[Beratungstermin vereinbaren]({{ '/misc/termin-redirect.html' | relative_url }}){: .btn .btn-primary .btn-glow }
+[Beratungstermin vereinbaren]({{ '/misc/termin-redirect.html' | relative_url }}){: .btn .btn-primary .btn-glow .btn-glow-on-view }

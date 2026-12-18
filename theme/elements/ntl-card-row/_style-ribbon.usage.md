@@ -10,6 +10,8 @@ den vorhandenen Komponenten-Stack. Die Row besitzt weiterhin ihre regulären
 Header- und Footer-Slots.
 
 `is-dark` schaltet auf die sekundäre Fläche mit passender Kontrastrolle.
+`is-transparent` blendet die Hintergrundfarbe des Bands aus, ohne die
+Farbrollen, Trenner oder Akzentlinie zu ändern.
 `is-content-only` blendet nur den Header und Footer der Reihe aus.
 `is-overlapping` legt das Band außerhalb des Mobile-Modus über den vorigen
 Abschnitt; diesen Modifier nur mit dafür geeignetem vorigem Inhalt wählen.

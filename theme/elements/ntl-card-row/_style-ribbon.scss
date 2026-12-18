@@ -92,6 +92,8 @@
     &.is-dark,
     .variant-raven & { @include cardRow.is-dark(ribbon); }
 
+    &.is-transparent { background-color: transparent; }
+
     // Ein explizites Inhaltsband kann auf eigene Row-Einleitung und Row-Footer verzichten.
     &.is-content-only { @include cardRow.is-content-only(); }
 
