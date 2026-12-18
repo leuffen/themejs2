@@ -81,7 +81,14 @@ jobs:
           if [ "$GITHUB_HEAD_REF" = "docs/hero-cards-privatleistungen" ]; then
             # Der eingecheckte Lock enthält Links zu hier nicht vorhandenen Leuffen-/TrunkJS-Workspaces.
             # Die PR-Vorschau löst nur tatsächlich eingecheckte Workspaces auf; kein Lock wird geschrieben.
-            npm install --package-lock=false
+            node --input-type=module -e '
+              import { existsSync, readFileSync, writeFileSync } from "node:fs";
+              const path = "package.json";
+              const pkg = JSON.parse(readFileSync(path, "utf8"));
+              pkg.workspaces = pkg.workspaces.filter(entry => existsSync(entry.split("*")[0]));
+              writeFileSync(path, JSON.stringify(pkg, null, 2) + "\n");
+            '
+            npm install --package-lock=false --loglevel=verbose
           else
             npm update
           fi
