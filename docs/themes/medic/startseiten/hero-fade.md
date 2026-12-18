@@ -5,6 +5,7 @@ order: 2
 short_title: Hero mit Fade
 title: Medic – Hero mit Fade
 layout_override:
+  footer: raven
   header: none
 ---
 

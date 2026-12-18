@@ -5,6 +5,7 @@ order: 30
 short_title: Zahnmedizin
 title: Zahnmedizin
 layout_override:
+  footer: raven
   header: breadcrumbs
 ---
 

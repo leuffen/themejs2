@@ -7,6 +7,7 @@ short_title: Startseite
 description: Zahnarzt Dr. Max Mustermann in Musterstadt. Informationen zu
   Zahnersatz, Prothetik und Implantatprothetik sowie zu unserer Praxis am Beispielweg.
 location_id: dommer
+body_class: "variant-dommer color-dommer font-dommer dommer-frame-landing"
 layout_override:
   footer: raven
   header: none

@@ -6,6 +6,7 @@ short_title: Privatleistungen
 title: Privatleistungen
 description: Informationen zu individuellen Untersuchungen und Laborpaketen.
 layout_override:
+  footer: raven
   header: none
 ---
 

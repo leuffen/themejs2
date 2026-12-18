@@ -5,6 +5,7 @@ order: 20
 short_title: Behandlungen
 title: Behandlungen
 layout_override:
+  footer: raven
   header: breadcrumbs
 ---
 

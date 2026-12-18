@@ -5,6 +5,7 @@ order: 10
 short_title: Innere Medizin
 title: Innere Medizin
 layout_override:
+  footer: raven
   header: breadcrumbs
 ---
 

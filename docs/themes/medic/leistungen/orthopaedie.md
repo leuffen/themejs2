@@ -5,6 +5,7 @@ order: 50
 short_title: Orthopädie
 title: Orthopädie
 layout_override:
+  footer: raven
   header: breadcrumbs
 ---
 

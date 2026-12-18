@@ -7,6 +7,7 @@ submenu_title: Übersicht
 title: Leistungen
 description: Beispiele für Leistungsseiten im Medic-Theme.
 layout_override:
+  footer: raven
   header: breadcrumbs
 ---
 

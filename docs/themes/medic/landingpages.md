@@ -6,6 +6,7 @@ short_title: Landingpages
 submenu_title: Übersicht
 title: Landingpages
 layout_override:
+  footer: raven
   header: breadcrumbs
 ---
 
