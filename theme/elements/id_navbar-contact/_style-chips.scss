@@ -1,0 +1,23 @@
+// Bündelt Telefon, Anfahrt und Termin als kompakte Aktionsgruppe am rechten Rand.
+@mixin style-chips() {
+  #navbar-contact.style-chips::part(container) {
+    justify-content: flex-end;
+    column-gap: var(--nt-space-2);
+  }
+
+  #navbar-contact.style-chips.is-desktop::part(start) {
+    flex: 0 1 auto;
+    gap: var(--nt-space-2);
+  }
+
+  #navbar-contact.style-chips > :is(.contact-phone, .contact-location) {
+    padding-inline: var(--nt-space-3);
+    border: var(--nt-border-width) solid var(--nt-border);
+    border-radius: calc(2 * var(--nt-border-radius-xl));
+    font-size: var(--nt-font-size-small);
+  }
+
+  #navbar-contact.style-chips > .contact-booking {
+    border-radius: calc(2 * var(--nt-border-radius-xl));
+  }
+}

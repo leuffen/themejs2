@@ -1,0 +1,30 @@
+// Trennt Telefon und Anfahrt über kleine Labels und hebt die Buchung im sanften Band hervor.
+@mixin style-soft-band() {
+  #navbar-contact.style-soft-band {
+    --background: var(--nt-primary-subtle);
+  }
+
+  #navbar-contact.style-soft-band .contact-label {
+    display: block;
+  }
+
+  #navbar-contact.style-soft-band .contact-phone .contact-value {
+    font-weight: var(--nt-font-weight-bold);
+  }
+
+  #navbar-contact.style-soft-band .contact-icon {
+    inline-size: calc(2 * var(--nt-space-4));
+    block-size: calc(2 * var(--nt-space-4));
+    border-radius: 50%;
+    color: var(--nt-primary);
+    background: var(--nt-surface);
+  }
+
+  #navbar-contact.style-soft-band > .contact-booking {
+    border-radius: var(--nt-border-radius-sm);
+  }
+
+  #navbar-contact.style-soft-band.is-desktop {
+    --height: calc(2.75rem + var(--nt-space-4) + var(--nt-space-2));
+  }
+}
