@@ -13,6 +13,7 @@
 @use "variants/variant-osman" as variant-osman;
 @use "variants/variant-epraxis" as variant-epraxis;
 @use "variants/variant-leuffen" as variant-leuffen;
+@use "variants/variant-soft-touch" as variant-soft-touch;
 @use "colors/color-default" as color-default;
 @use "fonts/font-default" as font-default;
 @use "colors/color-mueller" as color-mueller;
@@ -26,6 +27,7 @@
 @use "colors/color-epraxis" as color-epraxis;
 @use "fonts/font-epraxis" as font-epraxis;
 @use "colors/color-leuffen" as color-leuffen;
+@use "colors/color-soft-touch" as color-soft-touch;
 @use "fonts/font-leuffen" as font-leuffen;
 @use "fonts/font-editorial" as font-editorial;
 @use "fonts/font-organic" as font-organic;
@@ -45,8 +47,8 @@
 
 // Nur aktive Profiles erzeugen einen eigenen Runtime Token Tree.
 // Die leeren Color-/Font-Defaults sind identisch mit dem Weglassen der Klassen.
-$profile-scopes: ".variant-default, .variant-raven, .variant-dommer, .variant-osman, .variant-epraxis, .variant-leuffen" + ", " +
-  ".color-mueller, .color-raven, .color-dommer, .color-osman, .color-epraxis, .color-leuffen" + ", " +
+$profile-scopes: ".variant-default, .variant-raven, .variant-dommer, .variant-osman, .variant-epraxis, .variant-leuffen, .variant-soft-touch" + ", " +
+  ".color-mueller, .color-raven, .color-dommer, .color-osman, .color-epraxis, .color-leuffen, .color-soft-touch" + ", " +
   ".color-petrol, .color-terracotta, .color-violet, .color-nord-dark" + ", " +
   ".color-pink, .color-tropical, .color-electric, .color-saffron" + ", " +
   ".font-mueller, .font-raven, .font-dommer, .font-osman, .font-epraxis, .font-leuffen" + ", " +
@@ -181,6 +183,7 @@ $profile-scopes: ".variant-default, .variant-raven, .variant-dommer, .variant-os
     @include variant-osman.variant-osman();
     @include variant-epraxis.variant-epraxis();
     @include variant-leuffen.variant-leuffen();
+    @include variant-soft-touch.variant-soft-touch();
   }
 
   @layer themes.colors {
@@ -191,6 +194,7 @@ $profile-scopes: ".variant-default, .variant-raven, .variant-dommer, .variant-os
     @include color-osman.color-osman();
     @include color-epraxis.color-epraxis();
     @include color-leuffen.color-leuffen();
+    @include color-soft-touch.color-soft-touch();
     @include color-petrol.color-petrol();
     @include color-terracotta.color-terracotta();
     @include color-violet.color-violet();

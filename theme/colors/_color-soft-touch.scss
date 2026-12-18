@@ -1,0 +1,17 @@
+// Marineblau für Aktionen und Überschriften, warme Flächen mit Salbei als Gegenpol.
+@mixin color-soft-touch() {
+  .color-soft-touch {
+    --nt-primary: light-dark(#1d4276, #abcdf8);
+    --nt-secondary: light-dark(#385849, #bed6c2);
+    --nt-accent: light-dark(#d8d39e, #ded8a5);
+    --nt-neutral: #78786e;
+    --nt-text: light-dark(#252f39, #f7f3e9);
+    --nt-header: light-dark(#102949, #fff8e9);
+    --nt-text-on-primary: light-dark(white, #10243b);
+    --nt-text-on-secondary: light-dark(white, #142d26);
+    --nt-text-on-accent: #182b36;
+    --nt-surface: light-dark(#fcf5eb, #131e2c);
+    --nt-surface-raised: light-dark(#fffdf8, #202f42);
+    --nt-surface-muted: light-dark(#eeefdd, #263b39);
+  }
+}

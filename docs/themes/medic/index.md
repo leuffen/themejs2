@@ -3,6 +3,7 @@ demo_navigation_root: themes/medic
 ptags: [nav, footer-nav]
 order: 1
 nav_title: Medic
+body_class: "variant-soft-touch color-soft-touch font-editorial"
 short_title: Startseiten
 submenu_title: Klassisch
 submenu_path: themes/medic/startseiten
