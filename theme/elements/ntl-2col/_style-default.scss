@@ -15,6 +15,8 @@
     );
 
     --wrapper-shadow: none;
+    --aside-aspect-ratio: 4 / 3;
+    --aside-aspect-ratio-mobile: 7 / 5;
     &::part(wrapper) { box-shadow: var(--wrapper-shadow); }
 
     // Einzelmedien reichen an den Rahmen; Text behält den gemeinsamen Innenabstand.
@@ -27,7 +29,7 @@
 
     // Reine Bildspalten erhalten auch neben kurzen Texten eine belastbare Proportion.
     &:has(> p[slot="aside"].auto)::part(aside) {
-      aspect-ratio: 4 / 3;
+      aspect-ratio: var(--aside-aspect-ratio);
       overflow: hidden;
     }
 
@@ -38,16 +40,10 @@
     &.is-text-first { @include twoCol.is-text-first(); }
 
     &#{twoCol.$mode-mobile}:has(> p[slot="aside"].auto)::part(aside) {
-      aspect-ratio: 7 / 5;
+      aspect-ratio: var(--aside-aspect-ratio-mobile);
     }
 
     // Text/Text-Kompositionen behalten den Trenner; Medien verwenden ihren eigenen Rand.
-    &#{twoCol.$mode-desktop} {
-      &:has(> p[slot="aside"].auto)::part(aside) {
-        min-height: clamp(18rem, 25vw, 22rem);
-      }
-    }
-
     &:not(:has(> p[slot="aside"].auto, > :is(img, nte-image, nte-consent-blocker)[slot="aside"])):not(.is-primary, .is-open, .with-frame, .is-featured) {
       @include twoCol.with-background-and-divider(
         $gap: null,

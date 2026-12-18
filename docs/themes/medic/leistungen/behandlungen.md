@@ -5,7 +5,7 @@ order: 20
 short_title: Behandlungen
 title: Behandlungen
 layout_override:
-  header: none
+  header: breadcrumbs
 ---
 
 # Unsere Behandlungen

@@ -1,4 +1,58 @@
-import { r, b, i, n, c as create_element, s as session_storage, E as EventBindingsMixin, L as LoggingMixin, a as LoaderMixin, S as Stopwatch, w as waitForDomContentLoaded, y, t, g as getBreakpointMinWidth, d as breakpoints$1, D as Debouncer$1, e as getCurrentBreakpoint, f as breakpointMap, h as Listen, j as SlotVisibilityMixin, B as BreakPointMixin, o, k as r$1, A, l as n$1, m as waitForReady, p as i$1, q as o$1, u as e, F as FormDataAccessor, v as waitForPreVisual, x as i$2, z as o$2, C as sleep$2, G as i$3 } from "./assets/vendor-BRcVz69Z.js";
+import { r, b, i, n, c as create_element, s as session_storage, E as EventBindingsMixin, L as LoggingMixin, a as LoaderMixin, S as Stopwatch, w as waitForDomContentLoaded, y, t, g as getBreakpointMinWidth, d as breakpoints$1, D as Debouncer$1, e as getCurrentBreakpoint, f as breakpointMap, h as Listen, j as SlotVisibilityMixin, B as BreakPointMixin, o, k as r$1, A, l as n$1, m as waitForReady, p as i$1, q as o$1, u as e, F as FormDataAccessor, v as waitForPreVisual, x as i$2, z as o$2, C as l, G as sleep$2, H as r$2 } from "./assets/vendor-j6qZ9Ky6.js";
+const scriptRel = "modulepreload";
+const assetsURL = function(dep) {
+  return "/" + dep;
+};
+const seen = {};
+const __vitePreload = function preload(baseModule, deps, importerUrl) {
+  let promise = Promise.resolve();
+  if (deps && deps.length > 0) {
+    let allSettled = function(promises$2) {
+      return Promise.all(promises$2.map((p) => Promise.resolve(p).then((value$1) => ({
+        status: "fulfilled",
+        value: value$1
+      }), (reason) => ({
+        status: "rejected",
+        reason
+      }))));
+    };
+    document.getElementsByTagName("link");
+    const cspNonceMeta = document.querySelector("meta[property=csp-nonce]");
+    const cspNonce = cspNonceMeta?.nonce || cspNonceMeta?.getAttribute("nonce");
+    promise = allSettled(deps.map((dep) => {
+      dep = assetsURL(dep);
+      if (dep in seen) return;
+      seen[dep] = true;
+      const isCss = dep.endsWith(".css");
+      const cssSelector = isCss ? '[rel="stylesheet"]' : "";
+      if (document.querySelector(`link[href="${dep}"]${cssSelector}`)) return;
+      const link = document.createElement("link");
+      link.rel = isCss ? "stylesheet" : scriptRel;
+      if (!isCss) link.as = "script";
+      link.crossOrigin = "";
+      link.href = dep;
+      if (cspNonce) link.setAttribute("nonce", cspNonce);
+      document.head.appendChild(link);
+      if (isCss) return new Promise((res, rej) => {
+        link.addEventListener("load", res);
+        link.addEventListener("error", () => rej(/* @__PURE__ */ new Error(`Unable to preload CSS for ${dep}`)));
+      });
+    }));
+  }
+  function handlePreloadError(err$2) {
+    const e$1 = new Event("vite:preloadError", { cancelable: true });
+    e$1.payload = err$2;
+    window.dispatchEvent(e$1);
+    if (!e$1.defaultPrevented) throw err$2;
+  }
+  return promise.then((res) => {
+    for (const item of res || []) {
+      if (item.status !== "rejected") continue;
+      handlePreloadError(item.reason);
+    }
+    return baseModule().catch(handlePreloadError);
+  });
+};
 const tj_loader_state_internal = {
   state: "loading"
 };
@@ -262,15 +316,15 @@ Object.defineProperty(window, "tj_loader_state", {
     throw new Error(`Cannot set tj_loader_state directly.`);
   }
 });
-const style$x = ":host {\n  --border-color: red;\n  --background-color: lightgray;\n  font-family: Arial, sans-serif;\n}\n\n#error-fixed-indicator {\n  position: fixed;\n  top: 10px;\n  right: 10px;\n  cursor: pointer;\n  z-index: 100000;\n  padding: 5px 10px;\n  width: auto;\n  max-width: 90vw;\n  min-width: 100px;\n  height: auto;\n  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);\n  border: 5px solid white;\n  color: white;\n  background-color: red;\n  animation: blink 1s infinite;\n  border-radius: 15px;\n  font-size: 20px;\n  font-weight: bold;\n  font-family: Arial, sans-serif;\n}\n\n@keyframes blink {\n  0%, 100% {\n    background-color: black;\n  }\n  50% {\n    background-color: red;\n  }\n}\n#error {\n  background-color: var(--background-color);\n  border: 3px solid var(--border-color);\n  padding: 10px;\n  margin: 10px;\n  border-radius: 5px;\n}\n\nh1 {\n  color: red;\n  font-size: 24px;\n  margin: 0;\n}\n\n.error-details {\n  font-size: 14px;\n  max-height: 200px;\n  overflow: auto;\n}";
+const style$A = ":host {\n  --border-color: red;\n  --background-color: lightgray;\n  font-family: Arial, sans-serif;\n}\n\n#error-fixed-indicator {\n  position: fixed;\n  top: 10px;\n  right: 10px;\n  cursor: pointer;\n  z-index: 100000;\n  padding: 5px 10px;\n  width: auto;\n  max-width: 90vw;\n  min-width: 100px;\n  height: auto;\n  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);\n  border: 5px solid white;\n  color: white;\n  background-color: red;\n  animation: blink 1s infinite;\n  border-radius: 15px;\n  font-size: 20px;\n  font-weight: bold;\n  font-family: Arial, sans-serif;\n}\n\n@keyframes blink {\n  0%, 100% {\n    background-color: black;\n  }\n  50% {\n    background-color: red;\n  }\n}\n#error {\n  background-color: var(--background-color);\n  border: 3px solid var(--border-color);\n  padding: 10px;\n  margin: 10px;\n  border-radius: 5px;\n}\n\nh1 {\n  color: red;\n  font-size: 24px;\n  margin: 0;\n}\n\n.error-details {\n  font-size: 14px;\n  max-height: 200px;\n  overflow: auto;\n}";
 var __create$o = Object.create;
-var __defProp$r = Object.defineProperty;
-var __getOwnPropDesc$t = Object.getOwnPropertyDescriptor;
+var __defProp$s = Object.defineProperty;
+var __getOwnPropDesc$x = Object.getOwnPropertyDescriptor;
 var __knownSymbol$o = (name, symbol) => (symbol = Symbol[name]) ? symbol : /* @__PURE__ */ Symbol.for("Symbol." + name);
 var __typeError$o = (msg) => {
   throw TypeError(msg);
 };
-var __defNormalProp$o = (obj, key, value) => key in obj ? __defProp$r(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
+var __defNormalProp$o = (obj, key, value) => key in obj ? __defProp$s(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
 var __decoratorStart$o = (base) => [, , , __create$o(base?.[__knownSymbol$o("metadata")] ?? null)];
 var __decoratorStrings$o = ["class", "method", "getter", "setter", "accessor", "field", "value", "get", "set"];
 var __expectFn$o = (fn) => fn !== void 0 && typeof fn !== "function" ? __typeError$o("Function expected") : fn;
@@ -284,7 +338,7 @@ var __decorateElement$o = (array, flags, name, decorators, target, extra) => {
   var fn, it, done, ctx, access, k = flags & 7, s = false, p = false;
   var j = array.length + 1, key = __decoratorStrings$o[k + 5];
   var initializers = array[j - 1] = [], extraInitializers = array[j] || (array[j] = []);
-  var desc = (target = target.prototype, __getOwnPropDesc$t({ get [name]() {
+  var desc = (target = target.prototype, __getOwnPropDesc$x({ get [name]() {
     return __privateGet$k(this, extra);
   }, set [name](x) {
     return __privateSet$k(this, extra, x);
@@ -301,7 +355,7 @@ var __decorateElement$o = (array, flags, name, decorators, target, extra) => {
     else if (typeof it !== "object" || it === null) __typeError$o("Object expected");
     else __expectFn$o(fn = it.get) && (desc.get = fn), __expectFn$o(fn = it.set) && (desc.set = fn), __expectFn$o(fn = it.init) && initializers.unshift(fn);
   }
-  return desc && __defProp$r(target, name, desc), target;
+  return desc && __defProp$s(target, name, desc), target;
 };
 var __accessCheck$k = (obj, member, msg) => member.has(obj) || __typeError$o("Cannot " + msg);
 var __privateGet$k = (obj, member, getter) => (__accessCheck$k(obj, member, "read from private field"), member.get(obj));
@@ -340,7 +394,7 @@ _init$o = __decoratorStart$o(_a$o);
 _message = /* @__PURE__ */ new WeakMap();
 __decorateElement$o(_init$o, 4, "message", _message_dec, TjErrorElement, _message);
 __decoratorMetadata$o(_init$o, TjErrorElement);
-TjErrorElement.styles = [r(style$x)];
+TjErrorElement.styles = [r(style$A)];
 if (!customElements.get(TjErrorElement.is)) {
   customElements.define(TjErrorElement.is, TjErrorElement);
 }
@@ -735,14 +789,14 @@ class TextBlockPreParser {
   }
 }
 var __create$n = Object.create;
-var __defProp$q = Object.defineProperty;
-var __getOwnPropDesc$s = Object.getOwnPropertyDescriptor;
+var __defProp$r = Object.defineProperty;
+var __getOwnPropDesc$w = Object.getOwnPropertyDescriptor;
 var __knownSymbol$n = (name, symbol) => (symbol = Symbol[name]) ? symbol : /* @__PURE__ */ Symbol.for("Symbol." + name);
 var __typeError$n = (msg) => {
   throw TypeError(msg);
 };
-var __defNormalProp$n = (obj, key, value) => key in obj ? __defProp$q(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
-var __name$l = (target, value) => __defProp$q(target, "name", { value, configurable: true });
+var __defNormalProp$n = (obj, key, value) => key in obj ? __defProp$r(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
+var __name$l = (target, value) => __defProp$r(target, "name", { value, configurable: true });
 var __decoratorStart$n = (base) => [, , , __create$n(base?.[__knownSymbol$n("metadata")] ?? null)];
 var __decoratorStrings$n = ["class", "method", "getter", "setter", "accessor", "field", "value", "get", "set"];
 var __expectFn$n = (fn) => fn !== void 0 && typeof fn !== "function" ? __typeError$n("Function expected") : fn;
@@ -756,7 +810,7 @@ var __decorateElement$n = (array, flags, name, decorators, target, extra) => {
   var fn, it, done, ctx, access, k = flags & 7, s = !!(flags & 8), p = !!(flags & 16);
   var j = k > 3 ? array.length + 1 : k ? s ? 1 : 2 : 0, key = __decoratorStrings$n[k + 5];
   var initializers = k > 3 && (array[j - 1] = []), extraInitializers = array[j] || (array[j] = []);
-  var desc = k && (!p && !s && (target = target.prototype), k < 5 && (k > 3 || !p) && __getOwnPropDesc$s(k < 4 ? target : { get [name]() {
+  var desc = k && (!p && !s && (target = target.prototype), k < 5 && (k > 3 || !p) && __getOwnPropDesc$w(k < 4 ? target : { get [name]() {
     return __privateGet$j(this, extra);
   }, set [name](x) {
     return __privateSet$j(this, extra, x);
@@ -774,7 +828,7 @@ var __decorateElement$n = (array, flags, name, decorators, target, extra) => {
     else if (typeof it !== "object" || it === null) __typeError$n("Object expected");
     else __expectFn$n(fn = it.get) && (desc.get = fn), __expectFn$n(fn = it.set) && (desc.set = fn), __expectFn$n(fn = it.init) && initializers.unshift(fn);
   }
-  return k || __decoratorMetadata$n(array, target), desc && __defProp$q(target, name, desc), p ? k ^ 4 ? extra : desc : target;
+  return k || __decoratorMetadata$n(array, target), desc && __defProp$r(target, name, desc), p ? k ^ 4 ? extra : desc : target;
 };
 var __accessCheck$j = (obj, member, msg) => member.has(obj) || __typeError$n("Cannot " + msg);
 var __privateIn$h = (member, obj) => Object(obj) !== obj ? __typeError$n('Cannot use the "in" operator on this value') : member.has(obj);
@@ -1532,13 +1586,13 @@ class ElementObserver {
   }
 }
 var __create$m = Object.create;
-var __defProp$p = Object.defineProperty;
-var __getOwnPropDesc$r = Object.getOwnPropertyDescriptor;
+var __defProp$q = Object.defineProperty;
+var __getOwnPropDesc$v = Object.getOwnPropertyDescriptor;
 var __knownSymbol$m = (name, symbol) => (symbol = Symbol[name]) ? symbol : /* @__PURE__ */ Symbol.for("Symbol." + name);
 var __typeError$m = (msg) => {
   throw TypeError(msg);
 };
-var __defNormalProp$m = (obj, key, value) => key in obj ? __defProp$p(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
+var __defNormalProp$m = (obj, key, value) => key in obj ? __defProp$q(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
 var __decoratorStart$m = (base) => [, , , __create$m(base?.[__knownSymbol$m("metadata")] ?? null)];
 var __decoratorStrings$m = ["class", "method", "getter", "setter", "accessor", "field", "value", "get", "set"];
 var __expectFn$m = (fn) => fn !== void 0 && typeof fn !== "function" ? __typeError$m("Function expected") : fn;
@@ -1552,7 +1606,7 @@ var __decorateElement$m = (array, flags, name, decorators, target, extra) => {
   var it, done, ctx, access, k = flags & 7, s = false, p = false;
   var j = 2, key = __decoratorStrings$m[k + 5];
   var extraInitializers = array[j] || (array[j] = []);
-  var desc = (target = target.prototype, __getOwnPropDesc$r(target, name));
+  var desc = (target = target.prototype, __getOwnPropDesc$v(target, name));
   for (var i2 = decorators.length - 1; i2 >= 0; i2--) {
     ctx = __decoratorContext$m(k, name, done = {}, array[3], extraInitializers);
     {
@@ -1562,7 +1616,7 @@ var __decorateElement$m = (array, flags, name, decorators, target, extra) => {
     it = (0, decorators[i2])(desc[key], ctx), done._ = 1;
     __expectFn$m(it) && (desc[key] = it);
   }
-  return desc && __defProp$p(target, name, desc), target;
+  return desc && __defProp$q(target, name, desc), target;
 };
 var __accessCheck$i = (obj, member, msg) => member.has(obj) || __typeError$m("Cannot " + msg);
 var __privateGet$i = (obj, member, getter) => (__accessCheck$i(obj, member, "read from private field"), member.get(obj));
@@ -1679,16 +1733,18 @@ function nextrap_element(features2 = {}) {
   }
   return constructor;
 }
-const style$w = "/* General Purpose SCSS Reset */\n*,\n*::before,\n*::after {\n  box-sizing: border-box;\n  margin: 0;\n  padding: 0;\n}\n\nhtml,\nbody {\n  height: 100%;\n  width: 100%;\n  -webkit-font-smoothing: antialiased;\n  -moz-osx-font-smoothing: grayscale;\n}\n\nimg,\npicture,\nvideo,\ncanvas,\nsvg {\n  display: block;\n  max-width: 100%;\n}\n\ninput,\nbutton,\ntextarea,\nselect {\n  font: inherit;\n  color: inherit;\n  background: none;\n  border: none;\n  outline: none;\n}\n\ndialog {\n  color: inherit;\n  background: transparent;\n  border: none;\n}\n\na,\ni {\n  color: inherit;\n  text-decoration: none;\n}\n\ntable {\n  border-collapse: collapse;\n  border-spacing: 0;\n}\n\nslot {\n  display: contents;\n}\n\n:host {\n  --container-width: var(--nt-container-width, 100%);\n  --nte-navbar-position: static;\n  --nte-navbar-scroll-threshold: 1;\n  --nte-navbar-top: 0;\n  --nte-navbar-background: Canvas;\n  --nte-navbar-background-at-top: var(--nte-navbar-background);\n  --nte-navbar-shadow: 0 0.25rem 1rem color-mix(in srgb, currentColor 12%, transparent);\n  --nte-navbar-overlay-offset: 0px;\n  display: block;\n  position: var(--nte-navbar-position);\n  inset-block-start: var(--nte-navbar-top);\n  z-index: var(--nt-navbar-z-index, 10);\n  width: 100%;\n  background: var(--nte-navbar-background);\n  transition: background-color 0.2s ease-in-out, box-shadow 0.2s ease-in-out;\n}\n\n:host(.with-shadow) {\n  box-shadow: var(--nte-navbar-shadow);\n}\n\n:host(.with-shadow-on-scroll.is-below-threshold) {\n  box-shadow: var(--nte-navbar-shadow);\n}\n\n:host(.with-transparent-at-top:not(.is-below-threshold)) {\n  background: transparent;\n  box-shadow: none;\n}\n\n:host(.with-overlay-at-top:not(.is-below-threshold)) {\n  margin-block-end: calc(-1 * var(--nte-navbar-overlay-offset));\n}\n\n#navbar {\n  display: block;\n  width: 100%;\n}";
+const style$z = "@layer nt-reset {\n  *,\n  *::before,\n  *::after {\n    box-sizing: border-box;\n  }\n  :where(:not(dialog, [popover])),\n  *::before,\n  *::after {\n    margin: 0;\n    padding: 0;\n  }\n  :where(input, button, textarea, select) {\n    font: inherit;\n    color: inherit;\n  }\n  :where(slot) {\n    display: contents;\n  }\n}";
+const resetStyle = style$z;
+const style$y = ":host {\n  --container-width: var(--nt-container-width, 100%);\n  --nte-navbar-position: static;\n  --nte-navbar-scroll-threshold: 1;\n  --nte-navbar-top: 0;\n  --nte-navbar-background: Canvas;\n  --nte-navbar-background-at-top: var(--nte-navbar-background);\n  --nte-navbar-shadow: 0 0.25rem 1rem color-mix(in srgb, currentColor 12%, transparent);\n  --nte-navbar-overlay-offset: 0px;\n  display: block;\n  position: var(--nte-navbar-position);\n  inset-block-start: var(--nte-navbar-top);\n  z-index: var(--nt-navbar-z-index, 10);\n  width: 100%;\n  background: var(--nte-navbar-background);\n  transition: background-color 0.2s ease-in-out, box-shadow 0.2s ease-in-out;\n}\n\n:host(.with-shadow) {\n  box-shadow: var(--nte-navbar-shadow);\n}\n\n:host(.with-shadow-on-scroll.is-below-threshold) {\n  box-shadow: var(--nte-navbar-shadow);\n}\n\n:host(.with-transparent-at-top:not(.is-below-threshold)) {\n  background: transparent;\n  box-shadow: none;\n}\n\n:host(.with-overlay-at-top:not(.is-below-threshold)) {\n  margin-block-end: calc(-1 * var(--nte-navbar-overlay-offset));\n}\n\n#navbar {\n  display: block;\n  width: 100%;\n}";
 var __create$l = Object.create;
-var __defProp$o = Object.defineProperty;
-var __getOwnPropDesc$q = Object.getOwnPropertyDescriptor;
+var __defProp$p = Object.defineProperty;
+var __getOwnPropDesc$u = Object.getOwnPropertyDescriptor;
 var __knownSymbol$l = (name, symbol) => (symbol = Symbol[name]) ? symbol : /* @__PURE__ */ Symbol.for("Symbol." + name);
 var __typeError$l = (msg) => {
   throw TypeError(msg);
 };
-var __defNormalProp$l = (obj, key, value) => key in obj ? __defProp$o(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
-var __name$k = (target, value) => __defProp$o(target, "name", { value, configurable: true });
+var __defNormalProp$l = (obj, key, value) => key in obj ? __defProp$p(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
+var __name$k = (target, value) => __defProp$p(target, "name", { value, configurable: true });
 var __decoratorStart$l = (base) => [, , , __create$l(base?.[__knownSymbol$l("metadata")] ?? null)];
 var __decoratorStrings$l = ["class", "method", "getter", "setter", "accessor", "field", "value", "get", "set"];
 var __expectFn$l = (fn) => fn !== void 0 && typeof fn !== "function" ? __typeError$l("Function expected") : fn;
@@ -1702,14 +1758,14 @@ var __decorateElement$l = (array, flags, name, decorators, target, extra) => {
   var it, done, ctx, k = flags & 7, p = false;
   var j = 0;
   var extraInitializers = array[j] || (array[j] = []);
-  var desc = k && (target = target.prototype, k < 5 && (k > 3 || !p) && __getOwnPropDesc$q(target, name));
+  var desc = k && (target = target.prototype, k < 5 && (k > 3 || !p) && __getOwnPropDesc$u(target, name));
   __name$k(target, name);
   for (var i2 = decorators.length - 1; i2 >= 0; i2--) {
     ctx = __decoratorContext$l(k, name, done = {}, array[3], extraInitializers);
     it = (0, decorators[i2])(target, ctx), done._ = 1;
     __expectFn$l(it) && (target = it);
   }
-  return __decoratorMetadata$l(array, target), desc && __defProp$o(target, name, desc), p ? k ^ 4 ? extra : desc : target;
+  return __decoratorMetadata$l(array, target), desc && __defProp$p(target, name, desc), p ? k ^ 4 ? extra : desc : target;
 };
 var _NteNavbar_decorators, _init$l, _a$l;
 _NteNavbar_decorators = [t("nte-navbar")];
@@ -1766,21 +1822,21 @@ const _NteNavbar = class _NteNavbar extends (_a$l = nextrap_element({})) {
     return b`<div id="navbar" part="navbar"><slot @slotchange=${this._onSlotChange}></slot></div>`;
   }
 };
-_NteNavbar.styles = [r(style$w)];
+_NteNavbar.styles = [r(resetStyle), r(style$y)];
 let NteNavbar = _NteNavbar;
 _init$l = __decoratorStart$l(_a$l);
 NteNavbar = __decorateElement$l(_init$l, 0, "NteNavbar", _NteNavbar_decorators, NteNavbar);
 __runInitializers$l(_init$l, 1, NteNavbar);
-const style$v = "/* General Purpose SCSS Reset */\n*,\n*::before,\n*::after {\n  box-sizing: border-box;\n  margin: 0;\n  padding: 0;\n}\n\nhtml,\nbody {\n  height: 100%;\n  width: 100%;\n  -webkit-font-smoothing: antialiased;\n  -moz-osx-font-smoothing: grayscale;\n}\n\nimg,\npicture,\nvideo,\ncanvas,\nsvg {\n  display: block;\n  max-width: 100%;\n}\n\ninput,\nbutton,\ntextarea,\nselect {\n  font: inherit;\n  color: inherit;\n  background: none;\n  border: none;\n  outline: none;\n}\n\ndialog {\n  color: inherit;\n  background: transparent;\n  border: none;\n}\n\na,\ni {\n  color: inherit;\n  text-decoration: none;\n}\n\ntable {\n  border-collapse: collapse;\n  border-spacing: 0;\n}\n\nslot {\n  display: contents;\n}\n\n:host {\n  --height: auto;\n  --height-scrolled: var(--height);\n  --background: transparent;\n  --text-color: var(--nt-text);\n  display: block;\n  position: relative;\n  isolation: isolate;\n  width: 100%;\n  block-size: var(--height);\n  max-block-size: var(--height);\n  min-block-size: 0;\n  overflow: clip;\n  color: var(--text-color);\n  background: var(--background);\n  transition: block-size 0.2s ease-in-out, max-block-size 0.2s ease-in-out, opacity 0.2s ease-in-out;\n}\n\n:host(.with-shrink-on-scroll) {\n  max-block-size: var(--height);\n}\n\n:host(.is-navbar-below-threshold.with-shrink-on-scroll) {\n  block-size: var(--height-scrolled);\n  max-block-size: var(--height-scrolled);\n}\n\n:host(.with-collapse-on-scroll),\n:host(.hide-on-scroll) {\n  max-block-size: var(--height);\n}\n\n:host(.is-navbar-below-threshold.with-collapse-on-scroll),\n:host(.is-navbar-below-threshold.hide-on-scroll) {\n  block-size: 0;\n  max-block-size: 0;\n  opacity: 0;\n}\n\n#line {\n  width: 100%;\n  block-size: 100%;\n  min-block-size: 0;\n}\n\n#container {\n  width: min(100%, var(--container-width, var(--nt-container-width, 100%)));\n  block-size: 100%;\n  min-block-size: 0;\n  margin-inline: auto;\n  display: grid;\n  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);\n  align-items: center;\n}\n\n.region {\n  min-width: 0;\n  min-block-size: 0;\n  block-size: 100%;\n  display: flex;\n  align-items: center;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n.region ::slotted(*) {\n  min-width: 0;\n  max-width: 100%;\n  overflow: hidden;\n  text-overflow: ellipsis;\n}\n\n#start {\n  justify-content: flex-start;\n}\n\n#center {\n  justify-content: center;\n  justify-self: center;\n}\n\n#end {\n  justify-content: flex-end;\n}\n\n#container:has(> #center > slot.slot-empty) {\n  display: flex;\n  justify-content: space-between;\n}\n\n#container:has(> #center > slot.slot-empty) #start,\n#container:has(> #center > slot.slot-empty) #end {\n  flex: 0 1 auto;\n}\n\n#container:has(> #center > slot.slot-empty) #center {\n  display: none;\n}\n\n.region:has(> slot.slot-empty) {\n  visibility: hidden;\n  pointer-events: none;\n}";
+const style$x = ":host {\n  --height: auto;\n  --height-scrolled: var(--height);\n  --background: transparent;\n  --text-color: var(--nt-text);\n  display: block;\n  position: relative;\n  isolation: isolate;\n  width: 100%;\n  block-size: var(--height);\n  max-block-size: var(--height);\n  min-block-size: 0;\n  overflow: clip;\n  color: var(--text-color);\n  background: var(--background);\n  transition: block-size 0.2s ease-in-out, max-block-size 0.2s ease-in-out, opacity 0.2s ease-in-out;\n}\n\n:host(.with-shrink-on-scroll) {\n  max-block-size: var(--height);\n}\n\n:host(.is-navbar-below-threshold.with-shrink-on-scroll) {\n  block-size: var(--height-scrolled);\n  max-block-size: var(--height-scrolled);\n}\n\n:host(.with-collapse-on-scroll),\n:host(.hide-on-scroll) {\n  max-block-size: var(--height);\n}\n\n:host(.is-navbar-below-threshold.with-collapse-on-scroll),\n:host(.is-navbar-below-threshold.hide-on-scroll) {\n  block-size: 0;\n  max-block-size: 0;\n  opacity: 0;\n}\n\n#line {\n  width: 100%;\n  block-size: 100%;\n  min-block-size: 0;\n}\n\n#container {\n  width: min(100%, var(--container-width, var(--nt-container-width, 100%)));\n  block-size: 100%;\n  min-block-size: 0;\n  margin-inline: auto;\n  display: grid;\n  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);\n  align-items: center;\n}\n\n.region {\n  min-width: 0;\n  min-block-size: 0;\n  block-size: 100%;\n  display: flex;\n  align-items: center;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n.region ::slotted(*) {\n  min-width: 0;\n  max-width: 100%;\n  overflow: hidden;\n  text-overflow: ellipsis;\n}\n\n#start {\n  justify-content: flex-start;\n}\n\n#center {\n  justify-content: center;\n  justify-self: center;\n}\n\n#end {\n  justify-content: flex-end;\n}\n\n#container:has(> #center > slot.slot-empty) {\n  display: flex;\n  justify-content: space-between;\n}\n\n#container:has(> #center > slot.slot-empty) #start,\n#container:has(> #center > slot.slot-empty) #end {\n  flex: 0 1 auto;\n}\n\n#container:has(> #center > slot.slot-empty) #center {\n  display: none;\n}\n\n.region:has(> slot.slot-empty) {\n  visibility: hidden;\n  pointer-events: none;\n}";
 var __create$k = Object.create;
-var __defProp$n = Object.defineProperty;
-var __getOwnPropDesc$p = Object.getOwnPropertyDescriptor;
+var __defProp$o = Object.defineProperty;
+var __getOwnPropDesc$t = Object.getOwnPropertyDescriptor;
 var __knownSymbol$k = (name, symbol) => (symbol = Symbol[name]) ? symbol : /* @__PURE__ */ Symbol.for("Symbol." + name);
 var __typeError$k = (msg) => {
   throw TypeError(msg);
 };
-var __defNormalProp$k = (obj, key, value) => key in obj ? __defProp$n(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
-var __name$j = (target, value) => __defProp$n(target, "name", { value, configurable: true });
+var __defNormalProp$k = (obj, key, value) => key in obj ? __defProp$o(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
+var __name$j = (target, value) => __defProp$o(target, "name", { value, configurable: true });
 var __decoratorStart$k = (base) => [, , , __create$k(base?.[__knownSymbol$k("metadata")] ?? null)];
 var __decoratorStrings$k = ["class", "method", "getter", "setter", "accessor", "field", "value", "get", "set"];
 var __expectFn$k = (fn) => fn !== void 0 && typeof fn !== "function" ? __typeError$k("Function expected") : fn;
@@ -1794,14 +1850,14 @@ var __decorateElement$k = (array, flags, name, decorators, target, extra) => {
   var it, done, ctx, k = flags & 7, p = false;
   var j = 0;
   var extraInitializers = array[j] || (array[j] = []);
-  var desc = k && (target = target.prototype, k < 5 && (k > 3 || !p) && __getOwnPropDesc$p(target, name));
+  var desc = k && (target = target.prototype, k < 5 && (k > 3 || !p) && __getOwnPropDesc$t(target, name));
   __name$j(target, name);
   for (var i2 = decorators.length - 1; i2 >= 0; i2--) {
     ctx = __decoratorContext$k(k, name, done = {}, array[3], extraInitializers);
     it = (0, decorators[i2])(target, ctx), done._ = 1;
     __expectFn$k(it) && (target = it);
   }
-  return __decoratorMetadata$k(array, target), desc && __defProp$n(target, name, desc), p ? k ^ 4 ? extra : desc : target;
+  return __decoratorMetadata$k(array, target), desc && __defProp$o(target, name, desc), p ? k ^ 4 ? extra : desc : target;
 };
 var _NteNavbarLine_decorators, _init$k, _a$k;
 _NteNavbarLine_decorators = [t("nte-navbar-line")];
@@ -1823,21 +1879,21 @@ const _NteNavbarLine = class _NteNavbarLine extends (_a$k = nextrap_element({ sl
     `;
   }
 };
-_NteNavbarLine.styles = [r(style$v)];
+_NteNavbarLine.styles = [r(resetStyle), r(style$x)];
 let NteNavbarLine = _NteNavbarLine;
 _init$k = __decoratorStart$k(_a$k);
 NteNavbarLine = __decorateElement$k(_init$k, 0, "NteNavbarLine", _NteNavbarLine_decorators, NteNavbarLine);
 __runInitializers$k(_init$k, 1, NteNavbarLine);
-const style$u = "/* General Purpose SCSS Reset */\n*,\n*::before,\n*::after {\n  box-sizing: border-box;\n  margin: 0;\n  padding: 0;\n}\n\nhtml,\nbody {\n  height: 100%;\n  width: 100%;\n  -webkit-font-smoothing: antialiased;\n  -moz-osx-font-smoothing: grayscale;\n}\n\nimg,\npicture,\nvideo,\ncanvas,\nsvg {\n  display: block;\n  max-width: 100%;\n}\n\ninput,\nbutton,\ntextarea,\nselect {\n  font: inherit;\n  color: inherit;\n  background: none;\n  border: none;\n  outline: none;\n}\n\ndialog {\n  color: inherit;\n  background: transparent;\n  border: none;\n}\n\na,\ni {\n  color: inherit;\n  text-decoration: none;\n}\n\ntable {\n  border-collapse: collapse;\n  border-spacing: 0;\n}\n\nslot {\n  display: contents;\n}\n\n:host {\n  --nte-nav-flow: row;\n  --nte-nav-align: stretch;\n  --nte-nav-justify: flex-start;\n  --nte-nav-gap: 0;\n  --nte-nav-item-gap: 0.5rem;\n  --nte-nav-submenu-gap: 0.25rem;\n  --nte-nav-submenu-min-inline-size: 12rem;\n  --nte-nav-submenu-inline-size: max(100%, var(--nte-nav-submenu-min-inline-size));\n  --nte-nav-submenu-max-block-size: min(70vh, 32rem);\n  --nte-nav-submenu-position: absolute;\n  --nte-nav-submenu-inset-block-start: 100%;\n  --nte-nav-submenu-inset-inline-start: 0;\n  --nte-nav-nested-submenu-inset-block-start: 0;\n  --nte-nav-nested-submenu-inset-inline-start: 100%;\n  --nte-nav-submenu-position-area: block-end span-inline-end;\n  --nte-nav-nested-submenu-position-area: inline-end span-block-end;\n  --nte-nav-submenu-enter-transform: translateY(-0.35rem);\n  --nte-nav-nested-submenu-enter-transform: translateX(-0.35rem);\n  --nte-nav-transition-duration: 160ms;\n  display: block;\n  inline-size: fit-content;\n  max-inline-size: 100%;\n}\n\n#nav {\n  display: block;\n}\n\n#list {\n  display: flex;\n  flex-flow: var(--nte-nav-flow) nowrap;\n  align-items: var(--nte-nav-align);\n  justify-content: var(--nte-nav-justify);\n  gap: var(--nte-nav-gap);\n  min-inline-size: 0;\n}\n\n#list > slot {\n  display: contents;\n}";
+const style$w = ":host {\n  --nte-nav-flow: row;\n  --nte-nav-align: stretch;\n  --nte-nav-justify: flex-start;\n  --nte-nav-gap: 0;\n  --nte-nav-item-gap: 0.5rem;\n  --nte-nav-submenu-gap: 0.25rem;\n  --nte-nav-submenu-min-inline-size: 12rem;\n  --nte-nav-submenu-inline-size: max(100%, var(--nte-nav-submenu-min-inline-size));\n  --nte-nav-submenu-max-block-size: min(70vh, 32rem);\n  --nte-nav-submenu-position: absolute;\n  --nte-nav-submenu-inset-block-start: 100%;\n  --nte-nav-submenu-inset-inline-start: 0;\n  --nte-nav-nested-submenu-inset-block-start: 0;\n  --nte-nav-nested-submenu-inset-inline-start: 100%;\n  --nte-nav-submenu-position-area: block-end span-inline-end;\n  --nte-nav-nested-submenu-position-area: inline-end span-block-end;\n  --nte-nav-submenu-enter-transform: translateY(-0.35rem);\n  --nte-nav-nested-submenu-enter-transform: translateX(-0.35rem);\n  --nte-nav-transition-duration: 160ms;\n  display: block;\n  inline-size: fit-content;\n  max-inline-size: 100%;\n}\n\n#nav {\n  display: block;\n}\n\n#list {\n  display: flex;\n  flex-flow: var(--nte-nav-flow) nowrap;\n  align-items: var(--nte-nav-align);\n  justify-content: var(--nte-nav-justify);\n  gap: var(--nte-nav-gap);\n  min-inline-size: 0;\n}\n\n#list > slot {\n  display: contents;\n}";
 var __create$j = Object.create;
-var __defProp$m = Object.defineProperty;
-var __getOwnPropDesc$o = Object.getOwnPropertyDescriptor;
+var __defProp$n = Object.defineProperty;
+var __getOwnPropDesc$s = Object.getOwnPropertyDescriptor;
 var __knownSymbol$j = (name, symbol) => (symbol = Symbol[name]) ? symbol : /* @__PURE__ */ Symbol.for("Symbol." + name);
 var __typeError$j = (msg) => {
   throw TypeError(msg);
 };
-var __defNormalProp$j = (obj, key, value) => key in obj ? __defProp$m(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
-var __name$i = (target, value) => __defProp$m(target, "name", { value, configurable: true });
+var __defNormalProp$j = (obj, key, value) => key in obj ? __defProp$n(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
+var __name$i = (target, value) => __defProp$n(target, "name", { value, configurable: true });
 var __decoratorStart$j = (base) => [, , , __create$j(base?.[__knownSymbol$j("metadata")] ?? null)];
 var __decoratorStrings$j = ["class", "method", "getter", "setter", "accessor", "field", "value", "get", "set"];
 var __expectFn$j = (fn) => fn !== void 0 && typeof fn !== "function" ? __typeError$j("Function expected") : fn;
@@ -1851,7 +1907,7 @@ var __decorateElement$j = (array, flags, name, decorators, target, extra) => {
   var fn, it, done, ctx, access, k = flags & 7, s = !!(flags & 8), p = !!(flags & 16);
   var j = k > 3 ? array.length + 1 : k ? s ? 1 : 2 : 0, key = __decoratorStrings$j[k + 5];
   var initializers = k > 3 && (array[j - 1] = []), extraInitializers = array[j] || (array[j] = []);
-  var desc = k && (!p && !s && (target = target.prototype), k < 5 && (k > 3 || !p) && __getOwnPropDesc$o(k < 4 ? target : { get [name]() {
+  var desc = k && (!p && !s && (target = target.prototype), k < 5 && (k > 3 || !p) && __getOwnPropDesc$s(k < 4 ? target : { get [name]() {
     return __privateGet$h(this, extra);
   }, set [name](x) {
     return __privateSet$h(this, extra, x);
@@ -1869,7 +1925,7 @@ var __decorateElement$j = (array, flags, name, decorators, target, extra) => {
     else if (typeof it !== "object" || it === null) __typeError$j("Object expected");
     else __expectFn$j(fn = it.get) && (desc.get = fn), __expectFn$j(fn = it.set) && (desc.set = fn), __expectFn$j(fn = it.init) && initializers.unshift(fn);
   }
-  return k || __decoratorMetadata$j(array, target), desc && __defProp$m(target, name, desc), p ? k ^ 4 ? extra : desc : target;
+  return k || __decoratorMetadata$j(array, target), desc && __defProp$n(target, name, desc), p ? k ^ 4 ? extra : desc : target;
 };
 var __accessCheck$h = (obj, member, msg) => member.has(obj) || __typeError$j("Cannot " + msg);
 var __privateIn$g = (member, obj) => Object(obj) !== obj ? __typeError$j('Cannot use the "in" operator on this value') : member.has(obj);
@@ -1908,18 +1964,18 @@ _init$j = __decoratorStart$j(_a$j);
 _ariaLabel = /* @__PURE__ */ new WeakMap();
 __decorateElement$j(_init$j, 4, "ariaLabel", _ariaLabel_dec, NteNav, _ariaLabel);
 NteNav = __decorateElement$j(_init$j, 0, "NteNav", _NteNav_decorators, NteNav);
-NteNav.styles = [r(style$u)];
+NteNav.styles = [r(resetStyle), r(style$w)];
 __runInitializers$j(_init$j, 1, NteNav);
-const style$t = "/* General Purpose SCSS Reset */\n*,\n*::before,\n*::after {\n  box-sizing: border-box;\n  margin: 0;\n  padding: 0;\n}\n\nhtml,\nbody {\n  height: 100%;\n  width: 100%;\n  -webkit-font-smoothing: antialiased;\n  -moz-osx-font-smoothing: grayscale;\n}\n\nimg,\npicture,\nvideo,\ncanvas,\nsvg {\n  display: block;\n  max-width: 100%;\n}\n\ninput,\nbutton,\ntextarea,\nselect {\n  font: inherit;\n  color: inherit;\n  background: none;\n  border: none;\n  outline: none;\n}\n\ndialog {\n  color: inherit;\n  background: transparent;\n  border: none;\n}\n\na,\ni {\n  color: inherit;\n  text-decoration: none;\n}\n\ntable {\n  border-collapse: collapse;\n  border-spacing: 0;\n}\n\nslot {\n  display: contents;\n}\n\nslot.slot-empty {\n  display: none !important;\n}\n\n:host {\n  --order: 0;\n  display: block;\n  position: relative;\n  order: var(--order);\n  min-inline-size: 0;\n}\n\n#link,\n#text,\n#disclosure,\n#toggle {\n  display: flex;\n  align-items: center;\n}\n\n#item {\n  display: grid;\n  grid-template-columns: minmax(0, 1fr) auto;\n  align-items: stretch;\n  min-block-size: 100%;\n}\n\n#details {\n  display: contents;\n}\n\n#link,\n#text,\n#disclosure {\n  flex: 1 1 auto;\n  min-inline-size: 0;\n  gap: var(--nte-nav-item-gap);\n}\n\n#label {\n  min-inline-size: 0;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n#link,\n#text,\n#disclosure {\n  grid-column: 1/-1;\n  grid-row: 1;\n}\n\n#item:has(#toggle) > #link {\n  grid-column: 1;\n}\n\n#toggle {\n  grid-column: 2;\n  grid-row: 1;\n  flex: 0 0 auto;\n  justify-content: center;\n}\n\n#disclosure,\n#toggle {\n  anchor-name: --nte-nav-submenu-anchor;\n  list-style: none;\n}\n\n#disclosure::-webkit-details-marker,\n#toggle::-webkit-details-marker {\n  display: none;\n}\n\n#icon:has(> slot.slot-empty) {\n  display: none !important;\n}\n\n#icon,\n#indicator {\n  flex: 0 0 auto;\n}\n\n#indicator {\n  inline-size: 1em;\n  block-size: 1em;\n  transition: transform var(--nte-nav-transition-duration) ease;\n}\n\n#details[open] #indicator,\n#item:has(#submenu:popover-open) #indicator {\n  transform: rotate(180deg);\n}\n\n#submenu {\n  z-index: 10;\n  display: grid;\n  grid-column: 1/-1;\n  grid-row: 2;\n  grid-template-rows: 0fr;\n  inline-size: var(--nte-nav-submenu-inline-size);\n  min-inline-size: var(--nte-nav-submenu-min-inline-size);\n  max-block-size: var(--nte-nav-submenu-max-block-size);\n  margin: 0;\n  padding: 0;\n  overflow: hidden;\n  position: var(--nte-nav-submenu-position);\n  inset-block-start: var(--nte-nav-submenu-inset-block-start);\n  inset-inline-start: var(--nte-nav-submenu-inset-inline-start);\n  opacity: 0;\n  transform: var(--nte-nav-submenu-enter-transform);\n  visibility: hidden;\n  pointer-events: none;\n  transition: grid-template-rows var(--nte-nav-transition-duration) ease, opacity var(--nte-nav-transition-duration) ease, transform var(--nte-nav-transition-duration) ease, visibility var(--nte-nav-transition-duration) allow-discrete;\n}\n\n#details[open] #submenu {\n  grid-template-rows: 1fr;\n  margin-block-start: var(--nte-nav-submenu-gap);\n  opacity: 1;\n  transform: none;\n  visibility: visible;\n  pointer-events: auto;\n}\n\n#submenu[popover] {\n  inline-size: max-content;\n  max-inline-size: calc(100vw - 2rem);\n  margin: var(--nte-nav-submenu-gap) 0 0;\n  overflow: hidden;\n  position: fixed;\n  position-anchor: --nte-nav-submenu-anchor;\n  position-area: var(--nte-nav-submenu-position-area);\n  position-try-fallbacks: flip-block, flip-inline;\n  inset: auto;\n  transition: opacity var(--nte-nav-transition-duration) ease, transform var(--nte-nav-transition-duration) ease, display var(--nte-nav-transition-duration) allow-discrete, overlay var(--nte-nav-transition-duration) allow-discrete;\n}\n\n@supports (inline-size: anchor-size(inline)) {\n  #submenu[popover] {\n    inline-size: max(anchor-size(inline), var(--nte-nav-submenu-min-inline-size));\n  }\n}\n#submenu[popover]:not(:popover-open) {\n  display: none;\n}\n\n#submenu[popover]:popover-open {\n  display: grid;\n  grid-template-rows: 1fr;\n  opacity: 1;\n  transform: none;\n  visibility: visible;\n  pointer-events: auto;\n}\n\n@starting-style {\n  #submenu[popover]:popover-open {\n    opacity: 0;\n    transform: var(--nte-nav-submenu-enter-transform);\n  }\n}\n#submenu-inner {\n  min-block-size: 0;\n  overflow: auto;\n}\n\n#submenu slot {\n  display: flex;\n  flex-direction: column;\n  align-items: stretch;\n}\n\n#submenu slot::slotted(nte-nav-item) {\n  --nte-nav-submenu-inset-block-start: var(--nte-nav-nested-submenu-inset-block-start);\n  --nte-nav-submenu-inset-inline-start: var(--nte-nav-nested-submenu-inset-inline-start);\n  --nte-nav-submenu-position-area: var(--nte-nav-nested-submenu-position-area);\n  --nte-nav-submenu-enter-transform: var(--nte-nav-nested-submenu-enter-transform);\n}\n\n@media (prefers-reduced-motion: reduce) {\n  #indicator,\n  #submenu {\n    transition-duration: 0.01ms;\n  }\n}";
+const style$v = "#link {\n  color: inherit;\n  text-decoration: none;\n}\n\nbutton {\n  background: none;\n  border: none;\n}\n\nslot.slot-empty {\n  display: none !important;\n}\n\n:host {\n  --order: 0;\n  display: block;\n  position: relative;\n  order: var(--order);\n  min-inline-size: 0;\n}\n\n#link,\n#text,\n#disclosure,\n#toggle {\n  display: flex;\n  align-items: center;\n}\n\n#item {\n  display: grid;\n  grid-template-columns: minmax(0, 1fr) auto;\n  align-items: stretch;\n  min-block-size: 100%;\n}\n\n#details {\n  display: contents;\n}\n\n#link,\n#text,\n#disclosure {\n  flex: 1 1 auto;\n  min-inline-size: 0;\n  gap: var(--nte-nav-item-gap);\n}\n\n#label {\n  min-inline-size: 0;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n#link,\n#text,\n#disclosure {\n  grid-column: 1/-1;\n  grid-row: 1;\n}\n\n#item:has(#toggle) > #link {\n  grid-column: 1;\n}\n\n#toggle {\n  grid-column: 2;\n  grid-row: 1;\n  flex: 0 0 auto;\n  justify-content: center;\n}\n\n#disclosure,\n#toggle {\n  anchor-name: --nte-nav-submenu-anchor;\n  list-style: none;\n}\n\n#disclosure::-webkit-details-marker,\n#toggle::-webkit-details-marker {\n  display: none;\n}\n\n#icon:has(> slot.slot-empty) {\n  display: none !important;\n}\n\n#icon,\n#indicator {\n  flex: 0 0 auto;\n}\n\n#indicator {\n  inline-size: 1em;\n  block-size: 1em;\n  transition: transform var(--nte-nav-transition-duration) ease;\n}\n\n#details[open] #indicator,\n#item:has(#submenu:popover-open) #indicator {\n  transform: rotate(180deg);\n}\n\n#submenu {\n  z-index: 10;\n  display: grid;\n  grid-column: 1/-1;\n  grid-row: 2;\n  grid-template-rows: 0fr;\n  inline-size: var(--nte-nav-submenu-inline-size);\n  min-inline-size: var(--nte-nav-submenu-min-inline-size);\n  max-block-size: var(--nte-nav-submenu-max-block-size);\n  margin: 0;\n  padding: 0;\n  overflow: hidden;\n  position: var(--nte-nav-submenu-position);\n  inset-block-start: var(--nte-nav-submenu-inset-block-start);\n  inset-inline-start: var(--nte-nav-submenu-inset-inline-start);\n  opacity: 0;\n  transform: var(--nte-nav-submenu-enter-transform);\n  visibility: hidden;\n  pointer-events: none;\n  transition: grid-template-rows var(--nte-nav-transition-duration) ease, opacity var(--nte-nav-transition-duration) ease, transform var(--nte-nav-transition-duration) ease, visibility var(--nte-nav-transition-duration) allow-discrete;\n}\n\n#details[open] #submenu {\n  grid-template-rows: 1fr;\n  margin-block-start: var(--nte-nav-submenu-gap);\n  opacity: 1;\n  transform: none;\n  visibility: visible;\n  pointer-events: auto;\n}\n\n#submenu[popover] {\n  inline-size: max-content;\n  max-inline-size: calc(100vw - 2rem);\n  margin: var(--nte-nav-submenu-gap) 0 0;\n  overflow: hidden;\n  position: fixed;\n  position-anchor: --nte-nav-submenu-anchor;\n  position-area: var(--nte-nav-submenu-position-area);\n  position-try-fallbacks: flip-block, flip-inline;\n  inset: auto;\n  transition: opacity var(--nte-nav-transition-duration) ease, transform var(--nte-nav-transition-duration) ease, display var(--nte-nav-transition-duration) allow-discrete, overlay var(--nte-nav-transition-duration) allow-discrete;\n}\n\n@supports (inline-size: anchor-size(inline)) {\n  #submenu[popover] {\n    inline-size: max(anchor-size(inline), var(--nte-nav-submenu-min-inline-size));\n  }\n}\n#submenu[popover]:not(:popover-open) {\n  display: none;\n}\n\n#submenu[popover]:popover-open {\n  display: grid;\n  grid-template-rows: 1fr;\n  opacity: 1;\n  transform: none;\n  visibility: visible;\n  pointer-events: auto;\n}\n\n@starting-style {\n  #submenu[popover]:popover-open {\n    opacity: 0;\n    transform: var(--nte-nav-submenu-enter-transform);\n  }\n}\n#submenu-inner {\n  min-block-size: 0;\n  overflow: auto;\n}\n\n#submenu slot {\n  display: flex;\n  flex-direction: column;\n  align-items: stretch;\n}\n\n#submenu slot::slotted(nte-nav-item) {\n  --nte-nav-submenu-inset-block-start: var(--nte-nav-nested-submenu-inset-block-start);\n  --nte-nav-submenu-inset-inline-start: var(--nte-nav-nested-submenu-inset-inline-start);\n  --nte-nav-submenu-position-area: var(--nte-nav-nested-submenu-position-area);\n  --nte-nav-submenu-enter-transform: var(--nte-nav-nested-submenu-enter-transform);\n}\n\n@media (prefers-reduced-motion: reduce) {\n  #indicator,\n  #submenu {\n    transition-duration: 0.01ms;\n  }\n}\nsvg {\n  display: block;\n  max-width: 100%;\n}";
 var __create$i = Object.create;
-var __defProp$l = Object.defineProperty;
-var __getOwnPropDesc$n = Object.getOwnPropertyDescriptor;
+var __defProp$m = Object.defineProperty;
+var __getOwnPropDesc$r = Object.getOwnPropertyDescriptor;
 var __knownSymbol$i = (name, symbol) => (symbol = Symbol[name]) ? symbol : /* @__PURE__ */ Symbol.for("Symbol." + name);
 var __typeError$i = (msg) => {
   throw TypeError(msg);
 };
-var __defNormalProp$i = (obj, key, value) => key in obj ? __defProp$l(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
-var __name$h = (target, value) => __defProp$l(target, "name", { value, configurable: true });
+var __defNormalProp$i = (obj, key, value) => key in obj ? __defProp$m(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
+var __name$h = (target, value) => __defProp$m(target, "name", { value, configurable: true });
 var __decoratorStart$i = (base) => [, , , __create$i(base?.[__knownSymbol$i("metadata")] ?? null)];
 var __decoratorStrings$i = ["class", "method", "getter", "setter", "accessor", "field", "value", "get", "set"];
 var __expectFn$i = (fn) => fn !== void 0 && typeof fn !== "function" ? __typeError$i("Function expected") : fn;
@@ -1933,7 +1989,7 @@ var __decorateElement$i = (array, flags, name, decorators, target, extra) => {
   var fn, it, done, ctx, access, k = flags & 7, s = !!(flags & 8), p = !!(flags & 16);
   var j = k > 3 ? array.length + 1 : k ? s ? 1 : 2 : 0, key = __decoratorStrings$i[k + 5];
   var initializers = k > 3 && (array[j - 1] = []), extraInitializers = array[j] || (array[j] = []);
-  var desc = k && (!p && !s && (target = target.prototype), k < 5 && (k > 3 || !p) && __getOwnPropDesc$n(k < 4 ? target : { get [name]() {
+  var desc = k && (!p && !s && (target = target.prototype), k < 5 && (k > 3 || !p) && __getOwnPropDesc$r(k < 4 ? target : { get [name]() {
     return __privateGet$g(this, extra);
   }, set [name](x) {
     return __privateSet$g(this, extra, x);
@@ -1951,7 +2007,7 @@ var __decorateElement$i = (array, flags, name, decorators, target, extra) => {
     else if (typeof it !== "object" || it === null) __typeError$i("Object expected");
     else __expectFn$i(fn = it.get) && (desc.get = fn), __expectFn$i(fn = it.set) && (desc.set = fn), __expectFn$i(fn = it.init) && initializers.unshift(fn);
   }
-  return k || __decoratorMetadata$i(array, target), desc && __defProp$l(target, name, desc), p ? k ^ 4 ? extra : desc : target;
+  return k || __decoratorMetadata$i(array, target), desc && __defProp$m(target, name, desc), p ? k ^ 4 ? extra : desc : target;
 };
 var __accessCheck$g = (obj, member, msg) => member.has(obj) || __typeError$i("Cannot " + msg);
 var __privateIn$f = (member, obj) => Object(obj) !== obj ? __typeError$i('Cannot use the "in" operator on this value') : member.has(obj);
@@ -2119,7 +2175,7 @@ __decorateElement$i(_init$i, 4, "submenuLabel", _submenuLabel_dec, NteNavItem, _
 __decorateElement$i(_init$i, 4, "_hasSubmenu", __hasSubmenu_dec, NteNavItem, __hasSubmenu);
 __decorateElement$i(_init$i, 4, "_labelText", __labelText_dec, NteNavItem, __labelText);
 NteNavItem = __decorateElement$i(_init$i, 0, "NteNavItem", _NteNavItem_decorators, NteNavItem);
-NteNavItem.styles = [r(style$t)];
+NteNavItem.styles = [r(resetStyle), r(style$v)];
 __runInitializers$i(_init$i, 1, NteNavItem);
 class Debouncer {
   /**
@@ -2251,16 +2307,16 @@ _NtSimpleElement.DEFINITION = {
   attributes: {}
 };
 let NtSimpleElement = _NtSimpleElement;
-const style$s = ":host {\n  --size: 2.75rem;\n  --color: var(--nt-text, black);\n  --color-hover: var(--color);\n  --width: max(2px, calc(var(--size) / 11));\n  --bar-width: 62%;\n  --transition-duration: 200ms;\n  display: inline-block;\n  inline-size: var(--size);\n  block-size: var(--size);\n  min-inline-size: 44px;\n  min-block-size: 44px;\n}\n\n#button {\n  padding: 0;\n  inline-size: 100%;\n  block-size: 100%;\n  cursor: pointer;\n}\n\n.hamburger {\n  display: block;\n  appearance: none;\n  border: 0 none;\n  background: none;\n  position: relative;\n  color: var(--color);\n  touch-action: manipulation;\n}\n.hamburger:hover {\n  color: var(--color-hover);\n}\n.hamburger:focus-visible {\n  outline: 2px solid currentColor;\n  outline-offset: 2px;\n}\n.hamburger:disabled {\n  cursor: not-allowed;\n  opacity: 0.5;\n}\n\n:host([open]) .hamburger .bar:nth-of-type(1) {\n  transform: translate(-50%, -50%) rotate(45deg);\n}\n:host([open]) .hamburger .bar:nth-of-type(2) {\n  opacity: 0;\n}\n:host([open]) .hamburger .bar:nth-of-type(3) {\n  transform: translate(-50%, -50%) rotate(-45deg);\n}\n\n:host(:focus-within) .hamburger {\n  outline: 2px solid currentColor;\n  outline-offset: -2px;\n  border-radius: var(--nt-border-radius, 0.375rem);\n}\n\n:host(:not([open])) #button:hover .bar:nth-of-type(1) {\n  transform: translate(-50%, calc(-50% - var(--size) * 0.22));\n}\n:host(:not([open])) #button:hover .bar:nth-of-type(2) {\n  transform: translate(-50%, -50%);\n}\n:host(:not([open])) #button:hover .bar:nth-of-type(3) {\n  transform: translate(-50%, calc(-50% + var(--size) * 0.22));\n}\n\n.bar {\n  position: absolute;\n  inset-block-start: 50%;\n  inset-inline-start: 50%;\n  inline-size: var(--bar-width);\n  block-size: var(--width);\n  border-radius: var(--width);\n  background-color: currentColor;\n  transition: transform var(--transition-duration) ease, opacity var(--transition-duration) ease;\n}\n.bar:nth-of-type(1) {\n  transform: translate(-50%, calc(-50% - var(--size) * 0.18));\n}\n.bar:nth-of-type(2) {\n  transform: translate(-50%, -50%);\n}\n.bar:nth-of-type(3) {\n  transform: translate(-50%, calc(-50% + var(--size) * 0.18));\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .bar {\n    transition-duration: 0.01ms;\n  }\n}";
+const style$u = ":host {\n  --size: 2.75rem;\n  --color: var(--nt-text, black);\n  --color-hover: var(--color);\n  --width: max(2px, calc(var(--size) / 11));\n  --bar-width: 62%;\n  --transition-duration: 200ms;\n  display: inline-block;\n  inline-size: var(--size);\n  block-size: var(--size);\n  min-inline-size: 44px;\n  min-block-size: 44px;\n}\n\n#button {\n  padding: 0;\n  inline-size: 100%;\n  block-size: 100%;\n  cursor: pointer;\n}\n\n.hamburger {\n  display: block;\n  appearance: none;\n  border: 0 none;\n  background: none;\n  position: relative;\n  color: var(--color);\n  touch-action: manipulation;\n}\n.hamburger:hover {\n  color: var(--color-hover);\n}\n.hamburger:focus-visible {\n  outline: 2px solid currentColor;\n  outline-offset: 2px;\n}\n.hamburger:disabled {\n  cursor: not-allowed;\n  opacity: 0.5;\n}\n\n:host([open]) .hamburger .bar:nth-of-type(1) {\n  transform: translate(-50%, -50%) rotate(45deg);\n}\n:host([open]) .hamburger .bar:nth-of-type(2) {\n  opacity: 0;\n}\n:host([open]) .hamburger .bar:nth-of-type(3) {\n  transform: translate(-50%, -50%) rotate(-45deg);\n}\n\n:host(:focus-within) .hamburger {\n  outline: 2px solid currentColor;\n  outline-offset: -2px;\n  border-radius: var(--nt-border-radius, 0.375rem);\n}\n\n:host(:not([open])) #button:hover .bar:nth-of-type(1) {\n  transform: translate(-50%, calc(-50% - var(--size) * 0.22));\n}\n:host(:not([open])) #button:hover .bar:nth-of-type(2) {\n  transform: translate(-50%, -50%);\n}\n:host(:not([open])) #button:hover .bar:nth-of-type(3) {\n  transform: translate(-50%, calc(-50% + var(--size) * 0.22));\n}\n\n.bar {\n  position: absolute;\n  inset-block-start: 50%;\n  inset-inline-start: 50%;\n  inline-size: var(--bar-width);\n  block-size: var(--width);\n  border-radius: var(--width);\n  background-color: currentColor;\n  transition: transform var(--transition-duration) ease, opacity var(--transition-duration) ease;\n}\n.bar:nth-of-type(1) {\n  transform: translate(-50%, calc(-50% - var(--size) * 0.18));\n}\n.bar:nth-of-type(2) {\n  transform: translate(-50%, -50%);\n}\n.bar:nth-of-type(3) {\n  transform: translate(-50%, calc(-50% + var(--size) * 0.18));\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .bar {\n    transition-duration: 0.01ms;\n  }\n}";
 var __create$h = Object.create;
-var __defProp$k = Object.defineProperty;
-var __getOwnPropDesc$m = Object.getOwnPropertyDescriptor;
+var __defProp$l = Object.defineProperty;
+var __getOwnPropDesc$q = Object.getOwnPropertyDescriptor;
 var __knownSymbol$h = (name, symbol) => (symbol = Symbol[name]) ? symbol : /* @__PURE__ */ Symbol.for("Symbol." + name);
 var __typeError$h = (msg) => {
   throw TypeError(msg);
 };
-var __defNormalProp$h = (obj, key, value) => key in obj ? __defProp$k(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
-var __name$g = (target, value) => __defProp$k(target, "name", { value, configurable: true });
+var __defNormalProp$h = (obj, key, value) => key in obj ? __defProp$l(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
+var __name$g = (target, value) => __defProp$l(target, "name", { value, configurable: true });
 var __decoratorStart$h = (base) => [, , , __create$h(base?.[__knownSymbol$h("metadata")] ?? null)];
 var __decoratorStrings$h = ["class", "method", "getter", "setter", "accessor", "field", "value", "get", "set"];
 var __expectFn$h = (fn) => fn !== void 0 && typeof fn !== "function" ? __typeError$h("Function expected") : fn;
@@ -2274,7 +2330,7 @@ var __decorateElement$h = (array, flags, name, decorators, target, extra) => {
   var fn, it, done, ctx, access, k = flags & 7, s = !!(flags & 8), p = !!(flags & 16);
   var j = k > 3 ? array.length + 1 : k ? s ? 1 : 2 : 0, key = __decoratorStrings$h[k + 5];
   var initializers = k > 3 && (array[j - 1] = []), extraInitializers = array[j] || (array[j] = []);
-  var desc = k && (!p && !s && (target = target.prototype), k < 5 && (k > 3 || !p) && __getOwnPropDesc$m(k < 4 ? target : { get [name]() {
+  var desc = k && (!p && !s && (target = target.prototype), k < 5 && (k > 3 || !p) && __getOwnPropDesc$q(k < 4 ? target : { get [name]() {
     return __privateGet$f(this, extra);
   }, set [name](x) {
     return __privateSet$f(this, extra, x);
@@ -2292,7 +2348,7 @@ var __decorateElement$h = (array, flags, name, decorators, target, extra) => {
     else if (typeof it !== "object" || it === null) __typeError$h("Object expected");
     else __expectFn$h(fn = it.get) && (desc.get = fn), __expectFn$h(fn = it.set) && (desc.set = fn), __expectFn$h(fn = it.init) && initializers.unshift(fn);
   }
-  return k || __decoratorMetadata$h(array, target), desc && __defProp$k(target, name, desc), p ? k ^ 4 ? extra : desc : target;
+  return k || __decoratorMetadata$h(array, target), desc && __defProp$l(target, name, desc), p ? k ^ 4 ? extra : desc : target;
 };
 var __accessCheck$f = (obj, member, msg) => member.has(obj) || __typeError$h("Cannot " + msg);
 var __privateIn$e = (member, obj) => Object(obj) !== obj ? __typeError$h('Cannot use the "in" operator on this value') : member.has(obj);
@@ -2371,20 +2427,18 @@ __decorateElement$h(_init$h, 4, "disabled", _disabled_dec$1, NteBurger, _disable
 __decorateElement$h(_init$h, 4, "dataGroupName", _dataGroupName_dec, NteBurger, _dataGroupName);
 __decorateElement$h(_init$h, 1, "listenEvents", _listenEvents_dec, NteBurger);
 NteBurger = __decorateElement$h(_init$h, 0, "NteBurger", _NteBurger_decorators, NteBurger);
-NteBurger.styles = [r(style$s)];
+NteBurger.styles = [r(style$u)];
 __runInitializers$h(_init$h, 1, NteBurger);
-const style$r = "";
-const resetStyle = style$r;
-const style$q = ':host {\n  --nte-offcanvas-placement: right;\n  --nte-offcanvas-mode: overlay;\n  --nte-offcanvas-modal: 1;\n  --nte-offcanvas-width: var(--width, 33vw);\n  --nte-offcanvas-min-width: var(--min-width, 250px);\n  --nte-offcanvas-max-width: var(--max-width, 400px);\n  --nte-offcanvas-height: auto;\n  --nte-offcanvas-max-height: 100dvh;\n  --nte-offcanvas-transition-duration: var(--transition-duration, 240ms);\n  --nte-offcanvas-transition-easing: cubic-bezier(0.2, 0.8, 0.2, 1);\n  --nte-offcanvas-backdrop-blur: 4px;\n  --nte-offcanvas-close-display: flex;\n  display: contents;\n}\n\n#dialog {\n  position: fixed;\n  inset: auto;\n  margin: 0;\n  padding: 0;\n  border: 0;\n  overflow: hidden;\n  box-sizing: border-box;\n  max-width: none;\n  max-height: none;\n  color: inherit;\n  z-index: var(--z-index, 2000);\n  background-color: var(--nte-offcanvas-background, var(--nt-surface));\n  box-shadow: var(--nte-offcanvas-shadow, none);\n  flex-direction: column;\n  opacity: 1;\n  transition: opacity var(--nte-offcanvas-transition-duration) var(--nte-offcanvas-transition-easing), transform var(--nte-offcanvas-transition-duration) var(--nte-offcanvas-transition-easing);\n}\n\n#dialog[open] {\n  display: flex;\n}\n\n#dialog::backdrop {\n  background: var(--nte-offcanvas-backdrop, transparent);\n  backdrop-filter: blur(var(--nte-offcanvas-backdrop-blur));\n  opacity: 1;\n  transition: opacity var(--nte-offcanvas-transition-duration) var(--nte-offcanvas-transition-easing), backdrop-filter var(--nte-offcanvas-transition-duration) var(--nte-offcanvas-transition-easing);\n}\n\n#dialog[data-backdrop=hidden]::backdrop {\n  background: transparent;\n  backdrop-filter: none;\n  pointer-events: none;\n}\n\n#dialog[data-state=opening]::backdrop,\n#dialog[data-state=open]::backdrop {\n  opacity: 1;\n}\n\n#dialog[data-state=closing]::backdrop,\n#dialog[data-state=closed]::backdrop {\n  opacity: 0;\n}\n\n#dialog[data-placement=left],\n#dialog[data-placement=right] {\n  top: 0;\n  bottom: 0;\n  width: var(--nte-offcanvas-width);\n  min-width: var(--nte-offcanvas-min-width);\n  max-width: var(--nte-offcanvas-max-width);\n  height: 100dvh;\n}\n\n#dialog[data-placement=left] {\n  left: 0;\n  box-shadow: -2.5vw 0 0 2.5vw var(--nte-offcanvas-background, var(--nt-surface)), var(--nte-offcanvas-shadow, 0 0 transparent);\n}\n\n#dialog[data-placement=right] {\n  right: 0;\n  box-shadow: 2.5vw 0 0 2.5vw var(--nte-offcanvas-background, var(--nt-surface)), var(--nte-offcanvas-shadow, 0 0 transparent);\n}\n\n#dialog[data-placement=left][data-state=closed] {\n  transform: translateX(-100%);\n}\n\n#dialog[data-placement=right][data-state=closed] {\n  transform: translateX(100%);\n}\n\n#dialog[data-placement=left][data-state=opening] {\n  animation: nte-offcanvas-open-left var(--nte-offcanvas-transition-duration) var(--nte-offcanvas-transition-easing) both;\n}\n\n#dialog[data-placement=left][data-state=closing] {\n  animation: nte-offcanvas-close-left var(--nte-offcanvas-transition-duration) var(--nte-offcanvas-transition-easing) both;\n}\n\n#dialog[data-placement=right][data-state=opening] {\n  animation: nte-offcanvas-open-right var(--nte-offcanvas-transition-duration) var(--nte-offcanvas-transition-easing) both;\n}\n\n#dialog[data-placement=right][data-state=closing] {\n  animation: nte-offcanvas-close-right var(--nte-offcanvas-transition-duration) var(--nte-offcanvas-transition-easing) both;\n}\n\n#dialog[data-placement=left][data-state=open],\n#dialog[data-placement=right][data-state=open] {\n  transform: translateX(0);\n}\n\n#dialog[data-placement=top],\n#dialog[data-placement=bottom] {\n  left: 0;\n  right: 0;\n  width: 100vw;\n  height: var(--nte-offcanvas-height);\n  max-height: var(--nte-offcanvas-max-height);\n}\n\n#dialog[data-placement=top] {\n  top: 0;\n}\n\n#dialog[data-placement=bottom] {\n  bottom: 0;\n}\n\n#dialog[data-placement=top][data-state=closed] {\n  transform: translateY(-100%);\n}\n\n#dialog[data-placement=bottom][data-state=closed] {\n  transform: translateY(100%);\n}\n\n#dialog[data-placement=top][data-state=opening] {\n  animation: nte-offcanvas-open-top var(--nte-offcanvas-transition-duration) var(--nte-offcanvas-transition-easing) both;\n}\n\n#dialog[data-placement=top][data-state=closing] {\n  animation: nte-offcanvas-close-top var(--nte-offcanvas-transition-duration) var(--nte-offcanvas-transition-easing) both;\n}\n\n#dialog[data-placement=bottom][data-state=opening] {\n  animation: nte-offcanvas-open-bottom var(--nte-offcanvas-transition-duration) var(--nte-offcanvas-transition-easing) both;\n}\n\n#dialog[data-placement=bottom][data-state=closing] {\n  animation: nte-offcanvas-close-bottom var(--nte-offcanvas-transition-duration) var(--nte-offcanvas-transition-easing) both;\n}\n\n#dialog[data-placement=top][data-state=open],\n#dialog[data-placement=bottom][data-state=open] {\n  transform: translateY(0);\n}\n\n#dialog[data-placement=fullscreen] {\n  inset: 0;\n  width: 100vw;\n  height: 100dvh;\n}\n\n#dialog[data-placement=fullscreen][data-state=closed] {\n  transform: translateY(-100%);\n}\n\n#dialog[data-placement=fullscreen][data-state=opening] {\n  animation: nte-offcanvas-open-fullscreen var(--nte-offcanvas-transition-duration) var(--nte-offcanvas-transition-easing) both;\n}\n\n#dialog[data-placement=fullscreen][data-state=closing] {\n  animation: nte-offcanvas-close-fullscreen var(--nte-offcanvas-transition-duration) var(--nte-offcanvas-transition-easing) both;\n}\n\n#dialog[data-placement=fullscreen][data-state=open] {\n  transform: translateY(0);\n}\n\n#top {\n  position: relative;\n  display: flex;\n  width: 100%;\n  box-sizing: border-box;\n  align-items: center;\n  flex: 0 0 auto;\n  background: var(--header-background, transparent);\n}\n\n#header {\n  display: flex;\n  min-width: 0;\n  box-sizing: border-box;\n  align-items: center;\n  flex: 1 1 auto;\n  padding: var(--header-padding, 0);\n}\n\n#header:has(> slot[name=header].slot-empty) {\n  display: none;\n}\n\n#main {\n  display: flex;\n  width: 100%;\n  min-height: min(var(--main-min-height, 0px), 100%);\n  max-height: 100%;\n  box-sizing: border-box;\n  flex: 1 1 auto;\n  padding: var(--main-padding, 0);\n  overflow-x: hidden;\n  overflow-y: auto;\n  scrollbar-gutter: auto;\n}\n\n#footer {\n  display: flex;\n  width: 100%;\n  box-sizing: border-box;\n  flex-direction: row;\n  justify-content: space-between;\n  align-items: center;\n  flex: 0 0 auto;\n  padding: var(--footer-padding, var(--header-padding, 0));\n}\n\n#footer:has(> slot.slot-empty) {\n  display: none;\n}\n\n#close {\n  display: var(--nte-offcanvas-close-display);\n  margin-inline-start: auto;\n  padding: var(--header-padding, 0);\n  flex: 0 0 auto;\n}\n\n#header:not(:has(> slot[name=header].slot-empty)) + #close {\n  padding-inline-start: 0;\n}\n\n#default-close {\n  appearance: none;\n  display: inline-grid;\n  place-items: center;\n  inline-size: var(--close-btn-size, 2.5rem);\n  block-size: var(--close-btn-size, 2.5rem);\n  padding: 0;\n  border: 0;\n  border-radius: var(--close-btn-border-radius, 999px);\n  background: var(--close-btn-background, transparent);\n  color: var(--close-btn-color, inherit);\n  cursor: pointer;\n  transition: background-color 0.15s ease, color 0.15s ease, opacity 0.15s ease;\n}\n#default-close::before {\n  content: "";\n  display: block;\n  inline-size: var(--close-btn-icon-size, 1.25rem);\n  block-size: var(--close-btn-icon-size, 1.25rem);\n  background-color: currentColor;\n  mask: var(--nt-icon-close) center/contain no-repeat;\n}\n#default-close:hover {\n  background: var(--close-btn-hover-background, color-mix(in srgb, currentColor 8%, transparent));\n}\n#default-close:focus-visible {\n  outline: 2px solid var(--nt-focus, currentColor);\n  outline-offset: 2px;\n}\n#default-close:disabled {\n  opacity: 0.5;\n  cursor: not-allowed;\n}\n\n@keyframes nte-offcanvas-open-left {\n  0% {\n    transform: translateX(-100%);\n  }\n  82% {\n    transform: translateX(5%);\n  }\n  100% {\n    transform: translateX(0);\n  }\n}\n@keyframes nte-offcanvas-close-left {\n  0% {\n    transform: translateX(0);\n  }\n  18% {\n    transform: translateX(5%);\n  }\n  100% {\n    transform: translateX(-100%);\n  }\n}\n@keyframes nte-offcanvas-open-right {\n  0% {\n    transform: translateX(100%);\n  }\n  82% {\n    transform: translateX(-5%);\n  }\n  100% {\n    transform: translateX(0);\n  }\n}\n@keyframes nte-offcanvas-close-right {\n  0% {\n    transform: translateX(0);\n  }\n  18% {\n    transform: translateX(-5%);\n  }\n  100% {\n    transform: translateX(100%);\n  }\n}\n@keyframes nte-offcanvas-open-top {\n  from {\n    transform: translateY(-100%);\n  }\n  to {\n    transform: translateY(0);\n  }\n}\n@keyframes nte-offcanvas-close-top {\n  from {\n    transform: translateY(0);\n  }\n  to {\n    transform: translateY(-100%);\n  }\n}\n@keyframes nte-offcanvas-open-fullscreen {\n  from {\n    transform: translateY(-100%);\n  }\n  to {\n    transform: translateY(0);\n  }\n}\n@keyframes nte-offcanvas-close-fullscreen {\n  from {\n    transform: translateY(0);\n  }\n  to {\n    transform: translateY(-100%);\n  }\n}\n@keyframes nte-offcanvas-open-bottom {\n  from {\n    transform: translateY(100%);\n  }\n  to {\n    transform: translateY(0);\n  }\n}\n@keyframes nte-offcanvas-close-bottom {\n  from {\n    transform: translateY(0);\n  }\n  to {\n    transform: translateY(100%);\n  }\n}\n@media (prefers-reduced-motion: reduce) {\n  #dialog,\n  #dialog::backdrop {\n    animation-duration: 1ms !important;\n    transition-duration: 1ms !important;\n  }\n}';
+const style$t = ':host {\n  --nte-offcanvas-placement: right;\n  --nte-offcanvas-mode: overlay;\n  --nte-offcanvas-modal: 1;\n  --nte-offcanvas-width: var(--width, 33vw);\n  --nte-offcanvas-min-width: var(--min-width, 250px);\n  --nte-offcanvas-max-width: var(--max-width, 400px);\n  --nte-offcanvas-height: auto;\n  --nte-offcanvas-max-height: 100dvh;\n  --nte-offcanvas-transition-duration: var(--transition-duration, 240ms);\n  --nte-offcanvas-transition-easing: cubic-bezier(0.2, 0.8, 0.2, 1);\n  --nte-offcanvas-backdrop-blur: 4px;\n  --nte-offcanvas-close-display: flex;\n  display: contents;\n}\n\n#dialog {\n  position: fixed;\n  inset: auto;\n  margin: 0;\n  padding: 0;\n  border: 0;\n  overflow: hidden;\n  box-sizing: border-box;\n  max-width: none;\n  max-height: none;\n  color: inherit;\n  z-index: var(--z-index, 2000);\n  background-color: var(--nte-offcanvas-background, var(--nt-surface));\n  box-shadow: var(--nte-offcanvas-shadow, none);\n  flex-direction: column;\n  opacity: 1;\n  transition: opacity var(--nte-offcanvas-transition-duration) var(--nte-offcanvas-transition-easing), transform var(--nte-offcanvas-transition-duration) var(--nte-offcanvas-transition-easing);\n}\n\n#dialog[open] {\n  display: flex;\n}\n\n#dialog::backdrop {\n  background: var(--nte-offcanvas-backdrop, transparent);\n  backdrop-filter: blur(var(--nte-offcanvas-backdrop-blur));\n  opacity: 1;\n  transition: opacity var(--nte-offcanvas-transition-duration) var(--nte-offcanvas-transition-easing), backdrop-filter var(--nte-offcanvas-transition-duration) var(--nte-offcanvas-transition-easing);\n}\n\n#dialog[data-backdrop=hidden]::backdrop {\n  background: transparent;\n  backdrop-filter: none;\n  pointer-events: none;\n}\n\n#dialog[data-state=opening]::backdrop,\n#dialog[data-state=open]::backdrop {\n  opacity: 1;\n}\n\n#dialog[data-state=closing]::backdrop,\n#dialog[data-state=closed]::backdrop {\n  opacity: 0;\n}\n\n#dialog[data-placement=left],\n#dialog[data-placement=right] {\n  top: 0;\n  bottom: 0;\n  width: var(--nte-offcanvas-width);\n  min-width: var(--nte-offcanvas-min-width);\n  max-width: var(--nte-offcanvas-max-width);\n  height: 100dvh;\n}\n\n#dialog[data-placement=left] {\n  left: 0;\n  box-shadow: -2.5vw 0 0 2.5vw var(--nte-offcanvas-background, var(--nt-surface)), var(--nte-offcanvas-shadow, 0 0 transparent);\n}\n\n#dialog[data-placement=right] {\n  right: 0;\n  box-shadow: 2.5vw 0 0 2.5vw var(--nte-offcanvas-background, var(--nt-surface)), var(--nte-offcanvas-shadow, 0 0 transparent);\n}\n\n#dialog[data-placement=left][data-state=closed] {\n  transform: translateX(-100%);\n}\n\n#dialog[data-placement=right][data-state=closed] {\n  transform: translateX(100%);\n}\n\n#dialog[data-placement=left][data-state=opening] {\n  animation: nte-offcanvas-open-left var(--nte-offcanvas-transition-duration) var(--nte-offcanvas-transition-easing) both;\n}\n\n#dialog[data-placement=left][data-state=closing] {\n  animation: nte-offcanvas-close-left var(--nte-offcanvas-transition-duration) var(--nte-offcanvas-transition-easing) both;\n}\n\n#dialog[data-placement=right][data-state=opening] {\n  animation: nte-offcanvas-open-right var(--nte-offcanvas-transition-duration) var(--nte-offcanvas-transition-easing) both;\n}\n\n#dialog[data-placement=right][data-state=closing] {\n  animation: nte-offcanvas-close-right var(--nte-offcanvas-transition-duration) var(--nte-offcanvas-transition-easing) both;\n}\n\n#dialog[data-placement=left][data-state=open],\n#dialog[data-placement=right][data-state=open] {\n  transform: translateX(0);\n}\n\n#dialog[data-placement=top],\n#dialog[data-placement=bottom] {\n  left: 0;\n  right: 0;\n  width: 100vw;\n  height: var(--nte-offcanvas-height);\n  max-height: var(--nte-offcanvas-max-height);\n}\n\n#dialog[data-placement=top] {\n  top: 0;\n}\n\n#dialog[data-placement=bottom] {\n  bottom: 0;\n}\n\n#dialog[data-placement=top][data-state=closed] {\n  transform: translateY(-100%);\n}\n\n#dialog[data-placement=bottom][data-state=closed] {\n  transform: translateY(100%);\n}\n\n#dialog[data-placement=top][data-state=opening] {\n  animation: nte-offcanvas-open-top var(--nte-offcanvas-transition-duration) var(--nte-offcanvas-transition-easing) both;\n}\n\n#dialog[data-placement=top][data-state=closing] {\n  animation: nte-offcanvas-close-top var(--nte-offcanvas-transition-duration) var(--nte-offcanvas-transition-easing) both;\n}\n\n#dialog[data-placement=bottom][data-state=opening] {\n  animation: nte-offcanvas-open-bottom var(--nte-offcanvas-transition-duration) var(--nte-offcanvas-transition-easing) both;\n}\n\n#dialog[data-placement=bottom][data-state=closing] {\n  animation: nte-offcanvas-close-bottom var(--nte-offcanvas-transition-duration) var(--nte-offcanvas-transition-easing) both;\n}\n\n#dialog[data-placement=top][data-state=open],\n#dialog[data-placement=bottom][data-state=open] {\n  transform: translateY(0);\n}\n\n#dialog[data-placement=fullscreen] {\n  inset: 0;\n  width: 100vw;\n  height: 100dvh;\n}\n\n#dialog[data-placement=fullscreen][data-state=closed] {\n  transform: translateY(-100%);\n}\n\n#dialog[data-placement=fullscreen][data-state=opening] {\n  animation: nte-offcanvas-open-fullscreen var(--nte-offcanvas-transition-duration) var(--nte-offcanvas-transition-easing) both;\n}\n\n#dialog[data-placement=fullscreen][data-state=closing] {\n  animation: nte-offcanvas-close-fullscreen var(--nte-offcanvas-transition-duration) var(--nte-offcanvas-transition-easing) both;\n}\n\n#dialog[data-placement=fullscreen][data-state=open] {\n  transform: translateY(0);\n}\n\n#top {\n  position: relative;\n  display: flex;\n  width: 100%;\n  box-sizing: border-box;\n  align-items: center;\n  flex: 0 0 auto;\n  background: var(--header-background, transparent);\n}\n\n#header {\n  display: flex;\n  min-width: 0;\n  box-sizing: border-box;\n  align-items: center;\n  flex: 1 1 auto;\n  padding: var(--header-padding, 0);\n}\n\n#header:has(> slot[name=header].slot-empty) {\n  display: none;\n}\n\n#main {\n  display: flex;\n  width: 100%;\n  min-height: min(var(--main-min-height, 0px), 100%);\n  max-height: 100%;\n  box-sizing: border-box;\n  flex: 1 1 auto;\n  padding: var(--main-padding, 0);\n  overflow-x: hidden;\n  overflow-y: auto;\n  scrollbar-gutter: auto;\n}\n\n#footer {\n  display: flex;\n  width: 100%;\n  box-sizing: border-box;\n  flex-direction: row;\n  justify-content: space-between;\n  align-items: center;\n  flex: 0 0 auto;\n  padding: var(--footer-padding, var(--header-padding, 0));\n}\n\n#footer:has(> slot.slot-empty) {\n  display: none;\n}\n\n#close {\n  display: var(--nte-offcanvas-close-display);\n  margin-inline-start: auto;\n  padding: var(--header-padding, 0);\n  flex: 0 0 auto;\n}\n\n#header:not(:has(> slot[name=header].slot-empty)) + #close {\n  padding-inline-start: 0;\n}\n\n#default-close {\n  appearance: none;\n  display: inline-grid;\n  place-items: center;\n  inline-size: var(--close-btn-size, 2.5rem);\n  block-size: var(--close-btn-size, 2.5rem);\n  padding: 0;\n  border: 0;\n  border-radius: var(--close-btn-border-radius, 999px);\n  background: var(--close-btn-background, transparent);\n  color: var(--close-btn-color, inherit);\n  cursor: pointer;\n  transition: background-color 0.15s ease, color 0.15s ease, opacity 0.15s ease;\n}\n#default-close::before {\n  content: "";\n  display: block;\n  inline-size: var(--close-btn-icon-size, 1.25rem);\n  block-size: var(--close-btn-icon-size, 1.25rem);\n  background-color: currentColor;\n  mask: var(--nt-icon-close) center/contain no-repeat;\n}\n#default-close:hover {\n  background: var(--close-btn-hover-background, color-mix(in srgb, currentColor 8%, transparent));\n}\n#default-close:focus-visible {\n  outline: 2px solid var(--nt-focus, currentColor);\n  outline-offset: 2px;\n}\n#default-close:disabled {\n  opacity: 0.5;\n  cursor: not-allowed;\n}\n\n@keyframes nte-offcanvas-open-left {\n  0% {\n    transform: translateX(-100%);\n  }\n  82% {\n    transform: translateX(5%);\n  }\n  100% {\n    transform: translateX(0);\n  }\n}\n@keyframes nte-offcanvas-close-left {\n  0% {\n    transform: translateX(0);\n  }\n  18% {\n    transform: translateX(5%);\n  }\n  100% {\n    transform: translateX(-100%);\n  }\n}\n@keyframes nte-offcanvas-open-right {\n  0% {\n    transform: translateX(100%);\n  }\n  82% {\n    transform: translateX(-5%);\n  }\n  100% {\n    transform: translateX(0);\n  }\n}\n@keyframes nte-offcanvas-close-right {\n  0% {\n    transform: translateX(0);\n  }\n  18% {\n    transform: translateX(-5%);\n  }\n  100% {\n    transform: translateX(100%);\n  }\n}\n@keyframes nte-offcanvas-open-top {\n  from {\n    transform: translateY(-100%);\n  }\n  to {\n    transform: translateY(0);\n  }\n}\n@keyframes nte-offcanvas-close-top {\n  from {\n    transform: translateY(0);\n  }\n  to {\n    transform: translateY(-100%);\n  }\n}\n@keyframes nte-offcanvas-open-fullscreen {\n  from {\n    transform: translateY(-100%);\n  }\n  to {\n    transform: translateY(0);\n  }\n}\n@keyframes nte-offcanvas-close-fullscreen {\n  from {\n    transform: translateY(0);\n  }\n  to {\n    transform: translateY(-100%);\n  }\n}\n@keyframes nte-offcanvas-open-bottom {\n  from {\n    transform: translateY(100%);\n  }\n  to {\n    transform: translateY(0);\n  }\n}\n@keyframes nte-offcanvas-close-bottom {\n  from {\n    transform: translateY(0);\n  }\n  to {\n    transform: translateY(100%);\n  }\n}\n@media (prefers-reduced-motion: reduce) {\n  #dialog,\n  #dialog::backdrop {\n    animation-duration: 1ms !important;\n    transition-duration: 1ms !important;\n  }\n}';
 var __create$g = Object.create;
-var __defProp$j = Object.defineProperty;
-var __getOwnPropDesc$l = Object.getOwnPropertyDescriptor;
+var __defProp$k = Object.defineProperty;
+var __getOwnPropDesc$p = Object.getOwnPropertyDescriptor;
 var __knownSymbol$g = (name, symbol) => (symbol = Symbol[name]) ? symbol : /* @__PURE__ */ Symbol.for("Symbol." + name);
 var __typeError$g = (msg) => {
   throw TypeError(msg);
 };
-var __defNormalProp$g = (obj, key, value) => key in obj ? __defProp$j(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
-var __name$f = (target, value) => __defProp$j(target, "name", { value, configurable: true });
+var __defNormalProp$g = (obj, key, value) => key in obj ? __defProp$k(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
+var __name$f = (target, value) => __defProp$k(target, "name", { value, configurable: true });
 var __decoratorStart$g = (base) => [, , , __create$g(base?.[__knownSymbol$g("metadata")] ?? null)];
 var __decoratorStrings$g = ["class", "method", "getter", "setter", "accessor", "field", "value", "get", "set"];
 var __expectFn$g = (fn) => fn !== void 0 && typeof fn !== "function" ? __typeError$g("Function expected") : fn;
@@ -2398,7 +2452,7 @@ var __decorateElement$g = (array, flags, name, decorators, target, extra) => {
   var fn, it, done, ctx, access, k = flags & 7, s = !!(flags & 8), p = !!(flags & 16);
   var j = k > 3 ? array.length + 1 : k ? s ? 1 : 2 : 0, key = __decoratorStrings$g[k + 5];
   var initializers = k > 3 && (array[j - 1] = []), extraInitializers = array[j] || (array[j] = []);
-  var desc = k && (!p && !s && (target = target.prototype), k < 5 && (k > 3 || !p) && __getOwnPropDesc$l(k < 4 ? target : { get [name]() {
+  var desc = k && (!p && !s && (target = target.prototype), k < 5 && (k > 3 || !p) && __getOwnPropDesc$p(k < 4 ? target : { get [name]() {
     return __privateGet$e(this, extra);
   }, set [name](x) {
     return __privateSet$e(this, extra, x);
@@ -2416,7 +2470,7 @@ var __decorateElement$g = (array, flags, name, decorators, target, extra) => {
     else if (typeof it !== "object" || it === null) __typeError$g("Object expected");
     else __expectFn$g(fn = it.get) && (desc.get = fn), __expectFn$g(fn = it.set) && (desc.set = fn), __expectFn$g(fn = it.init) && initializers.unshift(fn);
   }
-  return k || __decoratorMetadata$g(array, target), desc && __defProp$j(target, name, desc), p ? k ^ 4 ? extra : desc : target;
+  return k || __decoratorMetadata$g(array, target), desc && __defProp$k(target, name, desc), p ? k ^ 4 ? extra : desc : target;
 };
 var __accessCheck$e = (obj, member, msg) => member.has(obj) || __typeError$g("Cannot " + msg);
 var __privateIn$d = (member, obj) => Object(obj) !== obj ? __typeError$g('Cannot use the "in" operator on this value') : member.has(obj);
@@ -2820,19 +2874,19 @@ __decorateElement$g(_init$g, 4, "programmaticContent", _programmaticContent_dec,
 __decorateElement$g(_init$g, 1, "onOtherOpening", _onOtherOpening_dec, _NteOffcanvas);
 __decorateElement$g(_init$g, 1, "onHostClick", _onHostClick_dec, _NteOffcanvas);
 _NteOffcanvas = __decorateElement$g(_init$g, 0, "NteOffcanvas", _NteOffcanvas_decorators, _NteOffcanvas);
-_NteOffcanvas.styles = [r(resetStyle), r(style$q)];
+_NteOffcanvas.styles = [r(resetStyle), r(style$t)];
 _NteOffcanvas.instanceCounter = 0;
 __runInitializers$g(_init$g, 1, _NteOffcanvas);
-const style$p = ":host {\n  --nte-offcanvas-pane-left: 0px;\n  --nte-offcanvas-pane-right: 0px;\n  --nte-offcanvas-pane-top: 0px;\n  --nte-offcanvas-pane-bottom: 0px;\n  --nte-offcanvas-pane-transition-duration: var(--nte-offcanvas-transition-duration, 240ms);\n  --nte-offcanvas-pane-transition-easing: var(--nte-offcanvas-transition-easing, ease-in-out);\n  display: block;\n  min-width: 0;\n  min-height: 0;\n}\n\n#pane {\n  box-sizing: border-box;\n  min-width: 0;\n  min-height: 0;\n  padding-left: var(--nte-offcanvas-pane-left);\n  padding-right: var(--nte-offcanvas-pane-right);\n  padding-top: var(--nte-offcanvas-pane-top);\n  padding-bottom: var(--nte-offcanvas-pane-bottom);\n  transition: padding-left var(--nte-offcanvas-pane-transition-duration) var(--nte-offcanvas-pane-transition-easing), padding-right var(--nte-offcanvas-pane-transition-duration) var(--nte-offcanvas-pane-transition-easing), padding-top var(--nte-offcanvas-pane-transition-duration) var(--nte-offcanvas-pane-transition-easing), padding-bottom var(--nte-offcanvas-pane-transition-duration) var(--nte-offcanvas-pane-transition-easing);\n}\n\n@media (prefers-reduced-motion: reduce) {\n  #pane {\n    transition-duration: 1ms;\n  }\n}";
+const style$s = ":host {\n  --nte-offcanvas-pane-left: 0px;\n  --nte-offcanvas-pane-right: 0px;\n  --nte-offcanvas-pane-top: 0px;\n  --nte-offcanvas-pane-bottom: 0px;\n  --nte-offcanvas-pane-transition-duration: var(--nte-offcanvas-transition-duration, 240ms);\n  --nte-offcanvas-pane-transition-easing: var(--nte-offcanvas-transition-easing, ease-in-out);\n  display: block;\n  min-width: 0;\n  min-height: 0;\n}\n\n#pane {\n  box-sizing: border-box;\n  min-width: 0;\n  min-height: 0;\n  padding-left: var(--nte-offcanvas-pane-left);\n  padding-right: var(--nte-offcanvas-pane-right);\n  padding-top: var(--nte-offcanvas-pane-top);\n  padding-bottom: var(--nte-offcanvas-pane-bottom);\n  transition: padding-left var(--nte-offcanvas-pane-transition-duration) var(--nte-offcanvas-pane-transition-easing), padding-right var(--nte-offcanvas-pane-transition-duration) var(--nte-offcanvas-pane-transition-easing), padding-top var(--nte-offcanvas-pane-transition-duration) var(--nte-offcanvas-pane-transition-easing), padding-bottom var(--nte-offcanvas-pane-transition-duration) var(--nte-offcanvas-pane-transition-easing);\n}\n\n@media (prefers-reduced-motion: reduce) {\n  #pane {\n    transition-duration: 1ms;\n  }\n}";
 var __create$f = Object.create;
-var __defProp$i = Object.defineProperty;
-var __getOwnPropDesc$k = Object.getOwnPropertyDescriptor;
+var __defProp$j = Object.defineProperty;
+var __getOwnPropDesc$o = Object.getOwnPropertyDescriptor;
 var __knownSymbol$f = (name, symbol) => (symbol = Symbol[name]) ? symbol : /* @__PURE__ */ Symbol.for("Symbol." + name);
 var __typeError$f = (msg) => {
   throw TypeError(msg);
 };
-var __defNormalProp$f = (obj, key, value) => key in obj ? __defProp$i(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
-var __name$e = (target, value) => __defProp$i(target, "name", { value, configurable: true });
+var __defNormalProp$f = (obj, key, value) => key in obj ? __defProp$j(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
+var __name$e = (target, value) => __defProp$j(target, "name", { value, configurable: true });
 var __decoratorStart$f = (base) => [, , , __create$f(base?.[__knownSymbol$f("metadata")] ?? null)];
 var __decoratorStrings$f = ["class", "method", "getter", "setter", "accessor", "field", "value", "get", "set"];
 var __expectFn$f = (fn) => fn !== void 0 && typeof fn !== "function" ? __typeError$f("Function expected") : fn;
@@ -2846,7 +2900,7 @@ var __decorateElement$f = (array, flags, name, decorators, target, extra) => {
   var fn, it, done, ctx, access, k = flags & 7, s = !!(flags & 8), p = !!(flags & 16);
   var j = k > 3 ? array.length + 1 : k ? s ? 1 : 2 : 0, key = __decoratorStrings$f[k + 5];
   var initializers = k > 3 && (array[j - 1] = []), extraInitializers = array[j] || (array[j] = []);
-  var desc = k && (!p && !s && (target = target.prototype), k < 5 && (k > 3 || !p) && __getOwnPropDesc$k(k < 4 ? target : { get [name]() {
+  var desc = k && (!p && !s && (target = target.prototype), k < 5 && (k > 3 || !p) && __getOwnPropDesc$o(k < 4 ? target : { get [name]() {
     return __privateGet$d(this, extra);
   }, set [name](x) {
     return __privateSet$d(this, extra, x);
@@ -2864,7 +2918,7 @@ var __decorateElement$f = (array, flags, name, decorators, target, extra) => {
     else if (typeof it !== "object" || it === null) __typeError$f("Object expected");
     else __expectFn$f(fn = it.get) && (desc.get = fn), __expectFn$f(fn = it.set) && (desc.set = fn), __expectFn$f(fn = it.init) && initializers.unshift(fn);
   }
-  return k || __decoratorMetadata$f(array, target), desc && __defProp$i(target, name, desc), p ? k ^ 4 ? extra : desc : target;
+  return k || __decoratorMetadata$f(array, target), desc && __defProp$j(target, name, desc), p ? k ^ 4 ? extra : desc : target;
 };
 var __accessCheck$d = (obj, member, msg) => member.has(obj) || __typeError$f("Cannot " + msg);
 var __privateIn$c = (member, obj) => Object(obj) !== obj ? __typeError$f('Cannot use the "in" operator on this value') : member.has(obj);
@@ -2939,9 +2993,9 @@ __decorateElement$f(_init$f, 4, "layoutGroup", _layoutGroup_dec, NteOffcanvasPan
 __decorateElement$f(_init$f, 1, "onOffcanvasActive", _onOffcanvasActive_dec, NteOffcanvasPane);
 __decorateElement$f(_init$f, 1, "onOffcanvasClosed", _onOffcanvasClosed_dec, NteOffcanvasPane);
 NteOffcanvasPane = __decorateElement$f(_init$f, 0, "NteOffcanvasPane", _NteOffcanvasPane_decorators, NteOffcanvasPane);
-NteOffcanvasPane.styles = [r(style$p)];
+NteOffcanvasPane.styles = [r(style$s)];
 __runInitializers$f(_init$f, 1, NteOffcanvasPane);
-const style$o = ":host {\n  /*\n  * delta: 25 => 75% loaded\n  */\n  --delta: 50;\n  --percentage: 1;\n  --percentage-txt: '1%';\n  --playtime: 1250ms;\n  --color-loader: #6a6a6a;\n  --color-checked: #55c900;\n  --color-progress: #509dde;\n  --color-cross: #df2f2f;\n  --color-info: #2196f3;\n  --color-warning: #ff9800;\n  --check-pop-delay: calc(var(--playtime) * 0.35);\n  --check-pop-duration: calc(var(--playtime) * 0.65);\n  aspect-ratio: 1/1;\n  display: inline-block;\n}\n\n:host > div {\n  display: block;\n  width: 100%;\n  height: 100%;\n}\n\n:host(.progress) #spinner {\n  animation: none;\n}\n:host(.progress) #spinner #spinner-viewbox {\n  animation: none;\n}\n:host(.progress) #spinner #spinner-text {\n  display: block;\n  animation: none;\n  opacity: 1;\n}\n:host(.progress) #spinner #spinner-circle {\n  animation: none;\n  stroke: var(--color-progress);\n  stroke-dasharray: 100;\n  fill: transparent;\n  transform: rotate(180deg);\n  stroke-dashoffset: calc((100 - var(--percentage)) * 1px);\n  transition: stroke-dashoffset 0.2s ease-out;\n}\n\n:host(.cross) #spinner {\n  animation-iteration-count: 1;\n  animation-fill-mode: forwards;\n  animation-name: fill;\n  animation-duration: var(--playtime);\n  animation-timing-function: ease-in-out;\n}\n:host(.cross) #spinner #spinner-circle {\n  animation-iteration-count: 1;\n  animation-fill-mode: forwards;\n  animation-name: fill;\n  animation-duration: var(--playtime);\n  stroke: var(--color-cross);\n  animation-timing-function: ease-in-out;\n}\n:host(.cross) #spinner #spinner-cross {\n  display: block;\n  animation-name: grow-cross;\n  animation-iteration-count: 1;\n  animation-fill-mode: forwards;\n  animation-duration: var(--playtime);\n  animation-timing-function: ease-in-out;\n}\n:host(.cross) #spinner #spinner-cross line {\n  animation-name: draw-cross;\n  animation-iteration-count: 1;\n  animation-fill-mode: forwards;\n  animation-duration: var(--playtime);\n  animation-timing-function: ease-in-out;\n}\n\n:host(.checked) #spinner {\n  animation-iteration-count: 1;\n  animation-fill-mode: forwards;\n  animation-name: fill-checked;\n  animation-duration: var(--playtime);\n  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);\n}\n:host(.checked) #spinner #spinner-circle {\n  animation-iteration-count: 1;\n  animation-fill-mode: forwards;\n  animation-name: fill-checked;\n  animation-duration: var(--playtime);\n  stroke: var(--color-checked);\n  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);\n}\n:host(.checked) #spinner #spinner-check {\n  display: block;\n  animation-name: check-pop;\n  animation-iteration-count: 1;\n  animation-fill-mode: forwards;\n  animation-delay: var(--check-pop-delay);\n  animation-duration: var(--check-pop-duration);\n  animation-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1);\n}\n\n:host(.info) #spinner {\n  animation-iteration-count: 1;\n  animation-fill-mode: forwards;\n  animation-name: fill-checked;\n  animation-duration: var(--playtime);\n  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);\n}\n:host(.info) #spinner #spinner-circle {\n  animation-iteration-count: 1;\n  animation-fill-mode: forwards;\n  animation-name: fill-checked;\n  animation-duration: var(--playtime);\n  stroke: var(--color-info);\n  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);\n}\n:host(.info) #spinner #spinner-info {\n  display: block;\n  animation-name: check-pop;\n  animation-iteration-count: 1;\n  animation-fill-mode: forwards;\n  animation-delay: var(--check-pop-delay);\n  animation-duration: var(--check-pop-duration);\n  animation-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1);\n}\n\n:host(.warning) #spinner {\n  animation-iteration-count: 1;\n  animation-fill-mode: forwards;\n  animation-name: fill-checked;\n  animation-duration: var(--playtime);\n  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);\n}\n:host(.warning) #spinner #spinner-circle {\n  animation-iteration-count: 1;\n  animation-fill-mode: forwards;\n  animation-name: fill-checked;\n  animation-duration: var(--playtime);\n  stroke: var(--color-warning);\n  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);\n}\n:host(.warning) #spinner #spinner-warning {\n  display: block;\n  animation-name: warning-pop;\n  animation-iteration-count: 1;\n  animation-fill-mode: forwards;\n  animation-delay: var(--check-pop-delay);\n  animation-duration: var(--check-pop-duration);\n  animation-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1);\n}\n\n#spinner {\n  position: relative;\n  height: 100%;\n  width: 100%;\n  transform-origin: 50% 50%;\n  animation: var(--playtime) linear infinite both spin;\n}\n#spinner svg {\n  display: block;\n  width: 100%;\n  height: 100%;\n  overflow: visible;\n}\n#spinner #spinner-circle {\n  animation: var(--playtime) ease-in-out infinite both chase;\n  fill: transparent;\n  stroke: var(--color-loader);\n  stroke-dasharray: 100;\n  stroke-linecap: round;\n  stroke-width: 5px;\n  transform-box: fill-box;\n  transform-origin: 50% 50%;\n}\n#spinner #spinner-text:before {\n  position: absolute;\n  font-size: 30px;\n  color: var(--color-loader);\n  content: var(--percentage-txt);\n  top: 0;\n  left: 0;\n  text-align: center;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  width: 100%;\n  height: 100%;\n}\n#spinner #spinner-text {\n  display: none;\n  opacity: 0;\n  transform-origin: 50% 50%;\n}\n#spinner #spinner-check {\n  position: absolute;\n  inset: 0;\n  display: none;\n  opacity: 0;\n  transform-origin: 50% 50%;\n}\n#spinner #spinner-check path {\n  transform: translate(25%, 25%) scale(2.5);\n  height: 1000px;\n  width: 100px;\n  fill: var(--color-checked);\n}\n#spinner #spinner-cross {\n  position: absolute;\n  inset: 0;\n  display: none;\n}\n#spinner #spinner-cross line {\n  stroke: var(--color-cross);\n  stroke-width: 6px;\n  stroke-linecap: round;\n  stroke-dasharray: 100;\n  stroke-dashoffset: 100;\n}\n#spinner #spinner-info {\n  position: absolute;\n  inset: 0;\n  display: none;\n  opacity: 0;\n  transform-origin: 50% 50%;\n}\n#spinner #spinner-info text {\n  fill: var(--color-info);\n}\n#spinner #spinner-warning {\n  position: absolute;\n  inset: 0;\n  display: none;\n  opacity: 0;\n  transform-origin: 50% 50%;\n}\n#spinner #spinner-warning text {\n  fill: var(--color-warning);\n}\n\n@keyframes spin {\n  0% {\n    transform: rotateZ(0deg);\n  }\n  100% {\n    transform: rotateZ(360deg);\n  }\n}\n@keyframes chase {\n  0% {\n    stroke-dashoffset: 99;\n    transform: rotate(0deg);\n  }\n  50% {\n    stroke-dashoffset: var(--delta);\n    transform: rotate(180deg);\n  }\n  100% {\n    stroke-dashoffset: 99;\n    transform: rotate(360deg);\n  }\n}\n@keyframes fill {\n  0% {\n    stroke-dashoffset: 99;\n    transform: rotate(0deg);\n  }\n  50%, 100% {\n    stroke-dashoffset: 0;\n    transform: rotate(360deg);\n  }\n}\n@keyframes fill-checked {\n  0% {\n    stroke-dashoffset: 99;\n    transform: rotate(0deg);\n  }\n  45% {\n    stroke-dashoffset: 0;\n    transform: rotate(300deg);\n  }\n  100% {\n    stroke-dashoffset: 0;\n    transform: rotate(360deg);\n  }\n}\n@keyframes grow {\n  0% {\n    transform: scale(0) rotate(0deg);\n  }\n  50%, 100% {\n    transform: scale(1) rotate(360deg);\n  }\n}\n@keyframes check-pop {\n  0% {\n    opacity: 0;\n    transform: scale(0.3) rotate(-14deg);\n  }\n  60% {\n    opacity: 1;\n    transform: scale(1.14) rotate(5deg);\n  }\n  80% {\n    transform: scale(0.96) rotate(-2deg);\n  }\n  100% {\n    opacity: 1;\n    transform: scale(1) rotate(0deg);\n  }\n}\n@keyframes grow-cross {\n  0% {\n    transform: scale(0) rotate(0deg);\n  }\n  50%, 100% {\n    transform: scale(1) rotate(180deg);\n  }\n}\n@keyframes draw-cross {\n  0%, 30% {\n    stroke-dashoffset: 100;\n  }\n  60%, 100% {\n    stroke-dashoffset: 0;\n  }\n}\n@keyframes warning-pop {\n  0% {\n    opacity: 0;\n    transform: scale(0.3) translateY(6px);\n  }\n  60% {\n    opacity: 1;\n    transform: scale(1.14) translateY(-3px);\n  }\n  80% {\n    transform: scale(0.96) translateY(1px);\n  }\n  100% {\n    opacity: 1;\n    transform: scale(1) translateY(0);\n  }\n}";
+const style$r = ":host {\n  /*\n  * delta: 25 => 75% loaded\n  */\n  --delta: 50;\n  --percentage: 1;\n  --percentage-txt: '1%';\n  --playtime: 1250ms;\n  --color-loader: #6a6a6a;\n  --color-checked: #55c900;\n  --color-progress: #509dde;\n  --color-cross: #df2f2f;\n  --color-info: #2196f3;\n  --color-warning: #ff9800;\n  --check-pop-delay: calc(var(--playtime) * 0.35);\n  --check-pop-duration: calc(var(--playtime) * 0.65);\n  aspect-ratio: 1/1;\n  display: inline-block;\n}\n\n:host > div {\n  display: block;\n  width: 100%;\n  height: 100%;\n}\n\n:host(.progress) #spinner {\n  animation: none;\n}\n:host(.progress) #spinner #spinner-viewbox {\n  animation: none;\n}\n:host(.progress) #spinner #spinner-text {\n  display: block;\n  animation: none;\n  opacity: 1;\n}\n:host(.progress) #spinner #spinner-circle {\n  animation: none;\n  stroke: var(--color-progress);\n  stroke-dasharray: 100;\n  fill: transparent;\n  transform: rotate(180deg);\n  stroke-dashoffset: calc((100 - var(--percentage)) * 1px);\n  transition: stroke-dashoffset 0.2s ease-out;\n}\n\n:host(.cross) #spinner {\n  animation-iteration-count: 1;\n  animation-fill-mode: forwards;\n  animation-name: fill;\n  animation-duration: var(--playtime);\n  animation-timing-function: ease-in-out;\n}\n:host(.cross) #spinner #spinner-circle {\n  animation-iteration-count: 1;\n  animation-fill-mode: forwards;\n  animation-name: fill;\n  animation-duration: var(--playtime);\n  stroke: var(--color-cross);\n  animation-timing-function: ease-in-out;\n}\n:host(.cross) #spinner #spinner-cross {\n  display: block;\n  animation-name: grow-cross;\n  animation-iteration-count: 1;\n  animation-fill-mode: forwards;\n  animation-duration: var(--playtime);\n  animation-timing-function: ease-in-out;\n}\n:host(.cross) #spinner #spinner-cross line {\n  animation-name: draw-cross;\n  animation-iteration-count: 1;\n  animation-fill-mode: forwards;\n  animation-duration: var(--playtime);\n  animation-timing-function: ease-in-out;\n}\n\n:host(.checked) #spinner {\n  animation-iteration-count: 1;\n  animation-fill-mode: forwards;\n  animation-name: fill-checked;\n  animation-duration: var(--playtime);\n  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);\n}\n:host(.checked) #spinner #spinner-circle {\n  animation-iteration-count: 1;\n  animation-fill-mode: forwards;\n  animation-name: fill-checked;\n  animation-duration: var(--playtime);\n  stroke: var(--color-checked);\n  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);\n}\n:host(.checked) #spinner #spinner-check {\n  display: block;\n  animation-name: check-pop;\n  animation-iteration-count: 1;\n  animation-fill-mode: forwards;\n  animation-delay: var(--check-pop-delay);\n  animation-duration: var(--check-pop-duration);\n  animation-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1);\n}\n\n:host(.info) #spinner {\n  animation-iteration-count: 1;\n  animation-fill-mode: forwards;\n  animation-name: fill-checked;\n  animation-duration: var(--playtime);\n  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);\n}\n:host(.info) #spinner #spinner-circle {\n  animation-iteration-count: 1;\n  animation-fill-mode: forwards;\n  animation-name: fill-checked;\n  animation-duration: var(--playtime);\n  stroke: var(--color-info);\n  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);\n}\n:host(.info) #spinner #spinner-info {\n  display: block;\n  animation-name: check-pop;\n  animation-iteration-count: 1;\n  animation-fill-mode: forwards;\n  animation-delay: var(--check-pop-delay);\n  animation-duration: var(--check-pop-duration);\n  animation-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1);\n}\n\n:host(.warning) #spinner {\n  animation-iteration-count: 1;\n  animation-fill-mode: forwards;\n  animation-name: fill-checked;\n  animation-duration: var(--playtime);\n  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);\n}\n:host(.warning) #spinner #spinner-circle {\n  animation-iteration-count: 1;\n  animation-fill-mode: forwards;\n  animation-name: fill-checked;\n  animation-duration: var(--playtime);\n  stroke: var(--color-warning);\n  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);\n}\n:host(.warning) #spinner #spinner-warning {\n  display: block;\n  animation-name: warning-pop;\n  animation-iteration-count: 1;\n  animation-fill-mode: forwards;\n  animation-delay: var(--check-pop-delay);\n  animation-duration: var(--check-pop-duration);\n  animation-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1);\n}\n\n#spinner {\n  position: relative;\n  height: 100%;\n  width: 100%;\n  transform-origin: 50% 50%;\n  animation: var(--playtime) linear infinite both spin;\n}\n#spinner svg {\n  display: block;\n  width: 100%;\n  height: 100%;\n  overflow: visible;\n}\n#spinner #spinner-circle {\n  animation: var(--playtime) ease-in-out infinite both chase;\n  fill: transparent;\n  stroke: var(--color-loader);\n  stroke-dasharray: 100;\n  stroke-linecap: round;\n  stroke-width: 5px;\n  transform-box: fill-box;\n  transform-origin: 50% 50%;\n}\n#spinner #spinner-text:before {\n  position: absolute;\n  font-size: 30px;\n  color: var(--color-loader);\n  content: var(--percentage-txt);\n  top: 0;\n  left: 0;\n  text-align: center;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  width: 100%;\n  height: 100%;\n}\n#spinner #spinner-text {\n  display: none;\n  opacity: 0;\n  transform-origin: 50% 50%;\n}\n#spinner #spinner-check {\n  position: absolute;\n  inset: 0;\n  display: none;\n  opacity: 0;\n  transform-origin: 50% 50%;\n}\n#spinner #spinner-check path {\n  transform: translate(25%, 25%) scale(2.5);\n  height: 1000px;\n  width: 100px;\n  fill: var(--color-checked);\n}\n#spinner #spinner-cross {\n  position: absolute;\n  inset: 0;\n  display: none;\n}\n#spinner #spinner-cross line {\n  stroke: var(--color-cross);\n  stroke-width: 6px;\n  stroke-linecap: round;\n  stroke-dasharray: 100;\n  stroke-dashoffset: 100;\n}\n#spinner #spinner-info {\n  position: absolute;\n  inset: 0;\n  display: none;\n  opacity: 0;\n  transform-origin: 50% 50%;\n}\n#spinner #spinner-info text {\n  fill: var(--color-info);\n}\n#spinner #spinner-warning {\n  position: absolute;\n  inset: 0;\n  display: none;\n  opacity: 0;\n  transform-origin: 50% 50%;\n}\n#spinner #spinner-warning text {\n  fill: var(--color-warning);\n}\n\n@keyframes spin {\n  0% {\n    transform: rotateZ(0deg);\n  }\n  100% {\n    transform: rotateZ(360deg);\n  }\n}\n@keyframes chase {\n  0% {\n    stroke-dashoffset: 99;\n    transform: rotate(0deg);\n  }\n  50% {\n    stroke-dashoffset: var(--delta);\n    transform: rotate(180deg);\n  }\n  100% {\n    stroke-dashoffset: 99;\n    transform: rotate(360deg);\n  }\n}\n@keyframes fill {\n  0% {\n    stroke-dashoffset: 99;\n    transform: rotate(0deg);\n  }\n  50%, 100% {\n    stroke-dashoffset: 0;\n    transform: rotate(360deg);\n  }\n}\n@keyframes fill-checked {\n  0% {\n    stroke-dashoffset: 99;\n    transform: rotate(0deg);\n  }\n  45% {\n    stroke-dashoffset: 0;\n    transform: rotate(300deg);\n  }\n  100% {\n    stroke-dashoffset: 0;\n    transform: rotate(360deg);\n  }\n}\n@keyframes grow {\n  0% {\n    transform: scale(0) rotate(0deg);\n  }\n  50%, 100% {\n    transform: scale(1) rotate(360deg);\n  }\n}\n@keyframes check-pop {\n  0% {\n    opacity: 0;\n    transform: scale(0.3) rotate(-14deg);\n  }\n  60% {\n    opacity: 1;\n    transform: scale(1.14) rotate(5deg);\n  }\n  80% {\n    transform: scale(0.96) rotate(-2deg);\n  }\n  100% {\n    opacity: 1;\n    transform: scale(1) rotate(0deg);\n  }\n}\n@keyframes grow-cross {\n  0% {\n    transform: scale(0) rotate(0deg);\n  }\n  50%, 100% {\n    transform: scale(1) rotate(180deg);\n  }\n}\n@keyframes draw-cross {\n  0%, 30% {\n    stroke-dashoffset: 100;\n  }\n  60%, 100% {\n    stroke-dashoffset: 0;\n  }\n}\n@keyframes warning-pop {\n  0% {\n    opacity: 0;\n    transform: scale(0.3) translateY(6px);\n  }\n  60% {\n    opacity: 1;\n    transform: scale(1.14) translateY(-3px);\n  }\n  80% {\n    transform: scale(0.96) translateY(1px);\n  }\n  100% {\n    opacity: 1;\n    transform: scale(1) translateY(0);\n  }\n}";
 const template = `
 <div id="spinner" part="spinner">
   <svg id="spinner-viewbox" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" part="viewbox">
@@ -2969,7 +3023,7 @@ class NteSpinnerElement extends HTMLElement {
     const shadowRoot = this.attachShadow({ mode: "open" });
     const styleElement = document.createElement("style");
     const rootElement = document.createElement("div");
-    styleElement.textContent = style$o;
+    styleElement.textContent = style$r;
     rootElement.innerHTML = template;
     shadowRoot.append(styleElement, rootElement);
   }
@@ -2978,16 +3032,16 @@ if (!customElements.get("nte-spinner")) {
   customElements.define("nte-spinner", NteSpinnerElement);
 }
 const NTE_FEEDBACK_DEFAULT_AUTO_CLOSE_MS = 1e4;
-const style$n = ':host {\n  position: relative;\n  z-index: 9999;\n}\n\n#mini-loader {\n  position: fixed;\n  inset: 0 0 auto;\n  width: 100%;\n  max-width: none;\n  height: 2px;\n  margin: 0;\n  padding: 0;\n  border: 0;\n  overflow: hidden;\n  background: transparent;\n  pointer-events: none;\n  z-index: 2147483647;\n  opacity: 1;\n}\n\n#mini-loader::backdrop {\n  background: transparent;\n  pointer-events: none;\n}\n\n#mini-loader.ready {\n  animation: mini-loader-finish 160ms ease-out 180ms forwards;\n}\n\n#mini-loader-value {\n  display: block;\n  width: 100%;\n  height: 100%;\n  background: var(--nt-primary);\n  transform: scaleX(0);\n  transform-origin: left center;\n  animation: mini-loader-progress 10s linear forwards;\n  transition: transform 180ms ease-out;\n}\n\n@keyframes mini-loader-progress {\n  0% {\n    transform: scaleX(0);\n  }\n  2% {\n    transform: scaleX(0.5);\n  }\n  10% {\n    transform: scaleX(0.75);\n  }\n  50% {\n    transform: scaleX(0.9);\n  }\n  100% {\n    transform: scaleX(0.95);\n  }\n}\n@keyframes mini-loader-finish {\n  to {\n    opacity: 0;\n  }\n}\n#dialog {\n  width: var(--nte-feedback-dialog-width, min(100vw - 2rem, 42rem));\n  max-height: var(--nte-feedback-dialog-max-height, calc(100vh - 2rem));\n  margin: 0;\n  padding: 0;\n  background: var(--nt-surface-raised);\n  border: var(--nt-border-width) solid var(--nt-border);\n  border-radius: var(--nt-border-radius-xl);\n  box-shadow: 0 0.5rem 1rem rgb(from var(--nt-text) r g b/0.15), 0 0.125rem 0.25rem rgb(from var(--nt-text) r g b/0.075);\n  color: var(--nt-text);\n  position: fixed;\n  inset: 50% auto auto 50%;\n  transform: translate(-50%, -50%);\n  overflow: visible;\n}\n\n#dialog:not([open]) {\n  display: none;\n}\n\n#dialog::backdrop {\n  background: rgb(from var(--nt-dark) r g b/0.5);\n  backdrop-filter: blur(6px);\n}\n\n#dialog.shake {\n  animation: dialog-shake 0.35s ease;\n}\n\n#panel {\n  position: relative;\n  display: grid;\n  gap: var(--nte-feedback-panel-gap, 1rem);\n  overflow: auto;\n  max-height: var(--nte-feedback-dialog-max-height, calc(100vh - 2rem));\n  padding: var(--nt-spacing-component);\n}\n\n#header {\n  display: grid;\n  grid-template-columns: minmax(0, 1fr) auto;\n  gap: var(--nte-feedback-header-gap, 1rem);\n  align-items: start;\n}\n\n#close {\n  appearance: none;\n  display: inline-grid;\n  place-items: center;\n  inline-size: var(--close-btn-size, 2.5rem);\n  block-size: var(--close-btn-size, 2.5rem);\n  padding: 0;\n  border: 0;\n  border-radius: var(--close-btn-border-radius, 999px);\n  background: var(--close-btn-background, transparent);\n  color: var(--close-btn-color, inherit);\n  cursor: pointer;\n  transition: background-color 0.15s ease, color 0.15s ease, opacity 0.15s ease;\n}\n#close::before {\n  content: "";\n  display: block;\n  inline-size: var(--close-btn-icon-size, 1.25rem);\n  block-size: var(--close-btn-icon-size, 1.25rem);\n  background-color: currentColor;\n  mask: var(--nt-icon-close) center/contain no-repeat;\n}\n#close:hover {\n  background: var(--close-btn-hover-background, color-mix(in srgb, currentColor 8%, transparent));\n}\n#close:focus-visible {\n  outline: 2px solid var(--nt-focus, currentColor);\n  outline-offset: 2px;\n}\n#close:disabled {\n  opacity: 0.5;\n  cursor: not-allowed;\n}\n\n#spinner {\n  justify-self: center;\n  width: 110px;\n}\n\n#content {\n  display: grid;\n  gap: var(--nte-feedback-content-gap, 0.75rem);\n}\n\n#details-summary {\n  cursor: pointer;\n}\n\n#details-content {\n  white-space: pre-wrap;\n  word-break: break-word;\n}\n\n#actions {\n  display: flex;\n  flex-wrap: wrap;\n  justify-content: flex-end;\n  gap: var(--nte-feedback-actions-gap, 0.75rem);\n}\n\n#assistive-context {\n  position: absolute;\n  width: 1px;\n  height: 1px;\n  padding: 0;\n  margin: -1px;\n  overflow: hidden;\n  clip: rect(0, 0, 0, 0);\n  white-space: nowrap;\n  border: 0;\n}\n\n.btn {\n  --btn-txt: var(--nt-text-on-primary, #fff);\n  --btn-bg: var(--nt-primary, #0d6efd);\n  --btn-bg-hover: var(--nt-primary-hover, var(--btn-bg));\n  --btn-bg-active: var(--nt-primary-active, var(--btn-bg));\n  --btn-padding-x: var(--nt-btn-padding-x, 1rem);\n  box-sizing: border-box;\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  appearance: none;\n  -webkit-appearance: none;\n  padding: var(--nt-btn-padding-y, 0.5rem) var(--btn-padding-x);\n  background-color: var(--btn-bg);\n  color: var(--btn-txt) !important;\n  border-radius: var(--nt-border-radius, var(--nt-radius, 0.375rem));\n  border: var(--nt-border-width, 1px) solid var(--btn-bg);\n  font: inherit;\n  font-weight: 500;\n  text-decoration: none;\n  text-align: center;\n  cursor: pointer;\n}\n.btn:focus-visible {\n  outline: 2px solid var(--nt-primary, #0d6efd);\n  outline-offset: 2px;\n}\n.btn {\n  transition: none;\n}\n.btn:link, .btn:visited {\n  color: var(--btn-txt) !important;\n}\n.btn:hover {\n  background-color: var(--btn-bg-hover);\n  color: var(--btn-txt) !important;\n  text-decoration: none;\n}\n.btn:active {\n  background-color: var(--btn-bg-active);\n  color: var(--btn-txt) !important;\n}\n.btn.disabled, .btn[disabled] {\n  background-color: rgb(from var(--btn-bg) r g b/0.5);\n  color: rgb(from var(--nt-text, currentColor) r g b/0.5) !important;\n  cursor: not-allowed;\n  pointer-events: none;\n}\n\n.btn[part~=button-primary] {\n  --btn-bg: var(--nt-primary) !important;\n  --btn-bg-hover: var(--nt-primary-hover, var(--nt-primary)) !important;\n  --btn-bg-active: var(--nt-primary-active, var(--nt-primary)) !important;\n  --btn-txt: var(--nt-text-on-primary, #fff) !important;\n  border-color: var(--nt-primary) !important;\n}\n\n.btn[part~=button-secondary] {\n  --btn-bg: var(--nt-secondary) !important;\n  --btn-bg-hover: var(--nt-secondary-hover, var(--nt-secondary)) !important;\n  --btn-bg-active: var(--nt-secondary-active, var(--nt-secondary)) !important;\n  --btn-txt: var(--nt-text-on-secondary, #fff) !important;\n  border-color: var(--nt-secondary) !important;\n}\n\n.btn[part~=button-danger] {\n  --btn-bg: var(--nt-danger) !important;\n  --btn-bg-hover: var(--nt-danger-hover, var(--nt-danger)) !important;\n  --btn-bg-active: var(--nt-danger-active, var(--nt-danger)) !important;\n  --btn-txt: var(--nt-text-on-danger, #fff) !important;\n  border-color: var(--nt-danger) !important;\n}\n\n@media (prefers-reduced-motion: reduce) {\n  #mini-loader-value {\n    animation: none;\n    transform: scaleX(0.5);\n    transition: none;\n  }\n  #mini-loader.ready {\n    animation-duration: 1ms;\n    animation-delay: 0s;\n  }\n  #dialog.shake {\n    animation: none;\n  }\n}\n@keyframes dialog-shake {\n  0%, 100% {\n    transform: translate(-50%, -50%) translateX(0);\n  }\n  15% {\n    transform: translate(-50%, -50%) translateX(-10px);\n  }\n  30% {\n    transform: translate(-50%, -50%) translateX(10px);\n  }\n  45% {\n    transform: translate(-50%, -50%) translateX(-8px);\n  }\n  60% {\n    transform: translate(-50%, -50%) translateX(8px);\n  }\n  75% {\n    transform: translate(-50%, -50%) translateX(-4px);\n  }\n}';
+const style$q = ':host {\n  position: relative;\n  z-index: 9999;\n}\n\n#mini-loader {\n  position: fixed;\n  inset: 0 0 auto;\n  width: 100%;\n  max-width: none;\n  height: 2px;\n  margin: 0;\n  padding: 0;\n  border: 0;\n  overflow: hidden;\n  background: transparent;\n  pointer-events: none;\n  z-index: 2147483647;\n  opacity: 1;\n}\n\n#mini-loader::backdrop {\n  background: transparent;\n  pointer-events: none;\n}\n\n#mini-loader.ready {\n  animation: mini-loader-finish 160ms ease-out 180ms forwards;\n}\n\n#mini-loader-value {\n  display: block;\n  width: 100%;\n  height: 100%;\n  background: var(--nt-primary);\n  transform: scaleX(0);\n  transform-origin: left center;\n  animation: mini-loader-progress 10s linear forwards;\n  transition: transform 180ms ease-out;\n}\n\n@keyframes mini-loader-progress {\n  0% {\n    transform: scaleX(0);\n  }\n  2% {\n    transform: scaleX(0.5);\n  }\n  10% {\n    transform: scaleX(0.75);\n  }\n  50% {\n    transform: scaleX(0.9);\n  }\n  100% {\n    transform: scaleX(0.95);\n  }\n}\n@keyframes mini-loader-finish {\n  to {\n    opacity: 0;\n  }\n}\n#dialog {\n  width: var(--nte-feedback-dialog-width, min(100vw - 2rem, 42rem));\n  max-height: var(--nte-feedback-dialog-max-height, calc(100vh - 2rem));\n  margin: 0;\n  padding: 0;\n  background: var(--nt-surface-raised);\n  border: var(--nt-border-width) solid var(--nt-border);\n  border-radius: var(--nt-border-radius-xl);\n  box-shadow: 0 0.5rem 1rem rgb(from var(--nt-text) r g b/0.15), 0 0.125rem 0.25rem rgb(from var(--nt-text) r g b/0.075);\n  color: var(--nt-text);\n  position: fixed;\n  inset: 50% auto auto 50%;\n  transform: translate(-50%, -50%);\n  overflow: visible;\n}\n\n#dialog:not([open]) {\n  display: none;\n}\n\n#dialog::backdrop {\n  background: rgb(from var(--nt-dark) r g b/0.5);\n  backdrop-filter: blur(6px);\n}\n\n#dialog.shake {\n  animation: dialog-shake 0.35s ease;\n}\n\n#panel {\n  position: relative;\n  display: grid;\n  gap: var(--nte-feedback-panel-gap, 1rem);\n  overflow: auto;\n  max-height: var(--nte-feedback-dialog-max-height, calc(100vh - 2rem));\n  padding: var(--nt-spacing-component);\n}\n\n#header {\n  display: grid;\n  grid-template-columns: minmax(0, 1fr) auto;\n  gap: var(--nte-feedback-header-gap, 1rem);\n  align-items: start;\n}\n\n#close {\n  appearance: none;\n  display: inline-grid;\n  place-items: center;\n  inline-size: var(--close-btn-size, 2.5rem);\n  block-size: var(--close-btn-size, 2.5rem);\n  padding: 0;\n  border: 0;\n  border-radius: var(--close-btn-border-radius, 999px);\n  background: var(--close-btn-background, transparent);\n  color: var(--close-btn-color, inherit);\n  cursor: pointer;\n  transition: background-color 0.15s ease, color 0.15s ease, opacity 0.15s ease;\n}\n#close::before {\n  content: "";\n  display: block;\n  inline-size: var(--close-btn-icon-size, 1.25rem);\n  block-size: var(--close-btn-icon-size, 1.25rem);\n  background-color: currentColor;\n  mask: var(--nt-icon-close) center/contain no-repeat;\n}\n#close:hover {\n  background: var(--close-btn-hover-background, color-mix(in srgb, currentColor 8%, transparent));\n}\n#close:focus-visible {\n  outline: 2px solid var(--nt-focus, currentColor);\n  outline-offset: 2px;\n}\n#close:disabled {\n  opacity: 0.5;\n  cursor: not-allowed;\n}\n\n#spinner {\n  justify-self: center;\n  width: 110px;\n}\n\n#content {\n  display: grid;\n  gap: var(--nte-feedback-content-gap, 0.75rem);\n}\n\n#details-summary {\n  cursor: pointer;\n}\n\n#details-content {\n  white-space: pre-wrap;\n  word-break: break-word;\n}\n\n#actions {\n  display: flex;\n  flex-wrap: wrap;\n  justify-content: flex-end;\n  gap: var(--nte-feedback-actions-gap, 0.75rem);\n}\n\n#assistive-context {\n  position: absolute;\n  width: 1px;\n  height: 1px;\n  padding: 0;\n  margin: -1px;\n  overflow: hidden;\n  clip: rect(0, 0, 0, 0);\n  white-space: nowrap;\n  border: 0;\n}\n\n.btn {\n  --btn-txt: var(--nt-text-on-primary, #fff);\n  --btn-bg: var(--nt-primary, #0d6efd);\n  --btn-bg-hover: var(--nt-primary-hover, var(--btn-bg));\n  --btn-bg-active: var(--nt-primary-active, var(--btn-bg));\n  --btn-padding-x: var(--nt-btn-padding-x, 1rem);\n  box-sizing: border-box;\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  appearance: none;\n  -webkit-appearance: none;\n  padding: var(--nt-btn-padding-y, 0.5rem) var(--btn-padding-x);\n  background-color: var(--btn-bg);\n  color: var(--btn-txt) !important;\n  border-radius: var(--nt-border-radius, var(--nt-radius, 0.375rem));\n  border: var(--nt-border-width, 1px) solid var(--btn-bg);\n  font: inherit;\n  font-weight: 500;\n  text-decoration: none;\n  text-align: center;\n  cursor: pointer;\n}\n.btn:focus-visible {\n  outline: 2px solid var(--nt-primary, #0d6efd);\n  outline-offset: 2px;\n}\n.btn {\n  transition: none;\n}\n.btn:link, .btn:visited {\n  color: var(--btn-txt) !important;\n}\n.btn:hover {\n  background-color: var(--btn-bg-hover);\n  color: var(--btn-txt) !important;\n  text-decoration: none;\n}\n.btn:active {\n  background-color: var(--btn-bg-active);\n  color: var(--btn-txt) !important;\n}\n.btn.disabled, .btn[disabled] {\n  background-color: rgb(from var(--btn-bg) r g b/0.5);\n  color: rgb(from var(--nt-text, currentColor) r g b/0.5) !important;\n  cursor: not-allowed;\n  pointer-events: none;\n}\n\n.btn[part~=button-primary] {\n  --btn-bg: var(--nt-primary) !important;\n  --btn-bg-hover: var(--nt-primary-hover, var(--nt-primary)) !important;\n  --btn-bg-active: var(--nt-primary-active, var(--nt-primary)) !important;\n  --btn-txt: var(--nt-text-on-primary, #fff) !important;\n  border-color: var(--nt-primary) !important;\n}\n\n.btn[part~=button-secondary] {\n  --btn-bg: var(--nt-secondary) !important;\n  --btn-bg-hover: var(--nt-secondary-hover, var(--nt-secondary)) !important;\n  --btn-bg-active: var(--nt-secondary-active, var(--nt-secondary)) !important;\n  --btn-txt: var(--nt-text-on-secondary, #fff) !important;\n  border-color: var(--nt-secondary) !important;\n}\n\n.btn[part~=button-danger] {\n  --btn-bg: var(--nt-danger) !important;\n  --btn-bg-hover: var(--nt-danger-hover, var(--nt-danger)) !important;\n  --btn-bg-active: var(--nt-danger-active, var(--nt-danger)) !important;\n  --btn-txt: var(--nt-text-on-danger, #fff) !important;\n  border-color: var(--nt-danger) !important;\n}\n\n@media (prefers-reduced-motion: reduce) {\n  #mini-loader-value {\n    animation: none;\n    transform: scaleX(0.5);\n    transition: none;\n  }\n  #mini-loader.ready {\n    animation-duration: 1ms;\n    animation-delay: 0s;\n  }\n  #dialog.shake {\n    animation: none;\n  }\n}\n@keyframes dialog-shake {\n  0%, 100% {\n    transform: translate(-50%, -50%) translateX(0);\n  }\n  15% {\n    transform: translate(-50%, -50%) translateX(-10px);\n  }\n  30% {\n    transform: translate(-50%, -50%) translateX(10px);\n  }\n  45% {\n    transform: translate(-50%, -50%) translateX(-8px);\n  }\n  60% {\n    transform: translate(-50%, -50%) translateX(8px);\n  }\n  75% {\n    transform: translate(-50%, -50%) translateX(-4px);\n  }\n}';
 var __create$e = Object.create;
-var __defProp$h = Object.defineProperty;
-var __getOwnPropDesc$j = Object.getOwnPropertyDescriptor;
+var __defProp$i = Object.defineProperty;
+var __getOwnPropDesc$n = Object.getOwnPropertyDescriptor;
 var __knownSymbol$e = (name, symbol) => (symbol = Symbol[name]) ? symbol : /* @__PURE__ */ Symbol.for("Symbol." + name);
 var __typeError$e = (msg) => {
   throw TypeError(msg);
 };
-var __defNormalProp$e = (obj, key, value) => key in obj ? __defProp$h(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
-var __name$d = (target, value) => __defProp$h(target, "name", { value, configurable: true });
+var __defNormalProp$e = (obj, key, value) => key in obj ? __defProp$i(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
+var __name$d = (target, value) => __defProp$i(target, "name", { value, configurable: true });
 var __decoratorStart$e = (base) => [, , , __create$e(base?.[__knownSymbol$e("metadata")] ?? null)];
 var __decoratorStrings$e = ["class", "method", "getter", "setter", "accessor", "field", "value", "get", "set"];
 var __expectFn$e = (fn) => fn !== void 0 && typeof fn !== "function" ? __typeError$e("Function expected") : fn;
@@ -3001,7 +3055,7 @@ var __decorateElement$e = (array, flags, name, decorators, target, extra) => {
   var fn, it, done, ctx, access, k = flags & 7, s = !!(flags & 8), p = !!(flags & 16);
   var j = k > 3 ? array.length + 1 : k ? s ? 1 : 2 : 0, key = __decoratorStrings$e[k + 5];
   var initializers = k > 3 && (array[j - 1] = []), extraInitializers = array[j] || (array[j] = []);
-  var desc = k && (!p && !s && (target = target.prototype), k < 5 && (k > 3 || !p) && __getOwnPropDesc$j(k < 4 ? target : { get [name]() {
+  var desc = k && (!p && !s && (target = target.prototype), k < 5 && (k > 3 || !p) && __getOwnPropDesc$n(k < 4 ? target : { get [name]() {
     return __privateGet$c(this, extra);
   }, set [name](x) {
     return __privateSet$c(this, extra, x);
@@ -3019,7 +3073,7 @@ var __decorateElement$e = (array, flags, name, decorators, target, extra) => {
     else if (typeof it !== "object" || it === null) __typeError$e("Object expected");
     else __expectFn$e(fn = it.get) && (desc.get = fn), __expectFn$e(fn = it.set) && (desc.set = fn), __expectFn$e(fn = it.init) && initializers.unshift(fn);
   }
-  return k || __decoratorMetadata$e(array, target), desc && __defProp$h(target, name, desc), p ? k ^ 4 ? extra : desc : target;
+  return k || __decoratorMetadata$e(array, target), desc && __defProp$i(target, name, desc), p ? k ^ 4 ? extra : desc : target;
 };
 var __accessCheck$c = (obj, member, msg) => member.has(obj) || __typeError$e("Cannot " + msg);
 var __privateIn$b = (member, obj) => Object(obj) !== obj ? __typeError$e('Cannot use the "in" operator on this value') : member.has(obj);
@@ -3515,7 +3569,7 @@ __decorateElement$e(_init$e, 1, "_handleFail", __handleFail_dec, NteFeedback);
 __decorateElement$e(_init$e, 1, "_handleInfo", __handleInfo_dec, NteFeedback);
 __decorateElement$e(_init$e, 1, "_handleConfirm", __handleConfirm_dec, NteFeedback);
 NteFeedback = __decorateElement$e(_init$e, 0, "NteFeedback", _NteFeedback_decorators, NteFeedback);
-NteFeedback.styles = [r(style$n), r(resetStyle)];
+NteFeedback.styles = [r(style$q), r(resetStyle)];
 __runInitializers$e(_init$e, 1, NteFeedback);
 const CLOSED_EVENT = "nextrap:feedback-closed";
 const CLOSE_EVENT = "nextrap:feedback-close";
@@ -4003,16 +4057,16 @@ function serializeInputOptions(value) {
 }
 const NTE_INPUT_CONTROL_ID = "main-control";
 const NTE_INPUT_VALIDATION_ID = "validation-content";
-const style$m = '@charset "UTF-8";\n:host {\n  display: block;\n}\n\n:host(.inline) {\n  display: inline-block;\n}\n\n:where(#wrapper),\n:where(#field) {\n  display: grid;\n  gap: 0.5rem;\n}\n\n:where(#label) {\n  margin: 0;\n  font-weight: 600;\n}\n\n:where(#label-area[hidden]) {\n  display: none;\n}\n\n:where(#label[hidden]) {\n  display: none;\n}\n\n:where(#control-shell) {\n  display: flex;\n  align-items: stretch;\n  gap: 0.5rem;\n  min-height: 2.75rem;\n  border: 1px solid #ced4da;\n}\n\n:where(#control) {\n  display: flex;\n  flex: 1 1 auto;\n  align-items: stretch;\n  min-width: 0;\n  padding: 0.625rem 0.75rem;\n}\n\n:where(#control-input) {\n  display: flex;\n  flex: 1 1 auto;\n  align-items: stretch;\n  min-width: 0;\n}\n\n:where(#control-input) > * {\n  flex: 1 1 auto;\n  min-width: 0;\n}\n\n:where(#start),\n:where(#end) {\n  display: flex;\n  flex: 0 0 auto;\n  align-items: stretch;\n  align-self: stretch;\n}\n\n:where(#start.slot-empty),\n:where(#end.slot-empty) {\n  display: none;\n}\n\n:where(#start)::slotted(*),\n:where(#end)::slotted(*) {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  align-self: stretch;\n  box-sizing: border-box;\n  height: 100%;\n  max-height: 100%;\n}\n\n:where(#control-shell:focus-within) {\n  border-color: #0d6efd;\n}\n\n:where(#length-indicators) {\n  display: flex;\n  flex: 0 0 auto;\n  flex-wrap: wrap;\n  align-items: baseline;\n  justify-content: flex-end;\n  font-weight: normal;\n}\n\n:where(#length-indicators:has(> #length-min:not([part~=length-min-met]), > #length-max[part~=length-max-reached])) {\n  font-weight: bold;\n}\n\n:where(#length-indicators:has(> #length-min + #length-max))::after {\n  content: "·";\n  font-size: 0.8em;\n}\n\n:where(#length-max) {\n  order: 1;\n}\n\n:where(#validation) {\n  display: none;\n  grid-template-rows: 1fr;\n  padding-top: 0.375rem;\n}\n\n:where(#validation slot) {\n  display: contents;\n}\n\n:where(#validation-inner) {\n  min-height: 0;\n  overflow: visible;\n}\n\n:where(#validation-bubble) {\n  position: relative;\n}\n\n:where(#validation-arrow) {\n  position: absolute;\n  top: 0;\n  left: 0.75rem;\n  display: block;\n  width: 0.625rem;\n  height: 0.625rem;\n  background: white;\n  border-top: 1px solid #dc3545;\n  border-left: 1px solid #dc3545;\n  transform: translateY(-50%) rotate(45deg);\n}\n\n:where(#validation-content) {\n  display: block;\n  border: 1px solid #dc3545;\n}\n\n:host([invalid]) :where(#validation:has(slot:not(.slot-empty))) {\n  display: grid;\n  padding-top: 0.175rem;\n}\n\n:where(#input-aid) {\n  display: none;\n  grid-template-rows: 0fr;\n}\n\n:where(#input-aid slot) {\n  display: contents;\n}\n\n:where(#input-aid-inner) {\n  min-height: 0;\n  overflow: visible;\n}\n\n:where(#input-aid-bubble) {\n  position: relative;\n  opacity: 0;\n}\n\n:where(#input-aid-arrow) {\n  position: absolute;\n  top: 0;\n  left: 0.75rem;\n  display: block;\n  width: 0.625rem;\n  height: 0.625rem;\n  background: white;\n  border-top: 1px solid #0d6efd;\n  border-left: 1px solid #0d6efd;\n  transform: translateY(-50%) rotate(45deg);\n}\n\n:where(#input-aid-content) {\n  display: block;\n  border: 1px solid #0d6efd;\n}\n\n:where(#input-aid:has(slot:not(.slot-empty))) {\n  display: grid;\n}\n\n:host(:focus-within) :where(#input-aid:has(slot:not(.slot-empty))) {\n  grid-template-rows: 1fr;\n  padding-top: 0.375rem;\n}\n\n:host(:focus-within) :where(#input-aid:has(slot:not(.slot-empty))) :where(#input-aid-bubble) {\n  opacity: 1;\n  transform: translateY(0);\n}\n\n:where(#label-area) {\n  min-width: 0;\n}\n\n:where(#description-trigger) {\n  border: 0;\n  padding: 0;\n  background: transparent;\n  color: inherit;\n  cursor: help;\n  anchor-name: --nte-input-description-anchor;\n}\n\n:where(#label-area:has(#description-slot.slot-empty) #description-trigger) {\n  display: none;\n}\n\n:where(#description-popover) {\n  position-anchor: --nte-input-description-anchor;\n  position-area: bottom center;\n  margin: 0.5rem 0 0;\n  box-sizing: border-box;\n  inline-size: max-content;\n  max-inline-size: min(400px, 50vw);\n  overflow-wrap: anywhere;\n  padding: 0.75rem 1rem;\n  border: 1px solid var(--nt-border-color, #ced4da);\n  border-radius: var(--nt-border-radius, 0.375rem);\n  color: var(--nt-text, #212529);\n  background: var(--nt-body, #fff);\n  box-shadow: 0 0.5rem 1rem color-mix(in srgb, var(--nt-text, #212529) 15%, transparent);\n}';
+const style$p = '@charset "UTF-8";\n:host {\n  display: block;\n}\n\n:host(.inline) {\n  display: inline-block;\n}\n\n:where(#wrapper),\n:where(#field) {\n  display: grid;\n  gap: 0.5rem;\n}\n\n:where(#label) {\n  margin: 0;\n  font-weight: 600;\n}\n\n:where(#label-area[hidden]) {\n  display: none;\n}\n\n:where(#label[hidden]) {\n  display: none;\n}\n\n:where(#control-shell) {\n  display: flex;\n  align-items: stretch;\n  gap: 0.5rem;\n  min-height: 2.75rem;\n  border: 1px solid #ced4da;\n}\n\n:where(#control) {\n  display: flex;\n  flex: 1 1 auto;\n  align-items: stretch;\n  min-width: 0;\n  padding: 0.625rem 0.75rem;\n}\n\n:where(#control-input) {\n  display: flex;\n  flex: 1 1 auto;\n  align-items: stretch;\n  min-width: 0;\n}\n\n:where(#control-input) > * {\n  flex: 1 1 auto;\n  min-width: 0;\n}\n\n:where(#start),\n:where(#end) {\n  display: flex;\n  flex: 0 0 auto;\n  align-items: stretch;\n  align-self: stretch;\n}\n\n:where(#start.slot-empty),\n:where(#end.slot-empty) {\n  display: none;\n}\n\n:where(#start)::slotted(*),\n:where(#end)::slotted(*) {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  align-self: stretch;\n  box-sizing: border-box;\n  height: 100%;\n  max-height: 100%;\n}\n\n:where(#control-shell:focus-within) {\n  border-color: #0d6efd;\n}\n\n:where(#length-indicators) {\n  display: flex;\n  flex: 0 0 auto;\n  flex-wrap: wrap;\n  align-items: baseline;\n  justify-content: flex-end;\n  font-weight: normal;\n}\n\n:where(#wrapper > #length-indicators:has(> #length-min:not([part~=length-min-met]), > #length-max[part~=length-max-reached])),\n:where(#length-disclosure[data-length-error] > #length-indicators) {\n  font-weight: bold;\n}\n\n:where(#length-disclosure) {\n  display: none;\n  flex: 0 0 auto;\n  grid-template-rows: 0fr;\n  opacity: 0;\n  overflow: hidden;\n  transition: grid-template-rows 0.2s ease, opacity 0.2s ease;\n  transition: grid-template-rows 0.2s ease, opacity 0.2s ease, display 0.2s allow-discrete;\n}\n\n:where(#length-disclosure > #length-indicators) {\n  min-height: 0;\n  overflow: hidden;\n}\n\n:where(#wrapper:has(#control-input textarea:focus:not([readonly])) > #length-disclosure),\n:where(#length-disclosure[data-length-error]) {\n  display: grid;\n  grid-template-rows: 1fr;\n  opacity: 1;\n}\n\n@starting-style {\n  :where(#wrapper:has(#control-input textarea:focus:not([readonly])) > #length-disclosure),\n  :where(#length-disclosure[data-length-error]) {\n    grid-template-rows: 0fr;\n    opacity: 0;\n  }\n}\n@media (prefers-reduced-motion: reduce) {\n  :where(#length-disclosure) {\n    transition: none;\n  }\n}\n:where(#length-indicators:has(> #length-min + #length-max))::after {\n  content: "·";\n  font-size: 0.8em;\n}\n\n:where(#length-max) {\n  order: 1;\n}\n\n:where(#validation) {\n  display: none;\n  grid-template-rows: 1fr;\n  padding-top: 0.375rem;\n}\n\n:where(#validation slot) {\n  display: contents;\n}\n\n:where(#validation-inner) {\n  min-height: 0;\n  overflow: visible;\n}\n\n:where(#validation-bubble) {\n  position: relative;\n}\n\n:where(#validation-arrow) {\n  position: absolute;\n  top: 0;\n  left: 0.75rem;\n  display: block;\n  width: 0.625rem;\n  height: 0.625rem;\n  background: white;\n  border-top: 1px solid #dc3545;\n  border-left: 1px solid #dc3545;\n  transform: translateY(-50%) rotate(45deg);\n}\n\n:where(#validation-content) {\n  display: block;\n  border: 1px solid #dc3545;\n}\n\n:host([invalid]) :where(#validation:has(slot:not(.slot-empty))) {\n  display: grid;\n  padding-top: 0.175rem;\n}\n\n:where(#input-aid) {\n  display: none;\n  grid-template-rows: 0fr;\n}\n\n:where(#input-aid slot) {\n  display: contents;\n}\n\n:where(#input-aid-inner) {\n  min-height: 0;\n  overflow: visible;\n}\n\n:where(#input-aid-bubble) {\n  position: relative;\n  opacity: 0;\n}\n\n:where(#input-aid-arrow) {\n  position: absolute;\n  top: 0;\n  left: 0.75rem;\n  display: block;\n  width: 0.625rem;\n  height: 0.625rem;\n  background: white;\n  border-top: 1px solid #0d6efd;\n  border-left: 1px solid #0d6efd;\n  transform: translateY(-50%) rotate(45deg);\n}\n\n:where(#input-aid-content) {\n  display: block;\n  border: 1px solid #0d6efd;\n}\n\n:where(#input-aid:has(slot:not(.slot-empty))) {\n  display: grid;\n}\n\n:host(:focus-within) :where(#input-aid:has(slot:not(.slot-empty))) {\n  grid-template-rows: 1fr;\n  padding-top: 0.375rem;\n}\n\n:host(:focus-within) :where(#input-aid:has(slot:not(.slot-empty))) :where(#input-aid-bubble) {\n  opacity: 1;\n  transform: translateY(0);\n}\n\n:where(#label-area) {\n  min-width: 0;\n}\n\n:where(#description-trigger) {\n  border: 0;\n  padding: 0;\n  background: transparent;\n  color: inherit;\n  cursor: help;\n  anchor-name: --nte-input-description-anchor;\n}\n\n:where(#label-area:has(#description-slot.slot-empty) #description-trigger) {\n  display: none;\n}\n\n:where(#description-popover) {\n  position-anchor: --nte-input-description-anchor;\n  position-area: bottom center;\n  margin: 0.5rem 0 0;\n  box-sizing: border-box;\n  inline-size: max-content;\n  max-inline-size: min(400px, 50vw);\n  overflow-wrap: anywhere;\n  padding: 0.75rem 1rem;\n  border: 1px solid var(--nt-border-color, #ced4da);\n  border-radius: var(--nt-border-radius, 0.375rem);\n  color: var(--nt-text, #212529);\n  background: var(--nt-body, #fff);\n  box-shadow: 0 0.5rem 1rem color-mix(in srgb, var(--nt-text, #212529) 15%, transparent);\n}';
 var __create$d = Object.create;
-var __defProp$g = Object.defineProperty;
-var __getOwnPropDesc$i = Object.getOwnPropertyDescriptor;
+var __defProp$h = Object.defineProperty;
+var __getOwnPropDesc$m = Object.getOwnPropertyDescriptor;
 var __knownSymbol$d = (name, symbol) => (symbol = Symbol[name]) ? symbol : /* @__PURE__ */ Symbol.for("Symbol." + name);
 var __typeError$d = (msg) => {
   throw TypeError(msg);
 };
-var __defNormalProp$d = (obj, key, value) => key in obj ? __defProp$g(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
-var __name$c = (target, value) => __defProp$g(target, "name", { value, configurable: true });
+var __defNormalProp$d = (obj, key, value) => key in obj ? __defProp$h(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
+var __name$c = (target, value) => __defProp$h(target, "name", { value, configurable: true });
 var __decoratorStart$d = (base) => [, , , __create$d(base?.[__knownSymbol$d("metadata")] ?? null)];
 var __decoratorStrings$d = ["class", "method", "getter", "setter", "accessor", "field", "value", "get", "set"];
 var __expectFn$d = (fn) => fn !== void 0 && typeof fn !== "function" ? __typeError$d("Function expected") : fn;
@@ -4026,7 +4080,7 @@ var __decorateElement$d = (array, flags, name, decorators, target, extra) => {
   var fn, it, done, ctx, access, k = flags & 7, s = !!(flags & 8), p = !!(flags & 16);
   var j = k > 3 ? array.length + 1 : k ? s ? 1 : 2 : 0, key = __decoratorStrings$d[k + 5];
   var initializers = k > 3 && (array[j - 1] = []), extraInitializers = array[j] || (array[j] = []);
-  var desc = k && (!p && !s && (target = target.prototype), k < 5 && (k > 3 || !p) && __getOwnPropDesc$i(k < 4 ? target : { get [name]() {
+  var desc = k && (!p && !s && (target = target.prototype), k < 5 && (k > 3 || !p) && __getOwnPropDesc$m(k < 4 ? target : { get [name]() {
     return __privateGet$b(this, extra);
   }, set [name](x) {
     return __privateSet$b(this, extra, x);
@@ -4044,7 +4098,7 @@ var __decorateElement$d = (array, flags, name, decorators, target, extra) => {
     else if (typeof it !== "object" || it === null) __typeError$d("Object expected");
     else __expectFn$d(fn = it.get) && (desc.get = fn), __expectFn$d(fn = it.set) && (desc.set = fn), __expectFn$d(fn = it.init) && initializers.unshift(fn);
   }
-  return k || __decoratorMetadata$d(array, target), desc && __defProp$g(target, name, desc), p ? k ^ 4 ? extra : desc : target;
+  return k || __decoratorMetadata$d(array, target), desc && __defProp$h(target, name, desc), p ? k ^ 4 ? extra : desc : target;
 };
 var __accessCheck$b = (obj, member, msg) => member.has(obj) || __typeError$d("Cannot " + msg);
 var __privateIn$a = (member, obj) => Object(obj) !== obj ? __typeError$d('Cannot use the "in" operator on this value') : member.has(obj);
@@ -4052,7 +4106,7 @@ var __privateGet$b = (obj, member, getter) => (__accessCheck$b(obj, member, "rea
 var __privateAdd$b = (obj, member, value) => member.has(obj) ? __typeError$d("Cannot add the same private member more than once") : member instanceof WeakSet ? member.add(obj) : member.set(obj, value);
 var __privateSet$b = (obj, member, value, setter) => (__accessCheck$b(obj, member, "write to private field"), setter ? setter.call(obj, value) : member.set(obj, value), value);
 var __privateMethod$a = (obj, member, method) => (__accessCheck$b(obj, member, "access private method"), method);
-var _onInput_dec, _onChange_dec, _onShadowChange_dec, _onClick_dec$1, _onMustRevalidateInternal_dec, __lengthIndicators_dec, __labelFor_dec, __value_dec, _hoverlabelActive_dec, _hasPlaceholder_dec, _hasValue_dec, _valid_dec, _invalid_dec, _validationMessage_dec, _readOnly_dec, _disabled_dec, _multiple_dec, _options_dec, __maxLength_dec, __minLength_dec, _placeholder_dec, _offText_dec, _onText_dec, _label_dec, _type_dec, _a$d, _NteInput_decorators, _init$d, _type, _label, _onText, _offText, _placeholder, __minLength, __maxLength, _options, _multiple, _disabled, _readOnly, _validationMessage, _invalid, _valid, _hasValue, _hasPlaceholder, _hoverlabelActive, __value, __labelFor, __lengthIndicators, _plugin, _pluginStyleElement, _pluginConstructableStyleSheet, _internals, _NteInput_instances, readLengthIndicators_fn, syncLengthIndicators_fn, getLengthError_fn, renderLengthIndicators_fn, syncFormValue_fn, willValidate_fn, applyPluginStyleSheet_fn, normalizedType_get;
+var _onInput_dec, _onChange_dec, _onShadowChange_dec, _onClick_dec$1, _onMustRevalidateInternal_dec, __lengthIndicators_dec, __labelFor_dec, __value_dec, _hoverlabelActive_dec, _hasPlaceholder_dec, _hasValue_dec, _valid_dec, _invalid_dec, _validationMessage_dec, _readOnly_dec, _disabled_dec, _multiple_dec, _options_dec, __maxLength_dec, __minLength_dec, _placeholder_dec, _offText_dec, _onText_dec, _label_dec, _type_dec, _a$d, _NteInput_decorators, _init$d, _type, _label, _onText, _offText, _placeholder, __minLength, __maxLength, _options, _multiple, _disabled, _readOnly, _validationMessage, _invalid, _valid, _hasValue, _hasPlaceholder, _hoverlabelActive, __value, __labelFor, __lengthIndicators, _plugin, _pluginStyleElement, _pluginConstructableStyleSheet, _internals, _lengthFeedbackActive, _NteInput_instances, readLengthIndicators_fn, syncLengthIndicators_fn, getLengthError_fn, renderLengthIndicators_fn, syncFormValue_fn, revalidate_fn, willValidate_fn, applyPluginStyleSheet_fn, normalizedType_get;
 _NteInput_decorators = [t("nte-input")];
 let _NteInput = class _NteInput2 extends (_a$d = nextrap_element({
   eventBinding: true,
@@ -4093,6 +4147,7 @@ let _NteInput = class _NteInput2 extends (_a$d = nextrap_element({
     __privateAdd$b(this, _pluginStyleElement);
     __privateAdd$b(this, _pluginConstructableStyleSheet);
     __privateAdd$b(this, _internals, null);
+    __privateAdd$b(this, _lengthFeedbackActive, false);
     if (typeof this.attachInternals === "function") {
       __privateSet$b(this, _internals, this.attachInternals());
     }
@@ -4136,12 +4191,18 @@ let _NteInput = class _NteInput2 extends (_a$d = nextrap_element({
   // Exposes the form-associated validity contract so tj-form can validate this custom control before submit.
   checkValidity() {
     if (this.disabled || this.readOnly) return true;
-    return __privateGet$b(this, _internals)?.checkValidity() ?? (__privateMethod$a(this, _NteInput_instances, getLengthError_fn).call(this) === null && (__privateGet$b(this, _plugin)?.isValid() ?? true));
+    if (__privateGet$b(this, _NteInput_instances, normalizedType_get) === "textarea" && __privateMethod$a(this, _NteInput_instances, readLengthIndicators_fn).call(this)) {
+      this.onMustRevalidateInternal();
+    }
+    return __privateGet$b(this, _internals)?.checkValidity?.() ?? (__privateMethod$a(this, _NteInput_instances, getLengthError_fn).call(this) === null && (__privateGet$b(this, _plugin)?.isValid() ?? true));
   }
   // Reports the native validation state and lets the browser display the control's validation feedback.
   reportValidity() {
     if (this.disabled || this.readOnly) return true;
-    return __privateGet$b(this, _internals)?.reportValidity() ?? (__privateMethod$a(this, _NteInput_instances, getLengthError_fn).call(this) === null && (__privateGet$b(this, _plugin)?.isValid() ?? true));
+    if (__privateGet$b(this, _NteInput_instances, normalizedType_get) === "textarea" && __privateMethod$a(this, _NteInput_instances, readLengthIndicators_fn).call(this)) {
+      this.onMustRevalidateInternal();
+    }
+    return __privateGet$b(this, _internals)?.reportValidity?.() ?? (__privateMethod$a(this, _NteInput_instances, getLengthError_fn).call(this) === null && (__privateGet$b(this, _plugin)?.isValid() ?? true));
   }
   attributeChangedCallback(name, oldValue, newValue) {
     super.attributeChangedCallback(name, oldValue, newValue);
@@ -4158,7 +4219,8 @@ let _NteInput = class _NteInput2 extends (_a$d = nextrap_element({
         this.invalid = false;
         this.valid = false;
       } else if (changedProperties.get("disabled") === true || changedProperties.get("readOnly") === true) {
-        this.onMustRevalidateInternal();
+        const limits = __privateMethod$a(this, _NteInput_instances, readLengthIndicators_fn).call(this);
+        __privateMethod$a(this, _NteInput_instances, revalidate_fn).call(this, limits, __privateGet$b(this, _NteInput_instances, normalizedType_get) !== "textarea" || !limits || __privateGet$b(this, _lengthFeedbackActive));
       }
     }
   }
@@ -4277,6 +4339,11 @@ let _NteInput = class _NteInput2 extends (_a$d = nextrap_element({
   }
   formResetCallback() {
     __privateGet$b(this, _plugin)?.formResetCallback();
+    if (__privateGet$b(this, _NteInput_instances, normalizedType_get) === "textarea" && __privateMethod$a(this, _NteInput_instances, readLengthIndicators_fn).call(this)) {
+      __privateSet$b(this, _lengthFeedbackActive, false);
+      this.invalid = false;
+      this.valid = false;
+    }
     this.syncPluginState();
   }
   formDisabledCallback(disabled) {
@@ -4285,29 +4352,10 @@ let _NteInput = class _NteInput2 extends (_a$d = nextrap_element({
   }
   onMustRevalidateInternal() {
     const limits = __privateMethod$a(this, _NteInput_instances, readLengthIndicators_fn).call(this);
-    if (!__privateMethod$a(this, _NteInput_instances, willValidate_fn).call(this, limits)) {
-      return;
+    if (__privateGet$b(this, _NteInput_instances, normalizedType_get) === "textarea" && limits && __privateMethod$a(this, _NteInput_instances, willValidate_fn).call(this, limits)) {
+      __privateSet$b(this, _lengthFeedbackActive, true);
     }
-    const lengthError = __privateMethod$a(this, _NteInput_instances, getLengthError_fn).call(this, limits);
-    if (lengthError) {
-      __privateGet$b(this, _internals)?.setValidity?.(lengthError.flags, lengthError.message);
-      this.setAttribute("invalid", "");
-      this.removeAttribute("valid");
-      return;
-    }
-    if (__privateGet$b(this, _plugin)?.isValid() === true) {
-      if (typeof __privateGet$b(this, _internals)?.setValidity === "function") {
-        __privateGet$b(this, _internals).setValidity({});
-      }
-      this.removeAttribute("invalid");
-      this.setAttribute("valid", "");
-    } else {
-      if (typeof __privateGet$b(this, _internals)?.setValidity === "function") {
-        __privateGet$b(this, _internals).setValidity({ customError: true, badInput: true }, "Invalid value");
-      }
-      this.setAttribute("invalid", "");
-      this.removeAttribute("valid");
-    }
+    __privateMethod$a(this, _NteInput_instances, revalidate_fn).call(this, limits, true);
   }
   // Hover öffnet dieselbe native Popover-Fläche wie ein Klick auf den Info-Button.
   onDescriptionEnter() {
@@ -4369,6 +4417,7 @@ _plugin = /* @__PURE__ */ new WeakMap();
 _pluginStyleElement = /* @__PURE__ */ new WeakMap();
 _pluginConstructableStyleSheet = /* @__PURE__ */ new WeakMap();
 _internals = /* @__PURE__ */ new WeakMap();
+_lengthFeedbackActive = /* @__PURE__ */ new WeakMap();
 _NteInput_instances = /* @__PURE__ */ new WeakSet();
 readLengthIndicators_fn = function() {
   if (this._minLength === null && this._maxLength === null) return null;
@@ -4387,11 +4436,12 @@ syncLengthIndicators_fn = function() {
   if (previous?.length === next?.length && previous?.min === next?.min && previous?.max === next?.max) return;
   this._lengthIndicators = next;
   if (this.disabled || this.readOnly) return;
+  const showFeedback = __privateGet$b(this, _NteInput_instances, normalizedType_get) !== "textarea" || __privateGet$b(this, _lengthFeedbackActive);
   if (next !== null) {
-    this.onMustRevalidateInternal();
+    __privateMethod$a(this, _NteInput_instances, revalidate_fn).call(this, next, showFeedback);
   } else if (previous !== null) {
     if (__privateMethod$a(this, _NteInput_instances, willValidate_fn).call(this, next)) {
-      this.onMustRevalidateInternal();
+      __privateMethod$a(this, _NteInput_instances, revalidate_fn).call(this, next, showFeedback);
     } else {
       __privateGet$b(this, _internals)?.setValidity?.({});
       this.invalid = false;
@@ -4413,16 +4463,25 @@ renderLengthIndicators_fn = function() {
   const limits = this._lengthIndicators;
   if (!limits) return A;
   const { length, min, max } = limits;
-  return b`
+  const isTextarea = __privateGet$b(this, _NteInput_instances, normalizedType_get) === "textarea";
+  const minMissing = min >= 0 && length < min;
+  const maxExceeded = max >= 0 && length > max;
+  const showError = isTextarea && this.invalid && !this.disabled && !this.readOnly;
+  const indicators = b`
       <div id="length-indicators" part="length-indicators">
         ${min >= 0 ? b`
-          <small id="length-min" part=${length >= min ? "length-min length-min-met" : "length-min"}>min. ${min}</small>
+          <small id="length-min" part=${minMissing ? showError ? "length-min length-min-error" : "length-min" : "length-min length-min-met"}>min. ${min}</small>
         ` : A}
         ${max >= 0 ? b`
-          <small id="length-max" part=${length >= max ? "length-max length-max-reached" : "length-max"}>${length}/${max}</small>
+          <small id="length-max" part=${showError && maxExceeded ? "length-max length-max-reached length-max-error" : length >= max ? "length-max length-max-reached" : "length-max"}>${length}/${max}</small>
         ` : A}
       </div>
     `;
+  return isTextarea ? b`
+      <div id="length-disclosure" ?data-length-error=${showError && (minMissing || maxExceeded)}>
+        ${indicators}
+      </div>
+    ` : indicators;
 };
 syncFormValue_fn = function() {
   if (!__privateGet$b(this, _internals) || typeof __privateGet$b(this, _internals).setFormValue !== "function") {
@@ -4433,6 +4492,37 @@ syncFormValue_fn = function() {
     return;
   }
   __privateGet$b(this, _internals).setFormValue(__privateGet$b(this, _plugin)?.getFormValue() ?? null);
+};
+revalidate_fn = function(limits, showFeedback) {
+  if (!__privateMethod$a(this, _NteInput_instances, willValidate_fn).call(this, limits)) {
+    return;
+  }
+  const lengthError = __privateMethod$a(this, _NteInput_instances, getLengthError_fn).call(this, limits);
+  if (lengthError) {
+    __privateGet$b(this, _internals)?.setValidity?.(lengthError.flags, lengthError.message);
+    if (showFeedback) {
+      this.setAttribute("invalid", "");
+      this.removeAttribute("valid");
+    }
+    return;
+  }
+  if (__privateGet$b(this, _plugin)?.isValid() === true) {
+    if (typeof __privateGet$b(this, _internals)?.setValidity === "function") {
+      __privateGet$b(this, _internals).setValidity({});
+    }
+    if (showFeedback) {
+      this.removeAttribute("invalid");
+      this.setAttribute("valid", "");
+    }
+  } else {
+    if (typeof __privateGet$b(this, _internals)?.setValidity === "function") {
+      __privateGet$b(this, _internals).setValidity({ customError: true, badInput: true }, "Invalid value");
+    }
+    if (showFeedback) {
+      this.setAttribute("invalid", "");
+      this.removeAttribute("valid");
+    }
+  }
 };
 willValidate_fn = function(limits = __privateMethod$a(this, _NteInput_instances, readLengthIndicators_fn).call(this)) {
   return !this.disabled && !this.readOnly && !this.hasAttribute("disabled") && !this.hasAttribute("readonly") && (this.hasAttribute("required") || limits !== null);
@@ -4494,7 +4584,7 @@ __decorateElement$d(_init$d, 1, "onChange", _onChange_dec, _NteInput);
 __decorateElement$d(_init$d, 1, "onInput", _onInput_dec, _NteInput);
 _NteInput = __decorateElement$d(_init$d, 0, "NteInput", _NteInput_decorators, _NteInput);
 _NteInput.formAssociated = true;
-_NteInput.styles = [r(style$m), r(resetStyle)];
+_NteInput.styles = [r(style$p), r(resetStyle)];
 _NteInput.plugins = /* @__PURE__ */ new Map();
 __runInitializers$d(_init$d, 1, _NteInput);
 let NteInput = _NteInput;
@@ -4637,10 +4727,10 @@ class AbstractNteInputPlugin extends NteInputPluginInterface {
     return this.hasPlaceholder() || this.hasValue();
   }
 }
-const style$l = "/* checkbox styling is applied via light DOM mixins */";
+const style$o = "/* checkbox styling is applied via light DOM mixins */";
 const _DefaultCheckboxPlugin = class _DefaultCheckboxPlugin extends AbstractNteInputPlugin {
   getStyleSheet() {
-    return style$l;
+    return style$o;
   }
   get checkbox() {
     return this.query('input[type="checkbox"]');
@@ -4749,10 +4839,10 @@ function resolveSelectedInputOptions(element, selectedValues) {
   const valueSet = new Set(Array.from(selectedValues).map((value) => String(value)));
   return resolveInputOptions(element).filter((option) => valueSet.has(option.value));
 }
-const style$k = "select {\n  width: 100%;\n  min-width: 0;\n  color: inherit;\n  font: inherit;\n  background: transparent;\n  border: 0;\n  outline: 0;\n}\n\n:host(.inline) select {\n  width: auto;\n  min-width: max-content;\n}";
+const style$n = "select {\n  width: 100%;\n  min-width: 0;\n  color: inherit;\n  font: inherit;\n  background: transparent;\n  border: 0;\n  outline: 0;\n}\n\n:host(.inline) select {\n  width: auto;\n  min-width: max-content;\n}";
 const _DefaultSelectPlugin = class _DefaultSelectPlugin extends AbstractNteInputPlugin {
   getStyleSheet() {
-    return style$k;
+    return style$n;
   }
   get select() {
     return this.query("select");
@@ -4809,10 +4899,10 @@ const _DefaultSelectPlugin = class _DefaultSelectPlugin extends AbstractNteInput
 };
 _DefaultSelectPlugin.types = ["select"];
 let DefaultSelectPlugin = _DefaultSelectPlugin;
-const style$j = "[part~=option-list] {\n  width: 100%;\n}";
+const style$m = "[part~=option-list] {\n  width: 100%;\n}";
 const _DefaultSelectRadioPlugin = class _DefaultSelectRadioPlugin extends AbstractNteInputPlugin {
   getStyleSheet() {
-    return style$j;
+    return style$m;
   }
   get inputs() {
     return this.queryAll("#control input");
@@ -4894,10 +4984,10 @@ const _DefaultSelectRadioPlugin = class _DefaultSelectRadioPlugin extends Abstra
 };
 _DefaultSelectRadioPlugin.types = ["select-radio"];
 let DefaultSelectRadioPlugin = _DefaultSelectRadioPlugin;
-const style$i = '.switch {\n  --switch-width: 2.5rem;\n  --switch-height: 1.5rem;\n  --switch-thumb-size: calc(var(--switch-height) - (var(--switch-padding) * 2));\n  --switch-thumb-offset: var(--switch-padding);\n  --switch-thumb-translate: calc(var(--switch-width) - var(--switch-height));\n  --switch-padding: 0.1875rem;\n  --switch-gap: 0.625rem;\n  --switch-off-bg: var(--nt-gray-400, #adb5bd);\n  --switch-on-bg: var(--nt-primary, #0d6efd);\n  --switch-off-border: transparent;\n  --switch-on-border: transparent;\n  --switch-thumb-bg: #fff;\n  --switch-thumb-checked-bg: #fff;\n  --switch-radius: 999px;\n  --switch-thumb-radius: 50%;\n  --switch-focus-ring: var(--nt-focus-ring, rgba(13, 110, 253, 0.35));\n  position: relative;\n  display: inline-flex;\n  align-items: center;\n  gap: var(--switch-gap);\n  color: var(--nt-text, currentColor);\n  line-height: 1.25;\n  cursor: pointer;\n  -webkit-tap-highlight-color: transparent;\n}\n.switch:has(.switch-input:disabled) {\n  cursor: not-allowed;\n}\n.switch.switch-theme {\n  --switch-theme-icon-color: var(--nt-text-muted, #6c757d);\n  --switch-theme-icon-active-color: var(--nt-primary, #0d6efd);\n  --switch-theme-icon-inactive-opacity: 0.42;\n}\n.switch.switch-theme .switch-control {\n  order: 1;\n}\n.switch.switch-theme .switch-label {\n  order: 3;\n}\n.switch.switch-theme [data-switch-theme-icon] {\n  display: inline-grid;\n  place-items: center;\n  width: var(--switch-theme-icon-size, var(--switch-height));\n  height: var(--switch-theme-icon-size, var(--switch-height));\n  flex: 0 0 auto;\n  transition: color 160ms ease, opacity 160ms ease, transform 160ms ease;\n}\n.switch.switch-theme [data-switch-theme-icon] svg {\n  display: block;\n  width: 100%;\n  height: 100%;\n  fill: none;\n  stroke: currentColor;\n  stroke-width: 1.8;\n  stroke-linecap: round;\n  stroke-linejoin: round;\n}\n.switch.switch-theme [data-switch-theme-icon=light] {\n  order: 0;\n}\n.switch.switch-theme [data-switch-theme-icon=dark] {\n  order: 2;\n}\n.switch.switch-theme .switch-input:not(:checked) ~ [data-switch-theme-icon=light],\n.switch.switch-theme .switch-input:checked ~ [data-switch-theme-icon=dark] {\n  color: var(--switch-theme-icon-active-color);\n  opacity: 1;\n  transform: scale(1);\n}\n.switch.switch-theme .switch-input:checked ~ [data-switch-theme-icon=light],\n.switch.switch-theme .switch-input:not(:checked) ~ [data-switch-theme-icon=dark] {\n  color: var(--switch-theme-icon-color);\n  opacity: var(--switch-theme-icon-inactive-opacity);\n  transform: scale(0.9);\n}\n@media (prefers-reduced-motion: reduce) {\n  .switch.switch-theme [data-switch-theme-icon] {\n    transition-duration: 0.01ms;\n  }\n}\n@media (forced-colors: active) {\n  .switch.switch-theme .switch-input:not(:checked) ~ [data-switch-theme-icon=light],\n  .switch.switch-theme .switch-input:checked ~ [data-switch-theme-icon=dark] {\n    color: Highlight;\n  }\n  .switch.switch-theme .switch-input:checked ~ [data-switch-theme-icon=light],\n  .switch.switch-theme .switch-input:not(:checked) ~ [data-switch-theme-icon=dark] {\n    color: GrayText;\n  }\n}\n\n.switch-input {\n  position: absolute;\n  width: 1px;\n  height: 1px;\n  padding: 0;\n  margin: -1px;\n  overflow: hidden;\n  clip-path: inset(50%);\n  white-space: nowrap;\n  border: 0;\n}\n.switch-input:checked + .switch-control {\n  background-color: var(--switch-on-bg);\n  border-color: var(--switch-on-border);\n}\n.switch-input:checked + .switch-control::after {\n  background-color: var(--switch-thumb-checked-bg);\n  transform: translateX(var(--switch-thumb-translate));\n}\n.switch-input:focus-visible + .switch-control {\n  outline: 0;\n  box-shadow: 0 0 0 0.25rem var(--switch-focus-ring);\n}\n.switch-input:disabled + .switch-control, .switch-input:disabled ~ .switch-label {\n  opacity: 0.55;\n  cursor: not-allowed;\n}\n@media (forced-colors: active) {\n  .switch-input:focus-visible + .switch-control {\n    outline: 2px solid Highlight;\n    outline-offset: 2px;\n    box-shadow: none;\n  }\n  .switch-input:checked + .switch-control {\n    background-color: Highlight;\n    border-color: Highlight;\n  }\n}\n\n.switch-control {\n  position: relative;\n  flex: 0 0 auto;\n  width: var(--switch-width);\n  height: var(--switch-height);\n  box-sizing: border-box;\n  background-color: var(--switch-off-bg);\n  border: var(--nt-border-width, 1px) solid var(--switch-off-border);\n  border-radius: var(--switch-radius);\n  transition: background-color 160ms ease, border-color 160ms ease, box-shadow 160ms ease;\n}\n.switch-control::after {\n  content: "";\n  position: absolute;\n  top: var(--switch-thumb-offset);\n  left: var(--switch-thumb-offset);\n  width: var(--switch-thumb-size);\n  height: var(--switch-thumb-size);\n  box-sizing: border-box;\n  background-color: var(--switch-thumb-bg);\n  border-radius: var(--switch-thumb-radius);\n  box-shadow: var(--switch-thumb-shadow, 0 1px 2px rgba(0, 0, 0, 0.28));\n  transition: transform 160ms ease, background-color 160ms ease;\n}\n@media (prefers-reduced-motion: reduce) {\n  .switch-control, .switch-control::after {\n    transition-duration: 0.01ms;\n  }\n}\n@media (forced-colors: active) {\n  .switch-control {\n    border-color: ButtonText;\n  }\n  .switch-control::after {\n    background-color: ButtonText;\n    box-shadow: none;\n  }\n}\n\n.switch-label {\n  user-select: none;\n}';
+const style$l = '.switch {\n  --switch-width: 2.5rem;\n  --switch-height: 1.5rem;\n  --switch-thumb-size: calc(var(--switch-height) - (var(--switch-padding) * 2));\n  --switch-thumb-offset: var(--switch-padding);\n  --switch-thumb-translate: calc(var(--switch-width) - var(--switch-height));\n  --switch-padding: 0.1875rem;\n  --switch-gap: 0.625rem;\n  --switch-off-bg: var(--nt-gray-400, #adb5bd);\n  --switch-on-bg: var(--nt-primary, #0d6efd);\n  --switch-off-border: transparent;\n  --switch-on-border: transparent;\n  --switch-thumb-bg: #fff;\n  --switch-thumb-checked-bg: #fff;\n  --switch-radius: 999px;\n  --switch-thumb-radius: 50%;\n  --switch-focus-ring: var(--nt-focus-ring, rgba(13, 110, 253, 0.35));\n  position: relative;\n  display: inline-flex;\n  align-items: center;\n  gap: var(--switch-gap);\n  color: var(--nt-text, currentColor);\n  line-height: 1.25;\n  cursor: pointer;\n  -webkit-tap-highlight-color: transparent;\n}\n.switch:has(.switch-input:disabled) {\n  cursor: not-allowed;\n}\n.switch.switch-theme {\n  --switch-theme-icon-color: var(--nt-text-muted, #6c757d);\n  --switch-theme-icon-active-color: var(--nt-primary, #0d6efd);\n  --switch-theme-icon-inactive-opacity: 0.42;\n}\n.switch.switch-theme .switch-control {\n  order: 1;\n}\n.switch.switch-theme .switch-label {\n  order: 3;\n}\n.switch.switch-theme [data-switch-theme-icon] {\n  display: inline-grid;\n  place-items: center;\n  width: var(--switch-theme-icon-size, var(--switch-height));\n  height: var(--switch-theme-icon-size, var(--switch-height));\n  flex: 0 0 auto;\n  transition: color 160ms ease, opacity 160ms ease, transform 160ms ease;\n}\n.switch.switch-theme [data-switch-theme-icon] svg {\n  display: block;\n  width: 100%;\n  height: 100%;\n  fill: none;\n  stroke: currentColor;\n  stroke-width: 1.8;\n  stroke-linecap: round;\n  stroke-linejoin: round;\n}\n.switch.switch-theme [data-switch-theme-icon=light] {\n  order: 0;\n}\n.switch.switch-theme [data-switch-theme-icon=dark] {\n  order: 2;\n}\n.switch.switch-theme .switch-input:not(:checked) ~ [data-switch-theme-icon=light],\n.switch.switch-theme .switch-input:checked ~ [data-switch-theme-icon=dark] {\n  color: var(--switch-theme-icon-active-color);\n  opacity: 1;\n  transform: scale(1);\n}\n.switch.switch-theme .switch-input:checked ~ [data-switch-theme-icon=light],\n.switch.switch-theme .switch-input:not(:checked) ~ [data-switch-theme-icon=dark] {\n  color: var(--switch-theme-icon-color);\n  opacity: var(--switch-theme-icon-inactive-opacity);\n  transform: scale(0.9);\n}\n@media (prefers-reduced-motion: reduce) {\n  .switch.switch-theme [data-switch-theme-icon] {\n    transition-duration: 0.01ms;\n  }\n}\n@media (forced-colors: active) {\n  .switch.switch-theme .switch-input:not(:checked) ~ [data-switch-theme-icon=light],\n  .switch.switch-theme .switch-input:checked ~ [data-switch-theme-icon=dark] {\n    color: Highlight;\n  }\n  .switch.switch-theme .switch-input:checked ~ [data-switch-theme-icon=light],\n  .switch.switch-theme .switch-input:not(:checked) ~ [data-switch-theme-icon=dark] {\n    color: GrayText;\n  }\n}\n\n.switch-input {\n  position: absolute;\n  width: 1px;\n  height: 1px;\n  padding: 0;\n  margin: -1px;\n  overflow: hidden;\n  clip-path: inset(50%);\n  white-space: nowrap;\n  border: 0;\n}\n.switch-input:checked + .switch-control {\n  background-color: var(--switch-on-bg);\n  border-color: var(--switch-on-border);\n}\n.switch-input:checked + .switch-control::after {\n  background-color: var(--switch-thumb-checked-bg);\n  transform: translateX(var(--switch-thumb-translate));\n}\n.switch-input:focus-visible + .switch-control {\n  outline: 0;\n  box-shadow: 0 0 0 0.25rem var(--switch-focus-ring);\n}\n.switch-input:disabled + .switch-control, .switch-input:disabled ~ .switch-label {\n  opacity: 0.55;\n  cursor: not-allowed;\n}\n@media (forced-colors: active) {\n  .switch-input:focus-visible + .switch-control {\n    outline: 2px solid Highlight;\n    outline-offset: 2px;\n    box-shadow: none;\n  }\n  .switch-input:checked + .switch-control {\n    background-color: Highlight;\n    border-color: Highlight;\n  }\n}\n\n.switch-control {\n  position: relative;\n  flex: 0 0 auto;\n  width: var(--switch-width);\n  height: var(--switch-height);\n  box-sizing: border-box;\n  background-color: var(--switch-off-bg);\n  border: var(--nt-border-width, 1px) solid var(--switch-off-border);\n  border-radius: var(--switch-radius);\n  transition: background-color 160ms ease, border-color 160ms ease, box-shadow 160ms ease;\n}\n.switch-control::after {\n  content: "";\n  position: absolute;\n  top: var(--switch-thumb-offset);\n  left: var(--switch-thumb-offset);\n  width: var(--switch-thumb-size);\n  height: var(--switch-thumb-size);\n  box-sizing: border-box;\n  background-color: var(--switch-thumb-bg);\n  border-radius: var(--switch-thumb-radius);\n  box-shadow: var(--switch-thumb-shadow, 0 1px 2px rgba(0, 0, 0, 0.28));\n  transition: transform 160ms ease, background-color 160ms ease;\n}\n@media (prefers-reduced-motion: reduce) {\n  .switch-control, .switch-control::after {\n    transition-duration: 0.01ms;\n  }\n}\n@media (forced-colors: active) {\n  .switch-control {\n    border-color: ButtonText;\n  }\n  .switch-control::after {\n    background-color: ButtonText;\n    box-shadow: none;\n  }\n}\n\n.switch-label {\n  user-select: none;\n}';
 const _DefaultSwitchPlugin = class _DefaultSwitchPlugin extends DefaultCheckboxPlugin {
   getStyleSheet() {
-    return style$i;
+    return style$l;
   }
   isLabelHidden() {
     return false;
@@ -4929,10 +5019,10 @@ const _DefaultSwitchPlugin = class _DefaultSwitchPlugin extends DefaultCheckboxP
 };
 _DefaultSwitchPlugin.types = ["switch"];
 let DefaultSwitchPlugin = _DefaultSwitchPlugin;
-const style$h = "input {\n  width: 100%;\n  min-width: 0;\n  color: inherit;\n  font: inherit;\n  background: transparent;\n  border: 0;\n  outline: 0;\n}";
+const style$k = "input {\n  width: 100%;\n  min-width: 0;\n  color: inherit;\n  font: inherit;\n  background: transparent;\n  border: 0;\n  outline: 0;\n}";
 const _DefaultTextPlugin = class _DefaultTextPlugin extends AbstractNteInputPlugin {
   getStyleSheet() {
-    return style$h;
+    return style$k;
   }
   get input() {
     return this.query("input");
@@ -4974,10 +5064,10 @@ const _DefaultTextPlugin = class _DefaultTextPlugin extends AbstractNteInputPlug
 };
 _DefaultTextPlugin.types = ["text", "email", "password", "date", "tel"];
 let DefaultTextPlugin = _DefaultTextPlugin;
-const style$g = ':host {\n  display: flex;\n  flex-direction: column;\n  height: auto;\n  min-height: 0;\n  max-height: none;\n}\n\n:host(.inline) {\n  display: inline-flex;\n}\n\n:where(#wrapper) {\n  display: flex;\n  flex-direction: column;\n  flex: 1 1 auto;\n  box-sizing: border-box;\n  height: inherit;\n  min-height: inherit;\n  max-height: inherit;\n}\n\n:where(#field) {\n  flex: 1 1 auto;\n  min-height: 0;\n  grid-template-rows: minmax(0, 1fr);\n}\n\n:where(#field:has(> #label-area:not([hidden]))) {\n  grid-template-rows: auto minmax(0, 1fr);\n}\n\n:host(.compact[label=""]) :where(#field) {\n  grid-template-rows: minmax(0, 1fr);\n}\n\n:where(#control-shell) {\n  min-height: 0;\n  align-self: stretch;\n}\n\n:where(#control-input) {\n  align-self: stretch;\n  flex-direction: column;\n}\n\ntextarea {\n  box-sizing: border-box;\n  width: 100%;\n  min-width: 0;\n  min-height: 0;\n  field-sizing: content;\n  color: inherit;\n  font: inherit;\n  background: transparent;\n  border: 0;\n  outline: 0;\n  overflow-y: auto;\n  resize: none;\n}\n\n@supports (field-sizing: content) and (flex-basis: calc-size(auto, size)) {\n  textarea {\n    flex-basis: calc-size(auto, max(var(--_nte-input-textarea-min-height, 3lh), min(size, var(--_nte-input-textarea-max-height, size))));\n  }\n}';
+const style$j = ':host {\n  display: flex;\n  flex-direction: column;\n  height: auto;\n  min-height: 0;\n  max-height: none;\n}\n\n:host(.inline) {\n  display: inline-flex;\n}\n\n:where(#wrapper) {\n  display: flex;\n  flex-direction: column;\n  flex: 1 1 auto;\n  box-sizing: border-box;\n  height: inherit;\n  min-height: inherit;\n  max-height: inherit;\n}\n\n:where(#field) {\n  flex: 1 1 auto;\n  min-height: 0;\n  grid-template-rows: minmax(0, 1fr);\n}\n\n:where(#field:has(> #label-area:not([hidden]))) {\n  grid-template-rows: auto minmax(0, 1fr);\n}\n\n:host(.compact[label=""]) :where(#field) {\n  grid-template-rows: minmax(0, 1fr);\n}\n\n:where(#control-shell) {\n  min-height: 0;\n  align-self: stretch;\n}\n\n:where(#control-input) {\n  align-self: stretch;\n  flex-direction: column;\n}\n\ntextarea {\n  box-sizing: border-box;\n  width: 100%;\n  min-width: 0;\n  min-height: 0;\n  field-sizing: content;\n  color: inherit;\n  font: inherit;\n  background: transparent;\n  border: 0;\n  outline: 0;\n  overflow-y: auto;\n  resize: none;\n}\n\n@supports (field-sizing: content) and (flex-basis: calc-size(auto, size)) {\n  textarea {\n    flex-basis: calc-size(auto, max(var(--_nte-input-textarea-min-height, 3lh), min(size, var(--_nte-input-textarea-max-height, size))));\n  }\n}';
 const _DefaultTextareaPlugin = class _DefaultTextareaPlugin extends AbstractNteInputPlugin {
   getStyleSheet() {
-    return style$g;
+    return style$j;
   }
   get textarea() {
     return this.query("textarea");
@@ -5059,7 +5149,7 @@ const _DefaultTextareaPlugin = class _DefaultTextareaPlugin extends AbstractNteI
 };
 _DefaultTextareaPlugin.types = ["textarea"];
 let DefaultTextareaPlugin = _DefaultTextareaPlugin;
-const style$f = "[part~=token-list] {\n  display: flex;\n  flex-wrap: wrap;\n  width: 100%;\n}\n\n[part~=token-input] {\n  min-width: 0;\n  color: inherit;\n  font: inherit;\n  background: transparent;\n  border: 0;\n  border-radius: 0;\n  outline: 0;\n  box-shadow: none;\n}";
+const style$i = "[part~=token-list] {\n  display: flex;\n  flex-wrap: wrap;\n  width: 100%;\n}\n\n[part~=token-input] {\n  min-width: 0;\n  color: inherit;\n  font: inherit;\n  background: transparent;\n  border: 0;\n  border-radius: 0;\n  outline: 0;\n  box-shadow: none;\n}";
 const _DefaultTokenInputPlugin = class _DefaultTokenInputPlugin extends AbstractNteInputPlugin {
   constructor() {
     super(...arguments);
@@ -5086,7 +5176,7 @@ const _DefaultTokenInputPlugin = class _DefaultTokenInputPlugin extends Abstract
     };
   }
   getStyleSheet() {
-    return style$f;
+    return style$i;
   }
   get input() {
     return this.query('input[type="text"]');
@@ -5251,16 +5341,16 @@ NteInput.registerPlugin(DefaultSelectRadioPlugin);
 NteInput.registerPlugin(DefaultCheckboxPlugin);
 NteInput.registerPlugin(DefaultSwitchPlugin);
 NteInput.registerPlugin(DefaultTokenInputPlugin);
-const style$e = "/* The ShadowDOM Styles */\n:host {\n  --image-aspect-ratio: var(--aspect-ratio, 16 / 9);\n  display: block;\n}\n\n#wrapper {\n  box-sizing: border-box;\n  display: flex;\n  flex-direction: column;\n  width: 100%;\n}\n\n*:has(> .slot-empty) {\n  display: none !important;\n}\n\n#header {\n  order: 2;\n}\n\n#image {\n  aspect-ratio: var(--image-aspect-ratio);\n  width: 100%;\n  height: auto;\n  display: block;\n}\n#image slot::slotted(p) {\n  display: contents;\n}\n#image {\n  overflow: hidden;\n  order: 1;\n  z-index: 2;\n  isolation: isolate;\n  position: relative;\n}\n#image #gradient {\n  border-radius: inherit;\n  left: 0;\n  top: 0;\n  width: 100%;\n  height: 100%;\n  position: absolute;\n}\n\n#content {\n  z-index: 3;\n  order: 50;\n  flex-grow: 1;\n}\n\n#footer {\n  order: 999;\n}\n\n#wrapper {\n  --_nte-card-first-bleed: var(--_nte-card-bleed-image-start, 0);\n}\n\n#wrapper:has(#header > .slot-empty):has(#content > .slot-empty):has(#footer > .slot-empty) {\n  --_nte-card-last-bleed: var(--_nte-card-bleed-image-end, 0);\n}\n\n#wrapper:has(#image > .slot-empty) {\n  --_nte-card-first-bleed: var(--_nte-card-bleed-header-start, 0);\n}\n\n#wrapper:has(#content > .slot-empty):has(#footer > .slot-empty) {\n  --_nte-card-last-bleed: var(--_nte-card-bleed-header-end, 0);\n}\n\n#wrapper:has(#image > .slot-empty):has(#header > .slot-empty) {\n  --_nte-card-first-bleed: var(--_nte-card-bleed-content-start, 0);\n}\n\n#wrapper:has(#footer > .slot-empty) {\n  --_nte-card-last-bleed: var(--_nte-card-bleed-content-end, 0);\n}\n\n#wrapper:has(#image > .slot-empty):has(#header > .slot-empty):has(#content > .slot-empty) {\n  --_nte-card-first-bleed: var(--_nte-card-bleed-footer-start, 0);\n}\n\n#wrapper {\n  --_nte-card-last-bleed: var(--_nte-card-bleed-footer-end, 0);\n}\n\n#wrapper:has(#image > .slot-empty):has(#header > .slot-empty):has(#content > .slot-empty):has(#footer > .slot-empty) {\n  display: none !important;\n}";
+const style$h = "/* The ShadowDOM Styles */\n:host {\n  --image-aspect-ratio: var(--aspect-ratio, 16 / 9);\n  display: block;\n}\n\n#wrapper {\n  box-sizing: border-box;\n  display: flex;\n  flex-direction: column;\n  width: 100%;\n}\n\n*:has(> .slot-empty) {\n  display: none !important;\n}\n\n#header {\n  order: 2;\n}\n\n#image {\n  aspect-ratio: var(--image-aspect-ratio);\n  width: 100%;\n  height: auto;\n  display: block;\n}\n#image slot::slotted(p) {\n  display: contents;\n}\n#image {\n  overflow: hidden;\n  order: 1;\n  z-index: 2;\n  isolation: isolate;\n  position: relative;\n}\n#image #gradient {\n  border-radius: inherit;\n  left: 0;\n  top: 0;\n  width: 100%;\n  height: 100%;\n  position: absolute;\n}\n\n#content {\n  z-index: 3;\n  order: 50;\n  flex-grow: 1;\n}\n\n#footer {\n  order: 999;\n}\n\n#wrapper {\n  --_nte-card-first-bleed: var(--_nte-card-bleed-image-start, 0);\n}\n\n#wrapper:has(#header > .slot-empty):has(#content > .slot-empty):has(#footer > .slot-empty) {\n  --_nte-card-last-bleed: var(--_nte-card-bleed-image-end, 0);\n}\n\n#wrapper:has(#image > .slot-empty) {\n  --_nte-card-first-bleed: var(--_nte-card-bleed-header-start, 0);\n}\n\n#wrapper:has(#content > .slot-empty):has(#footer > .slot-empty) {\n  --_nte-card-last-bleed: var(--_nte-card-bleed-header-end, 0);\n}\n\n#wrapper:has(#image > .slot-empty):has(#header > .slot-empty) {\n  --_nte-card-first-bleed: var(--_nte-card-bleed-content-start, 0);\n}\n\n#wrapper:has(#footer > .slot-empty) {\n  --_nte-card-last-bleed: var(--_nte-card-bleed-content-end, 0);\n}\n\n#wrapper:has(#image > .slot-empty):has(#header > .slot-empty):has(#content > .slot-empty) {\n  --_nte-card-first-bleed: var(--_nte-card-bleed-footer-start, 0);\n}\n\n#wrapper {\n  --_nte-card-last-bleed: var(--_nte-card-bleed-footer-end, 0);\n}\n\n#wrapper:has(#image > .slot-empty):has(#header > .slot-empty):has(#content > .slot-empty):has(#footer > .slot-empty) {\n  display: none !important;\n}";
 var __create$c = Object.create;
-var __defProp$f = Object.defineProperty;
-var __getOwnPropDesc$h = Object.getOwnPropertyDescriptor;
+var __defProp$g = Object.defineProperty;
+var __getOwnPropDesc$l = Object.getOwnPropertyDescriptor;
 var __knownSymbol$c = (name, symbol) => (symbol = Symbol[name]) ? symbol : /* @__PURE__ */ Symbol.for("Symbol." + name);
 var __typeError$c = (msg) => {
   throw TypeError(msg);
 };
-var __defNormalProp$c = (obj, key, value) => key in obj ? __defProp$f(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
-var __name$b = (target, value) => __defProp$f(target, "name", { value, configurable: true });
+var __defNormalProp$c = (obj, key, value) => key in obj ? __defProp$g(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
+var __name$b = (target, value) => __defProp$g(target, "name", { value, configurable: true });
 var __decoratorStart$c = (base) => [, , , __create$c(base?.[__knownSymbol$c("metadata")] ?? null)];
 var __decoratorStrings$c = ["class", "method", "getter", "setter", "accessor", "field", "value", "get", "set"];
 var __expectFn$c = (fn) => fn !== void 0 && typeof fn !== "function" ? __typeError$c("Function expected") : fn;
@@ -5274,7 +5364,7 @@ var __decorateElement$c = (array, flags, name, decorators, target, extra) => {
   var fn, it, done, ctx, access, k = flags & 7, s = !!(flags & 8), p = !!(flags & 16);
   var j = k > 3 ? array.length + 1 : k ? s ? 1 : 2 : 0, key = __decoratorStrings$c[k + 5];
   var initializers = k > 3 && (array[j - 1] = []), extraInitializers = array[j] || (array[j] = []);
-  var desc = k && (!p && !s && (target = target.prototype), k < 5 && (k > 3 || !p) && __getOwnPropDesc$h(k < 4 ? target : { get [name]() {
+  var desc = k && (!p && !s && (target = target.prototype), k < 5 && (k > 3 || !p) && __getOwnPropDesc$l(k < 4 ? target : { get [name]() {
     return __privateGet$a(this, extra);
   }, set [name](x) {
     return __privateSet$a(this, extra, x);
@@ -5292,7 +5382,7 @@ var __decorateElement$c = (array, flags, name, decorators, target, extra) => {
     else if (typeof it !== "object" || it === null) __typeError$c("Object expected");
     else __expectFn$c(fn = it.get) && (desc.get = fn), __expectFn$c(fn = it.set) && (desc.set = fn), __expectFn$c(fn = it.init) && initializers.unshift(fn);
   }
-  return k || __decoratorMetadata$c(array, target), desc && __defProp$f(target, name, desc), p ? k ^ 4 ? extra : desc : target;
+  return k || __decoratorMetadata$c(array, target), desc && __defProp$g(target, name, desc), p ? k ^ 4 ? extra : desc : target;
 };
 var __accessCheck$a = (obj, member, msg) => member.has(obj) || __typeError$c("Cannot " + msg);
 var __privateIn$9 = (member, obj) => Object(obj) !== obj ? __typeError$c('Cannot use the "in" operator on this value') : member.has(obj);
@@ -5419,1634 +5509,8 @@ __linkAnchor = /* @__PURE__ */ new WeakMap();
 __decorateElement$c(_init$c, 4, "_count", __count_dec, NteCardElement, __count);
 __decorateElement$c(_init$c, 4, "name", _name_dec$3, NteCardElement, _name$3);
 NteCardElement = __decorateElement$c(_init$c, 0, "NteCardElement", _NteCardElement_decorators, NteCardElement);
-NteCardElement.styles = [r(style$e), r(resetStyle)];
+NteCardElement.styles = [r(style$h), r(resetStyle)];
 __runInitializers$c(_init$c, 1, NteCardElement);
-const componentStyles = `/* The ShadowDOM Styles */
-/* Refer to README.md for style guidelines */
-:host {
-  /* Public CSS variables (host API) */
-  --nte-image-border-radius: var(--nt-radius-lg, 12px);
-  --nte-image-shadow: var(--nt-shadow-md, 0 4px 20px rgba(0, 0, 0, 0.08));
-  --nte-image-gap: var(--nt-space-4, 8px);
-  --nte-image-caption-fg: var(--nt-text, #333);
-  --nte-image-caption-bg: var(--nt-body-tertiary, #e4e6ef);
-  --nte-image-caption-border: var(--nt-border-subtle, rgba(0, 0, 0, 0.05));
-  --nte-image-arrow-bg: rgba(0, 0, 0, 0.2);
-  --nte-image-arrow-bg-hover: rgba(0, 0, 0, 0.5);
-  --nte-image-progress-bg: var(--nt-text-on-primary, #ffffff);
-  width: var(--nte-image-width, 100%);
-  height: var(--nte-image-height, auto);
-  aspect-ratio: var(--nte-image-aspect-ratio, 16/9);
-  min-width: 0;
-  min-height: 0;
-  overflow: hidden;
-  position: relative;
-  display: flex;
-  flex-direction: column;
-}
-
-:host(.round-borders) {
-  border-radius: var(--nte-image-border-radius);
-  overflow: hidden;
-}
-
-::slotted(img) {
-  display: block;
-  max-width: 100%;
-  max-height: 100%;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  user-select: none;
-  -webkit-user-drag: none;
-  cursor: pointer;
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-}
-
-.navigation-arrows {
-  display: flex;
-  pointer-events: none;
-  position: absolute;
-  top: 0;
-  width: 100%;
-  height: 100%;
-  justify-content: space-between;
-  z-index: 2;
-  opacity: 1;
-  transition: opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.nte-image-root:hover .navigation-arrows {
-  opacity: 1;
-}
-
-.arrow-button {
-  pointer-events: all;
-  background: var(--nte-image-arrow-bg);
-  color: white;
-  border: none;
-  width: 40px;
-  height: 60px;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin: auto 0;
-  font-size: 18px;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  backdrop-filter: blur(4px);
-  border-radius: 0 4px 4px 0;
-}
-
-.arrow-button.prev {
-  border-radius: 0 4px 4px 0;
-}
-
-.arrow-button.next {
-  border-radius: 4px 0 0 4px;
-}
-
-.arrow-button:hover {
-  background: var(--nte-image-arrow-bg-hover);
-  width: 50px;
-}
-
-.arrow-button:focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: -4px;
-}
-
-.nte-image-root {
-  height: 100%;
-  width: 100%;
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-}
-
-.image-container {
-  position: relative;
-  flex: 1;
-  overflow: hidden;
-  height: 100%;
-  width: 100%;
-  box-shadow: var(--nte-image-shadow);
-}
-
-.caption-container {
-  overflow: hidden;
-  transition: max-height 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  max-height: 80px;
-  box-shadow: var(--nte-image-shadow);
-  margin-top: -1px;
-  position: absolute;
-  bottom: 0;
-  right: 0;
-  left: 0;
-  z-index: 9999;
-}
-
-:host(.round-borders) .caption-container {
-  border-radius: 0 0 var(--nte-image-border-radius) var(--nte-image-border-radius);
-  overflow: hidden;
-}
-
-.caption {
-  min-height: 0;
-  width: 100%;
-  color: var(--nte-image-caption-fg);
-  font-size: 14px;
-  text-align: center;
-  padding: 12px 16px;
-  z-index: 2;
-  font-weight: 500;
-  letter-spacing: 0.3px;
-  background-color: var(--nte-image-caption-bg);
-  backdrop-filter: blur(10px);
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  border-top: 1px solid var(--nte-image-caption-border);
-  margin: 0;
-  line-height: 1.5;
-}
-
-.caption:empty {
-  display: none;
-}
-
-.caption-container:has(.caption:empty) {
-  max-height: 0;
-}
-
-@media (prefers-color-scheme: dark) {
-  :host {
-    --nte-image-caption-fg: var(--nt-text, #f0f0f0);
-    --nte-image-caption-bg: var(--nt-body-tertiary, rgba(30, 30, 30, 0.95));
-    --nte-image-caption-border: var(--nt-border-subtle, rgba(255, 255, 255, 0.05));
-  }
-}
-.indicators {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 16px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: var(--nte-image-gap);
-  z-index: 2;
-  opacity: 0.9;
-  transition: opacity 0.3s ease;
-}
-
-.nte-image-root:has(.caption-container .caption:not(:empty)) .indicators {
-  bottom: 62px;
-}
-
-.indicator-container {
-  position: relative;
-  display: flex;
-  align-items: center;
-}
-
-.indicator {
-  width: 30px;
-  height: 5px;
-  border-radius: 2.5px;
-  background-color: var(--nte-image-indicator-bg, rgba(0, 0, 0, 0.3));
-  margin: 0;
-  cursor: pointer;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  backdrop-filter: blur(2px);
-  position: relative;
-  overflow: hidden;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
-}
-
-.indicator.active {
-  background-color: var(--nte-image-indicator-active-bg, rgba(0, 0, 0, 0.6));
-  width: 40px;
-}
-
-.progress-bar {
-  position: absolute;
-  top: 0;
-  left: 0;
-  height: 100%;
-  background-color: var(--nte-image-progress-bg);
-  transition: width 0.05s linear;
-}
-
-.progress-bar.paused {
-  animation: pulse 2s infinite;
-}
-
-@keyframes pulse {
-  0% {
-    opacity: 0.7;
-  }
-  50% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0.7;
-  }
-}
-.pause-icon-small {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.pause-icon-small:before,
-.pause-icon-small:after {
-  content: "";
-  position: absolute;
-  width: 2px;
-  height: 8px;
-  background-color: white;
-  border-radius: 1px;
-  top: 50%;
-  transform: translateY(-50%);
-}
-
-.pause-icon-small:before {
-  left: 35%;
-}
-
-.pause-icon-small:after {
-  right: 35%;
-}
-
-/* Remove the standalone pause indicator since we're integrating it with indicators */
-.pause-indicator {
-  display: none;
-}
-
-.image-container:hover .indicators {
-  opacity: 1;
-}
-
-:host(.round-borders) img {
-  border-radius: var(--nte-image-border-radius);
-}
-
-/* When captions are present, adjust the image container to only have top rounded corners */
-:host(.round-borders) .caption-container:not(:empty) ~ .image-container,
-:host(.round-borders) .caption:not(:empty) ~ .image-container {
-  border-radius: var(--nte-image-border-radius) var(--nte-image-border-radius) 0 0;
-}
-
-/* Ensure the entire component has proper overflow handling */
-:host(.round-borders) {
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-}
-
-/* Fullsize feature visual indicator */
-:host(.fullsize) ::slotted(img) {
-  cursor: zoom-in;
-  transition: transform 0.2s ease;
-}
-
-:host(.fullsize) ::slotted(img:hover) {
-  transform: scale(1.02);
-}
-
-/* Slideshow functionality styles */
-:host(.slideshow) ::slotted(img) {
-  transition: opacity 0.5s ease;
-}
-
-:host(.slideshow) ::slotted(img:not(.active)) {
-  opacity: 0;
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  pointer-events: none;
-}
-
-:host(.slideshow) ::slotted(img.active) {
-  opacity: 1;
-  z-index: 1;
-  pointer-events: auto;
-  position: absolute;
-}
-
-/* Blend transition animation for slideshow */
-:host(.slideshow.blend) ::slotted(img.active) {
-  animation: blendTransition 0.5s ease;
-}
-
-@keyframes blendTransition {
-  from {
-    opacity: 0.5;
-  }
-  to {
-    opacity: 1;
-  }
-}
-/* Ensure image container has proper positioning for slideshow */
-:host(.slideshow) .image-container {
-  position: relative;
-}
-
-/* Fix for slideshow images to maintain proper sizing */
-:host(.slideshow) ::slotted(img) {
-  object-fit: cover;
-}
-
-:host(.single-image) ::slotted(img:not(:first-of-type)) {
-  visibility: hidden;
-  pointer-events: none;
-}`;
-const defaultSlideshowInterval = 5e3;
-const fullsizeCloseButtonStyle = '.nxa-fullsize-close-btn {\n  appearance: none;\n  display: inline-grid;\n  place-items: center;\n  inline-size: var(--close-btn-size, 2.5rem);\n  block-size: var(--close-btn-size, 2.5rem);\n  padding: 0;\n  border: 0;\n  border-radius: var(--close-btn-border-radius, 999px);\n  background: var(--close-btn-background, transparent);\n  color: var(--close-btn-color, inherit);\n  cursor: pointer;\n  transition: background-color 0.15s ease, color 0.15s ease, opacity 0.15s ease;\n}\n.nxa-fullsize-close-btn::before {\n  content: "";\n  display: block;\n  inline-size: var(--close-btn-icon-size, 1.25rem);\n  block-size: var(--close-btn-icon-size, 1.25rem);\n  background-color: currentColor;\n  mask: var(--nt-icon-close) center/contain no-repeat;\n}\n.nxa-fullsize-close-btn:hover {\n  background: var(--close-btn-hover-background, color-mix(in srgb, currentColor 8%, transparent));\n}\n.nxa-fullsize-close-btn:focus-visible {\n  outline: 2px solid var(--nt-focus, currentColor);\n  outline-offset: 2px;\n}\n.nxa-fullsize-close-btn:disabled {\n  opacity: 0.5;\n  cursor: not-allowed;\n}\n.nxa-fullsize-close-btn {\n  position: absolute;\n  top: 20px;\n  right: 20px;\n  z-index: 2;\n  color: white;\n  background-color: rgba(255, 255, 255, 0.1);\n  backdrop-filter: blur(8px);\n  animation: nxa-fullsize-fade-in 0.5s ease-out 0.2s backwards;\n  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);\n}\n\n.nxa-fullsize-close-btn:hover {\n  background-color: rgba(255, 255, 255, 0.15);\n}\n\n@media (max-width: 768px) {\n  .nxa-fullsize-close-btn {\n    top: 16px;\n    right: 16px;\n  }\n}';
-const cssToJson = (cssString) => {
-  if (!cssString || cssString.trim() === "") {
-    return {};
-  }
-  const splitByPropertyRegex = /(?![^(]*\))(?![^"]*"(?:[^"]*"[^"]*")*[^"]*$);/;
-  const properties = cssString.split(splitByPropertyRegex);
-  return properties.map((pair) => pair.trim()).filter((pair) => pair !== "").reduce(
-    (acc, pair) => {
-      const colonIndex = pair.indexOf(":");
-      if (colonIndex === -1) {
-        acc[pair.trim()] = "";
-        return acc;
-      }
-      const key = pair.substring(0, colonIndex).trim();
-      const value = pair.substring(colonIndex + 1).trim();
-      if (key === "") {
-        return acc;
-      }
-      acc[key] = value;
-      return acc;
-    },
-    {}
-  );
-};
-const parseValue = (value) => {
-  if (!value) {
-    return { value: 0, unit: "%" };
-  }
-  const match = value.match(/^([\d.-]+)(%|px|em|rem|vh|vw)?$/);
-  if (!match) {
-    return { value: 0, unit: "%" };
-  }
-  return {
-    value: parseFloat(match[1]),
-    unit: match[2] || "%"
-  };
-};
-const cropImage = (child, cropData, referenceSize) => {
-  child.style.objectFit = "cover";
-  if (cropData["position"]) {
-    child.style.objectPosition = cropData["position"];
-  }
-  const top = parseValue(cropData["top"]);
-  const right = parseValue(cropData["right"]);
-  const bottom = parseValue(cropData["bottom"]);
-  const left = parseValue(cropData["left"]);
-  child.style.marginTop = `-${top.value}${top.unit}`;
-  child.style.marginLeft = `-${left.value}${left.unit}`;
-  child.style.marginRight = `-${right.value}${right.unit}`;
-  child.style.marginBottom = `-${bottom.value}${bottom.unit}`;
-  if (top.unit === "%" && right.unit === "%" && bottom.unit === "%" && left.unit === "%") {
-    child.style.width = "100%";
-    child.style.height = "100%";
-    child.style.clipPath = `polygon(
-            ${left.value}% ${top.value}%,
-            ${100 - right.value}% ${top.value}%,
-            ${100 - right.value}% ${100 - bottom.value}%,
-            ${left.value}% ${100 - bottom.value}%
-        )`;
-  } else {
-    child.style.width = `calc(100% + ${left.value}${left.unit} + ${right.value}${right.unit})`;
-    child.style.height = `calc(100% + ${top.value}${top.unit} + ${bottom.value}${bottom.unit})`;
-    child.style.clipPath = `polygon(
-            ${left.value}${left.unit} ${top.value}${top.unit},
-            calc(100% - ${right.value}${right.unit}) ${top.value}${top.unit},
-            calc(100% - ${right.value}${right.unit}) calc(100% - ${bottom.value}${bottom.unit}),
-            ${left.value}${left.unit} calc(100% - ${bottom.value}${bottom.unit})
-        )`;
-  }
-  const scale = calculateScaleFactor(cropData, referenceSize);
-  child.style.transform = `scale(${scale})`;
-  child.style.transformOrigin = child.style.objectPosition || "center center";
-  if (cropData["transform"]) {
-    const currentTransform = child.style.transform;
-    child.style.transform = `${currentTransform} ${cropData["transform"]}`;
-  }
-};
-const calculateScaleFactor = (cropData, referenceSize) => {
-  const top = parseValue(cropData["top"]);
-  const right = parseValue(cropData["right"]);
-  const bottom = parseValue(cropData["bottom"]);
-  const left = parseValue(cropData["left"]);
-  if (top.unit === "%" && right.unit === "%" && bottom.unit === "%" && left.unit === "%") {
-    const visibleWidth = 100 - left.value - right.value;
-    const visibleHeight = 100 - top.value - bottom.value;
-    const scaleX = visibleWidth > 0 ? 100 / visibleWidth : 1;
-    const scaleY = visibleHeight > 0 ? 100 / visibleHeight : 1;
-    return Math.max(scaleX, scaleY, 1);
-  } else if (referenceSize) {
-    const referenceWidth = parseValue(referenceSize.width);
-    const referenceHeight = parseValue(referenceSize.height);
-    let referenceWidthPixels;
-    let referenceHeightPixels;
-    if (referenceWidth.unit === "vw") {
-      referenceWidthPixels = window.innerWidth * referenceWidth.value / 100;
-    } else if (referenceWidth.unit === "vh") {
-      referenceWidthPixels = window.innerHeight * referenceWidth.value / 100;
-    } else if (referenceHeight.unit === "%") {
-      referenceWidthPixels = window.innerWidth * referenceWidth.value / 100;
-    } else {
-      referenceWidthPixels = referenceWidth.value;
-    }
-    if (referenceHeight.unit === "vw") {
-      referenceHeightPixels = window.innerWidth * referenceHeight.value / 100;
-    } else if (referenceHeight.unit === "vh") {
-      referenceHeightPixels = window.innerHeight * referenceHeight.value / 100;
-    } else if (referenceHeight.unit === "%") {
-      referenceHeightPixels = window.innerWidth * referenceHeight.value / 100;
-    } else {
-      referenceHeightPixels = referenceHeight.value;
-    }
-    const topPx = top.unit === "%" ? top.value * referenceHeightPixels / 100 : top.value;
-    const rightPx = right.unit === "%" ? right.value * referenceWidthPixels / 100 : right.value;
-    const bottomPx = bottom.unit === "%" ? bottom.value * referenceHeightPixels / 100 : bottom.value;
-    const leftPx = left.unit === "%" ? left.value * referenceWidthPixels / 100 : left.value;
-    const visibleWidth = referenceWidthPixels - leftPx - rightPx;
-    const visibleHeight = referenceHeightPixels - topPx - bottomPx;
-    const scaleX = visibleWidth > 0 ? referenceWidthPixels / visibleWidth : 1;
-    const scaleY = visibleHeight > 0 ? referenceHeightPixels / visibleHeight : 1;
-    return Math.max(scaleX, scaleY, 1);
-  }
-  return 1;
-};
-const detectMobileDevice = () => {
-  const hasTouchCapability = "ontouchstart" in window || navigator.maxTouchPoints > 0 || navigator.maxTouchPoints > 0;
-  const isMobileWidth = window.innerWidth <= 768;
-  const userAgent = navigator.userAgent.toLowerCase();
-  const isMobileUserAgent = /android|webos|iphone|ipad|ipod|blackberry|iemobile|opera mini/i.test(userAgent);
-  return hasTouchCapability && (isMobileWidth || isMobileUserAgent);
-};
-const SWIPE_THRESHOLD = 50;
-const TOUCH_RESET_DELAY = 300;
-const TRANSITION_DURATION = 300;
-const createFullsizeView = (img, isMobileDevice, onClose, onNext, onPrev, instanceId) => {
-  if (instanceId && document.querySelector(`.nxa-fullsize-container[data-instance="${instanceId}"]`)) {
-    return;
-  }
-  if (document.querySelector(".nxa-fullsize-container")) {
-    return;
-  }
-  const styleEl = document.createElement("style");
-  styleEl.id = "nxa-fullsize-styles";
-  styleEl.textContent = getFullsizeStyles(img.src);
-  const container = document.createElement("div");
-  container.className = "nxa-fullsize-container";
-  const darkOverlay = document.createElement("div");
-  darkOverlay.className = "nxa-fullsize-dark-overlay";
-  const blurredBg = document.createElement("div");
-  blurredBg.className = "nxa-fullsize-bg";
-  const fullSizeImg = document.createElement("img");
-  fullSizeImg.src = img.src;
-  fullSizeImg.className = "nxa-fullsize-image";
-  if (instanceId) {
-    container.setAttribute("data-instance", instanceId);
-    darkOverlay.setAttribute("data-instance", instanceId);
-    blurredBg.setAttribute("data-instance", instanceId);
-    fullSizeImg.setAttribute("data-instance", instanceId);
-  }
-  const closeBtn = document.createElement("button");
-  closeBtn.className = "nxa-fullsize-close-btn";
-  closeBtn.setAttribute("aria-label", "Close fullsize image");
-  closeBtn.style.display = isMobileDevice ? "inline-grid" : "none";
-  if (instanceId) {
-    closeBtn.setAttribute("data-instance", instanceId);
-  }
-  container.appendChild(darkOverlay);
-  container.appendChild(blurredBg);
-  container.appendChild(fullSizeImg);
-  container.appendChild(closeBtn);
-  const touchState = {
-    startX: 0,
-    startY: 0,
-    endX: 0,
-    endY: 0,
-    isSwiping: false,
-    touchHandled: false,
-    touchStartTime: 0,
-    isButtonTouch: false,
-    touchTarget: null
-  };
-  if (onNext && onPrev) {
-    const prevBtn = document.createElement("button");
-    prevBtn.className = "nxa-fullsize-nav-btn prev";
-    prevBtn.innerHTML = "❮";
-    prevBtn.addEventListener(
-      "touchstart",
-      (e2) => {
-        e2.stopPropagation();
-        touchState.isButtonTouch = true;
-        touchState.touchHandled = true;
-        onPrev();
-      },
-      { passive: false }
-    );
-    prevBtn.addEventListener("click", (e2) => {
-      e2.stopPropagation();
-      if (!touchState.touchHandled) {
-        onPrev();
-      }
-    });
-    const nextBtn = document.createElement("button");
-    nextBtn.className = "nxa-fullsize-nav-btn next";
-    nextBtn.innerHTML = "❯";
-    nextBtn.addEventListener(
-      "touchstart",
-      (e2) => {
-        e2.stopPropagation();
-        touchState.isButtonTouch = true;
-        touchState.touchHandled = true;
-        onNext();
-      },
-      { passive: false }
-    );
-    nextBtn.addEventListener("click", (e2) => {
-      e2.stopPropagation();
-      if (!touchState.touchHandled) {
-        onNext();
-      }
-    });
-    if (instanceId) {
-      prevBtn.setAttribute("data-instance", instanceId);
-      nextBtn.setAttribute("data-instance", instanceId);
-    }
-    container.appendChild(prevBtn);
-    container.appendChild(nextBtn);
-  }
-  const cleanup = () => {
-    document.removeEventListener("keydown", keyHandler);
-    darkOverlay.removeEventListener("click", cleanup);
-    fullSizeImg.removeEventListener("click", handleImageClick);
-    closeBtn.removeEventListener("click", handleCloseClick);
-    container.removeEventListener("touchstart", handleTouchStart);
-    container.removeEventListener("touchmove", handleTouchMove);
-    container.removeEventListener("touchend", handleTouchEnd);
-    container.removeEventListener("touchcancel", handleTouchCancel);
-    container.classList.add("closing");
-    setTimeout(() => {
-      container.remove();
-      if (!document.querySelector(".nxa-fullsize-container")) {
-        document.getElementById("nxa-fullsize-styles")?.remove();
-      }
-      onClose?.();
-    }, TRANSITION_DURATION);
-  };
-  const handleImageClick = () => {
-    cleanup();
-  };
-  const handleContainerClick = (e2) => {
-    const target = e2.target;
-    if (target.classList.contains("nxa-fullsize-nav-btn") || target.closest(".nxa-fullsize-nav-btn")) {
-      return;
-    }
-    if (target === closeBtn || target.closest(".nxa-fullsize-close-btn")) {
-      return;
-    }
-    cleanup();
-  };
-  const handleCloseClick = (e2) => {
-    e2.stopPropagation();
-    cleanup();
-  };
-  const handleTouchStart = (e2) => {
-    if (e2.touches.length > 1 || touchState.isButtonTouch) return;
-    touchState.touchTarget = e2.target;
-    if (touchState.touchTarget === closeBtn || touchState.touchTarget === fullSizeImg) return;
-    touchState.startX = e2.touches[0].clientX;
-    touchState.startY = e2.touches[0].clientY;
-    touchState.isSwiping = false;
-    touchState.touchHandled = false;
-    touchState.touchStartTime = Date.now();
-    container.classList.add("touch-active");
-  };
-  const handleTouchMove = (e2) => {
-    if (e2.touches.length > 1 || touchState.isButtonTouch) return;
-    if (touchState.touchTarget === closeBtn || touchState.touchTarget === fullSizeImg) return;
-    const currentX = e2.touches[0].clientX;
-    const currentY = e2.touches[0].clientY;
-    const xDiff = currentX - touchState.startX;
-    const yDiff = currentY - touchState.startY;
-    if (!touchState.isSwiping && Math.abs(xDiff) > 10) {
-      touchState.isSwiping = true;
-    }
-    if (touchState.isSwiping && Math.abs(xDiff) > Math.abs(yDiff)) {
-      e2.preventDefault();
-      touchState.touchHandled = true;
-      touchState.endX = currentX;
-      touchState.endY = currentY;
-    }
-  };
-  const handleTouchEnd = () => {
-    if (touchState.isButtonTouch) {
-      touchState.isButtonTouch = false;
-      return;
-    }
-    if (touchState.touchTarget === closeBtn || touchState.touchTarget === fullSizeImg) {
-      cleanup();
-      return;
-    }
-    const touchDuration = Date.now() - touchState.touchStartTime;
-    const xDiff = touchState.endX - touchState.startX;
-    const yDiff = touchState.endY - touchState.startY;
-    touchState.isSwiping = false;
-    container.classList.remove("touch-active");
-    if (Math.abs(xDiff) > Math.abs(yDiff) && Math.abs(xDiff) > SWIPE_THRESHOLD) {
-      if (xDiff > 0 && onPrev) {
-        onPrev();
-      } else if (xDiff < 0 && onNext) {
-        onNext();
-      }
-    } else if (!touchState.touchHandled && touchDuration < 300) {
-      cleanup();
-    }
-    setTimeout(() => {
-      touchState.touchHandled = false;
-      touchState.endX = 0;
-      touchState.endY = 0;
-      touchState.touchTarget = null;
-    }, TOUCH_RESET_DELAY);
-  };
-  const handleTouchCancel = () => {
-    touchState.isSwiping = false;
-    touchState.touchHandled = false;
-    touchState.isButtonTouch = false;
-    touchState.touchTarget = null;
-    container.classList.remove("touch-active");
-  };
-  const keyHandler = (event) => {
-    if (event.key === "Escape") {
-      cleanup();
-    } else if (event.key === "ArrowLeft" && onPrev) {
-      onPrev();
-    } else if (event.key === "ArrowRight" && onNext) {
-      onNext();
-    }
-  };
-  fullSizeImg.addEventListener("click", handleImageClick, true);
-  darkOverlay.addEventListener("click", cleanup);
-  container.addEventListener("click", handleContainerClick);
-  closeBtn.addEventListener("click", handleCloseClick);
-  container.addEventListener("touchstart", handleTouchStart, { passive: true });
-  container.addEventListener("touchmove", handleTouchMove, { passive: false });
-  container.addEventListener("touchend", handleTouchEnd, { passive: true });
-  container.addEventListener("touchcancel", handleTouchCancel, { passive: true });
-  document.addEventListener("keydown", keyHandler);
-  document.head.appendChild(styleEl);
-  document.body.appendChild(container);
-};
-const getFullsizeStyles = (imgSrc) => {
-  return `
-        @keyframes nxa-fullsize-fade-in {
-            from {
-                opacity: 0;
-            }
-            to {
-                opacity: 1;
-            }
-        }
-
-        @keyframes nxa-fullsize-scale-in {
-            from {
-                transform: scale(0.85);
-                opacity: 0;
-            }
-            to {
-                transform: scale(1);
-                opacity: 1;
-            }
-        }
-
-        @keyframes nxa-fullsize-blur-in {
-            from {
-                opacity: 0;
-                filter: blur(40px);
-            }
-            to {
-                opacity: 0.4;
-                filter: blur(25px);
-            }
-        }
-
-        .nxa-fullsize-container {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: 1000;
-            cursor: zoom-out;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            animation: nxa-fullsize-fade-in 0.3s ease-out;
-        }
-
-        .nxa-fullsize-dark-overlay {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-color: rgba(0, 0, 0, 0.85);
-            z-index: 0;
-            animation: nxa-fullsize-fade-in 0.4s ease-out;
-        }
-
-        .nxa-fullsize-bg {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-image: url(${imgSrc});
-            background-size: cover;
-            background-position: center;
-            filter: blur(25px);
-            opacity: 0.4;
-            mix-blend-mode: overlay;
-            z-index: 0;
-            animation: nxa-fullsize-blur-in 0.8s ease-out;
-        }
-
-        .nxa-fullsize-image {
-            max-width: calc(100% - 2rem);
-            max-height: calc(100% - 2rem);
-            object-fit: contain;
-            position: relative;
-            z-index: 1;
-            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
-            animation: nxa-fullsize-scale-in 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
-            will-change: transform, opacity;
-        }
-
-        /* Animation for closing */
-        .nxa-fullsize-container.closing {
-            animation: nxa-fullsize-fade-in 0.3s ease-in reverse;
-        }
-
-        .nxa-fullsize-container.closing .nxa-fullsize-image {
-            animation: nxa-fullsize-scale-in 0.3s ease-in reverse;
-        }
-
-        .nxa-fullsize-nav-btn {
-            position: absolute;
-            top: 50%;
-            transform: translateY(-50%);
-            width: 40px;
-            height: 60px;
-            background: rgba(0, 0, 0, 0.2);
-            color: white;
-            border: none;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: auto 0;
-            font-size: 18px;
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            backdrop-filter: blur(4px);
-            z-index: 2;
-            animation: nxa-fullsize-fade-in 0.5s ease-out 0.2s backwards;
-        }
-
-        .nxa-fullsize-nav-btn.prev {
-            left: 0;
-            border-radius: 0 4px 4px 0;
-        }
-
-        .nxa-fullsize-nav-btn.next {
-            right: 0;
-            border-radius: 4px 0 0 4px;
-        }
-
-        .nxa-fullsize-nav-btn:hover {
-            background: rgba(0, 0, 0, 0.5);
-            width: 50px;
-        }
-
-        @media (max-width: 768px) {
-            .nxa-fullsize-nav-btn {
-                width: 35px;
-                height: 50px;
-                font-size: 16px;
-            }
-
-            .nxa-fullsize-nav-btn:hover {
-                width: 45px;
-            }
-        }
-
-        ${fullsizeCloseButtonStyle}
-    `;
-};
-var __defProp$e = Object.defineProperty;
-var __getOwnPropDesc$g = Object.getOwnPropertyDescriptor;
-var __decorateClass$4 = (decorators, target, key, kind) => {
-  var result = kind > 1 ? void 0 : kind ? __getOwnPropDesc$g(target, key) : target;
-  for (var i2 = decorators.length - 1, decorator; i2 >= 0; i2--)
-    if (decorator = decorators[i2])
-      result = (kind ? decorator(target, key, result) : decorator(result)) || result;
-  if (kind && result) __defProp$e(target, key, result);
-  return result;
-};
-let NteImage = class extends i {
-  /**
-   * Creates a new NteImage component.
-   * Sets default width and height if not specified.
-   */
-  constructor() {
-    super();
-    this.globalDataCrop = {};
-    this.childDataCrop = [];
-    this._features = [];
-    this._styleSignature = "";
-    this._styleObserver = null;
-    this.slidesShowConfig = {};
-    this.fullSize = false;
-    this.roundBorders = false;
-    this.debug = false;
-    this.isFullSizeActive = false;
-    this.currentCaption = "";
-    this.touchStartX = 0;
-    this.touchStartY = 0;
-    this.touchEndX = 0;
-    this.touchEndY = 0;
-    this.isMobileDevice = false;
-    this.isPaused = false;
-    this.slideProgress = 0;
-    this.isSwiping = false;
-    this.swipeDistance = 0;
-    this.swipeThreshold = 50;
-    this.swipeVelocityThreshold = 0.3;
-    this._intervalId = null;
-    this._resizeObserver = null;
-    this._boundHandleResize = null;
-    this._boundPauseSlideshow = null;
-    this._boundResumeSlideshow = null;
-    this.handleSlotChange = () => {
-      this.refreshStyles();
-      this.childDataCrop = [];
-      Array.from(this.children).forEach((child, index) => {
-        this.childDataCrop[index] = cssToJson(child?.getAttribute("data-crop") || "");
-      });
-      this.cropImages();
-      this.updateCurrentCaption();
-      this.preventImageDrag();
-      if (this.slidesShowConfig.enabled) {
-        this.attachSlideshowStyles();
-      }
-      if (this.fullSize) {
-        this.removeFullsizeClickHandlers();
-        this.addFullsizeClickHandlers();
-      }
-    };
-    this.handleFullsizeClick = (event) => {
-      if (!this.fullSize) return;
-      const target = event.target;
-      event.stopPropagation();
-      this.debugLog("Image clicked for fullsize view", {
-        src: target.src,
-        fullSize: this.fullSize
-      });
-      if (this.onImageClick) {
-        this.onImageClick(target, event);
-        this.debugLog("onImageClick callback called");
-      }
-      let img;
-      if (this.slidesShowConfig.enabled) {
-        img = this.querySelector("img.active") || target;
-        this.debugLog("Using active slide for fullsize view", {
-          src: img.src
-        });
-      } else {
-        img = target;
-        this.debugLog("Using clicked image for fullsize view", {
-          src: img.src
-        });
-      }
-      if (img) {
-        this.isFullSizeActive = true;
-        this.debugLog("Setting isFullSizeActive to true");
-        if (this.slidesShowConfig.enabled) {
-          this.pauseSlideshow();
-        }
-        const onClose = () => {
-          this.isFullSizeActive = false;
-          this.debugLog("Fullsize view closed");
-          if (this.onFullscreenExit) {
-            this.onFullscreenExit(img);
-            this.debugLog("onFullscreenExit callback called");
-          }
-          if (this.slidesShowConfig.enabled) {
-            this.resumeSlideshow();
-          }
-        };
-        const imageCount = Array.from(this.children).filter(
-          (child) => child instanceof HTMLImageElement || child.tagName.toLowerCase() === "img"
-        ).length;
-        const hasNavigation = imageCount > 1;
-        this.debugLog("Calling createFullsizeView", {
-          imgSrc: img.src,
-          isMobileDevice: this.isMobileDevice,
-          hasNavigation,
-          imageCount,
-          hasOnNext: !!this.handleFullscreenNext,
-          hasOnPrev: !!this.handleFullscreenPrev
-        });
-        createFullsizeView(
-          img,
-          this.isMobileDevice,
-          onClose,
-          hasNavigation ? this.handleFullscreenNext : void 0,
-          hasNavigation ? this.handleFullscreenPrev : void 0,
-          this._instanceId
-        );
-        if (this.onFullscreenEnter) {
-          this.onFullscreenEnter(img);
-          this.debugLog("onFullscreenEnter callback called");
-        }
-      } else {
-        this.debugLog("No image found for fullsize view");
-      }
-    };
-    this.nextSlide = () => {
-      this.slideProgress = 0;
-      const activeSlide = this.querySelector("img.active");
-      if (!activeSlide) {
-        return;
-      }
-      const nextSlide = activeSlide.nextElementSibling || this.querySelector("img:first-child");
-      if (nextSlide) {
-        activeSlide.classList.remove("active");
-        nextSlide.classList.add("active");
-        this.updateCurrentCaption();
-        if (this.onSlideChange) {
-          const index = Array.from(this.querySelectorAll("img")).indexOf(nextSlide);
-          this.onSlideChange(index, nextSlide);
-        }
-      }
-      this.requestUpdate();
-    };
-    this.prevSlide = () => {
-      this.slideProgress = 0;
-      const activeSlide = this.querySelector("img.active");
-      if (!activeSlide) {
-        return;
-      }
-      const prevSlide = activeSlide.previousElementSibling || this.querySelector("img:last-child");
-      if (prevSlide) {
-        activeSlide.classList.remove("active");
-        prevSlide.classList.add("active");
-        this.updateCurrentCaption();
-        if (this.onSlideChange) {
-          const index = Array.from(this.querySelectorAll("img")).indexOf(prevSlide);
-          this.onSlideChange(index, prevSlide);
-        }
-      }
-      this.requestUpdate();
-    };
-    this.pauseSlideshow = () => {
-      this.isPaused = true;
-      const activeImage = this.querySelector("img.active");
-      if (activeImage && this.onSlideshowPause) {
-        this.onSlideshowPause(activeImage);
-      }
-      this.requestUpdate();
-    };
-    this.resumeSlideshow = () => {
-      if (this.isFullSizeActive) {
-        return;
-      }
-      this.isPaused = false;
-      const activeImage = this.querySelector("img.active");
-      if (activeImage && this.onSlideshowResume) {
-        this.onSlideshowResume(activeImage);
-      }
-      this.requestUpdate();
-    };
-    this.handleTouchMove = (e2) => {
-      if (this.isFullSizeActive) return;
-      if (!this.isSwiping) return;
-      this.touchEndX = e2.touches[0].clientX;
-      this.touchEndY = e2.touches[0].clientY;
-      const xDiff = this.touchStartX - this.touchEndX;
-      const yDiff = this.touchStartY - this.touchEndY;
-      if (Math.abs(xDiff) > Math.abs(yDiff)) {
-        e2.preventDefault();
-        this.swipeDistance = xDiff;
-        if (this.isFullSizeActive) {
-          const fullscreenImg = document.querySelector(
-            `.nte-fullsize-image[data-instance="${this._instanceId}"]`
-          );
-          if (fullscreenImg) {
-            fullscreenImg.style.transform = `translateX(${xDiff}px)`;
-          }
-        }
-      }
-    };
-    this.handleFullscreenNext = () => {
-      const imageCount = Array.from(this.children).filter(
-        (child) => child instanceof HTMLImageElement || child.tagName.toLowerCase() === "img"
-      ).length;
-      if (imageCount > 1) {
-        this.nextSlide();
-        const activeImg = this.querySelector("img.active");
-        if (activeImg) {
-          const fullscreenImg = document.querySelector(
-            `.nxa-fullsize-image[data-instance="${this._instanceId}"]`
-          );
-          const fullscreenBg = document.querySelector(
-            `.nxa-fullsize-bg[data-instance="${this._instanceId}"]`
-          );
-          if (fullscreenImg && fullscreenBg) {
-            fullscreenImg.style.transition = "transform 0.3s ease-out";
-            fullscreenImg.src = activeImg.src;
-            fullscreenBg.style.backgroundImage = `url(${activeImg.src})`;
-            setTimeout(() => {
-              fullscreenImg.style.transition = "";
-            }, 300);
-          }
-        }
-      }
-    };
-    this.handleFullscreenPrev = () => {
-      const imageCount = Array.from(this.children).filter(
-        (child) => child instanceof HTMLImageElement || child.tagName.toLowerCase() === "img"
-      ).length;
-      if (imageCount > 1) {
-        this.prevSlide();
-        const activeImg = this.querySelector("img.active");
-        if (activeImg) {
-          const fullscreenImg = document.querySelector(
-            `.nxa-fullsize-image[data-instance="${this._instanceId}"]`
-          );
-          const fullscreenBg = document.querySelector(
-            `.nxa-fullsize-bg[data-instance="${this._instanceId}"]`
-          );
-          if (fullscreenImg && fullscreenBg) {
-            fullscreenImg.style.transition = "transform 0.3s ease-out";
-            fullscreenImg.src = activeImg.src;
-            fullscreenBg.style.backgroundImage = `url(${activeImg.src})`;
-            setTimeout(() => {
-              fullscreenImg.style.transition = "";
-            }, 300);
-          }
-        }
-      }
-    };
-    this.handleResize = () => {
-      this.isMobileDevice = detectMobileDevice();
-    };
-    this._instanceId = `nte-image-${Math.random().toString(36).substring(2, 11)}`;
-  }
-  /**
-   * Logs debug messages to the console if debug mode is enabled.
-   * @param message The debug message
-   * @param data Optional additional data
-   */
-  debugLog(message, data) {
-    if (this.debug) {
-      console.log(`[nte-image] ${message}`, data);
-    }
-  }
-  /**
-   * Lifecycle method called when the element is added to the DOM
-   * Initializes properties, event listeners, and observers
-   */
-  connectedCallback() {
-    super.connectedCallback();
-    this.debugLog("Component connected to DOM");
-    this.childDataCrop = [];
-    this.slidesShowConfig = {};
-    this.globalDataCrop = {};
-    this.globalDataCrop = cssToJson(this.getAttribute("data-crop") || "");
-    Array.from(this.children).forEach((child, index) => {
-      this.childDataCrop[index] = cssToJson(child?.getAttribute("data-crop") || "");
-    });
-    this._styleSignature = "";
-    this.refreshStyles();
-    this._styleObserver = new MutationObserver(() => this.refreshStyles());
-    this._styleObserver.observe(this, { attributes: true, attributeFilter: ["class", "style"] });
-    this.updateCurrentCaption();
-    requestAnimationFrame(() => {
-      this.cropImages();
-      this._resizeObserver = new ResizeObserver(() => {
-        this.cropImages();
-      });
-      this._resizeObserver.observe(this);
-    });
-    this.isMobileDevice = detectMobileDevice();
-    if (this.isMobileDevice) {
-      this.addEventListener("touchstart", this.handleTouchStart, {
-        passive: false
-      });
-      this.addEventListener("touchmove", this.handleTouchMove, {
-        passive: false
-      });
-      this.addEventListener("touchend", this.handleTouchEnd, {
-        passive: false
-      });
-    }
-    this._boundHandleResize = this.handleResize;
-    window.addEventListener("resize", this._boundHandleResize);
-    setTimeout(() => {
-      this.checkAndRestartSlideshow();
-    }, 100);
-  }
-  /**
-   * Lifecycle method called when the element is removed from the DOM
-   * Cleans up intervals and event listeners
-   */
-  disconnectedCallback() {
-    super.disconnectedCallback();
-    this.clearInterval();
-    this._styleObserver?.disconnect();
-    this._styleObserver = null;
-    if (this._resizeObserver) {
-      this._resizeObserver.disconnect();
-      this._resizeObserver = null;
-    }
-    if (this.isMobileDevice) {
-      this.removeEventListener("touchstart", this.handleTouchStart);
-      this.removeEventListener("touchmove", this.handleTouchMove);
-      this.removeEventListener("touchend", this.handleTouchEnd);
-    }
-    if (this.fullSize) {
-      this.removeFullsizeClickHandlers();
-    }
-    if (this._boundHandleResize) {
-      window.removeEventListener("resize", this._boundHandleResize);
-      this._boundHandleResize = null;
-    }
-    if (this._boundPauseSlideshow) {
-      this.removeEventListener("mouseenter", this._boundPauseSlideshow);
-      this._boundPauseSlideshow = null;
-    }
-    if (this._boundResumeSlideshow) {
-      this.removeEventListener("mouseleave", this._boundResumeSlideshow);
-      this._boundResumeSlideshow = null;
-    }
-  }
-  clearInterval() {
-    if (this._intervalId !== null) {
-      clearInterval(this._intervalId);
-      this._intervalId = null;
-    }
-  }
-  /** Liest auch geerbte Theme-Werte erneut; nach Änderungen an Vorfahren explizit aufrufen. */
-  refreshStyles() {
-    if (!this.isConnected) return;
-    const style2 = getComputedStyle(this);
-    const featureValue = style2.getPropertyValue("--nte-image-features").trim();
-    const intervalValue = style2.getPropertyValue("--nte-image-interval").trim();
-    const imageCount = this.querySelectorAll(":scope > img").length;
-    const signature = JSON.stringify([featureValue, intervalValue, imageCount]);
-    if (signature === this._styleSignature) return;
-    this._styleSignature = signature;
-    this._features = featureValue.split(/\s+/).filter(Boolean);
-    const automatic = !featureValue || this._features.includes("auto");
-    const disabled = this._features.includes("none");
-    const enabled = !disabled && (this._features.includes("slideshow") || automatic && imageCount > 1);
-    const time = /^(\d+(?:\.\d+)?)(ms|s)?$/.exec(intervalValue);
-    const milliseconds = time ? Number(time[1]) * (time[2] === "s" ? 1e3 : 1) : 0;
-    const wasFullSize = this.fullSize;
-    this.fullSize = !disabled && this._features.includes("fullsize");
-    this.roundBorders = !disabled && this._features.includes("round-borders");
-    this.slidesShowConfig = {
-      enabled,
-      interval: Number.isFinite(milliseconds) && milliseconds > 0 ? milliseconds : defaultSlideshowInterval,
-      pauseOnHover: !this._features.includes("dont-pause-on-hover"),
-      showArrows: !disabled && (this._features.includes("arrows") || automatic),
-      showIndicators: !disabled && (this._features.includes("indicators") || automatic),
-      transition: this._features.includes("blend") ? "blend" : "fade"
-    };
-    this.classList.toggle("round-borders", this.roundBorders);
-    this.classList.toggle("fullsize", this.fullSize);
-    this.classList.toggle("blend", !disabled && this._features.includes("blend"));
-    this.classList.toggle("slideshow", enabled);
-    this.classList.toggle("single-image", !enabled);
-    this.clearInterval();
-    if (this._boundPauseSlideshow) this.removeEventListener("mouseenter", this._boundPauseSlideshow);
-    if (this._boundResumeSlideshow) this.removeEventListener("mouseleave", this._boundResumeSlideshow);
-    this._boundPauseSlideshow = null;
-    this._boundResumeSlideshow = null;
-    this.isPaused = this.isFullSizeActive || this.slidesShowConfig.pauseOnHover === true && this.matches(":hover");
-    if (enabled) {
-      this.attachSlideshowStyles();
-      this.initSlideshowInterval();
-    }
-    if (wasFullSize !== this.fullSize) {
-      if (this.fullSize) this.initFullSize();
-      else this.removeFullsizeClickHandlers();
-    }
-    this.updateCurrentCaption();
-    this.requestUpdate();
-  }
-  /**
-   * Lifecycle method called after the element's first render
-   * Initializes features that require the DOM to be rendered
-   */
-  firstUpdated(changedProperties) {
-    super.firstUpdated(changedProperties);
-    this.isMobileDevice = detectMobileDevice();
-    if (this.slidesShowConfig.enabled) {
-      this.attachSlideshowStyles();
-      this.initSlideshowInterval();
-    }
-    if (this.fullSize) {
-      this.initFullSize();
-    }
-    this.preventImageDrag();
-    this.requestUpdate();
-  }
-  /**
-   * Renders the component template
-   * @returns The component's HTML template
-   */
-  render() {
-    super.render();
-    return b`
-      <div class="nte-image-root" part="root">
-        ${this.slidesShowConfig.showArrows && this.slidesShowConfig.enabled ? b`
-              <div class="navigation-arrows" part="navigation-arrows">
-                <button type="button" class="arrow-button prev" part="previous-button" aria-label="Vorheriges Bild" @click=${this.prevSlide}>&lt;</button>
-                <button type="button" class="arrow-button next" part="next-button" aria-label="Nächstes Bild" @click=${this.nextSlide}>&gt;</button>
-              </div>
-            ` : A}
-        ${this.slidesShowConfig.showIndicators && this.slidesShowConfig.enabled ? b` <div class="indicators" part="indicators">${this.renderIndicators()}</div> ` : A}
-        <div class="image-container" part="image-container">
-          <slot @slotchange=${this.handleSlotChange}></slot>
-          ${this.slidesShowConfig.enabled && this.isPaused ? b`
-                <div class="pause-indicator">
-                  <div class="pause-icon"></div>
-                </div>
-              ` : A}
-        </div>
-        <div class="caption-container" part="caption-container">
-          <div class="caption">${this.currentCaption || ""}</div>
-        </div>
-      </div>
-    `;
-  }
-  /**
-   * Updates the current caption based on the active slide or first image
-   */
-  updateCurrentCaption() {
-    if (this.slidesShowConfig.enabled) {
-      const activeSlide = this.querySelector("img.active");
-      if (activeSlide) {
-        this.currentCaption = activeSlide.getAttribute("data-caption") || "";
-        return;
-      }
-    }
-    const firstImg = this.querySelector("img");
-    if (firstImg) {
-      this.currentCaption = firstImg.getAttribute("data-caption") || "";
-    }
-  }
-  /**
-   * Initializes the fullsize view functionality for images
-   */
-  initFullSize() {
-    this.debugLog("Initializing fullsize feature");
-    this.removeFullsizeClickHandlers();
-    setTimeout(() => {
-      this.addFullsizeClickHandlers();
-      this.debugLog("Fullsize click handlers added to images (delayed)");
-    }, 100);
-  }
-  /**
-   * Adds click handlers to all images for fullsize functionality
-   */
-  addFullsizeClickHandlers() {
-    if (!this.isConnected || !this.fullSize) return;
-    const images = Array.from(this.querySelectorAll("img"));
-    this.debugLog("Adding click handlers to images", {
-      imageCount: images.length,
-      fullSize: this.fullSize,
-      features: this._features
-    });
-    if (images.length === 0) {
-      this.debugLog("No images found in component");
-      return;
-    }
-    const imagePromises = images.map((img) => {
-      if (img.complete) {
-        return Promise.resolve();
-      }
-      return new Promise((resolve) => {
-        img.onload = resolve;
-        img.onerror = resolve;
-      });
-    });
-    Promise.all(imagePromises).then(() => {
-      if (!this.isConnected || !this.fullSize) return;
-      this.debugLog("All images loaded, adding click handlers");
-      images.forEach((img, index) => {
-        img.removeEventListener("click", this.handleFullsizeClick);
-        img.addEventListener("click", this.handleFullsizeClick, {
-          capture: true
-        });
-        const hasListener = img.onclick !== null || img.hasAttribute("onclick");
-        this.debugLog(`Added click handler to image ${index}`, {
-          src: img.src,
-          hasListener,
-          imgOnClick: img.onclick,
-          imgHasOnclickAttr: img.hasAttribute("onclick"),
-          imgComplete: img.complete,
-          imgNaturalWidth: img.naturalWidth,
-          imgNaturalHeight: img.naturalHeight
-        });
-        img.addEventListener(
-          "click",
-          (e2) => {
-            this.debugLog("Test click detected on image", {
-              src: img.src,
-              event: e2
-            });
-          },
-          { capture: true }
-        );
-      });
-    });
-  }
-  /**
-   * Removes click handlers from all images
-   */
-  removeFullsizeClickHandlers() {
-    const images = Array.from(this.querySelectorAll("img"));
-    images.forEach((img) => {
-      img.removeEventListener("click", this.handleFullsizeClick);
-    });
-  }
-  /**
-   * Initialisiert den aktiven Slide; die funktionalen Slideshow-Regeln bleiben im Shadow DOM.
-   */
-  attachSlideshowStyles() {
-    const firstImg = Array.from(this.children).find((child) => child instanceof HTMLImageElement);
-    if (firstImg && !this.querySelector("img.active")) {
-      firstImg.classList.add("active");
-    }
-    this.classList.add("slideshow");
-    if (this.fullSize) {
-      this.addFullsizeClickHandlers();
-    }
-  }
-  /**
-   * Initializes the slideshow interval and pause/resume behavior
-   */
-  initSlideshowInterval() {
-    this.clearInterval();
-    const interval = this.slidesShowConfig.interval || defaultSlideshowInterval;
-    this.slideProgress = 0;
-    const progressUpdateInterval = 50;
-    const progressIncrement = progressUpdateInterval / interval * 100;
-    this._intervalId = window.setInterval(() => {
-      if (!this.isConnected) {
-        this.debugLog("Component disconnected, clearing interval");
-        this.clearInterval();
-        return;
-      }
-      if (!this.isPaused) {
-        this.slideProgress += progressIncrement;
-        if (this.slideProgress >= 100) {
-          this.slideProgress = 0;
-          this.debugLog("Slideshow advancing to next slide");
-          this.nextSlide();
-        }
-        this.requestUpdate();
-      }
-    }, progressUpdateInterval);
-    if (this.slidesShowConfig.pauseOnHover) {
-      this._boundPauseSlideshow = this.pauseSlideshow;
-      this._boundResumeSlideshow = this.resumeSlideshow;
-      this.addEventListener("mouseenter", this._boundPauseSlideshow);
-      this.addEventListener("mouseleave", this._boundResumeSlideshow);
-    }
-  }
-  /**
-   * Applies cropping to all images based on crop data
-   */
-  cropImages() {
-    const children = Array.from(this.children);
-    children.forEach((child, index) => {
-      if (!(child instanceof HTMLImageElement)) {
-        return;
-      }
-      const cropData = {
-        ...this.globalDataCrop,
-        ...this.childDataCrop[index]
-      };
-      const referenceSize = {
-        width: `${this.offsetWidth}px`,
-        height: `${this.offsetHeight}px`
-      };
-      cropImage(child, cropData, referenceSize);
-    });
-  }
-  /**
-   * Renders the indicator dots for the slideshow
-   * @returns Array of indicator elements
-   */
-  renderIndicators() {
-    const images = Array.from(this.querySelectorAll("img"));
-    if (images.length === 0) {
-      return A;
-    }
-    return images.map((_, index) => {
-      const isActive = index === this.getCurrentSlideIndex();
-      return b`
-        <div class="indicator-container">
-          <div class="indicator ${isActive ? "active" : ""}" @click=${() => this.goToSlide(index)}>
-            ${isActive ? b`<div
-                  class="progress-bar ${this.isPaused ? "paused" : ""}"
-                  style="width: ${this.slideProgress}%"
-                ></div>` : A}
-          </div>
-        </div>
-      `;
-    });
-  }
-  /**
-   * Gets the index of the currently active slide
-   * @returns The index of the active slide
-   */
-  getCurrentSlideIndex() {
-    const images = Array.from(this.querySelectorAll("img"));
-    const activeSlide = this.querySelector("img.active");
-    return images.indexOf(activeSlide);
-  }
-  /**
-   * Navigates to a specific slide by index
-   * @param index The index of the slide to display
-   */
-  goToSlide(index) {
-    this.slideProgress = 0;
-    const images = Array.from(this.querySelectorAll("img"));
-    const activeSlide = this.querySelector("img.active");
-    if (activeSlide) {
-      activeSlide.classList.remove("active");
-    }
-    if (images[index]) {
-      images[index].classList.add("active");
-      this.updateCurrentCaption();
-    }
-    if (this._intervalId !== null) {
-      this.clearInterval();
-      this.initSlideshowInterval();
-    }
-  }
-  /**
-   * Handles touch start events for swipe detection
-   * @param e The touch event
-   */
-  handleTouchStart(e2) {
-    if (this.isFullSizeActive) return;
-    this.touchStartX = e2.touches[0].clientX;
-    this.touchStartY = e2.touches[0].clientY;
-  }
-  /**
-   * Handles touch end events for swipe detection
-   * @param e The touch event
-   */
-  handleTouchEnd(e2) {
-    if (this.isFullSizeActive) return;
-    if (!this.slidesShowConfig.enabled) return;
-    const touchEndX = e2.changedTouches[0].clientX;
-    const touchEndY = e2.changedTouches[0].clientY;
-    const xDiff = this.touchStartX - touchEndX;
-    const yDiff = this.touchStartY - touchEndY;
-    if (Math.abs(xDiff) > Math.abs(yDiff) && Math.abs(xDiff) > 50) {
-      e2.preventDefault();
-      if (xDiff > 0) {
-        this.nextSlide();
-      } else {
-        this.prevSlide();
-      }
-    }
-  }
-  /**
-   * Checks if the slideshow needs to be restarted due to rapid reconnection
-   */
-  checkAndRestartSlideshow() {
-    if (this.slidesShowConfig.enabled && this._intervalId === null) {
-      this.initSlideshowInterval();
-    }
-  }
-  /**
-   * Prevents default drag behavior for images
-   */
-  preventImageDrag() {
-    const images = Array.from(this.querySelectorAll("img"));
-    images.forEach((img) => {
-      img.setAttribute("draggable", "false");
-      img.addEventListener("dragstart", (e2) => e2.preventDefault());
-    });
-  }
-};
-NteImage.styles = [r(componentStyles)];
-__decorateClass$4([
-  n({ type: Object })
-], NteImage.prototype, "globalDataCrop", 2);
-__decorateClass$4([
-  n({ type: Array })
-], NteImage.prototype, "childDataCrop", 2);
-__decorateClass$4([
-  r$1()
-], NteImage.prototype, "slidesShowConfig", 2);
-__decorateClass$4([
-  r$1()
-], NteImage.prototype, "fullSize", 2);
-__decorateClass$4([
-  r$1()
-], NteImage.prototype, "roundBorders", 2);
-__decorateClass$4([
-  n({ type: Function })
-], NteImage.prototype, "onSlideChange", 2);
-__decorateClass$4([
-  n({ type: Function })
-], NteImage.prototype, "onFullscreenEnter", 2);
-__decorateClass$4([
-  n({ type: Function })
-], NteImage.prototype, "onFullscreenExit", 2);
-__decorateClass$4([
-  n({ type: Function })
-], NteImage.prototype, "onSlideshowPause", 2);
-__decorateClass$4([
-  n({ type: Function })
-], NteImage.prototype, "onSlideshowResume", 2);
-__decorateClass$4([
-  n({ type: Function })
-], NteImage.prototype, "onImageClick", 2);
-__decorateClass$4([
-  n({ type: Boolean })
-], NteImage.prototype, "debug", 2);
-__decorateClass$4([
-  r$1()
-], NteImage.prototype, "isFullSizeActive", 2);
-__decorateClass$4([
-  r$1()
-], NteImage.prototype, "currentCaption", 2);
-__decorateClass$4([
-  r$1()
-], NteImage.prototype, "touchStartX", 2);
-__decorateClass$4([
-  r$1()
-], NteImage.prototype, "touchStartY", 2);
-__decorateClass$4([
-  r$1()
-], NteImage.prototype, "touchEndX", 2);
-__decorateClass$4([
-  r$1()
-], NteImage.prototype, "touchEndY", 2);
-__decorateClass$4([
-  r$1()
-], NteImage.prototype, "isMobileDevice", 2);
-__decorateClass$4([
-  r$1()
-], NteImage.prototype, "isPaused", 2);
-__decorateClass$4([
-  r$1()
-], NteImage.prototype, "slideProgress", 2);
-__decorateClass$4([
-  r$1()
-], NteImage.prototype, "isSwiping", 2);
-__decorateClass$4([
-  r$1()
-], NteImage.prototype, "swipeDistance", 2);
-__decorateClass$4([
-  r$1()
-], NteImage.prototype, "swipeThreshold", 2);
-__decorateClass$4([
-  r$1()
-], NteImage.prototype, "swipeVelocityThreshold", 2);
-NteImage = __decorateClass$4([
-  t("nte-image")
-], NteImage);
 const NTE_ICON_CONFIG = {
   bootstrapIconsFontUrl: "https://cdn.leuffen.de/hyperpage-components/v1.0/fonts/bootstrap-icons.woff2"
 };
@@ -9079,16 +7543,16 @@ const icons = `/*!
 :host(.bi-wikipedia)::before { content: "\\f8cc" !important; }
 
 `;
-const style$d = ':host {\n  display: inline-block;\n  inline-size: 1em;\n  block-size: 1em;\n  aspect-ratio: 1;\n  font-size: var(--nte-icon-size, 1.25em);\n  line-height: 1;\n  flex: none;\n}\n\n:host([src]:not([src=""]))::before {\n  display: none !important;\n}\n\n:host([hidden]) {\n  display: none !important;\n}\n\nimg {\n  display: block;\n  inline-size: 100%;\n  block-size: 100%;\n  object-fit: contain;\n}';
+const style$g = ':host {\n  display: inline-block;\n  inline-size: 1em;\n  block-size: 1em;\n  aspect-ratio: 1;\n  font-size: var(--nte-icon-size, 1.25em);\n  line-height: 1;\n  flex: none;\n}\n\n:host([src]:not([src=""]))::before {\n  display: none !important;\n}\n\n:host([hidden]) {\n  display: none !important;\n}\n\nimg {\n  display: block;\n  inline-size: 100%;\n  block-size: 100%;\n  object-fit: contain;\n}';
 var __create$b = Object.create;
-var __defProp$d = Object.defineProperty;
-var __getOwnPropDesc$f = Object.getOwnPropertyDescriptor;
+var __defProp$f = Object.defineProperty;
+var __getOwnPropDesc$k = Object.getOwnPropertyDescriptor;
 var __knownSymbol$b = (name, symbol) => (symbol = Symbol[name]) ? symbol : /* @__PURE__ */ Symbol.for("Symbol." + name);
 var __typeError$b = (msg) => {
   throw TypeError(msg);
 };
-var __defNormalProp$b = (obj, key, value) => key in obj ? __defProp$d(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
-var __name$a = (target, value) => __defProp$d(target, "name", { value, configurable: true });
+var __defNormalProp$b = (obj, key, value) => key in obj ? __defProp$f(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
+var __name$a = (target, value) => __defProp$f(target, "name", { value, configurable: true });
 var __decoratorStart$b = (base) => [, , , __create$b(base?.[__knownSymbol$b("metadata")] ?? null)];
 var __decoratorStrings$b = ["class", "method", "getter", "setter", "accessor", "field", "value", "get", "set"];
 var __expectFn$b = (fn) => fn !== void 0 && typeof fn !== "function" ? __typeError$b("Function expected") : fn;
@@ -9102,7 +7566,7 @@ var __decorateElement$b = (array, flags, name, decorators, target, extra) => {
   var fn, it, done, ctx, access, k = flags & 7, s = !!(flags & 8), p = !!(flags & 16);
   var j = k > 3 ? array.length + 1 : k ? s ? 1 : 2 : 0, key = __decoratorStrings$b[k + 5];
   var initializers = k > 3 && (array[j - 1] = []), extraInitializers = array[j] || (array[j] = []);
-  var desc = k && (!p && !s && (target = target.prototype), k < 5 && (k > 3 || !p) && __getOwnPropDesc$f(k < 4 ? target : { get [name]() {
+  var desc = k && (!p && !s && (target = target.prototype), k < 5 && (k > 3 || !p) && __getOwnPropDesc$k(k < 4 ? target : { get [name]() {
     return __privateGet$9(this, extra);
   }, set [name](x) {
     return __privateSet$9(this, extra, x);
@@ -9120,7 +7584,7 @@ var __decorateElement$b = (array, flags, name, decorators, target, extra) => {
     else if (typeof it !== "object" || it === null) __typeError$b("Object expected");
     else __expectFn$b(fn = it.get) && (desc.get = fn), __expectFn$b(fn = it.set) && (desc.set = fn), __expectFn$b(fn = it.init) && initializers.unshift(fn);
   }
-  return k || __decoratorMetadata$b(array, target), desc && __defProp$d(target, name, desc), p ? k ^ 4 ? extra : desc : target;
+  return k || __decoratorMetadata$b(array, target), desc && __defProp$f(target, name, desc), p ? k ^ 4 ? extra : desc : target;
 };
 var __accessCheck$9 = (obj, member, msg) => member.has(obj) || __typeError$b("Cannot " + msg);
 var __privateIn$8 = (member, obj) => Object(obj) !== obj ? __typeError$b('Cannot use the "in" operator on this value') : member.has(obj);
@@ -9153,16 +7617,1826 @@ _init$b = __decoratorStart$b(_a$b);
 _src = /* @__PURE__ */ new WeakMap();
 __decorateElement$b(_init$b, 4, "src", _src_dec, NteIcon, _src);
 NteIcon = __decorateElement$b(_init$b, 0, "NteIcon", _NteIcon_decorators, NteIcon);
-NteIcon.styles = [r(icons), r(style$d)];
+NteIcon.styles = [r(icons), r(style$g)];
 __runInitializers$b(_init$b, 1, NteIcon);
-var __defProp$c = Object.defineProperty;
-var __getOwnPropDesc$e = Object.getOwnPropertyDescriptor;
-var __decorateClass$3 = (decorators, target, key, kind) => {
-  var result = kind > 1 ? void 0 : kind ? __getOwnPropDesc$e(target, key) : target;
+const groups = [
+  { kind: "pdf", icon: "file-earmark-pdf", extensions: ["pdf"] },
+  { kind: "document", icon: "file-earmark-word", extensions: ["doc", "docx", "odt", "rtf"] },
+  { kind: "spreadsheet", icon: "file-earmark-spreadsheet", extensions: ["xls", "xlsx", "csv", "ods"] },
+  { kind: "presentation", icon: "file-earmark-ppt", extensions: ["ppt", "pptx", "odp"] },
+  { kind: "image", icon: "file-earmark-image", extensions: ["jpg", "jpeg", "png", "gif", "webp", "svg", "avif", "bmp", "tif", "tiff", "ico"] },
+  { kind: "archive", icon: "file-earmark-zip", extensions: ["zip", "rar", "7z", "tar", "gz", "bz2"] },
+  { kind: "audio", icon: "file-earmark-music", extensions: ["mp3", "wav", "ogg", "m4a", "aac", "flac"] },
+  { kind: "video", icon: "file-earmark-play", extensions: ["mp4", "webm", "mov", "avi", "mkv", "m4v"] },
+  { kind: "text", icon: "file-earmark-text", extensions: ["txt", "md", "log"] }
+];
+function resolveFileType(anchor) {
+  const extension = anchor.pathname.match(/\.([a-z0-9]+)$/i)?.[1] ?? "";
+  const type = (anchor.getAttribute("data-type")?.trim() || extension).toUpperCase();
+  const group = groups.find(({ extensions }) => extensions.includes(type.toLowerCase()));
+  return {
+    type,
+    kind: group?.kind ?? "file",
+    icon: group?.icon ?? "file-earmark"
+  };
+}
+function directDownloadLinks(element) {
+  const links = [];
+  for (const node of Array.from(element.childNodes)) {
+    if (node instanceof HTMLAnchorElement && node.hasAttribute("href")) {
+      links.push(node);
+    } else if (node instanceof HTMLBRElement || node.nodeType === Node.COMMENT_NODE || node.nodeType === Node.TEXT_NODE && !node.textContent?.trim()) {
+      continue;
+    } else {
+      return [];
+    }
+  }
+  return links;
+}
+function listItemLinks(item) {
+  if (item.childElementCount === 1 && item.firstElementChild?.matches("p")) {
+    if (Array.from(item.childNodes).some(
+      (node) => node.nodeType === Node.TEXT_NODE && node.textContent?.trim()
+    )) return [];
+    return directDownloadLinks(item.firstElementChild);
+  }
+  return directDownloadLinks(item);
+}
+const style$f = ":host {\n  --breakpoint: md;\n  display: block;\n  min-width: 0;\n}\n\n[part=wrapper] {\n  height: 100%;\n}\n\n[part=wrapper]:has(> .slot-empty) {\n  display: none;\n}";
+var __getOwnPropDesc$j = Object.getOwnPropertyDescriptor;
+var __decorateClass$8 = (decorators, target, key, kind) => {
+  var result = kind > 1 ? void 0 : kind ? __getOwnPropDesc$j(target, key) : target;
+  for (var i2 = decorators.length - 1, decorator; i2 >= 0; i2--)
+    if (decorator = decorators[i2])
+      result = decorator(result) || result;
+  return result;
+};
+let NteDownload = class extends nextrap_element({
+  breakpoints: true,
+  slotVisibility: true,
+  eventBinding: false
+}) {
+  render() {
+    return b`
+      ${super.render()}
+      <div part="wrapper"><slot></slot></div>
+    `;
+  }
+  firstUpdated(changedProperties) {
+    super.firstUpdated(changedProperties);
+    const source = this.childElementCount === 1 && this.firstElementChild?.matches("p") ? this.firstElementChild : this;
+    const links = directDownloadLinks(source);
+    if (links.length !== 1) return;
+    this.prepareDownload(links[0]);
+  }
+  // Medienregion, Inhalt und Download-Icon liegen innerhalb desselben nativen Links.
+  prepareDownload(anchor) {
+    const { type, kind, icon } = resolveFileType(anchor);
+    const image = anchor.querySelector("img");
+    const picture = image?.closest("picture");
+    const preview = picture && anchor.contains(picture) ? picture : image;
+    const media = this.ownerDocument.createElement("span");
+    media.className = "download-media";
+    media.append(preview ?? this.createIcon(icon));
+    const body = this.ownerDocument.createElement("span");
+    body.className = "download-body";
+    const title = this.ownerDocument.createElement("span");
+    title.className = "download-title";
+    title.append(...Array.from(anchor.childNodes));
+    if (!title.textContent?.trim()) {
+      title.textContent = image?.alt.trim() || anchor.pathname.split("/").pop() || anchor.href;
+    }
+    if (image?.alt && image.alt.trim() === title.textContent?.trim()) {
+      image.setAttribute("aria-hidden", "true");
+    }
+    body.append(title);
+    const description = anchor.getAttribute("data-description")?.trim();
+    if (description) {
+      const text = this.ownerDocument.createElement("span");
+      text.className = "download-description";
+      text.textContent = description;
+      body.append(text);
+    }
+    const metadata = [type, anchor.getAttribute("data-size")?.trim()].filter(Boolean).join(" · ");
+    if (metadata) {
+      const meta = this.ownerDocument.createElement("span");
+      meta.className = "download-meta";
+      meta.textContent = metadata;
+      body.append(meta);
+    }
+    const action = this.createIcon("download");
+    action.classList.add("download-action");
+    anchor.classList.add("download-link");
+    anchor.setAttribute("data-download-kind", kind);
+    anchor.append(media, body, action);
+  }
+  createIcon(name) {
+    const icon = this.ownerDocument.createElement("nte-icon");
+    icon.className = "bi bi-" + name;
+    icon.setAttribute("aria-hidden", "true");
+    return icon;
+  }
+};
+NteDownload.styles = [r(resetStyle), r(style$f)];
+NteDownload = __decorateClass$8([
+  t("nte-download")
+], NteDownload);
+const style$e = ":host {\n  --breakpoint: md;\n  display: block;\n  min-width: 0;\n}\n\n[part=wrapper] > slot {\n  display: contents;\n}\n\n[part=wrapper]:has(> .slot-empty) {\n  display: none;\n}";
+var __getOwnPropDesc$i = Object.getOwnPropertyDescriptor;
+var __decorateClass$7 = (decorators, target, key, kind) => {
+  var result = kind > 1 ? void 0 : kind ? __getOwnPropDesc$i(target, key) : target;
+  for (var i2 = decorators.length - 1, decorator; i2 >= 0; i2--)
+    if (decorator = decorators[i2])
+      result = decorator(result) || result;
+  return result;
+};
+let NteDownloads = class extends nextrap_element({
+  breakpoints: true,
+  subLayoutApply: true,
+  slotVisibility: true,
+  eventBinding: false
+}) {
+  render() {
+    return b`
+      ${super.render()}
+      <div part="wrapper"><slot></slot></div>
+    `;
+  }
+  firstUpdated(changedProperties) {
+    super.firstUpdated(changedProperties);
+    for (const child of Array.from(this.children)) {
+      if (child instanceof HTMLAnchorElement && child.hasAttribute("href")) {
+        this.wrapBlock(child, [child]);
+      } else if (child instanceof HTMLBRElement) {
+        child.remove();
+      } else if (child.matches("p, li")) {
+        this.wrapBlock(child, child.matches("li") ? listItemLinks(child) : directDownloadLinks(child));
+      } else if (child.matches("ul, ol")) {
+        const items2 = Array.from(child.children);
+        const links = items2.map((item) => item.matches("li") ? listItemLinks(item) : []);
+        if (links.length && links.every((group) => group.length)) {
+          this.wrapBlock(child, links.flat());
+        }
+      }
+    }
+    const items = Array.from(this.children);
+    if (items.length && items.every((item) => item.matches("nte-download"))) {
+      if (!this.hasAttribute("role")) this.setAttribute("role", "list");
+      for (const item of items) {
+        if (!item.hasAttribute("role")) item.setAttribute("role", "listitem");
+      }
+    }
+  }
+  // Den bestehenden Link in ein eigenes Download-Element verschieben, nie nachbauen.
+  wrapBlock(block, links) {
+    if (!links.length) return;
+    const items = links.map(() => {
+      const item = this.ownerDocument.createElement("nte-download");
+      item.className = "style-parent";
+      return item;
+    });
+    block.replaceWith(...items);
+    items.forEach((item, index) => item.append(links[index]));
+  }
+};
+NteDownloads.styles = [r(resetStyle), r(style$e)];
+NteDownloads = __decorateClass$7([
+  t("nte-downloads")
+], NteDownloads);
+const componentStyles = `/* The ShadowDOM Styles */
+/* Refer to README.md for style guidelines */
+:host {
+  /* Public CSS variables (host API) */
+  --nte-image-border-radius: var(--nt-radius-lg, 12px);
+  --nte-image-shadow: var(--nt-shadow-md, 0 4px 20px rgba(0, 0, 0, 0.08));
+  --nte-image-gap: var(--nt-space-4, 8px);
+  --nte-image-caption-fg: var(--nt-text, #333);
+  --nte-image-caption-bg: var(--nt-body-tertiary, #e4e6ef);
+  --nte-image-caption-border: var(--nt-border-subtle, rgba(0, 0, 0, 0.05));
+  --nte-image-arrow-bg: rgba(0, 0, 0, 0.2);
+  --nte-image-arrow-bg-hover: rgba(0, 0, 0, 0.5);
+  --nte-image-progress-bg: var(--nt-text-on-primary, #ffffff);
+  width: var(--nte-image-width, 100%);
+  height: var(--nte-image-height, auto);
+  aspect-ratio: var(--nte-image-aspect-ratio, 16/9);
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+:host(.round-borders) {
+  border-radius: var(--nte-image-border-radius);
+  overflow: hidden;
+}
+
+::slotted(img) {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  user-select: none;
+  -webkit-user-drag: none;
+  cursor: pointer;
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.navigation-arrows {
+  display: flex;
+  pointer-events: none;
+  position: absolute;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  justify-content: space-between;
+  z-index: 2;
+  opacity: 1;
+  transition: opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.nte-image-root:hover .navigation-arrows {
+  opacity: 1;
+}
+
+.arrow-button {
+  pointer-events: all;
+  background: var(--nte-image-arrow-bg);
+  color: white;
+  border: none;
+  width: 40px;
+  height: 60px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: auto 0;
+  font-size: 18px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  backdrop-filter: blur(4px);
+  border-radius: 0 4px 4px 0;
+}
+
+.arrow-button.prev {
+  border-radius: 0 4px 4px 0;
+}
+
+.arrow-button.next {
+  border-radius: 4px 0 0 4px;
+}
+
+.arrow-button:hover {
+  background: var(--nte-image-arrow-bg-hover);
+  width: 50px;
+}
+
+.arrow-button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -4px;
+}
+
+.nte-image-root {
+  height: 100%;
+  width: 100%;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.image-container {
+  position: relative;
+  flex: 1;
+  overflow: hidden;
+  height: 100%;
+  width: 100%;
+  box-shadow: var(--nte-image-shadow);
+}
+
+.caption-container {
+  overflow: hidden;
+  transition: max-height 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  max-height: 80px;
+  box-shadow: var(--nte-image-shadow);
+  margin-top: -1px;
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  left: 0;
+  z-index: 9999;
+}
+
+:host(.round-borders) .caption-container {
+  border-radius: 0 0 var(--nte-image-border-radius) var(--nte-image-border-radius);
+  overflow: hidden;
+}
+
+.caption {
+  min-height: 0;
+  width: 100%;
+  color: var(--nte-image-caption-fg);
+  font-size: 14px;
+  text-align: center;
+  padding: 12px 16px;
+  z-index: 2;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+  background-color: var(--nte-image-caption-bg);
+  backdrop-filter: blur(10px);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  border-top: 1px solid var(--nte-image-caption-border);
+  margin: 0;
+  line-height: 1.5;
+}
+
+.caption:empty {
+  display: none;
+}
+
+.caption-container:has(.caption:empty) {
+  max-height: 0;
+}
+
+@media (prefers-color-scheme: dark) {
+  :host {
+    --nte-image-caption-fg: var(--nt-text, #f0f0f0);
+    --nte-image-caption-bg: var(--nt-body-tertiary, rgba(30, 30, 30, 0.95));
+    --nte-image-caption-border: var(--nt-border-subtle, rgba(255, 255, 255, 0.05));
+  }
+}
+.indicators {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 16px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: var(--nte-image-gap);
+  z-index: 2;
+  opacity: 0.9;
+  transition: opacity 0.3s ease;
+}
+
+.nte-image-root:has(.caption-container .caption:not(:empty)) .indicators {
+  bottom: 62px;
+}
+
+.indicator-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.indicator {
+  width: 30px;
+  height: 5px;
+  border-radius: 2.5px;
+  background-color: var(--nte-image-indicator-bg, rgba(0, 0, 0, 0.3));
+  margin: 0;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  backdrop-filter: blur(2px);
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+.indicator.active {
+  background-color: var(--nte-image-indicator-active-bg, rgba(0, 0, 0, 0.6));
+  width: 40px;
+}
+
+.progress-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  background-color: var(--nte-image-progress-bg);
+  transition: width 0.05s linear;
+}
+
+.progress-bar.paused {
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% {
+    opacity: 0.7;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.7;
+  }
+}
+.pause-icon-small {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pause-icon-small:before,
+.pause-icon-small:after {
+  content: "";
+  position: absolute;
+  width: 2px;
+  height: 8px;
+  background-color: white;
+  border-radius: 1px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.pause-icon-small:before {
+  left: 35%;
+}
+
+.pause-icon-small:after {
+  right: 35%;
+}
+
+/* Remove the standalone pause indicator since we're integrating it with indicators */
+.pause-indicator {
+  display: none;
+}
+
+.image-container:hover .indicators {
+  opacity: 1;
+}
+
+:host(.round-borders) img {
+  border-radius: var(--nte-image-border-radius);
+}
+
+/* When captions are present, adjust the image container to only have top rounded corners */
+:host(.round-borders) .caption-container:not(:empty) ~ .image-container,
+:host(.round-borders) .caption:not(:empty) ~ .image-container {
+  border-radius: var(--nte-image-border-radius) var(--nte-image-border-radius) 0 0;
+}
+
+/* Ensure the entire component has proper overflow handling */
+:host(.round-borders) {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Fullsize feature visual indicator */
+:host(.fullsize) ::slotted(img) {
+  cursor: zoom-in;
+  transition: transform 0.2s ease;
+}
+
+:host(.fullsize) ::slotted(img:hover) {
+  transform: scale(1.02);
+}
+
+/* Slideshow functionality styles */
+:host(.slideshow) ::slotted(img) {
+  transition: opacity 0.5s ease;
+}
+
+:host(.slideshow) ::slotted(img:not(.active)) {
+  opacity: 0;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+}
+
+:host(.slideshow) ::slotted(img.active) {
+  opacity: 1;
+  z-index: 1;
+  pointer-events: auto;
+  position: absolute;
+}
+
+/* Blend transition animation for slideshow */
+:host(.slideshow.blend) ::slotted(img.active) {
+  animation: blendTransition 0.5s ease;
+}
+
+@keyframes blendTransition {
+  from {
+    opacity: 0.5;
+  }
+  to {
+    opacity: 1;
+  }
+}
+/* Ensure image container has proper positioning for slideshow */
+:host(.slideshow) .image-container {
+  position: relative;
+}
+
+/* Fix for slideshow images to maintain proper sizing */
+:host(.slideshow) ::slotted(img) {
+  object-fit: cover;
+}
+
+:host(.single-image) ::slotted(img:not(:first-of-type)) {
+  visibility: hidden;
+  pointer-events: none;
+}`;
+const defaultSlideshowInterval = 5e3;
+const fullsizeCloseButtonStyle = '.nxa-fullsize-close-btn {\n  appearance: none;\n  display: inline-grid;\n  place-items: center;\n  inline-size: var(--close-btn-size, 2.5rem);\n  block-size: var(--close-btn-size, 2.5rem);\n  padding: 0;\n  border: 0;\n  border-radius: var(--close-btn-border-radius, 999px);\n  background: var(--close-btn-background, transparent);\n  color: var(--close-btn-color, inherit);\n  cursor: pointer;\n  transition: background-color 0.15s ease, color 0.15s ease, opacity 0.15s ease;\n}\n.nxa-fullsize-close-btn::before {\n  content: "";\n  display: block;\n  inline-size: var(--close-btn-icon-size, 1.25rem);\n  block-size: var(--close-btn-icon-size, 1.25rem);\n  background-color: currentColor;\n  mask: var(--nt-icon-close) center/contain no-repeat;\n}\n.nxa-fullsize-close-btn:hover {\n  background: var(--close-btn-hover-background, color-mix(in srgb, currentColor 8%, transparent));\n}\n.nxa-fullsize-close-btn:focus-visible {\n  outline: 2px solid var(--nt-focus, currentColor);\n  outline-offset: 2px;\n}\n.nxa-fullsize-close-btn:disabled {\n  opacity: 0.5;\n  cursor: not-allowed;\n}\n.nxa-fullsize-close-btn {\n  position: absolute;\n  top: 20px;\n  right: 20px;\n  z-index: 2;\n  color: white;\n  background-color: rgba(255, 255, 255, 0.1);\n  backdrop-filter: blur(8px);\n  animation: nxa-fullsize-fade-in 0.5s ease-out 0.2s backwards;\n  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);\n}\n\n.nxa-fullsize-close-btn:hover {\n  background-color: rgba(255, 255, 255, 0.15);\n}\n\n@media (max-width: 768px) {\n  .nxa-fullsize-close-btn {\n    top: 16px;\n    right: 16px;\n  }\n}';
+const cssToJson = (cssString) => {
+  if (!cssString || cssString.trim() === "") {
+    return {};
+  }
+  const splitByPropertyRegex = /(?![^(]*\))(?![^"]*"(?:[^"]*"[^"]*")*[^"]*$);/;
+  const properties = cssString.split(splitByPropertyRegex);
+  return properties.map((pair) => pair.trim()).filter((pair) => pair !== "").reduce(
+    (acc, pair) => {
+      const colonIndex = pair.indexOf(":");
+      if (colonIndex === -1) {
+        acc[pair.trim()] = "";
+        return acc;
+      }
+      const key = pair.substring(0, colonIndex).trim();
+      const value = pair.substring(colonIndex + 1).trim();
+      if (key === "") {
+        return acc;
+      }
+      acc[key] = value;
+      return acc;
+    },
+    {}
+  );
+};
+const parseValue = (value) => {
+  if (!value) {
+    return { value: 0, unit: "%" };
+  }
+  const match = value.match(/^([\d.-]+)(%|px|em|rem|vh|vw)?$/);
+  if (!match) {
+    return { value: 0, unit: "%" };
+  }
+  return {
+    value: parseFloat(match[1]),
+    unit: match[2] || "%"
+  };
+};
+const cropImage = (child, cropData, referenceSize) => {
+  child.style.objectFit = "cover";
+  if (cropData["position"]) {
+    child.style.objectPosition = cropData["position"];
+  }
+  const top = parseValue(cropData["top"]);
+  const right = parseValue(cropData["right"]);
+  const bottom = parseValue(cropData["bottom"]);
+  const left = parseValue(cropData["left"]);
+  child.style.marginTop = `-${top.value}${top.unit}`;
+  child.style.marginLeft = `-${left.value}${left.unit}`;
+  child.style.marginRight = `-${right.value}${right.unit}`;
+  child.style.marginBottom = `-${bottom.value}${bottom.unit}`;
+  if (top.unit === "%" && right.unit === "%" && bottom.unit === "%" && left.unit === "%") {
+    child.style.width = "100%";
+    child.style.height = "100%";
+    child.style.clipPath = `polygon(
+            ${left.value}% ${top.value}%,
+            ${100 - right.value}% ${top.value}%,
+            ${100 - right.value}% ${100 - bottom.value}%,
+            ${left.value}% ${100 - bottom.value}%
+        )`;
+  } else {
+    child.style.width = `calc(100% + ${left.value}${left.unit} + ${right.value}${right.unit})`;
+    child.style.height = `calc(100% + ${top.value}${top.unit} + ${bottom.value}${bottom.unit})`;
+    child.style.clipPath = `polygon(
+            ${left.value}${left.unit} ${top.value}${top.unit},
+            calc(100% - ${right.value}${right.unit}) ${top.value}${top.unit},
+            calc(100% - ${right.value}${right.unit}) calc(100% - ${bottom.value}${bottom.unit}),
+            ${left.value}${left.unit} calc(100% - ${bottom.value}${bottom.unit})
+        )`;
+  }
+  const scale = calculateScaleFactor(cropData, referenceSize);
+  child.style.transform = `scale(${scale})`;
+  child.style.transformOrigin = child.style.objectPosition || "center center";
+  if (cropData["transform"]) {
+    const currentTransform = child.style.transform;
+    child.style.transform = `${currentTransform} ${cropData["transform"]}`;
+  }
+};
+const calculateScaleFactor = (cropData, referenceSize) => {
+  const top = parseValue(cropData["top"]);
+  const right = parseValue(cropData["right"]);
+  const bottom = parseValue(cropData["bottom"]);
+  const left = parseValue(cropData["left"]);
+  if (top.unit === "%" && right.unit === "%" && bottom.unit === "%" && left.unit === "%") {
+    const visibleWidth = 100 - left.value - right.value;
+    const visibleHeight = 100 - top.value - bottom.value;
+    const scaleX = visibleWidth > 0 ? 100 / visibleWidth : 1;
+    const scaleY = visibleHeight > 0 ? 100 / visibleHeight : 1;
+    return Math.max(scaleX, scaleY, 1);
+  } else if (referenceSize) {
+    const referenceWidth = parseValue(referenceSize.width);
+    const referenceHeight = parseValue(referenceSize.height);
+    let referenceWidthPixels;
+    let referenceHeightPixels;
+    if (referenceWidth.unit === "vw") {
+      referenceWidthPixels = window.innerWidth * referenceWidth.value / 100;
+    } else if (referenceWidth.unit === "vh") {
+      referenceWidthPixels = window.innerHeight * referenceWidth.value / 100;
+    } else if (referenceHeight.unit === "%") {
+      referenceWidthPixels = window.innerWidth * referenceWidth.value / 100;
+    } else {
+      referenceWidthPixels = referenceWidth.value;
+    }
+    if (referenceHeight.unit === "vw") {
+      referenceHeightPixels = window.innerWidth * referenceHeight.value / 100;
+    } else if (referenceHeight.unit === "vh") {
+      referenceHeightPixels = window.innerHeight * referenceHeight.value / 100;
+    } else if (referenceHeight.unit === "%") {
+      referenceHeightPixels = window.innerWidth * referenceHeight.value / 100;
+    } else {
+      referenceHeightPixels = referenceHeight.value;
+    }
+    const topPx = top.unit === "%" ? top.value * referenceHeightPixels / 100 : top.value;
+    const rightPx = right.unit === "%" ? right.value * referenceWidthPixels / 100 : right.value;
+    const bottomPx = bottom.unit === "%" ? bottom.value * referenceHeightPixels / 100 : bottom.value;
+    const leftPx = left.unit === "%" ? left.value * referenceWidthPixels / 100 : left.value;
+    const visibleWidth = referenceWidthPixels - leftPx - rightPx;
+    const visibleHeight = referenceHeightPixels - topPx - bottomPx;
+    const scaleX = visibleWidth > 0 ? referenceWidthPixels / visibleWidth : 1;
+    const scaleY = visibleHeight > 0 ? referenceHeightPixels / visibleHeight : 1;
+    return Math.max(scaleX, scaleY, 1);
+  }
+  return 1;
+};
+const detectMobileDevice = () => {
+  const hasTouchCapability = "ontouchstart" in window || navigator.maxTouchPoints > 0 || navigator.maxTouchPoints > 0;
+  const isMobileWidth = window.innerWidth <= 768;
+  const userAgent = navigator.userAgent.toLowerCase();
+  const isMobileUserAgent = /android|webos|iphone|ipad|ipod|blackberry|iemobile|opera mini/i.test(userAgent);
+  return hasTouchCapability && (isMobileWidth || isMobileUserAgent);
+};
+const SWIPE_THRESHOLD = 50;
+const TOUCH_RESET_DELAY = 300;
+const TRANSITION_DURATION = 300;
+const createFullsizeView = (img, isMobileDevice, onClose, onNext, onPrev, instanceId) => {
+  if (instanceId && document.querySelector(`.nxa-fullsize-container[data-instance="${instanceId}"]`)) {
+    return;
+  }
+  if (document.querySelector(".nxa-fullsize-container")) {
+    return;
+  }
+  const styleEl = document.createElement("style");
+  styleEl.id = "nxa-fullsize-styles";
+  styleEl.textContent = getFullsizeStyles(img.src);
+  const container = document.createElement("div");
+  container.className = "nxa-fullsize-container";
+  const darkOverlay = document.createElement("div");
+  darkOverlay.className = "nxa-fullsize-dark-overlay";
+  const blurredBg = document.createElement("div");
+  blurredBg.className = "nxa-fullsize-bg";
+  const fullSizeImg = document.createElement("img");
+  fullSizeImg.src = img.src;
+  fullSizeImg.className = "nxa-fullsize-image";
+  if (instanceId) {
+    container.setAttribute("data-instance", instanceId);
+    darkOverlay.setAttribute("data-instance", instanceId);
+    blurredBg.setAttribute("data-instance", instanceId);
+    fullSizeImg.setAttribute("data-instance", instanceId);
+  }
+  const closeBtn = document.createElement("button");
+  closeBtn.className = "nxa-fullsize-close-btn";
+  closeBtn.setAttribute("aria-label", "Close fullsize image");
+  closeBtn.style.display = isMobileDevice ? "inline-grid" : "none";
+  if (instanceId) {
+    closeBtn.setAttribute("data-instance", instanceId);
+  }
+  container.appendChild(darkOverlay);
+  container.appendChild(blurredBg);
+  container.appendChild(fullSizeImg);
+  container.appendChild(closeBtn);
+  const touchState = {
+    startX: 0,
+    startY: 0,
+    endX: 0,
+    endY: 0,
+    isSwiping: false,
+    touchHandled: false,
+    touchStartTime: 0,
+    isButtonTouch: false,
+    touchTarget: null
+  };
+  if (onNext && onPrev) {
+    const prevBtn = document.createElement("button");
+    prevBtn.className = "nxa-fullsize-nav-btn prev";
+    prevBtn.innerHTML = "❮";
+    prevBtn.addEventListener(
+      "touchstart",
+      (e2) => {
+        e2.stopPropagation();
+        touchState.isButtonTouch = true;
+        touchState.touchHandled = true;
+        onPrev();
+      },
+      { passive: false }
+    );
+    prevBtn.addEventListener("click", (e2) => {
+      e2.stopPropagation();
+      if (!touchState.touchHandled) {
+        onPrev();
+      }
+    });
+    const nextBtn = document.createElement("button");
+    nextBtn.className = "nxa-fullsize-nav-btn next";
+    nextBtn.innerHTML = "❯";
+    nextBtn.addEventListener(
+      "touchstart",
+      (e2) => {
+        e2.stopPropagation();
+        touchState.isButtonTouch = true;
+        touchState.touchHandled = true;
+        onNext();
+      },
+      { passive: false }
+    );
+    nextBtn.addEventListener("click", (e2) => {
+      e2.stopPropagation();
+      if (!touchState.touchHandled) {
+        onNext();
+      }
+    });
+    if (instanceId) {
+      prevBtn.setAttribute("data-instance", instanceId);
+      nextBtn.setAttribute("data-instance", instanceId);
+    }
+    container.appendChild(prevBtn);
+    container.appendChild(nextBtn);
+  }
+  const cleanup = () => {
+    document.removeEventListener("keydown", keyHandler);
+    darkOverlay.removeEventListener("click", cleanup);
+    fullSizeImg.removeEventListener("click", handleImageClick);
+    closeBtn.removeEventListener("click", handleCloseClick);
+    container.removeEventListener("touchstart", handleTouchStart);
+    container.removeEventListener("touchmove", handleTouchMove);
+    container.removeEventListener("touchend", handleTouchEnd);
+    container.removeEventListener("touchcancel", handleTouchCancel);
+    container.classList.add("closing");
+    setTimeout(() => {
+      container.remove();
+      if (!document.querySelector(".nxa-fullsize-container")) {
+        document.getElementById("nxa-fullsize-styles")?.remove();
+      }
+      onClose?.();
+    }, TRANSITION_DURATION);
+  };
+  const handleImageClick = () => {
+    cleanup();
+  };
+  const handleContainerClick = (e2) => {
+    const target = e2.target;
+    if (target.classList.contains("nxa-fullsize-nav-btn") || target.closest(".nxa-fullsize-nav-btn")) {
+      return;
+    }
+    if (target === closeBtn || target.closest(".nxa-fullsize-close-btn")) {
+      return;
+    }
+    cleanup();
+  };
+  const handleCloseClick = (e2) => {
+    e2.stopPropagation();
+    cleanup();
+  };
+  const handleTouchStart = (e2) => {
+    if (e2.touches.length > 1 || touchState.isButtonTouch) return;
+    touchState.touchTarget = e2.target;
+    if (touchState.touchTarget === closeBtn || touchState.touchTarget === fullSizeImg) return;
+    touchState.startX = e2.touches[0].clientX;
+    touchState.startY = e2.touches[0].clientY;
+    touchState.isSwiping = false;
+    touchState.touchHandled = false;
+    touchState.touchStartTime = Date.now();
+    container.classList.add("touch-active");
+  };
+  const handleTouchMove = (e2) => {
+    if (e2.touches.length > 1 || touchState.isButtonTouch) return;
+    if (touchState.touchTarget === closeBtn || touchState.touchTarget === fullSizeImg) return;
+    const currentX = e2.touches[0].clientX;
+    const currentY = e2.touches[0].clientY;
+    const xDiff = currentX - touchState.startX;
+    const yDiff = currentY - touchState.startY;
+    if (!touchState.isSwiping && Math.abs(xDiff) > 10) {
+      touchState.isSwiping = true;
+    }
+    if (touchState.isSwiping && Math.abs(xDiff) > Math.abs(yDiff)) {
+      e2.preventDefault();
+      touchState.touchHandled = true;
+      touchState.endX = currentX;
+      touchState.endY = currentY;
+    }
+  };
+  const handleTouchEnd = () => {
+    if (touchState.isButtonTouch) {
+      touchState.isButtonTouch = false;
+      return;
+    }
+    if (touchState.touchTarget === closeBtn || touchState.touchTarget === fullSizeImg) {
+      cleanup();
+      return;
+    }
+    const touchDuration = Date.now() - touchState.touchStartTime;
+    const xDiff = touchState.endX - touchState.startX;
+    const yDiff = touchState.endY - touchState.startY;
+    touchState.isSwiping = false;
+    container.classList.remove("touch-active");
+    if (Math.abs(xDiff) > Math.abs(yDiff) && Math.abs(xDiff) > SWIPE_THRESHOLD) {
+      if (xDiff > 0 && onPrev) {
+        onPrev();
+      } else if (xDiff < 0 && onNext) {
+        onNext();
+      }
+    } else if (!touchState.touchHandled && touchDuration < 300) {
+      cleanup();
+    }
+    setTimeout(() => {
+      touchState.touchHandled = false;
+      touchState.endX = 0;
+      touchState.endY = 0;
+      touchState.touchTarget = null;
+    }, TOUCH_RESET_DELAY);
+  };
+  const handleTouchCancel = () => {
+    touchState.isSwiping = false;
+    touchState.touchHandled = false;
+    touchState.isButtonTouch = false;
+    touchState.touchTarget = null;
+    container.classList.remove("touch-active");
+  };
+  const keyHandler = (event) => {
+    if (event.key === "Escape") {
+      cleanup();
+    } else if (event.key === "ArrowLeft" && onPrev) {
+      onPrev();
+    } else if (event.key === "ArrowRight" && onNext) {
+      onNext();
+    }
+  };
+  fullSizeImg.addEventListener("click", handleImageClick, true);
+  darkOverlay.addEventListener("click", cleanup);
+  container.addEventListener("click", handleContainerClick);
+  closeBtn.addEventListener("click", handleCloseClick);
+  container.addEventListener("touchstart", handleTouchStart, { passive: true });
+  container.addEventListener("touchmove", handleTouchMove, { passive: false });
+  container.addEventListener("touchend", handleTouchEnd, { passive: true });
+  container.addEventListener("touchcancel", handleTouchCancel, { passive: true });
+  document.addEventListener("keydown", keyHandler);
+  document.head.appendChild(styleEl);
+  document.body.appendChild(container);
+};
+const getFullsizeStyles = (imgSrc) => {
+  return `
+        @keyframes nxa-fullsize-fade-in {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes nxa-fullsize-scale-in {
+            from {
+                transform: scale(0.85);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        @keyframes nxa-fullsize-blur-in {
+            from {
+                opacity: 0;
+                filter: blur(40px);
+            }
+            to {
+                opacity: 0.4;
+                filter: blur(25px);
+            }
+        }
+
+        .nxa-fullsize-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1000;
+            cursor: zoom-out;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: nxa-fullsize-fade-in 0.3s ease-out;
+        }
+
+        .nxa-fullsize-dark-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.85);
+            z-index: 0;
+            animation: nxa-fullsize-fade-in 0.4s ease-out;
+        }
+
+        .nxa-fullsize-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url(${imgSrc});
+            background-size: cover;
+            background-position: center;
+            filter: blur(25px);
+            opacity: 0.4;
+            mix-blend-mode: overlay;
+            z-index: 0;
+            animation: nxa-fullsize-blur-in 0.8s ease-out;
+        }
+
+        .nxa-fullsize-image {
+            max-width: calc(100% - 2rem);
+            max-height: calc(100% - 2rem);
+            object-fit: contain;
+            position: relative;
+            z-index: 1;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+            animation: nxa-fullsize-scale-in 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+            will-change: transform, opacity;
+        }
+
+        /* Animation for closing */
+        .nxa-fullsize-container.closing {
+            animation: nxa-fullsize-fade-in 0.3s ease-in reverse;
+        }
+
+        .nxa-fullsize-container.closing .nxa-fullsize-image {
+            animation: nxa-fullsize-scale-in 0.3s ease-in reverse;
+        }
+
+        .nxa-fullsize-nav-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 40px;
+            height: 60px;
+            background: rgba(0, 0, 0, 0.2);
+            color: white;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: auto 0;
+            font-size: 18px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            backdrop-filter: blur(4px);
+            z-index: 2;
+            animation: nxa-fullsize-fade-in 0.5s ease-out 0.2s backwards;
+        }
+
+        .nxa-fullsize-nav-btn.prev {
+            left: 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .nxa-fullsize-nav-btn.next {
+            right: 0;
+            border-radius: 4px 0 0 4px;
+        }
+
+        .nxa-fullsize-nav-btn:hover {
+            background: rgba(0, 0, 0, 0.5);
+            width: 50px;
+        }
+
+        @media (max-width: 768px) {
+            .nxa-fullsize-nav-btn {
+                width: 35px;
+                height: 50px;
+                font-size: 16px;
+            }
+
+            .nxa-fullsize-nav-btn:hover {
+                width: 45px;
+            }
+        }
+
+        ${fullsizeCloseButtonStyle}
+    `;
+};
+var __defProp$e = Object.defineProperty;
+var __getOwnPropDesc$h = Object.getOwnPropertyDescriptor;
+var __decorateClass$6 = (decorators, target, key, kind) => {
+  var result = kind > 1 ? void 0 : kind ? __getOwnPropDesc$h(target, key) : target;
   for (var i2 = decorators.length - 1, decorator; i2 >= 0; i2--)
     if (decorator = decorators[i2])
       result = (kind ? decorator(target, key, result) : decorator(result)) || result;
-  if (kind && result) __defProp$c(target, key, result);
+  if (kind && result) __defProp$e(target, key, result);
+  return result;
+};
+let NteImage = class extends i {
+  /**
+   * Creates a new NteImage component.
+   * Sets default width and height if not specified.
+   */
+  constructor() {
+    super();
+    this.globalDataCrop = {};
+    this.childDataCrop = [];
+    this._features = [];
+    this._styleSignature = "";
+    this._styleObserver = null;
+    this.slidesShowConfig = {};
+    this.fullSize = false;
+    this.roundBorders = false;
+    this.debug = false;
+    this.isFullSizeActive = false;
+    this.currentCaption = "";
+    this.touchStartX = 0;
+    this.touchStartY = 0;
+    this.touchEndX = 0;
+    this.touchEndY = 0;
+    this.isMobileDevice = false;
+    this.isPaused = false;
+    this.slideProgress = 0;
+    this.isSwiping = false;
+    this.swipeDistance = 0;
+    this.swipeThreshold = 50;
+    this.swipeVelocityThreshold = 0.3;
+    this._intervalId = null;
+    this._resizeObserver = null;
+    this._boundHandleResize = null;
+    this._boundPauseSlideshow = null;
+    this._boundResumeSlideshow = null;
+    this.handleSlotChange = () => {
+      this.refreshStyles();
+      this.childDataCrop = [];
+      Array.from(this.children).forEach((child, index) => {
+        this.childDataCrop[index] = cssToJson(child?.getAttribute("data-crop") || "");
+      });
+      this.cropImages();
+      this.updateCurrentCaption();
+      this.preventImageDrag();
+      if (this.slidesShowConfig.enabled) {
+        this.attachSlideshowStyles();
+      }
+      if (this.fullSize) {
+        this.removeFullsizeClickHandlers();
+        this.addFullsizeClickHandlers();
+      }
+    };
+    this.handleFullsizeClick = (event) => {
+      if (!this.fullSize) return;
+      const target = event.target;
+      event.stopPropagation();
+      this.debugLog("Image clicked for fullsize view", {
+        src: target.src,
+        fullSize: this.fullSize
+      });
+      if (this.onImageClick) {
+        this.onImageClick(target, event);
+        this.debugLog("onImageClick callback called");
+      }
+      let img;
+      if (this.slidesShowConfig.enabled) {
+        img = this.querySelector("img.active") || target;
+        this.debugLog("Using active slide for fullsize view", {
+          src: img.src
+        });
+      } else {
+        img = target;
+        this.debugLog("Using clicked image for fullsize view", {
+          src: img.src
+        });
+      }
+      if (img) {
+        this.isFullSizeActive = true;
+        this.debugLog("Setting isFullSizeActive to true");
+        if (this.slidesShowConfig.enabled) {
+          this.pauseSlideshow();
+        }
+        const onClose = () => {
+          this.isFullSizeActive = false;
+          this.debugLog("Fullsize view closed");
+          if (this.onFullscreenExit) {
+            this.onFullscreenExit(img);
+            this.debugLog("onFullscreenExit callback called");
+          }
+          if (this.slidesShowConfig.enabled) {
+            this.resumeSlideshow();
+          }
+        };
+        const imageCount = Array.from(this.children).filter(
+          (child) => child instanceof HTMLImageElement || child.tagName.toLowerCase() === "img"
+        ).length;
+        const hasNavigation = imageCount > 1;
+        this.debugLog("Calling createFullsizeView", {
+          imgSrc: img.src,
+          isMobileDevice: this.isMobileDevice,
+          hasNavigation,
+          imageCount,
+          hasOnNext: !!this.handleFullscreenNext,
+          hasOnPrev: !!this.handleFullscreenPrev
+        });
+        createFullsizeView(
+          img,
+          this.isMobileDevice,
+          onClose,
+          hasNavigation ? this.handleFullscreenNext : void 0,
+          hasNavigation ? this.handleFullscreenPrev : void 0,
+          this._instanceId
+        );
+        if (this.onFullscreenEnter) {
+          this.onFullscreenEnter(img);
+          this.debugLog("onFullscreenEnter callback called");
+        }
+      } else {
+        this.debugLog("No image found for fullsize view");
+      }
+    };
+    this.nextSlide = () => {
+      this.slideProgress = 0;
+      const activeSlide = this.querySelector("img.active");
+      if (!activeSlide) {
+        return;
+      }
+      const nextSlide = activeSlide.nextElementSibling || this.querySelector("img:first-child");
+      if (nextSlide) {
+        activeSlide.classList.remove("active");
+        nextSlide.classList.add("active");
+        this.updateCurrentCaption();
+        if (this.onSlideChange) {
+          const index = Array.from(this.querySelectorAll("img")).indexOf(nextSlide);
+          this.onSlideChange(index, nextSlide);
+        }
+      }
+      this.requestUpdate();
+    };
+    this.prevSlide = () => {
+      this.slideProgress = 0;
+      const activeSlide = this.querySelector("img.active");
+      if (!activeSlide) {
+        return;
+      }
+      const prevSlide = activeSlide.previousElementSibling || this.querySelector("img:last-child");
+      if (prevSlide) {
+        activeSlide.classList.remove("active");
+        prevSlide.classList.add("active");
+        this.updateCurrentCaption();
+        if (this.onSlideChange) {
+          const index = Array.from(this.querySelectorAll("img")).indexOf(prevSlide);
+          this.onSlideChange(index, prevSlide);
+        }
+      }
+      this.requestUpdate();
+    };
+    this.pauseSlideshow = () => {
+      this.isPaused = true;
+      const activeImage = this.querySelector("img.active");
+      if (activeImage && this.onSlideshowPause) {
+        this.onSlideshowPause(activeImage);
+      }
+      this.requestUpdate();
+    };
+    this.resumeSlideshow = () => {
+      if (this.isFullSizeActive) {
+        return;
+      }
+      this.isPaused = false;
+      const activeImage = this.querySelector("img.active");
+      if (activeImage && this.onSlideshowResume) {
+        this.onSlideshowResume(activeImage);
+      }
+      this.requestUpdate();
+    };
+    this.handleTouchMove = (e2) => {
+      if (this.isFullSizeActive) return;
+      if (!this.isSwiping) return;
+      this.touchEndX = e2.touches[0].clientX;
+      this.touchEndY = e2.touches[0].clientY;
+      const xDiff = this.touchStartX - this.touchEndX;
+      const yDiff = this.touchStartY - this.touchEndY;
+      if (Math.abs(xDiff) > Math.abs(yDiff)) {
+        e2.preventDefault();
+        this.swipeDistance = xDiff;
+        if (this.isFullSizeActive) {
+          const fullscreenImg = document.querySelector(
+            `.nte-fullsize-image[data-instance="${this._instanceId}"]`
+          );
+          if (fullscreenImg) {
+            fullscreenImg.style.transform = `translateX(${xDiff}px)`;
+          }
+        }
+      }
+    };
+    this.handleFullscreenNext = () => {
+      const imageCount = Array.from(this.children).filter(
+        (child) => child instanceof HTMLImageElement || child.tagName.toLowerCase() === "img"
+      ).length;
+      if (imageCount > 1) {
+        this.nextSlide();
+        const activeImg = this.querySelector("img.active");
+        if (activeImg) {
+          const fullscreenImg = document.querySelector(
+            `.nxa-fullsize-image[data-instance="${this._instanceId}"]`
+          );
+          const fullscreenBg = document.querySelector(
+            `.nxa-fullsize-bg[data-instance="${this._instanceId}"]`
+          );
+          if (fullscreenImg && fullscreenBg) {
+            fullscreenImg.style.transition = "transform 0.3s ease-out";
+            fullscreenImg.src = activeImg.src;
+            fullscreenBg.style.backgroundImage = `url(${activeImg.src})`;
+            setTimeout(() => {
+              fullscreenImg.style.transition = "";
+            }, 300);
+          }
+        }
+      }
+    };
+    this.handleFullscreenPrev = () => {
+      const imageCount = Array.from(this.children).filter(
+        (child) => child instanceof HTMLImageElement || child.tagName.toLowerCase() === "img"
+      ).length;
+      if (imageCount > 1) {
+        this.prevSlide();
+        const activeImg = this.querySelector("img.active");
+        if (activeImg) {
+          const fullscreenImg = document.querySelector(
+            `.nxa-fullsize-image[data-instance="${this._instanceId}"]`
+          );
+          const fullscreenBg = document.querySelector(
+            `.nxa-fullsize-bg[data-instance="${this._instanceId}"]`
+          );
+          if (fullscreenImg && fullscreenBg) {
+            fullscreenImg.style.transition = "transform 0.3s ease-out";
+            fullscreenImg.src = activeImg.src;
+            fullscreenBg.style.backgroundImage = `url(${activeImg.src})`;
+            setTimeout(() => {
+              fullscreenImg.style.transition = "";
+            }, 300);
+          }
+        }
+      }
+    };
+    this.handleResize = () => {
+      this.isMobileDevice = detectMobileDevice();
+    };
+    this._instanceId = `nte-image-${Math.random().toString(36).substring(2, 11)}`;
+  }
+  /**
+   * Logs debug messages to the console if debug mode is enabled.
+   * @param message The debug message
+   * @param data Optional additional data
+   */
+  debugLog(message, data) {
+    if (this.debug) {
+      console.log(`[nte-image] ${message}`, data);
+    }
+  }
+  /**
+   * Lifecycle method called when the element is added to the DOM
+   * Initializes properties, event listeners, and observers
+   */
+  connectedCallback() {
+    super.connectedCallback();
+    this.debugLog("Component connected to DOM");
+    this.childDataCrop = [];
+    this.slidesShowConfig = {};
+    this.globalDataCrop = {};
+    this.globalDataCrop = cssToJson(this.getAttribute("data-crop") || "");
+    Array.from(this.children).forEach((child, index) => {
+      this.childDataCrop[index] = cssToJson(child?.getAttribute("data-crop") || "");
+    });
+    this._styleSignature = "";
+    this.refreshStyles();
+    this._styleObserver = new MutationObserver(() => this.refreshStyles());
+    this._styleObserver.observe(this, { attributes: true, attributeFilter: ["class", "style"] });
+    this.updateCurrentCaption();
+    requestAnimationFrame(() => {
+      this.cropImages();
+      this._resizeObserver = new ResizeObserver(() => {
+        this.cropImages();
+      });
+      this._resizeObserver.observe(this);
+    });
+    this.isMobileDevice = detectMobileDevice();
+    if (this.isMobileDevice) {
+      this.addEventListener("touchstart", this.handleTouchStart, {
+        passive: false
+      });
+      this.addEventListener("touchmove", this.handleTouchMove, {
+        passive: false
+      });
+      this.addEventListener("touchend", this.handleTouchEnd, {
+        passive: false
+      });
+    }
+    this._boundHandleResize = this.handleResize;
+    window.addEventListener("resize", this._boundHandleResize);
+    setTimeout(() => {
+      this.checkAndRestartSlideshow();
+    }, 100);
+  }
+  /**
+   * Lifecycle method called when the element is removed from the DOM
+   * Cleans up intervals and event listeners
+   */
+  disconnectedCallback() {
+    super.disconnectedCallback();
+    this.clearInterval();
+    this._styleObserver?.disconnect();
+    this._styleObserver = null;
+    if (this._resizeObserver) {
+      this._resizeObserver.disconnect();
+      this._resizeObserver = null;
+    }
+    if (this.isMobileDevice) {
+      this.removeEventListener("touchstart", this.handleTouchStart);
+      this.removeEventListener("touchmove", this.handleTouchMove);
+      this.removeEventListener("touchend", this.handleTouchEnd);
+    }
+    if (this.fullSize) {
+      this.removeFullsizeClickHandlers();
+    }
+    if (this._boundHandleResize) {
+      window.removeEventListener("resize", this._boundHandleResize);
+      this._boundHandleResize = null;
+    }
+    if (this._boundPauseSlideshow) {
+      this.removeEventListener("mouseenter", this._boundPauseSlideshow);
+      this._boundPauseSlideshow = null;
+    }
+    if (this._boundResumeSlideshow) {
+      this.removeEventListener("mouseleave", this._boundResumeSlideshow);
+      this._boundResumeSlideshow = null;
+    }
+  }
+  clearInterval() {
+    if (this._intervalId !== null) {
+      clearInterval(this._intervalId);
+      this._intervalId = null;
+    }
+  }
+  /** Liest auch geerbte Theme-Werte erneut; nach Änderungen an Vorfahren explizit aufrufen. */
+  refreshStyles() {
+    if (!this.isConnected) return;
+    const style2 = getComputedStyle(this);
+    const featureValue = style2.getPropertyValue("--nte-image-features").trim();
+    const intervalValue = style2.getPropertyValue("--nte-image-interval").trim();
+    const imageCount = this.querySelectorAll(":scope > img").length;
+    const signature = JSON.stringify([featureValue, intervalValue, imageCount]);
+    if (signature === this._styleSignature) return;
+    this._styleSignature = signature;
+    this._features = featureValue.split(/\s+/).filter(Boolean);
+    const automatic = !featureValue || this._features.includes("auto");
+    const disabled = this._features.includes("none");
+    const enabled = !disabled && (this._features.includes("slideshow") || automatic && imageCount > 1);
+    const time = /^(\d+(?:\.\d+)?)(ms|s)?$/.exec(intervalValue);
+    const milliseconds = time ? Number(time[1]) * (time[2] === "s" ? 1e3 : 1) : 0;
+    const wasFullSize = this.fullSize;
+    this.fullSize = !disabled && this._features.includes("fullsize");
+    this.roundBorders = !disabled && this._features.includes("round-borders");
+    this.slidesShowConfig = {
+      enabled,
+      interval: Number.isFinite(milliseconds) && milliseconds > 0 ? milliseconds : defaultSlideshowInterval,
+      pauseOnHover: !this._features.includes("dont-pause-on-hover"),
+      showArrows: !disabled && (this._features.includes("arrows") || automatic),
+      showIndicators: !disabled && (this._features.includes("indicators") || automatic),
+      transition: this._features.includes("blend") ? "blend" : "fade"
+    };
+    this.classList.toggle("round-borders", this.roundBorders);
+    this.classList.toggle("fullsize", this.fullSize);
+    this.classList.toggle("blend", !disabled && this._features.includes("blend"));
+    this.classList.toggle("slideshow", enabled);
+    this.classList.toggle("single-image", !enabled);
+    this.clearInterval();
+    if (this._boundPauseSlideshow) this.removeEventListener("mouseenter", this._boundPauseSlideshow);
+    if (this._boundResumeSlideshow) this.removeEventListener("mouseleave", this._boundResumeSlideshow);
+    this._boundPauseSlideshow = null;
+    this._boundResumeSlideshow = null;
+    this.isPaused = this.isFullSizeActive || this.slidesShowConfig.pauseOnHover === true && this.matches(":hover");
+    if (enabled) {
+      this.attachSlideshowStyles();
+      this.initSlideshowInterval();
+    }
+    if (wasFullSize !== this.fullSize) {
+      if (this.fullSize) this.initFullSize();
+      else this.removeFullsizeClickHandlers();
+    }
+    this.updateCurrentCaption();
+    this.requestUpdate();
+  }
+  /**
+   * Lifecycle method called after the element's first render
+   * Initializes features that require the DOM to be rendered
+   */
+  firstUpdated(changedProperties) {
+    super.firstUpdated(changedProperties);
+    this.isMobileDevice = detectMobileDevice();
+    if (this.slidesShowConfig.enabled) {
+      this.attachSlideshowStyles();
+      this.initSlideshowInterval();
+    }
+    if (this.fullSize) {
+      this.initFullSize();
+    }
+    this.preventImageDrag();
+    this.requestUpdate();
+  }
+  /**
+   * Renders the component template
+   * @returns The component's HTML template
+   */
+  render() {
+    super.render();
+    return b`
+      <div class="nte-image-root" part="root">
+        ${this.slidesShowConfig.showArrows && this.slidesShowConfig.enabled ? b`
+              <div class="navigation-arrows" part="navigation-arrows">
+                <button type="button" class="arrow-button prev" part="previous-button" aria-label="Vorheriges Bild" @click=${this.prevSlide}>&lt;</button>
+                <button type="button" class="arrow-button next" part="next-button" aria-label="Nächstes Bild" @click=${this.nextSlide}>&gt;</button>
+              </div>
+            ` : A}
+        ${this.slidesShowConfig.showIndicators && this.slidesShowConfig.enabled ? b` <div class="indicators" part="indicators">${this.renderIndicators()}</div> ` : A}
+        <div class="image-container" part="image-container">
+          <slot @slotchange=${this.handleSlotChange}></slot>
+          ${this.slidesShowConfig.enabled && this.isPaused ? b`
+                <div class="pause-indicator">
+                  <div class="pause-icon"></div>
+                </div>
+              ` : A}
+        </div>
+        <div class="caption-container" part="caption-container">
+          <div class="caption">${this.currentCaption || ""}</div>
+        </div>
+      </div>
+    `;
+  }
+  /**
+   * Updates the current caption based on the active slide or first image
+   */
+  updateCurrentCaption() {
+    if (this.slidesShowConfig.enabled) {
+      const activeSlide = this.querySelector("img.active");
+      if (activeSlide) {
+        this.currentCaption = activeSlide.getAttribute("data-caption") || "";
+        return;
+      }
+    }
+    const firstImg = this.querySelector("img");
+    if (firstImg) {
+      this.currentCaption = firstImg.getAttribute("data-caption") || "";
+    }
+  }
+  /**
+   * Initializes the fullsize view functionality for images
+   */
+  initFullSize() {
+    this.debugLog("Initializing fullsize feature");
+    this.removeFullsizeClickHandlers();
+    setTimeout(() => {
+      this.addFullsizeClickHandlers();
+      this.debugLog("Fullsize click handlers added to images (delayed)");
+    }, 100);
+  }
+  /**
+   * Adds click handlers to all images for fullsize functionality
+   */
+  addFullsizeClickHandlers() {
+    if (!this.isConnected || !this.fullSize) return;
+    const images = Array.from(this.querySelectorAll("img"));
+    this.debugLog("Adding click handlers to images", {
+      imageCount: images.length,
+      fullSize: this.fullSize,
+      features: this._features
+    });
+    if (images.length === 0) {
+      this.debugLog("No images found in component");
+      return;
+    }
+    const imagePromises = images.map((img) => {
+      if (img.complete) {
+        return Promise.resolve();
+      }
+      return new Promise((resolve) => {
+        img.onload = resolve;
+        img.onerror = resolve;
+      });
+    });
+    Promise.all(imagePromises).then(() => {
+      if (!this.isConnected || !this.fullSize) return;
+      this.debugLog("All images loaded, adding click handlers");
+      images.forEach((img, index) => {
+        img.removeEventListener("click", this.handleFullsizeClick);
+        img.addEventListener("click", this.handleFullsizeClick, {
+          capture: true
+        });
+        const hasListener = img.onclick !== null || img.hasAttribute("onclick");
+        this.debugLog(`Added click handler to image ${index}`, {
+          src: img.src,
+          hasListener,
+          imgOnClick: img.onclick,
+          imgHasOnclickAttr: img.hasAttribute("onclick"),
+          imgComplete: img.complete,
+          imgNaturalWidth: img.naturalWidth,
+          imgNaturalHeight: img.naturalHeight
+        });
+        img.addEventListener(
+          "click",
+          (e2) => {
+            this.debugLog("Test click detected on image", {
+              src: img.src,
+              event: e2
+            });
+          },
+          { capture: true }
+        );
+      });
+    });
+  }
+  /**
+   * Removes click handlers from all images
+   */
+  removeFullsizeClickHandlers() {
+    const images = Array.from(this.querySelectorAll("img"));
+    images.forEach((img) => {
+      img.removeEventListener("click", this.handleFullsizeClick);
+    });
+  }
+  /**
+   * Initialisiert den aktiven Slide; die funktionalen Slideshow-Regeln bleiben im Shadow DOM.
+   */
+  attachSlideshowStyles() {
+    const firstImg = Array.from(this.children).find((child) => child instanceof HTMLImageElement);
+    if (firstImg && !this.querySelector("img.active")) {
+      firstImg.classList.add("active");
+    }
+    this.classList.add("slideshow");
+    if (this.fullSize) {
+      this.addFullsizeClickHandlers();
+    }
+  }
+  /**
+   * Initializes the slideshow interval and pause/resume behavior
+   */
+  initSlideshowInterval() {
+    this.clearInterval();
+    const interval = this.slidesShowConfig.interval || defaultSlideshowInterval;
+    this.slideProgress = 0;
+    const progressUpdateInterval = 50;
+    const progressIncrement = progressUpdateInterval / interval * 100;
+    this._intervalId = window.setInterval(() => {
+      if (!this.isConnected) {
+        this.debugLog("Component disconnected, clearing interval");
+        this.clearInterval();
+        return;
+      }
+      if (!this.isPaused) {
+        this.slideProgress += progressIncrement;
+        if (this.slideProgress >= 100) {
+          this.slideProgress = 0;
+          this.debugLog("Slideshow advancing to next slide");
+          this.nextSlide();
+        }
+        this.requestUpdate();
+      }
+    }, progressUpdateInterval);
+    if (this.slidesShowConfig.pauseOnHover) {
+      this._boundPauseSlideshow = this.pauseSlideshow;
+      this._boundResumeSlideshow = this.resumeSlideshow;
+      this.addEventListener("mouseenter", this._boundPauseSlideshow);
+      this.addEventListener("mouseleave", this._boundResumeSlideshow);
+    }
+  }
+  /**
+   * Applies cropping to all images based on crop data
+   */
+  cropImages() {
+    const children = Array.from(this.children);
+    children.forEach((child, index) => {
+      if (!(child instanceof HTMLImageElement)) {
+        return;
+      }
+      const cropData = {
+        ...this.globalDataCrop,
+        ...this.childDataCrop[index]
+      };
+      const referenceSize = {
+        width: `${this.offsetWidth}px`,
+        height: `${this.offsetHeight}px`
+      };
+      cropImage(child, cropData, referenceSize);
+    });
+  }
+  /**
+   * Renders the indicator dots for the slideshow
+   * @returns Array of indicator elements
+   */
+  renderIndicators() {
+    const images = Array.from(this.querySelectorAll("img"));
+    if (images.length === 0) {
+      return A;
+    }
+    return images.map((_, index) => {
+      const isActive = index === this.getCurrentSlideIndex();
+      return b`
+        <div class="indicator-container">
+          <div class="indicator ${isActive ? "active" : ""}" @click=${() => this.goToSlide(index)}>
+            ${isActive ? b`<div
+                  class="progress-bar ${this.isPaused ? "paused" : ""}"
+                  style="width: ${this.slideProgress}%"
+                ></div>` : A}
+          </div>
+        </div>
+      `;
+    });
+  }
+  /**
+   * Gets the index of the currently active slide
+   * @returns The index of the active slide
+   */
+  getCurrentSlideIndex() {
+    const images = Array.from(this.querySelectorAll("img"));
+    const activeSlide = this.querySelector("img.active");
+    return images.indexOf(activeSlide);
+  }
+  /**
+   * Navigates to a specific slide by index
+   * @param index The index of the slide to display
+   */
+  goToSlide(index) {
+    this.slideProgress = 0;
+    const images = Array.from(this.querySelectorAll("img"));
+    const activeSlide = this.querySelector("img.active");
+    if (activeSlide) {
+      activeSlide.classList.remove("active");
+    }
+    if (images[index]) {
+      images[index].classList.add("active");
+      this.updateCurrentCaption();
+    }
+    if (this._intervalId !== null) {
+      this.clearInterval();
+      this.initSlideshowInterval();
+    }
+  }
+  /**
+   * Handles touch start events for swipe detection
+   * @param e The touch event
+   */
+  handleTouchStart(e2) {
+    if (this.isFullSizeActive) return;
+    this.touchStartX = e2.touches[0].clientX;
+    this.touchStartY = e2.touches[0].clientY;
+  }
+  /**
+   * Handles touch end events for swipe detection
+   * @param e The touch event
+   */
+  handleTouchEnd(e2) {
+    if (this.isFullSizeActive) return;
+    if (!this.slidesShowConfig.enabled) return;
+    const touchEndX = e2.changedTouches[0].clientX;
+    const touchEndY = e2.changedTouches[0].clientY;
+    const xDiff = this.touchStartX - touchEndX;
+    const yDiff = this.touchStartY - touchEndY;
+    if (Math.abs(xDiff) > Math.abs(yDiff) && Math.abs(xDiff) > 50) {
+      e2.preventDefault();
+      if (xDiff > 0) {
+        this.nextSlide();
+      } else {
+        this.prevSlide();
+      }
+    }
+  }
+  /**
+   * Checks if the slideshow needs to be restarted due to rapid reconnection
+   */
+  checkAndRestartSlideshow() {
+    if (this.slidesShowConfig.enabled && this._intervalId === null) {
+      this.initSlideshowInterval();
+    }
+  }
+  /**
+   * Prevents default drag behavior for images
+   */
+  preventImageDrag() {
+    const images = Array.from(this.querySelectorAll("img"));
+    images.forEach((img) => {
+      img.setAttribute("draggable", "false");
+      img.addEventListener("dragstart", (e2) => e2.preventDefault());
+    });
+  }
+};
+NteImage.styles = [r(componentStyles)];
+__decorateClass$6([
+  n({ type: Object })
+], NteImage.prototype, "globalDataCrop", 2);
+__decorateClass$6([
+  n({ type: Array })
+], NteImage.prototype, "childDataCrop", 2);
+__decorateClass$6([
+  r$1()
+], NteImage.prototype, "slidesShowConfig", 2);
+__decorateClass$6([
+  r$1()
+], NteImage.prototype, "fullSize", 2);
+__decorateClass$6([
+  r$1()
+], NteImage.prototype, "roundBorders", 2);
+__decorateClass$6([
+  n({ type: Function })
+], NteImage.prototype, "onSlideChange", 2);
+__decorateClass$6([
+  n({ type: Function })
+], NteImage.prototype, "onFullscreenEnter", 2);
+__decorateClass$6([
+  n({ type: Function })
+], NteImage.prototype, "onFullscreenExit", 2);
+__decorateClass$6([
+  n({ type: Function })
+], NteImage.prototype, "onSlideshowPause", 2);
+__decorateClass$6([
+  n({ type: Function })
+], NteImage.prototype, "onSlideshowResume", 2);
+__decorateClass$6([
+  n({ type: Function })
+], NteImage.prototype, "onImageClick", 2);
+__decorateClass$6([
+  n({ type: Boolean })
+], NteImage.prototype, "debug", 2);
+__decorateClass$6([
+  r$1()
+], NteImage.prototype, "isFullSizeActive", 2);
+__decorateClass$6([
+  r$1()
+], NteImage.prototype, "currentCaption", 2);
+__decorateClass$6([
+  r$1()
+], NteImage.prototype, "touchStartX", 2);
+__decorateClass$6([
+  r$1()
+], NteImage.prototype, "touchStartY", 2);
+__decorateClass$6([
+  r$1()
+], NteImage.prototype, "touchEndX", 2);
+__decorateClass$6([
+  r$1()
+], NteImage.prototype, "touchEndY", 2);
+__decorateClass$6([
+  r$1()
+], NteImage.prototype, "isMobileDevice", 2);
+__decorateClass$6([
+  r$1()
+], NteImage.prototype, "isPaused", 2);
+__decorateClass$6([
+  r$1()
+], NteImage.prototype, "slideProgress", 2);
+__decorateClass$6([
+  r$1()
+], NteImage.prototype, "isSwiping", 2);
+__decorateClass$6([
+  r$1()
+], NteImage.prototype, "swipeDistance", 2);
+__decorateClass$6([
+  r$1()
+], NteImage.prototype, "swipeThreshold", 2);
+__decorateClass$6([
+  r$1()
+], NteImage.prototype, "swipeVelocityThreshold", 2);
+NteImage = __decorateClass$6([
+  t("nte-image")
+], NteImage);
+var __defProp$d = Object.defineProperty;
+var __getOwnPropDesc$g = Object.getOwnPropertyDescriptor;
+var __decorateClass$5 = (decorators, target, key, kind) => {
+  var result = kind > 1 ? void 0 : kind ? __getOwnPropDesc$g(target, key) : target;
+  for (var i2 = decorators.length - 1, decorator; i2 >= 0; i2--)
+    if (decorator = decorators[i2])
+      result = (kind ? decorator(target, key, result) : decorator(result)) || result;
+  if (kind && result) __defProp$d(target, key, result);
   return result;
 };
 let ProgressBar = class extends i {
@@ -9319,34 +9593,34 @@ ProgressBar.styles = i$2`
       display: none !important;
     }
   `;
-__decorateClass$3([
+__decorateClass$5([
   n({ type: String, attribute: "variant" })
 ], ProgressBar.prototype, "variant", 2);
-__decorateClass$3([
+__decorateClass$5([
   n({ type: String, attribute: "color" })
 ], ProgressBar.prototype, "color", 2);
-__decorateClass$3([
+__decorateClass$5([
   n({ type: String, attribute: "background-color" })
 ], ProgressBar.prototype, "backgroundColor", 2);
-__decorateClass$3([
+__decorateClass$5([
   n({ type: String, attribute: "height" })
 ], ProgressBar.prototype, "height", 2);
-__decorateClass$3([
+__decorateClass$5([
   n({ type: Number, attribute: "border-radius" })
 ], ProgressBar.prototype, "borderRadius", 2);
-__decorateClass$3([
+__decorateClass$5([
   n({ type: Number, attribute: "show-after-scroll" })
 ], ProgressBar.prototype, "showAfterScroll", 2);
-__decorateClass$3([
+__decorateClass$5([
   n({ type: Number, attribute: "transition-duration" })
 ], ProgressBar.prototype, "transitionDuration", 2);
-__decorateClass$3([
+__decorateClass$5([
   n({ type: String, attribute: "offset-selector" })
 ], ProgressBar.prototype, "offsetSelector", 2);
-__decorateClass$3([
+__decorateClass$5([
   n({ type: Number, attribute: "offset-top" })
 ], ProgressBar.prototype, "offsetTop", 2);
-ProgressBar = __decorateClass$3([
+ProgressBar = __decorateClass$5([
   t("progress-bar")
 ], ProgressBar);
 const DAY_OF_WEEK = [
@@ -9650,16 +9924,16 @@ class LeuffenAnnouncements extends HTMLElement {
 if (!customElements.get("leuffen-announcements")) {
   customElements.define("leuffen-announcements", LeuffenAnnouncements);
 }
-const style$c = '/* Functional Shadow DOM styles only. Visual variants are provided by public Sass mixins/classes. */\n:host {\n  display: contents;\n}\n\nslot[name=launcher].slot-empty {\n  display: none;\n}\n\ndialog {\n  width: var(--nte-dialog-width, min(90vw, 500px));\n  height: var(--nte-dialog-height, auto);\n  max-width: var(--nte-dialog-max-width, 90vw);\n  max-height: var(--nte-dialog-max-height, calc(100vh - 3.5rem));\n  margin: auto;\n  padding: 0;\n  border: var(--nte-dialog-border, 0);\n  border-radius: var(--nte-dialog-border-radius, var(--nt-border-radius, 0.5rem));\n  background: var(--nte-dialog-background, transparent);\n  color: var(--nte-dialog-color, inherit);\n  display: flex;\n  flex-direction: column;\n  box-shadow: var(--nte-dialog-box-shadow, 0 0.5rem 1rem rgba(0, 0, 0, 0.15), 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075));\n  overflow: hidden;\n  opacity: 0;\n  transform: translateY(-24px) scale(0.98);\n  transition: opacity var(--nte-dialog-transition-duration, 0.25s) var(--nte-dialog-transition-easing, ease), transform var(--nte-dialog-transition-duration, 0.25s) var(--nte-dialog-transition-easing, ease);\n}\n\ndialog:open {\n  opacity: 1;\n  transform: translateY(0) scale(1);\n}\n\n@starting-style {\n  dialog:open {\n    opacity: 0;\n    transform: translateY(-24px) scale(0.98);\n  }\n}\ndialog.closing {\n  opacity: 0;\n  transform: translateY(-24px) scale(0.98);\n}\n\ndialog.shake {\n  animation: dialogShake 0.35s ease;\n}\n\ndialog::backdrop {\n  background: var(--nte-dialog-backdrop-background-closed, rgba(0, 0, 0, 0));\n  backdrop-filter: blur(var(--nte-dialog-backdrop-blur-closed, 0));\n  transition: background var(--nte-dialog-transition-duration, 0.25s) var(--nte-dialog-transition-easing, ease), backdrop-filter var(--nte-dialog-transition-duration, 0.25s) var(--nte-dialog-transition-easing, ease);\n}\n\ndialog:open::backdrop {\n  background: var(--nte-dialog-backdrop-background, rgba(0, 0, 0, 0.5));\n  backdrop-filter: blur(var(--nte-dialog-backdrop-blur, 6px));\n}\n\n@starting-style {\n  dialog:open::backdrop {\n    background: var(--nte-dialog-backdrop-background-closed, rgba(0, 0, 0, 0));\n    backdrop-filter: blur(var(--nte-dialog-backdrop-blur-closed, 0));\n  }\n}\ndialog.closing::backdrop {\n  background: var(--nte-dialog-backdrop-background-closed, rgba(0, 0, 0, 0));\n  backdrop-filter: blur(var(--nte-dialog-backdrop-blur-closed, 0));\n}\n\n#header,\n#footer {\n  display: flex;\n  align-items: center;\n  padding: var(--nte-dialog-section-padding, 1rem);\n  background: var(--nte-dialog-section-background, var(--nte-dialog-background, transparent));\n}\n\n#header:has(slot[name=title].slot-empty) {\n  display: none;\n}\n\n#header:has(#close-button):has(slot[name=title].slot-empty) {\n  display: flex;\n  justify-content: flex-end;\n}\n\n#footer:has(slot[name=footer].slot-empty) {\n  display: none;\n}\n\n#header {\n  justify-content: space-between;\n  border-bottom: var(--nte-dialog-header-border, 1px solid #dee2e6);\n  font-size: 1.25rem;\n  font-weight: 500;\n  line-height: 1.5;\n}\n\n#content {\n  overflow: auto;\n  flex-grow: 1;\n}\n\n#footer {\n  justify-content: flex-end;\n  gap: 0.5rem;\n  border-top: var(--nte-dialog-footer-border, 1px solid #dee2e6);\n}\n\n#close-button {\n  appearance: none;\n  display: inline-grid;\n  place-items: center;\n  inline-size: var(--close-btn-size, 2.5rem);\n  block-size: var(--close-btn-size, 2.5rem);\n  padding: 0;\n  border: 0;\n  border-radius: var(--close-btn-border-radius, 999px);\n  background: var(--close-btn-background, transparent);\n  color: var(--close-btn-color, inherit);\n  cursor: pointer;\n  transition: background-color 0.15s ease, color 0.15s ease, opacity 0.15s ease;\n}\n#close-button::before {\n  content: "";\n  display: block;\n  inline-size: var(--close-btn-icon-size, 1.25rem);\n  block-size: var(--close-btn-icon-size, 1.25rem);\n  background-color: currentColor;\n  mask: var(--nt-icon-close) center/contain no-repeat;\n}\n#close-button:hover {\n  background: var(--close-btn-hover-background, color-mix(in srgb, currentColor 8%, transparent));\n}\n#close-button:focus-visible {\n  outline: 2px solid var(--nt-focus, currentColor);\n  outline-offset: 2px;\n}\n#close-button:disabled {\n  opacity: 0.5;\n  cursor: not-allowed;\n}\n#close-button {\n  margin-left: auto;\n}\n\n#close-button:has(slot:not(.slot-empty))::before {\n  display: none;\n}\n\n:host(.with-floating-header) dialog {\n  position: relative;\n}\n\n:host(.with-floating-header) #header {\n  position: absolute;\n  top: 0;\n  left: 0;\n  width: 100%;\n  z-index: 1;\n  transition: background 0.25s ease, backdrop-filter 0.25s ease;\n}\n\n:host(.with-floating-header) dialog:hover #header {\n  background: var(--nte-dialog-floating-header-background, rgba(255, 255, 255, 0.8));\n  backdrop-filter: blur(4px);\n}\n\n@media (prefers-reduced-motion: reduce) {\n  dialog,\n  dialog::backdrop {\n    transition-duration: 0s;\n  }\n}\n@media (max-width: 576px) {\n  dialog {\n    width: var(--nte-dialog-mobile-width, calc(100vw - 1rem));\n    max-height: var(--nte-dialog-mobile-max-height, calc(100vh - 1rem));\n  }\n}\n@keyframes dialogShake {\n  0%, 100% {\n    transform: translateY(0) translateX(0) scale(1);\n  }\n  15% {\n    transform: translateY(0) translateX(-10px) scale(1);\n  }\n  30% {\n    transform: translateY(0) translateX(10px) scale(1);\n  }\n  45% {\n    transform: translateY(0) translateX(-8px) scale(1);\n  }\n  60% {\n    transform: translateY(0) translateX(8px) scale(1);\n  }\n  75% {\n    transform: translateY(0) translateX(-4px) scale(1);\n  }\n}';
+const style$d = '/* Functional Shadow DOM styles only. Visual variants are provided by public Sass mixins/classes. */\n:host {\n  display: contents;\n}\n\nslot[name=launcher].slot-empty {\n  display: none;\n}\n\ndialog {\n  width: var(--nte-dialog-width, min(90vw, 500px));\n  height: var(--nte-dialog-height, auto);\n  max-width: var(--nte-dialog-max-width, 90vw);\n  max-height: var(--nte-dialog-max-height, calc(100vh - 3.5rem));\n  margin: auto;\n  padding: 0;\n  border: var(--nte-dialog-border, 0);\n  border-radius: var(--nte-dialog-border-radius, var(--nt-border-radius, 0.5rem));\n  background: var(--nte-dialog-background, transparent);\n  color: var(--nte-dialog-color, inherit);\n  display: flex;\n  flex-direction: column;\n  box-shadow: var(--nte-dialog-box-shadow, 0 0.5rem 1rem rgba(0, 0, 0, 0.15), 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075));\n  overflow: hidden;\n  opacity: 0;\n  transform: translateY(-24px) scale(0.98);\n  transition: opacity var(--nte-dialog-transition-duration, 0.25s) var(--nte-dialog-transition-easing, ease), transform var(--nte-dialog-transition-duration, 0.25s) var(--nte-dialog-transition-easing, ease);\n}\n\ndialog:open {\n  opacity: 1;\n  transform: translateY(0) scale(1);\n}\n\n@starting-style {\n  dialog:open {\n    opacity: 0;\n    transform: translateY(-24px) scale(0.98);\n  }\n}\ndialog.closing {\n  opacity: 0;\n  transform: translateY(-24px) scale(0.98);\n}\n\ndialog.shake {\n  animation: dialogShake 0.35s ease;\n}\n\ndialog::backdrop {\n  background: var(--nte-dialog-backdrop-background-closed, rgba(0, 0, 0, 0));\n  backdrop-filter: blur(var(--nte-dialog-backdrop-blur-closed, 0));\n  transition: background var(--nte-dialog-transition-duration, 0.25s) var(--nte-dialog-transition-easing, ease), backdrop-filter var(--nte-dialog-transition-duration, 0.25s) var(--nte-dialog-transition-easing, ease);\n}\n\ndialog:open::backdrop {\n  background: var(--nte-dialog-backdrop-background, rgba(0, 0, 0, 0.5));\n  backdrop-filter: blur(var(--nte-dialog-backdrop-blur, 6px));\n}\n\n@starting-style {\n  dialog:open::backdrop {\n    background: var(--nte-dialog-backdrop-background-closed, rgba(0, 0, 0, 0));\n    backdrop-filter: blur(var(--nte-dialog-backdrop-blur-closed, 0));\n  }\n}\ndialog.closing::backdrop {\n  background: var(--nte-dialog-backdrop-background-closed, rgba(0, 0, 0, 0));\n  backdrop-filter: blur(var(--nte-dialog-backdrop-blur-closed, 0));\n}\n\n#header,\n#footer {\n  display: flex;\n  align-items: center;\n  padding: var(--nte-dialog-section-padding, 1rem);\n  background: var(--nte-dialog-section-background, var(--nte-dialog-background, transparent));\n}\n\n#header:has(slot[name=title].slot-empty) {\n  display: none;\n}\n\n#header:has(#close-button):has(slot[name=title].slot-empty) {\n  display: flex;\n  justify-content: flex-end;\n}\n\n#footer:has(slot[name=footer].slot-empty) {\n  display: none;\n}\n\n#header {\n  justify-content: space-between;\n  border-bottom: var(--nte-dialog-header-border, 1px solid #dee2e6);\n  font-size: 1.25rem;\n  font-weight: 500;\n  line-height: 1.5;\n}\n\n#content {\n  overflow: auto;\n  flex-grow: 1;\n}\n\n#footer {\n  justify-content: flex-end;\n  gap: 0.5rem;\n  border-top: var(--nte-dialog-footer-border, 1px solid #dee2e6);\n}\n\n#close-button {\n  appearance: none;\n  display: inline-grid;\n  place-items: center;\n  inline-size: var(--close-btn-size, 2.5rem);\n  block-size: var(--close-btn-size, 2.5rem);\n  padding: 0;\n  border: 0;\n  border-radius: var(--close-btn-border-radius, 999px);\n  background: var(--close-btn-background, transparent);\n  color: var(--close-btn-color, inherit);\n  cursor: pointer;\n  transition: background-color 0.15s ease, color 0.15s ease, opacity 0.15s ease;\n}\n#close-button::before {\n  content: "";\n  display: block;\n  inline-size: var(--close-btn-icon-size, 1.25rem);\n  block-size: var(--close-btn-icon-size, 1.25rem);\n  background-color: currentColor;\n  mask: var(--nt-icon-close) center/contain no-repeat;\n}\n#close-button:hover {\n  background: var(--close-btn-hover-background, color-mix(in srgb, currentColor 8%, transparent));\n}\n#close-button:focus-visible {\n  outline: 2px solid var(--nt-focus, currentColor);\n  outline-offset: 2px;\n}\n#close-button:disabled {\n  opacity: 0.5;\n  cursor: not-allowed;\n}\n#close-button {\n  margin-left: auto;\n}\n\n#close-button:has(slot:not(.slot-empty))::before {\n  display: none;\n}\n\n:host(.with-floating-header) dialog {\n  position: relative;\n}\n\n:host(.with-floating-header) #header {\n  position: absolute;\n  top: 0;\n  left: 0;\n  width: 100%;\n  z-index: 1;\n  transition: background 0.25s ease, backdrop-filter 0.25s ease;\n}\n\n:host(.with-floating-header) dialog:hover #header {\n  background: var(--nte-dialog-floating-header-background, rgba(255, 255, 255, 0.8));\n  backdrop-filter: blur(4px);\n}\n\n@media (prefers-reduced-motion: reduce) {\n  dialog,\n  dialog::backdrop {\n    transition-duration: 0s;\n  }\n}\n@media (max-width: 576px) {\n  dialog {\n    width: var(--nte-dialog-mobile-width, calc(100vw - 1rem));\n    max-height: var(--nte-dialog-mobile-max-height, calc(100vh - 1rem));\n  }\n}\n@keyframes dialogShake {\n  0%, 100% {\n    transform: translateY(0) translateX(0) scale(1);\n  }\n  15% {\n    transform: translateY(0) translateX(-10px) scale(1);\n  }\n  30% {\n    transform: translateY(0) translateX(10px) scale(1);\n  }\n  45% {\n    transform: translateY(0) translateX(-8px) scale(1);\n  }\n  60% {\n    transform: translateY(0) translateX(8px) scale(1);\n  }\n  75% {\n    transform: translateY(0) translateX(-4px) scale(1);\n  }\n}';
 var __create$a = Object.create;
-var __defProp$b = Object.defineProperty;
-var __getOwnPropDesc$d = Object.getOwnPropertyDescriptor;
+var __defProp$c = Object.defineProperty;
+var __getOwnPropDesc$f = Object.getOwnPropertyDescriptor;
 var __knownSymbol$a = (name, symbol) => (symbol = Symbol[name]) ? symbol : /* @__PURE__ */ Symbol.for("Symbol." + name);
 var __typeError$a = (msg) => {
   throw TypeError(msg);
 };
-var __defNormalProp$a = (obj, key, value) => key in obj ? __defProp$b(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
-var __name$9 = (target, value) => __defProp$b(target, "name", { value, configurable: true });
+var __defNormalProp$a = (obj, key, value) => key in obj ? __defProp$c(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
+var __name$9 = (target, value) => __defProp$c(target, "name", { value, configurable: true });
 var __decoratorStart$a = (base) => [, , , __create$a(base?.[__knownSymbol$a("metadata")] ?? null)];
 var __decoratorStrings$a = ["class", "method", "getter", "setter", "accessor", "field", "value", "get", "set"];
 var __expectFn$a = (fn) => fn !== void 0 && typeof fn !== "function" ? __typeError$a("Function expected") : fn;
@@ -9673,7 +9947,7 @@ var __decorateElement$a = (array, flags, name, decorators, target, extra) => {
   var fn, it, done, ctx, access, k = flags & 7, s = !!(flags & 8), p = !!(flags & 16);
   var j = k > 3 ? array.length + 1 : k ? s ? 1 : 2 : 0, key = __decoratorStrings$a[k + 5];
   var initializers = k > 3 && (array[j - 1] = []), extraInitializers = array[j] || (array[j] = []);
-  var desc = k && (!p && !s && (target = target.prototype), k < 5 && (k > 3 || !p) && __getOwnPropDesc$d(k < 4 ? target : { get [name]() {
+  var desc = k && (!p && !s && (target = target.prototype), k < 5 && (k > 3 || !p) && __getOwnPropDesc$f(k < 4 ? target : { get [name]() {
     return __privateGet$8(this, extra);
   }, set [name](x) {
     return __privateSet$8(this, extra, x);
@@ -9691,7 +9965,7 @@ var __decorateElement$a = (array, flags, name, decorators, target, extra) => {
     else if (typeof it !== "object" || it === null) __typeError$a("Object expected");
     else __expectFn$a(fn = it.get) && (desc.get = fn), __expectFn$a(fn = it.set) && (desc.set = fn), __expectFn$a(fn = it.init) && initializers.unshift(fn);
   }
-  return k || __decoratorMetadata$a(array, target), desc && __defProp$b(target, name, desc), p ? k ^ 4 ? extra : desc : target;
+  return k || __decoratorMetadata$a(array, target), desc && __defProp$c(target, name, desc), p ? k ^ 4 ? extra : desc : target;
 };
 var __accessCheck$8 = (obj, member, msg) => member.has(obj) || __typeError$a("Cannot " + msg);
 var __privateIn$7 = (member, obj) => Object(obj) !== obj ? __typeError$a('Cannot use the "in" operator on this value') : member.has(obj);
@@ -9981,19 +10255,19 @@ __decorateElement$a(_init$a, 4, "hideCloseButton", _hideCloseButton_dec, _NteDia
 __decorateElement$a(_init$a, 4, "noEscape", _noEscape_dec, _NteDialog, _noEscape);
 __decorateElement$a(_init$a, 4, "backdropAction", _backdropAction_dec, _NteDialog, _backdropAction);
 _NteDialog = __decorateElement$a(_init$a, 0, "NteDialog", _NteDialog_decorators, _NteDialog);
-_NteDialog.styles = [r(style$c), r(resetStyle)];
+_NteDialog.styles = [r(style$d), r(resetStyle)];
 _NteDialog.modalScrollLockCount = 0;
 _NteDialog.previousBodyOverflow = "";
 _NteDialog.previousDocumentOverflow = "";
 __runInitializers$a(_init$a, 1, _NteDialog);
 var __create$9 = Object.create;
-var __defProp$a = Object.defineProperty;
-var __getOwnPropDesc$c = Object.getOwnPropertyDescriptor;
+var __defProp$b = Object.defineProperty;
+var __getOwnPropDesc$e = Object.getOwnPropertyDescriptor;
 var __knownSymbol$9 = (name, symbol) => (symbol = Symbol[name]) ? symbol : /* @__PURE__ */ Symbol.for("Symbol." + name);
 var __typeError$9 = (msg) => {
   throw TypeError(msg);
 };
-var __defNormalProp$9 = (obj, key, value) => key in obj ? __defProp$a(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
+var __defNormalProp$9 = (obj, key, value) => key in obj ? __defProp$b(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
 var __decoratorStart$9 = (base) => [, , , __create$9(base?.[__knownSymbol$9("metadata")] ?? null)];
 var __decoratorStrings$9 = ["class", "method", "getter", "setter", "accessor", "field", "value", "get", "set"];
 var __expectFn$9 = (fn) => fn !== void 0 && typeof fn !== "function" ? __typeError$9("Function expected") : fn;
@@ -10007,7 +10281,7 @@ var __decorateElement$9 = (array, flags, name, decorators, target, extra) => {
   var fn, it, done, ctx, access, k = flags & 7, s = false, p = false;
   var j = array.length + 1, key = __decoratorStrings$9[k + 5];
   var initializers = array[j - 1] = [], extraInitializers = array[j] || (array[j] = []);
-  var desc = (target = target.prototype, __getOwnPropDesc$c({ get [name]() {
+  var desc = (target = target.prototype, __getOwnPropDesc$e({ get [name]() {
     return __privateGet$7(this, extra);
   }, set [name](x) {
     return __privateSet$7(this, extra, x);
@@ -10024,7 +10298,7 @@ var __decorateElement$9 = (array, flags, name, decorators, target, extra) => {
     else if (typeof it !== "object" || it === null) __typeError$9("Object expected");
     else __expectFn$9(fn = it.get) && (desc.get = fn), __expectFn$9(fn = it.set) && (desc.set = fn), __expectFn$9(fn = it.init) && initializers.unshift(fn);
   }
-  return desc && __defProp$a(target, name, desc), target;
+  return desc && __defProp$b(target, name, desc), target;
 };
 var __accessCheck$7 = (obj, member, msg) => member.has(obj) || __typeError$9("Cannot " + msg);
 var __privateGet$7 = (obj, member, getter) => (__accessCheck$7(obj, member, "read from private field"), member.get(obj));
@@ -10195,10 +10469,10 @@ class LeuffenVacationModal extends HTMLElement {
 if (!customElements.get("leuffen-vacation-modal")) {
   customElements.define("leuffen-vacation-modal", LeuffenVacationModal);
 }
-const style$b = ":host {\n  --gap: var(--nt-spacing-layout);\n  --container-width: var(--nt-container-width, 100%);\n  --inner-padding: var(--nt-space-3);\n  --section-bg: transparent;\n  --cols: 6;\n  --breakpoint: lg;\n  background: var(--section-bg);\n  display: block;\n}\n\n#container {\n  margin-left: var(--container-margin-left, auto);\n  margin-right: var(--container-margin-right, auto);\n  width: var(--container-render-width, var(--container-width));\n  box-sizing: border-box;\n}\n\n#wrapper {\n  box-sizing: border-box;\n  --aside-width: 100%;\n  display: flex;\n  flex-direction: column;\n  flex-wrap: wrap;\n  gap: var(--gap);\n  align-items: stretch;\n}\n\n#wrapper:has(#top > .slot-empty):has(#main > .slot-empty):has(#aside > .slot-empty):has(#bottom > .slot-empty) {\n  display: none !important;\n}\n\n#wrapper:has(#main > .slot-empty) #aside::after {\n  content: none !important;\n}\n\n*:has(> .slot-empty) {\n  display: none !important;\n}\n\n#header,\n#footer,\n#top,\n#bottom {\n  width: 100%;\n  box-sizing: border-box;\n}\n\n#top {\n  order: 0;\n  flex: 0 0 auto;\n}\n\n#main {\n  box-sizing: border-box;\n  order: 1;\n  min-width: 0;\n}\n\n#aside {\n  box-sizing: border-box;\n  order: 2;\n  min-width: 0;\n}\n\n#bottom {\n  order: 3;\n  flex: 0 0 auto;\n}\n\n:host([mode=mobile]) #container {\n  margin-left: 0;\n  margin-right: 0;\n  width: 100%;\n}\n:host([mode=mobile]) #main,\n:host([mode=mobile]) #aside {\n  width: 100%;\n  flex: 0 0 100%;\n}\n\n:host([mode=mobile].mobile-reverse) #aside {\n  order: 1;\n}\n:host([mode=mobile].mobile-reverse) #main {\n  order: 2;\n}\n\n:host([mode=desktop].desktop-reverse) #wrapper {\n  flex-direction: row-reverse;\n}\n\n:host([mode=desktop]) #wrapper {\n  flex-direction: row;\n  --main-width: calc(100% * var(--cols, 1) / 12);\n}\n:host([mode=desktop]) #wrapper:has(#aside > .slot-empty) {\n  flex-direction: column;\n}\n:host([mode=desktop]) #wrapper:has(#aside > .slot-empty) #main {\n  width: 100%;\n  flex-basis: 100%;\n}\n:host([mode=desktop]) #wrapper #main {\n  width: var(--main-width);\n  flex: 0 0 var(--main-width);\n  box-sizing: border-box;\n  display: flex;\n  flex-direction: column;\n  justify-content: flex-start;\n}\n:host([mode=desktop]) #wrapper #aside {\n  flex: 1 1 1px;\n  box-sizing: border-box;\n}\n:host([mode=desktop]) #aside {\n  width: auto;\n  min-width: 0;\n  flex: 1 1 1px;\n  box-sizing: border-box;\n}\n:host([mode=desktop]) #aside:has(.slot-empty) {\n  display: none;\n}";
-var __getOwnPropDesc$b = Object.getOwnPropertyDescriptor;
-var __decorateClass$2 = (decorators, target, key, kind) => {
-  var result = kind > 1 ? void 0 : kind ? __getOwnPropDesc$b(target, key) : target;
+const style$c = ":host {\n  --gap: var(--nt-spacing-layout);\n  --container-width: var(--nt-container-width, 100%);\n  --inner-padding: var(--nt-space-3);\n  --section-bg: transparent;\n  --cols: 6;\n  --breakpoint: lg;\n  background: var(--section-bg);\n  display: block;\n}\n\n#container {\n  margin-left: var(--container-margin-left, auto);\n  margin-right: var(--container-margin-right, auto);\n  width: var(--container-render-width, var(--container-width));\n  box-sizing: border-box;\n}\n\n#wrapper {\n  box-sizing: border-box;\n  --aside-width: 100%;\n  display: flex;\n  flex-direction: column;\n  flex-wrap: wrap;\n  gap: var(--gap);\n  align-items: stretch;\n}\n\n#wrapper:has(#top > .slot-empty):has(#main > .slot-empty):has(#aside > .slot-empty):has(#bottom > .slot-empty) {\n  display: none !important;\n}\n\n#wrapper:has(#main > .slot-empty) #aside::after {\n  content: none !important;\n}\n\n*:has(> .slot-empty) {\n  display: none !important;\n}\n\n#header,\n#footer,\n#top,\n#bottom {\n  width: 100%;\n  box-sizing: border-box;\n}\n\n#top {\n  order: 0;\n  flex: 0 0 auto;\n}\n\n#main {\n  box-sizing: border-box;\n  order: 1;\n  min-width: 0;\n}\n\n#aside {\n  box-sizing: border-box;\n  order: 2;\n  min-width: 0;\n}\n\n#bottom {\n  order: 3;\n  flex: 0 0 auto;\n}\n\n:host([mode=mobile]) #container {\n  margin-left: 0;\n  margin-right: 0;\n  width: 100%;\n}\n:host([mode=mobile]) #main,\n:host([mode=mobile]) #aside {\n  width: 100%;\n  flex: 0 0 100%;\n}\n\n:host([mode=mobile].mobile-reverse) #aside {\n  order: 1;\n}\n:host([mode=mobile].mobile-reverse) #main {\n  order: 2;\n}\n\n:host([mode=desktop].desktop-reverse) #wrapper {\n  flex-direction: row-reverse;\n}\n\n:host([mode=desktop]) #wrapper {\n  flex-direction: row;\n  --main-width: calc(100% * var(--cols, 1) / 12);\n}\n:host([mode=desktop]) #wrapper:has(#aside > .slot-empty) {\n  flex-direction: column;\n}\n:host([mode=desktop]) #wrapper:has(#aside > .slot-empty) #main {\n  width: 100%;\n  flex-basis: 100%;\n}\n:host([mode=desktop]) #wrapper #main {\n  width: var(--main-width);\n  flex: 0 0 var(--main-width);\n  box-sizing: border-box;\n  display: flex;\n  flex-direction: column;\n  justify-content: flex-start;\n}\n:host([mode=desktop]) #wrapper #aside {\n  flex: 1 1 1px;\n  box-sizing: border-box;\n}\n:host([mode=desktop]) #aside {\n  width: auto;\n  min-width: 0;\n  flex: 1 1 1px;\n  box-sizing: border-box;\n}\n:host([mode=desktop]) #aside:has(.slot-empty) {\n  display: none;\n}";
+var __getOwnPropDesc$d = Object.getOwnPropertyDescriptor;
+var __decorateClass$4 = (decorators, target, key, kind) => {
+  var result = kind > 1 ? void 0 : kind ? __getOwnPropDesc$d(target, key) : target;
   for (var i2 = decorators.length - 1, decorator; i2 >= 0; i2--)
     if (decorator = decorators[i2])
       result = decorator(result) || result;
@@ -10245,14 +10519,14 @@ let Ntl2Col = class extends nextrap_element({
     `;
   }
 };
-Ntl2Col.styles = [r(resetStyle), r(style$b)];
-Ntl2Col = __decorateClass$2([
+Ntl2Col.styles = [r(resetStyle), r(style$c)];
+Ntl2Col = __decorateClass$4([
   t("ntl-2col")
 ], Ntl2Col);
-const style$a = ':host {\n  --breakpoint: lg;\n  display: block;\n}\n\n#wrapper {\n  display: flex;\n  flex-direction: column;\n}\n\n.column {\n  box-sizing: border-box;\n  min-width: 0;\n}\n\n::slotted(.d-none) {\n  display: none !important;\n}\n\n:host(:not(.preserve-empty)) .column:has(> slot.slot-empty) {\n  display: none !important;\n}\n\n:host(:not(.preserve-empty):has(> [slot=start].d-none):not(:has(> [slot=start]:not(.d-none)))) #start,\n:host(:not(.preserve-empty):has(> [slot=end].d-none):not(:has(> [slot=end]:not(.d-none)))) #end,\n:host(:not(.preserve-empty):has(> :is(:not([slot]), [slot=""]).d-none):not(:has(> :is(:not([slot]), [slot=""]):not(.d-none)))) #center {\n  display: none !important;\n}\n\n:host(:not(.mobile):is(.desktop, [mode=desktop])) #wrapper {\n  flex-direction: row;\n}\n\n:host(:not(.mobile):is(.desktop, [mode=desktop])) #start {\n  flex: var(--grid-cols, var(--start-cols, 4)) 1 0px;\n}\n\n:host(:not(.mobile):is(.desktop, [mode=desktop])) #center {\n  flex: var(--grid-cols, var(--center-cols, 6)) 1 0px;\n}\n\n:host(:not(.mobile):is(.desktop, [mode=desktop])) #end {\n  flex: var(--grid-cols, var(--end-cols, 4)) 1 0px;\n}\n\n:host(.reverse) #wrapper {\n  flex-direction: column-reverse;\n}\n\n:host(.reverse:not(.mobile):is(.desktop, [mode=desktop])) #wrapper {\n  flex-direction: row-reverse;\n}';
-var __getOwnPropDesc$a = Object.getOwnPropertyDescriptor;
-var __decorateClass$1 = (decorators, target, key, kind) => {
-  var result = kind > 1 ? void 0 : kind ? __getOwnPropDesc$a(target, key) : target;
+const style$b = ':host {\n  --breakpoint: lg;\n  display: block;\n}\n\n#wrapper {\n  display: flex;\n  flex-direction: column;\n}\n\n.column {\n  box-sizing: border-box;\n  min-width: 0;\n}\n\n::slotted(.d-none) {\n  display: none !important;\n}\n\n:host(:not(.preserve-empty)) .column:has(> slot.slot-empty) {\n  display: none !important;\n}\n\n:host(:not(.preserve-empty):has(> [slot=start].d-none):not(:has(> [slot=start]:not(.d-none)))) #start,\n:host(:not(.preserve-empty):has(> [slot=end].d-none):not(:has(> [slot=end]:not(.d-none)))) #end,\n:host(:not(.preserve-empty):has(> :is(:not([slot]), [slot=""]).d-none):not(:has(> :is(:not([slot]), [slot=""]):not(.d-none)))) #center {\n  display: none !important;\n}\n\n:host(:not(.mobile):is(.desktop, [mode=desktop])) #wrapper {\n  flex-direction: row;\n}\n\n:host(:not(.mobile):is(.desktop, [mode=desktop])) #start {\n  flex: var(--grid-cols, var(--start-cols, 4)) 1 0px;\n}\n\n:host(:not(.mobile):is(.desktop, [mode=desktop])) #center {\n  flex: var(--grid-cols, var(--center-cols, 6)) 1 0px;\n}\n\n:host(:not(.mobile):is(.desktop, [mode=desktop])) #end {\n  flex: var(--grid-cols, var(--end-cols, 4)) 1 0px;\n}\n\n:host(.reverse) #wrapper {\n  flex-direction: column-reverse;\n}\n\n:host(.reverse:not(.mobile):is(.desktop, [mode=desktop])) #wrapper {\n  flex-direction: row-reverse;\n}';
+var __getOwnPropDesc$c = Object.getOwnPropertyDescriptor;
+var __decorateClass$3 = (decorators, target, key, kind) => {
+  var result = kind > 1 ? void 0 : kind ? __getOwnPropDesc$c(target, key) : target;
   for (var i2 = decorators.length - 1, decorator; i2 >= 0; i2--)
     if (decorator = decorators[i2])
       result = decorator(result) || result;
@@ -10282,20 +10556,20 @@ let NtlColumns = class extends nextrap_element({
     `;
   }
 };
-NtlColumns.styles = [r(resetStyle), r(style$a)];
-NtlColumns = __decorateClass$1([
+NtlColumns.styles = [r(resetStyle), r(style$b)];
+NtlColumns = __decorateClass$3([
   t("ntl-columns")
 ], NtlColumns);
-const style$9 = ":host {\n  --height-offset: 0px;\n  --breakpoint: xl;\n  display: block;\n}\n\n#root {\n  width: 100%;\n  isolation: isolate;\n  display: grid;\n  position: relative;\n  grid-template-rows: 1fr;\n  grid-template-columns: 1fr;\n}\n\n#wrapper {\n  grid-row: 1;\n  grid-column: 1;\n  z-index: 1;\n  display: flex;\n  flex-direction: column;\n}\n#wrapper > * {\n  display: flex;\n  flex-direction: column;\n}\n#wrapper > :has(.slot-empty) {\n  display: none !important;\n}\n\n#background {\n  position: absolute;\n  overflow: hidden;\n  z-index: 0;\n  height: 100%;\n  inset: 0;\n}";
+const style$a = ":host {\n  --height-offset: 0px;\n  --breakpoint: xl;\n  display: block;\n}\n\n#root {\n  width: 100%;\n  isolation: isolate;\n  display: grid;\n  position: relative;\n  grid-template-rows: 1fr;\n  grid-template-columns: 1fr;\n}\n\n#wrapper {\n  grid-row: 1;\n  grid-column: 1;\n  z-index: 1;\n  display: flex;\n  flex-direction: column;\n}\n#wrapper > * {\n  display: flex;\n  flex-direction: column;\n}\n#wrapper > :has(.slot-empty) {\n  display: none !important;\n}\n\n#background {\n  position: absolute;\n  overflow: hidden;\n  z-index: 0;\n  height: 100%;\n  inset: 0;\n}";
 var __create$8 = Object.create;
-var __defProp$9 = Object.defineProperty;
-var __getOwnPropDesc$9 = Object.getOwnPropertyDescriptor;
+var __defProp$a = Object.defineProperty;
+var __getOwnPropDesc$b = Object.getOwnPropertyDescriptor;
 var __knownSymbol$8 = (name, symbol) => (symbol = Symbol[name]) ? symbol : /* @__PURE__ */ Symbol.for("Symbol." + name);
 var __typeError$8 = (msg) => {
   throw TypeError(msg);
 };
-var __defNormalProp$8 = (obj, key, value) => key in obj ? __defProp$9(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
-var __name$8 = (target, value) => __defProp$9(target, "name", { value, configurable: true });
+var __defNormalProp$8 = (obj, key, value) => key in obj ? __defProp$a(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
+var __name$8 = (target, value) => __defProp$a(target, "name", { value, configurable: true });
 var __decoratorStart$8 = (base) => [, , , __create$8(base?.[__knownSymbol$8("metadata")] ?? null)];
 var __decoratorStrings$8 = ["class", "method", "getter", "setter", "accessor", "field", "value", "get", "set"];
 var __expectFn$8 = (fn) => fn !== void 0 && typeof fn !== "function" ? __typeError$8("Function expected") : fn;
@@ -10309,14 +10583,14 @@ var __decorateElement$8 = (array, flags, name, decorators, target, extra) => {
   var it, done, ctx, k = flags & 7, p = false;
   var j = 0;
   var extraInitializers = array[j] || (array[j] = []);
-  var desc = k && (target = target.prototype, k < 5 && (k > 3 || !p) && __getOwnPropDesc$9(target, name));
+  var desc = k && (target = target.prototype, k < 5 && (k > 3 || !p) && __getOwnPropDesc$b(target, name));
   __name$8(target, name);
   for (var i2 = decorators.length - 1; i2 >= 0; i2--) {
     ctx = __decoratorContext$8(k, name, done = {}, array[3], extraInitializers);
     it = (0, decorators[i2])(target, ctx), done._ = 1;
     __expectFn$8(it) && (target = it);
   }
-  return __decoratorMetadata$8(array, target), desc && __defProp$9(target, name, desc), p ? k ^ 4 ? extra : desc : target;
+  return __decoratorMetadata$8(array, target), desc && __defProp$a(target, name, desc), p ? k ^ 4 ? extra : desc : target;
 };
 var _NtlHero_decorators, _init$8, _a$8;
 const features$1 = {
@@ -10360,21 +10634,71 @@ const _NtlHero = class _NtlHero extends (_a$8 = nextrap_element(features$1)) {
     `;
   }
 };
-_NtlHero.styles = [r(style$9), r(resetStyle)];
+_NtlHero.styles = [r(style$a), r(resetStyle)];
 let NtlHero = _NtlHero;
 _init$8 = __decoratorStart$8(_a$8);
 NtlHero = __decorateElement$8(_init$8, 0, "NtlHero", _NtlHero_decorators, NtlHero);
 __runInitializers$8(_init$8, 1, NtlHero);
+const style$9 = ":host {\n  --breakpoint: md;\n  display: block;\n}\n\n.header:has(> slot.slot-empty),\n.gallery:has(> slot.slot-empty) {\n  display: none !important;\n}\n\n.gallery > slot {\n  display: contents;\n}\n\n::slotted(.d-none) {\n  display: none !important;\n}\n\ndialog {\n  position: fixed;\n  inset: 0;\n  box-sizing: border-box;\n  width: 100%;\n  height: 100%;\n  max-width: none;\n  max-height: none;\n  margin: 0;\n  border: 0;\n}\n\ndialog[open] {\n  display: grid;\n  grid-template-columns: auto minmax(0, 1fr) auto;\n  grid-template-rows: auto minmax(0, 1fr);\n  align-items: center;\n}\n\n[part=lightbox-close] {\n  grid-column: 1/-1;\n  justify-self: end;\n}\n\n[part=lightbox-image] {\n  grid-column: 2;\n  grid-row: 2;\n  display: grid;\n  grid-template: minmax(0, 1fr)/minmax(0, 1fr);\n  min-width: 0;\n  min-height: 0;\n  align-self: stretch;\n  justify-self: stretch;\n  overflow: hidden;\n}\n\nslot[name^=lightbox-] {\n  display: contents;\n}\n\nslot[name^=lightbox-]::slotted(img) {\n  grid-area: 1/1;\n  display: block;\n  box-sizing: border-box;\n  min-width: 0;\n  min-height: 0;\n  width: 100% !important;\n  height: 100% !important;\n  max-width: 100%;\n  max-height: 100%;\n  object-fit: contain !important;\n  opacity: 0;\n  z-index: 0;\n  pointer-events: none;\n}\n@media (prefers-reduced-motion: no-preference) {\n  slot[name^=lightbox-]::slotted(img) {\n    transition: opacity 0.18s ease;\n  }\n}\n\nslot[name=lightbox-active]::slotted(img) {\n  opacity: 1;\n  z-index: 1;\n  pointer-events: auto;\n}\n\n[part=lightbox-prev] {\n  grid-column: 1;\n  grid-row: 2;\n}\n\n[part=lightbox-next] {\n  grid-column: 3;\n  grid-row: 2;\n}";
+var __getOwnPropDesc$a = Object.getOwnPropertyDescriptor;
+var __decorateClass$2 = (decorators, target, key, kind) => {
+  var result = kind > 1 ? void 0 : kind ? __getOwnPropDesc$a(target, key) : target;
+  for (var i2 = decorators.length - 1, decorator; i2 >= 0; i2--)
+    if (decorator = decorators[i2])
+      result = decorator(result) || result;
+  return result;
+};
+let NtlImageGallery = class extends nextrap_element({
+  subLayoutApply: true,
+  slotVisibility: true,
+  breakpoints: true,
+  eventBinding: false
+}) {
+  render() {
+    return b`
+      ${super.render()}
+      <div part="header" class="header">
+        <slot name="header" data-query=":scope > :is(h1,h2,h3,h4,h5,h6)"></slot>
+      </div>
+      <div part="gallery" class="gallery"><slot></slot></div>
+    `;
+  }
+  connectedCallback() {
+    super.connectedCallback();
+    void this.connectLightbox();
+  }
+  disconnectedCallback() {
+    this.disposeLightbox?.();
+    this.disposeLightbox = void 0;
+    super.disconnectedCallback();
+  }
+  // Load interaction code only for galleries that opt in.
+  async connectLightbox() {
+    await this.updateComplete;
+    if (!this.isConnected || !this.classList.contains("with-lightbox")) return;
+    const { attachLightbox } = await __vitePreload(async () => {
+      const { attachLightbox: attachLightbox2 } = await import("./assets/lightbox-CHdepjMr.js");
+      return { attachLightbox: attachLightbox2 };
+    }, true ? [] : void 0);
+    if (this.isConnected && !this.disposeLightbox && this.shadowRoot) {
+      this.disposeLightbox = attachLightbox(this, this.shadowRoot);
+    }
+  }
+};
+NtlImageGallery.styles = [r(resetStyle), r(style$9)];
+NtlImageGallery = __decorateClass$2([
+  t("ntl-image-gallery")
+], NtlImageGallery);
 const style$8 = "/* The ShadowDOM Styles */\n#wrapper {\n  height: 100%;\n  width: 100%;\n  display: grid;\n  grid-template-rows: 1fr;\n  grid-template-columns: 1fr 1fr;\n}\n\n#image {\n  width: 100%;\n  height: 100%;\n  grid-row: 1;\n  grid-column: 2;\n  z-index: 0;\n}\n\n#gradient {\n  width: 100%;\n  height: 100%;\n  grid-row: 1;\n  grid-column: 2;\n  z-index: 1;\n}\n\n#content {\n  width: 100%;\n  height: 100%;\n  grid-row: 1;\n  grid-column: 1;\n}";
 var __create$7 = Object.create;
-var __defProp$8 = Object.defineProperty;
-var __getOwnPropDesc$8 = Object.getOwnPropertyDescriptor;
+var __defProp$9 = Object.defineProperty;
+var __getOwnPropDesc$9 = Object.getOwnPropertyDescriptor;
 var __knownSymbol$7 = (name, symbol) => (symbol = Symbol[name]) ? symbol : /* @__PURE__ */ Symbol.for("Symbol." + name);
 var __typeError$7 = (msg) => {
   throw TypeError(msg);
 };
-var __defNormalProp$7 = (obj, key, value) => key in obj ? __defProp$8(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
-var __name$7 = (target, value) => __defProp$8(target, "name", { value, configurable: true });
+var __defNormalProp$7 = (obj, key, value) => key in obj ? __defProp$9(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
+var __name$7 = (target, value) => __defProp$9(target, "name", { value, configurable: true });
 var __decoratorStart$7 = (base) => [, , , __create$7(base?.[__knownSymbol$7("metadata")] ?? null)];
 var __decoratorStrings$7 = ["class", "method", "getter", "setter", "accessor", "field", "value", "get", "set"];
 var __expectFn$7 = (fn) => fn !== void 0 && typeof fn !== "function" ? __typeError$7("Function expected") : fn;
@@ -10388,7 +10712,7 @@ var __decorateElement$7 = (array, flags, name, decorators, target, extra) => {
   var fn, it, done, ctx, access, k = flags & 7, s = !!(flags & 8), p = !!(flags & 16);
   var j = k > 3 ? array.length + 1 : k ? s ? 1 : 2 : 0, key = __decoratorStrings$7[k + 5];
   var initializers = k > 3 && (array[j - 1] = []), extraInitializers = array[j] || (array[j] = []);
-  var desc = k && (!p && !s && (target = target.prototype), k < 5 && (k > 3 || !p) && __getOwnPropDesc$8(k < 4 ? target : { get [name]() {
+  var desc = k && (!p && !s && (target = target.prototype), k < 5 && (k > 3 || !p) && __getOwnPropDesc$9(k < 4 ? target : { get [name]() {
     return __privateGet$6(this, extra);
   }, set [name](x) {
     return __privateSet$6(this, extra, x);
@@ -10406,7 +10730,7 @@ var __decorateElement$7 = (array, flags, name, decorators, target, extra) => {
     else if (typeof it !== "object" || it === null) __typeError$7("Object expected");
     else __expectFn$7(fn = it.get) && (desc.get = fn), __expectFn$7(fn = it.set) && (desc.set = fn), __expectFn$7(fn = it.init) && initializers.unshift(fn);
   }
-  return k || __decoratorMetadata$7(array, target), desc && __defProp$8(target, name, desc), p ? k ^ 4 ? extra : desc : target;
+  return k || __decoratorMetadata$7(array, target), desc && __defProp$9(target, name, desc), p ? k ^ 4 ? extra : desc : target;
 };
 var __accessCheck$6 = (obj, member, msg) => member.has(obj) || __typeError$7("Cannot " + msg);
 var __privateIn$6 = (member, obj) => Object(obj) !== obj ? __typeError$7('Cannot use the "in" operator on this value') : member.has(obj);
@@ -10445,14 +10769,14 @@ NteSlideElement.styles = [r(style$8), r(resetStyle)];
 __runInitializers$7(_init$7, 1, NteSlideElement);
 const style$7 = "/* The ShadowDOM Styles */\n:host {\n  --aspect-ratio: 16/9;\n  --nav-inset: 0;\n  --nav-button-size: 48px;\n  --nav-button-bg: color-mix(in srgb, var(--nt-primary, #000000), transparent 50%);\n  --nav-button-color: var(--nt-teritary, #fff);\n  --indicator-size: 12px;\n  --indicator-gap: 8px;\n  --indicator-color: var(--nt-primary-subtle, rgba(255, 255, 255, 0.5));\n  --indicator-active-color: var(--nt-primary, #fff);\n  --transition-duration: 0.5s;\n  display: block;\n}\n\n#wrapper {\n  width: 100%;\n  aspect-ratio: var(--aspect-ratio);\n  display: block;\n  position: relative;\n}\n\n#content {\n  width: 100%;\n  height: 100%;\n  position: relative;\n  display: grid;\n  grid-template-columns: 1fr;\n  grid-template-rows: 1fr;\n  place-items: center;\n  justify-items: center;\n  align-items: center;\n}\n#content > ::slotted(.hide) {\n  display: none !important;\n}\n#content > ::slotted(*) {\n  grid-column: 1;\n  grid-row: 1;\n  opacity: 0;\n  visibility: hidden;\n  transition: opacity var(--transition-duration) ease-in-out, visibility var(--transition-duration) ease-in-out;\n}\n#content > ::slotted(.active) {\n  opacity: 1;\n  visibility: visible;\n}\n#content > ::slotted(.prev), #content > ::slotted(.next) {\n  opacity: 0;\n  visibility: hidden;\n}\n\n#navigation {\n  z-index: 110;\n  position: absolute;\n  inset: var(--nav-inset);\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  pointer-events: none;\n  padding: 0 1rem;\n}\n\n#navigation button {\n  pointer-events: auto;\n  width: var(--nav-button-size);\n  height: var(--nav-button-size);\n  border: none;\n  border-radius: 50%;\n  background: var(--nav-button-bg);\n  color: var(--nav-button-color);\n  font-size: 1.5rem;\n  cursor: pointer;\n  transition: background var(--transition-duration);\n}\n#navigation button:focus-visible {\n  outline: 2px solid var(--nav-button-color);\n  outline-offset: 2px;\n}\n\n#indicator {\n  position: absolute;\n  bottom: 1rem;\n  left: 50%;\n  transform: translateX(-50%);\n  display: flex;\n  gap: var(--indicator-gap);\n  z-index: 100;\n}\n\n#indicator button {\n  width: var(--indicator-size);\n  height: var(--indicator-size);\n  border: none;\n  border-radius: 50%;\n  background: var(--indicator-color);\n  cursor: pointer;\n  padding: 0;\n  transition: background var(--transition-duration), transform var(--transition-duration);\n}\n#indicator button:hover {\n  transform: scale(1.2);\n}\n#indicator button[active] {\n  background: var(--indicator-active-color);\n}\n#indicator button:focus-visible {\n  outline: 2px solid var(--indicator-active-color);\n  outline-offset: 2px;\n}";
 var __create$6 = Object.create;
-var __defProp$7 = Object.defineProperty;
-var __getOwnPropDesc$7 = Object.getOwnPropertyDescriptor;
+var __defProp$8 = Object.defineProperty;
+var __getOwnPropDesc$8 = Object.getOwnPropertyDescriptor;
 var __knownSymbol$6 = (name, symbol) => (symbol = Symbol[name]) ? symbol : /* @__PURE__ */ Symbol.for("Symbol." + name);
 var __typeError$6 = (msg) => {
   throw TypeError(msg);
 };
-var __defNormalProp$6 = (obj, key, value) => key in obj ? __defProp$7(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
-var __name$6 = (target, value) => __defProp$7(target, "name", { value, configurable: true });
+var __defNormalProp$6 = (obj, key, value) => key in obj ? __defProp$8(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
+var __name$6 = (target, value) => __defProp$8(target, "name", { value, configurable: true });
 var __decoratorStart$6 = (base) => [, , , __create$6(base?.[__knownSymbol$6("metadata")] ?? null)];
 var __decoratorStrings$6 = ["class", "method", "getter", "setter", "accessor", "field", "value", "get", "set"];
 var __expectFn$6 = (fn) => fn !== void 0 && typeof fn !== "function" ? __typeError$6("Function expected") : fn;
@@ -10466,7 +10790,7 @@ var __decorateElement$6 = (array, flags, name, decorators, target, extra) => {
   var fn, it, done, ctx, access, k = flags & 7, s = !!(flags & 8), p = !!(flags & 16);
   var j = k > 3 ? array.length + 1 : k ? s ? 1 : 2 : 0, key = __decoratorStrings$6[k + 5];
   var initializers = k > 3 && (array[j - 1] = []), extraInitializers = array[j] || (array[j] = []);
-  var desc = k && (!p && !s && (target = target.prototype), k < 5 && (k > 3 || !p) && __getOwnPropDesc$7(k < 4 ? target : { get [name]() {
+  var desc = k && (!p && !s && (target = target.prototype), k < 5 && (k > 3 || !p) && __getOwnPropDesc$8(k < 4 ? target : { get [name]() {
     return __privateGet$5(this, extra);
   }, set [name](x) {
     return __privateSet$5(this, extra, x);
@@ -10484,7 +10808,7 @@ var __decorateElement$6 = (array, flags, name, decorators, target, extra) => {
     else if (typeof it !== "object" || it === null) __typeError$6("Object expected");
     else __expectFn$6(fn = it.get) && (desc.get = fn), __expectFn$6(fn = it.set) && (desc.set = fn), __expectFn$6(fn = it.init) && initializers.unshift(fn);
   }
-  return k || __decoratorMetadata$6(array, target), desc && __defProp$7(target, name, desc), p ? k ^ 4 ? extra : desc : target;
+  return k || __decoratorMetadata$6(array, target), desc && __defProp$8(target, name, desc), p ? k ^ 4 ? extra : desc : target;
 };
 var __accessCheck$5 = (obj, member, msg) => member.has(obj) || __typeError$6("Cannot " + msg);
 var __privateIn$5 = (member, obj) => Object(obj) !== obj ? __typeError$6('Cannot use the "in" operator on this value') : member.has(obj);
@@ -10624,16 +10948,16 @@ __decorateElement$6(_init$6, 4, "slottedElements", _slottedElements_dec, NteSlid
 NteSliderElement = __decorateElement$6(_init$6, 0, "NteSliderElement", _NteSliderElement_decorators, NteSliderElement);
 NteSliderElement.styles = [r(style$7), r(resetStyle)];
 __runInitializers$6(_init$6, 1, NteSliderElement);
-const style$6 = '/* The ShadowDOM Styles */\n:host {\n  --container-width: var(--nt-container-width, 100%);\n  --min-width: unset;\n  --max-width: unset;\n  --gutter-x: var(--nt-spacing-layout);\n  --gutter-y: var(--nt-spacing-layout);\n  --breakpoint: xl;\n  display: block;\n  box-sizing: border-box;\n}\n\n#container {\n  margin: 0 auto;\n  width: var(--container-width);\n  box-sizing: border-box;\n}\n\n#header:has(.slot-empty),\n#footer:has(.slot-empty) {\n  display: none;\n}\n\n#main {\n  display: flex;\n  flex-wrap: wrap;\n  justify-content: center;\n  gap: var(--gutter-y, 0px) var(--gutter-x, 0px);\n}\n#main ::slotted(*) {\n  box-sizing: border-box;\n  flex: 0 1 calc(8.3333333333% * var(--cols, 12) - var(--gutter-x, 0px) * (12 - var(--cols, 12)) / 12);\n  width: calc(8.3333333333% * var(--cols, 12) - var(--gutter-x, 0px) * (12 - var(--cols, 12)) / 12);\n  min-width: var(--min-width);\n  max-width: var(--max-width);\n  overflow: hidden;\n}\n\n:host([cols="1"]) {\n  --cols: 1;\n}\n\n#main ::slotted([cols="1"]) {\n  --cols: 1;\n}\n\n:host([cols="2"]) {\n  --cols: 2;\n}\n\n#main ::slotted([cols="2"]) {\n  --cols: 2;\n}\n\n:host([cols="3"]) {\n  --cols: 3;\n}\n\n#main ::slotted([cols="3"]) {\n  --cols: 3;\n}\n\n:host([cols="4"]) {\n  --cols: 4;\n}\n\n#main ::slotted([cols="4"]) {\n  --cols: 4;\n}\n\n:host([cols="5"]) {\n  --cols: 5;\n}\n\n#main ::slotted([cols="5"]) {\n  --cols: 5;\n}\n\n:host([cols="6"]) {\n  --cols: 6;\n}\n\n#main ::slotted([cols="6"]) {\n  --cols: 6;\n}\n\n:host([cols="7"]) {\n  --cols: 7;\n}\n\n#main ::slotted([cols="7"]) {\n  --cols: 7;\n}\n\n:host([cols="8"]) {\n  --cols: 8;\n}\n\n#main ::slotted([cols="8"]) {\n  --cols: 8;\n}\n\n:host([cols="9"]) {\n  --cols: 9;\n}\n\n#main ::slotted([cols="9"]) {\n  --cols: 9;\n}\n\n:host([cols="10"]) {\n  --cols: 10;\n}\n\n#main ::slotted([cols="10"]) {\n  --cols: 10;\n}\n\n:host([cols="11"]) {\n  --cols: 11;\n}\n\n#main ::slotted([cols="11"]) {\n  --cols: 11;\n}\n\n:host([cols="12"]) {\n  --cols: 12;\n}\n\n#main ::slotted([cols="12"]) {\n  --cols: 12;\n}\n\n:host([mode=desktop]) #main {\n  flex-direction: row;\n}\n\n:host([mode=mobile]) #container {\n  width: 100%;\n}\n:host([mode=mobile]) #main {\n  flex-direction: column;\n}\n:host([mode=mobile]) #main ::slotted(*) {\n  --gutter-x: 0px;\n  flex: 0 0 100%;\n  width: 100%;\n}';
+const style$6 = '/* The ShadowDOM Styles */\n:host {\n  --container-width: var(--nt-container-width, 100%);\n  --min-width: unset;\n  --max-width: unset;\n  --gutter-x: var(--nt-spacing-layout);\n  --gutter-y: var(--nt-spacing-layout);\n  --breakpoint: xl;\n  display: block;\n  box-sizing: border-box;\n}\n\n#container {\n  margin: 0 auto;\n  width: var(--container-width);\n  box-sizing: border-box;\n}\n\n#header:has(.slot-empty),\n#main:has(.slot-empty),\n#footer:has(.slot-empty) {\n  display: none !important;\n}\n\n#main {\n  display: flex;\n  flex-wrap: wrap;\n  justify-content: center;\n  gap: var(--gutter-y, 0px) var(--gutter-x, 0px);\n}\n#main ::slotted(*) {\n  box-sizing: border-box;\n  flex: 0 1 calc(8.3333333333% * var(--cols, 12) - var(--gutter-x, 0px) * (12 - var(--cols, 12)) / 12);\n  width: calc(8.3333333333% * var(--cols, 12) - var(--gutter-x, 0px) * (12 - var(--cols, 12)) / 12);\n  min-width: var(--min-width);\n  max-width: var(--max-width);\n  overflow: hidden;\n}\n\n:host([cols="1"]) {\n  --cols: 1;\n}\n\n#main ::slotted([cols="1"]) {\n  --cols: 1;\n}\n\n:host([cols="2"]) {\n  --cols: 2;\n}\n\n#main ::slotted([cols="2"]) {\n  --cols: 2;\n}\n\n:host([cols="3"]) {\n  --cols: 3;\n}\n\n#main ::slotted([cols="3"]) {\n  --cols: 3;\n}\n\n:host([cols="4"]) {\n  --cols: 4;\n}\n\n#main ::slotted([cols="4"]) {\n  --cols: 4;\n}\n\n:host([cols="5"]) {\n  --cols: 5;\n}\n\n#main ::slotted([cols="5"]) {\n  --cols: 5;\n}\n\n:host([cols="6"]) {\n  --cols: 6;\n}\n\n#main ::slotted([cols="6"]) {\n  --cols: 6;\n}\n\n:host([cols="7"]) {\n  --cols: 7;\n}\n\n#main ::slotted([cols="7"]) {\n  --cols: 7;\n}\n\n:host([cols="8"]) {\n  --cols: 8;\n}\n\n#main ::slotted([cols="8"]) {\n  --cols: 8;\n}\n\n:host([cols="9"]) {\n  --cols: 9;\n}\n\n#main ::slotted([cols="9"]) {\n  --cols: 9;\n}\n\n:host([cols="10"]) {\n  --cols: 10;\n}\n\n#main ::slotted([cols="10"]) {\n  --cols: 10;\n}\n\n:host([cols="11"]) {\n  --cols: 11;\n}\n\n#main ::slotted([cols="11"]) {\n  --cols: 11;\n}\n\n:host([cols="12"]) {\n  --cols: 12;\n}\n\n#main ::slotted([cols="12"]) {\n  --cols: 12;\n}\n\n:host([mode=desktop]) #main {\n  flex-direction: row;\n}\n\n:host([mode=mobile]) #container {\n  width: 100%;\n}\n:host([mode=mobile]) #main {\n  flex-direction: column;\n}\n:host([mode=mobile]) #main ::slotted(*) {\n  --gutter-x: 0px;\n  flex: 0 0 100%;\n  width: 100%;\n}';
 var __create$5 = Object.create;
-var __defProp$6 = Object.defineProperty;
-var __getOwnPropDesc$6 = Object.getOwnPropertyDescriptor;
+var __defProp$7 = Object.defineProperty;
+var __getOwnPropDesc$7 = Object.getOwnPropertyDescriptor;
 var __knownSymbol$5 = (name, symbol) => (symbol = Symbol[name]) ? symbol : /* @__PURE__ */ Symbol.for("Symbol." + name);
 var __typeError$5 = (msg) => {
   throw TypeError(msg);
 };
-var __defNormalProp$5 = (obj, key, value) => key in obj ? __defProp$6(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
-var __name$5 = (target, value) => __defProp$6(target, "name", { value, configurable: true });
+var __defNormalProp$5 = (obj, key, value) => key in obj ? __defProp$7(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
+var __name$5 = (target, value) => __defProp$7(target, "name", { value, configurable: true });
 var __decoratorStart$5 = (base) => [, , , __create$5(base?.[__knownSymbol$5("metadata")] ?? null)];
 var __decoratorStrings$5 = ["class", "method", "getter", "setter", "accessor", "field", "value", "get", "set"];
 var __expectFn$5 = (fn) => fn !== void 0 && typeof fn !== "function" ? __typeError$5("Function expected") : fn;
@@ -10647,20 +10971,21 @@ var __decorateElement$5 = (array, flags, name, decorators, target, extra) => {
   var it, done, ctx, k = flags & 7, p = false;
   var j = 0;
   var extraInitializers = array[j] || (array[j] = []);
-  var desc = k && (target = target.prototype, k < 5 && (k > 3 || !p) && __getOwnPropDesc$6(target, name));
+  var desc = k && (target = target.prototype, k < 5 && (k > 3 || !p) && __getOwnPropDesc$7(target, name));
   __name$5(target, name);
   for (var i2 = decorators.length - 1; i2 >= 0; i2--) {
     ctx = __decoratorContext$5(k, name, done = {}, array[3], extraInitializers);
     it = (0, decorators[i2])(target, ctx), done._ = 1;
     __expectFn$5(it) && (target = it);
   }
-  return __decoratorMetadata$5(array, target), desc && __defProp$6(target, name, desc), p ? k ^ 4 ? extra : desc : target;
+  return __decoratorMetadata$5(array, target), desc && __defProp$7(target, name, desc), p ? k ^ 4 ? extra : desc : target;
 };
 var _NtlCardRowElement_decorators, _init$5, _a$5;
 _NtlCardRowElement_decorators = [t("ntl-card-row")];
 const _NtlCardRowElement = class _NtlCardRowElement extends (_a$5 = nextrap_element({
   breakpoints: true,
-  subLayoutApply: true
+  subLayoutApply: true,
+  slotVisibility: true
 })) {
   beforeLayoutCallback(sourceElement) {
     const slottedHeader = sourceElement.querySelector(':scope > section > [slot="header"]');
@@ -10710,16 +11035,16 @@ let NtlCardRowElement = _NtlCardRowElement;
 _init$5 = __decoratorStart$5(_a$5);
 NtlCardRowElement = __decorateElement$5(_init$5, 0, "NtlCardRowElement", _NtlCardRowElement_decorators, NtlCardRowElement);
 __runInitializers$5(_init$5, 1, NtlCardRowElement);
-const style$5 = "/* The ShadowDOM Styles */\n:host {\n  --container-width: var(--nt-container-width) /* Refer to README.md for style guidelines */;\n  --gap: var(--nt-spacing-layout);\n  --breakpoint: md, lg;\n  --columns: var(--cols, 3);\n  --columns-tablet: var(--cols-tablet, 2);\n  --columns-mobile: var(--cols-mobile, 1);\n  --min-width: 0px;\n  --max-width: unset;\n}\n\n:host([mode=tablet]:not(.with-min-width)) #main {\n  grid-template-columns: repeat(var(--columns-tablet), minmax(0, 1fr));\n}\n:host([mode=tablet]:not(.with-min-width)) #content-wrapper {\n  flex-direction: column;\n}\n\n:host([mode=mobile]:not(.with-min-width)) #main {\n  grid-template-columns: repeat(var(--columns-mobile), minmax(0, 1fr));\n}\n:host([mode=mobile]:not(.with-min-width)) #content-wrapper {\n  flex-direction: column;\n}\n\n#wrapper {\n  width: var(--container-width);\n  margin: 0 auto;\n}\n\n#content-wrapper {\n  display: flex;\n  flex-direction: row;\n  gap: var(--gap);\n  margin-top: var(--gap);\n  margin-bottom: var(--gap);\n}\n#content-wrapper > * {\n  flex: 1 1 auto;\n}\n\n#main {\n  display: grid;\n  gap: var(--gap);\n  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));\n}\n#main > ::slotted(*) {\n  width: 100%;\n  max-width: var(--max-width);\n  height: 100%;\n}\n\n:host(.with-min-width) #main {\n  grid-template-columns: repeat(auto-fit, minmax(min(var(--min-width), 100%), 1fr));\n}";
+const style$5 = "/* The ShadowDOM Styles */\n:host {\n  --container-width: var(--nt-container-width) /* Refer to README.md for style guidelines */;\n  --gap: var(--nt-spacing-layout);\n  --breakpoint: md, lg;\n  --columns: var(--cols, 3);\n  --columns-tablet: var(--cols-tablet, 2);\n  --columns-mobile: var(--cols-mobile, 1);\n  --min-width: 0px;\n  --max-width: unset;\n}\n\n:host([mode=tablet]:not(.with-min-width)) #main {\n  grid-template-columns: repeat(var(--columns-tablet), minmax(0, 1fr));\n}\n:host([mode=tablet]:not(.with-min-width)) #content-wrapper {\n  flex-direction: column;\n}\n\n:host([mode=mobile]:not(.with-min-width)) #main {\n  grid-template-columns: repeat(var(--columns-mobile), minmax(0, 1fr));\n}\n:host([mode=mobile]:not(.with-min-width)) #content-wrapper {\n  flex-direction: column;\n}\n\n#wrapper {\n  width: var(--container-width);\n  margin: 0 auto;\n}\n\n#header:has(> slot.slot-empty),\n#footer:has(> slot.slot-empty),\n#main:has(> slot.slot-empty),\n#aside:has(> slot.slot-empty),\n#content-wrapper:has(> #main > slot.slot-empty):has(> #aside > slot.slot-empty) {\n  display: none !important;\n}\n\n#content-wrapper {\n  display: flex;\n  flex-direction: row;\n  gap: var(--gap);\n}\n#content-wrapper > * {\n  flex: 1 1 auto;\n}\n\n#main {\n  display: grid;\n  gap: var(--gap);\n  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));\n}\n#main > ::slotted(*) {\n  width: 100%;\n  max-width: var(--max-width);\n  height: 100%;\n}\n\n:host(.with-min-width) #main {\n  grid-template-columns: repeat(auto-fit, minmax(min(var(--min-width), 100%), 1fr));\n}";
 var __create$4 = Object.create;
-var __defProp$5 = Object.defineProperty;
-var __getOwnPropDesc$5 = Object.getOwnPropertyDescriptor;
+var __defProp$6 = Object.defineProperty;
+var __getOwnPropDesc$6 = Object.getOwnPropertyDescriptor;
 var __knownSymbol$4 = (name, symbol) => (symbol = Symbol[name]) ? symbol : /* @__PURE__ */ Symbol.for("Symbol." + name);
 var __typeError$4 = (msg) => {
   throw TypeError(msg);
 };
-var __defNormalProp$4 = (obj, key, value) => key in obj ? __defProp$5(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
-var __name$4 = (target, value) => __defProp$5(target, "name", { value, configurable: true });
+var __defNormalProp$4 = (obj, key, value) => key in obj ? __defProp$6(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
+var __name$4 = (target, value) => __defProp$6(target, "name", { value, configurable: true });
 var __decoratorStart$4 = (base) => [, , , __create$4(base?.[__knownSymbol$4("metadata")] ?? null)];
 var __decoratorStrings$4 = ["class", "method", "getter", "setter", "accessor", "field", "value", "get", "set"];
 var __expectFn$4 = (fn) => fn !== void 0 && typeof fn !== "function" ? __typeError$4("Function expected") : fn;
@@ -10733,7 +11058,7 @@ var __decorateElement$4 = (array, flags, name, decorators, target, extra) => {
   var fn, it, done, ctx, access, k = flags & 7, s = !!(flags & 8), p = !!(flags & 16);
   var j = k > 3 ? array.length + 1 : k ? s ? 1 : 2 : 0, key = __decoratorStrings$4[k + 5];
   var initializers = k > 3 && (array[j - 1] = []), extraInitializers = array[j] || (array[j] = []);
-  var desc = k && (!p && !s && (target = target.prototype), k < 5 && (k > 3 || !p) && __getOwnPropDesc$5(k < 4 ? target : { get [name]() {
+  var desc = k && (!p && !s && (target = target.prototype), k < 5 && (k > 3 || !p) && __getOwnPropDesc$6(k < 4 ? target : { get [name]() {
     return __privateGet$4(this, extra);
   }, set [name](x) {
     return __privateSet$4(this, extra, x);
@@ -10751,7 +11076,7 @@ var __decorateElement$4 = (array, flags, name, decorators, target, extra) => {
     else if (typeof it !== "object" || it === null) __typeError$4("Object expected");
     else __expectFn$4(fn = it.get) && (desc.get = fn), __expectFn$4(fn = it.set) && (desc.set = fn), __expectFn$4(fn = it.init) && initializers.unshift(fn);
   }
-  return k || __decoratorMetadata$4(array, target), desc && __defProp$5(target, name, desc), p ? k ^ 4 ? extra : desc : target;
+  return k || __decoratorMetadata$4(array, target), desc && __defProp$6(target, name, desc), p ? k ^ 4 ? extra : desc : target;
 };
 var __accessCheck$4 = (obj, member, msg) => member.has(obj) || __typeError$4("Cannot " + msg);
 var __privateIn$4 = (member, obj) => Object(obj) !== obj ? __typeError$4('Cannot use the "in" operator on this value') : member.has(obj);
@@ -10763,7 +11088,8 @@ var _name_dec, _childLayout_dec, _a$4, _NtlCardGridElement_decorators, _init$4, 
 _NtlCardGridElement_decorators = [t("ntl-card-grid")];
 class NtlCardGridElement extends (_a$4 = nextrap_element({
   breakpoints: true,
-  subLayoutApply: true
+  subLayoutApply: true,
+  slotVisibility: true
 }), _childLayout_dec = [n({ type: String, reflect: true })], _name_dec = [n({ type: String, reflect: true })], _a$4) {
   constructor() {
     super(...arguments);
@@ -10804,14 +11130,14 @@ NtlCardGridElement.styles = [r(style$5), r(resetStyle)];
 __runInitializers$4(_init$4, 1, NtlCardGridElement);
 const style$4 = ':host {\n  display: block;\n}\n\n#details {\n  display: flex;\n  overflow: hidden;\n  flex-direction: column;\n}\n\n#summary {\n  order: 0;\n  display: flex;\n  align-items: center;\n  cursor: pointer;\n  user-select: none;\n  list-style: none;\n}\n#summary::-webkit-details-marker {\n  display: none;\n}\n#summary::marker {\n  display: none;\n  content: "";\n}\n\n#content-wrap {\n  height: 0;\n  overflow: hidden;\n  transition: height var(--transition-duration, 350ms) ease;\n}\n\n#title {\n  flex: 1;\n  min-width: 0;\n}\n\n#marker {\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  width: var(--marker-size, 1.25rem);\n  height: var(--marker-size, 1.25rem);\n  flex-shrink: 0;\n  color: var(--marker-color, currentColor);\n}\n#marker::before {\n  content: "";\n  display: block;\n  width: 100%;\n  height: 100%;\n  background-color: currentColor;\n  mask-size: contain;\n  mask-repeat: no-repeat;\n  mask-position: center;\n  mask-image: var(--marker-icon-closed, none);\n  -webkit-mask-size: contain;\n  -webkit-mask-repeat: no-repeat;\n  -webkit-mask-position: center;\n  -webkit-mask-image: var(--marker-icon-closed, none);\n}\n\n:host([open]) #marker::before {\n  mask-image: var(--marker-icon-open, var(--marker-icon-closed, none));\n  -webkit-mask-image: var(--marker-icon-open, var(--marker-icon-closed, none));\n}\n\n:host([marker-icon=plus]) #marker::before {\n  mask-image: var(--marker-icon-plus, var(--marker-icon-closed, none));\n  -webkit-mask-image: var(--marker-icon-plus, var(--marker-icon-closed, none));\n}\n\n:host([marker-icon=plus][open]) #marker::before {\n  mask-image: var(--marker-icon-minus, var(--marker-icon-open, none));\n  -webkit-mask-image: var(--marker-icon-minus, var(--marker-icon-open, none));\n}\n\n:host([marker-position=start]) #marker {\n  order: -1;\n}\n\n#summary:focus-visible {\n  outline: var(--focus-outline, 2px solid currentColor);\n  outline-offset: -2px;\n}';
 var __create$3 = Object.create;
-var __defProp$4 = Object.defineProperty;
-var __getOwnPropDesc$4 = Object.getOwnPropertyDescriptor;
+var __defProp$5 = Object.defineProperty;
+var __getOwnPropDesc$5 = Object.getOwnPropertyDescriptor;
 var __knownSymbol$3 = (name, symbol) => (symbol = Symbol[name]) ? symbol : /* @__PURE__ */ Symbol.for("Symbol." + name);
 var __typeError$3 = (msg) => {
   throw TypeError(msg);
 };
-var __defNormalProp$3 = (obj, key, value) => key in obj ? __defProp$4(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
-var __name$3 = (target, value) => __defProp$4(target, "name", { value, configurable: true });
+var __defNormalProp$3 = (obj, key, value) => key in obj ? __defProp$5(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
+var __name$3 = (target, value) => __defProp$5(target, "name", { value, configurable: true });
 var __decoratorStart$3 = (base) => [, , , __create$3(base?.[__knownSymbol$3("metadata")] ?? null)];
 var __decoratorStrings$3 = ["class", "method", "getter", "setter", "accessor", "field", "value", "get", "set"];
 var __expectFn$3 = (fn) => fn !== void 0 && typeof fn !== "function" ? __typeError$3("Function expected") : fn;
@@ -10825,7 +11151,7 @@ var __decorateElement$3 = (array, flags, name, decorators, target, extra) => {
   var fn, it, done, ctx, access, k = flags & 7, s = !!(flags & 8), p = !!(flags & 16);
   var j = k > 3 ? array.length + 1 : k ? s ? 1 : 2 : 0, key = __decoratorStrings$3[k + 5];
   var initializers = k > 3 && (array[j - 1] = []), extraInitializers = array[j] || (array[j] = []);
-  var desc = k && (!p && !s && (target = target.prototype), k < 5 && (k > 3 || !p) && __getOwnPropDesc$4(k < 4 ? target : { get [name]() {
+  var desc = k && (!p && !s && (target = target.prototype), k < 5 && (k > 3 || !p) && __getOwnPropDesc$5(k < 4 ? target : { get [name]() {
     return __privateGet$3(this, extra);
   }, set [name](x) {
     return __privateSet$3(this, extra, x);
@@ -10843,7 +11169,7 @@ var __decorateElement$3 = (array, flags, name, decorators, target, extra) => {
     else if (typeof it !== "object" || it === null) __typeError$3("Object expected");
     else __expectFn$3(fn = it.get) && (desc.get = fn), __expectFn$3(fn = it.set) && (desc.set = fn), __expectFn$3(fn = it.init) && initializers.unshift(fn);
   }
-  return k || __decoratorMetadata$3(array, target), desc && __defProp$4(target, name, desc), p ? k ^ 4 ? extra : desc : target;
+  return k || __decoratorMetadata$3(array, target), desc && __defProp$5(target, name, desc), p ? k ^ 4 ? extra : desc : target;
 };
 var __accessCheck$3 = (obj, member, msg) => member.has(obj) || __typeError$3("Cannot " + msg);
 var __privateIn$3 = (member, obj) => Object(obj) !== obj ? __typeError$3('Cannot use the "in" operator on this value') : member.has(obj);
@@ -11007,14 +11333,14 @@ NteAccordionItemElement.styles = [r(resetStyle), r(style$4)];
 __runInitializers$3(_init$3, 1, NteAccordionItemElement);
 const style$3 = ":host {\n  display: block;\n}\n\n#accordion {\n  display: block;\n}";
 var __create$2 = Object.create;
-var __defProp$3 = Object.defineProperty;
-var __getOwnPropDesc$3 = Object.getOwnPropertyDescriptor;
+var __defProp$4 = Object.defineProperty;
+var __getOwnPropDesc$4 = Object.getOwnPropertyDescriptor;
 var __knownSymbol$2 = (name, symbol) => (symbol = Symbol[name]) ? symbol : /* @__PURE__ */ Symbol.for("Symbol." + name);
 var __typeError$2 = (msg) => {
   throw TypeError(msg);
 };
-var __defNormalProp$2 = (obj, key, value) => key in obj ? __defProp$3(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
-var __name$2 = (target, value) => __defProp$3(target, "name", { value, configurable: true });
+var __defNormalProp$2 = (obj, key, value) => key in obj ? __defProp$4(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
+var __name$2 = (target, value) => __defProp$4(target, "name", { value, configurable: true });
 var __decoratorStart$2 = (base) => [, , , __create$2(base?.[__knownSymbol$2("metadata")] ?? null)];
 var __decoratorStrings$2 = ["class", "method", "getter", "setter", "accessor", "field", "value", "get", "set"];
 var __expectFn$2 = (fn) => fn !== void 0 && typeof fn !== "function" ? __typeError$2("Function expected") : fn;
@@ -11028,7 +11354,7 @@ var __decorateElement$2 = (array, flags, name, decorators, target, extra) => {
   var fn, it, done, ctx, access, k = flags & 7, s = !!(flags & 8), p = !!(flags & 16);
   var j = k > 3 ? array.length + 1 : k ? s ? 1 : 2 : 0, key = __decoratorStrings$2[k + 5];
   var initializers = k > 3 && (array[j - 1] = []), extraInitializers = array[j] || (array[j] = []);
-  var desc = k && (!p && !s && (target = target.prototype), k < 5 && (k > 3 || !p) && __getOwnPropDesc$3(k < 4 ? target : { get [name]() {
+  var desc = k && (!p && !s && (target = target.prototype), k < 5 && (k > 3 || !p) && __getOwnPropDesc$4(k < 4 ? target : { get [name]() {
     return __privateGet$2(this, extra);
   }, set [name](x) {
     return __privateSet$2(this, extra, x);
@@ -11046,7 +11372,7 @@ var __decorateElement$2 = (array, flags, name, decorators, target, extra) => {
     else if (typeof it !== "object" || it === null) __typeError$2("Object expected");
     else __expectFn$2(fn = it.get) && (desc.get = fn), __expectFn$2(fn = it.set) && (desc.set = fn), __expectFn$2(fn = it.init) && initializers.unshift(fn);
   }
-  return k || __decoratorMetadata$2(array, target), desc && __defProp$3(target, name, desc), p ? k ^ 4 ? extra : desc : target;
+  return k || __decoratorMetadata$2(array, target), desc && __defProp$4(target, name, desc), p ? k ^ 4 ? extra : desc : target;
 };
 var __accessCheck$2 = (obj, member, msg) => member.has(obj) || __typeError$2("Cannot " + msg);
 var __privateIn$2 = (member, obj) => Object(obj) !== obj ? __typeError$2('Cannot use the "in" operator on this value') : member.has(obj);
@@ -11143,14 +11469,14 @@ NteAccordionElement.styles = [r(resetStyle), r(style$3)];
 __runInitializers$2(_init$2, 1, NteAccordionElement);
 const style$2 = ":host {\n  --breakpoint: lg;\n  display: block;\n  isolation: isolate;\n}\n\n:host([consentgiven=true]) #pre-consent,\n:host([consentgiven=true]) #background {\n  z-index: 0;\n  opacity: 0;\n}\n:host([consentgiven=true]) #consented-content {\n  z-index: 99;\n  opacity: 1;\n}\n:host([consentgiven=true]) #loading-text {\n  opacity: 1;\n}\n\n#wrapper {\n  display: grid;\n  grid-template-rows: minmax(0, 1fr);\n  height: 100%;\n}\n#wrapper > * {\n  grid-area: 1/1;\n  width: 100%;\n  height: 100%;\n  box-sizing: border-box;\n}\n\n#pre-consent {\n  opacity: 1;\n  z-index: 99;\n}\n\n#background {\n  opacity: 1;\n}\n\n#consented-content {\n  z-index: 0;\n  opacity: 0;\n}\n\n#loading-text {\n  opacity: 0;\n  z-index: 5;\n}";
 var __create$1 = Object.create;
-var __defProp$2 = Object.defineProperty;
-var __getOwnPropDesc$2 = Object.getOwnPropertyDescriptor;
+var __defProp$3 = Object.defineProperty;
+var __getOwnPropDesc$3 = Object.getOwnPropertyDescriptor;
 var __knownSymbol$1 = (name, symbol) => (symbol = Symbol[name]) ? symbol : /* @__PURE__ */ Symbol.for("Symbol." + name);
 var __typeError$1 = (msg) => {
   throw TypeError(msg);
 };
-var __defNormalProp$1 = (obj, key, value) => key in obj ? __defProp$2(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
-var __name$1 = (target, value) => __defProp$2(target, "name", { value, configurable: true });
+var __defNormalProp$1 = (obj, key, value) => key in obj ? __defProp$3(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
+var __name$1 = (target, value) => __defProp$3(target, "name", { value, configurable: true });
 var __decoratorStart$1 = (base) => [, , , __create$1(base?.[__knownSymbol$1("metadata")] ?? null)];
 var __decoratorStrings$1 = ["class", "method", "getter", "setter", "accessor", "field", "value", "get", "set"];
 var __expectFn$1 = (fn) => fn !== void 0 && typeof fn !== "function" ? __typeError$1("Function expected") : fn;
@@ -11164,7 +11490,7 @@ var __decorateElement$1 = (array, flags, name, decorators, target, extra) => {
   var fn, it, done, ctx, access, k = flags & 7, s = !!(flags & 8), p = !!(flags & 16);
   var j = k > 3 ? array.length + 1 : k ? s ? 1 : 2 : 0, key = __decoratorStrings$1[k + 5];
   var initializers = k > 3 && (array[j - 1] = []), extraInitializers = array[j] || (array[j] = []);
-  var desc = k && (!p && !s && (target = target.prototype), k < 5 && (k > 3 || !p) && __getOwnPropDesc$2(k < 4 ? target : { get [name]() {
+  var desc = k && (!p && !s && (target = target.prototype), k < 5 && (k > 3 || !p) && __getOwnPropDesc$3(k < 4 ? target : { get [name]() {
     return __privateGet$1(this, extra);
   }, set [name](x) {
     return __privateSet$1(this, extra, x);
@@ -11182,7 +11508,7 @@ var __decorateElement$1 = (array, flags, name, decorators, target, extra) => {
     else if (typeof it !== "object" || it === null) __typeError$1("Object expected");
     else __expectFn$1(fn = it.get) && (desc.get = fn), __expectFn$1(fn = it.set) && (desc.set = fn), __expectFn$1(fn = it.init) && initializers.unshift(fn);
   }
-  return k || __decoratorMetadata$1(array, target), desc && __defProp$2(target, name, desc), p ? k ^ 4 ? extra : desc : target;
+  return k || __decoratorMetadata$1(array, target), desc && __defProp$3(target, name, desc), p ? k ^ 4 ? extra : desc : target;
 };
 var __accessCheck$1 = (obj, member, msg) => member.has(obj) || __typeError$1("Cannot " + msg);
 var __privateIn$1 = (member, obj) => Object(obj) !== obj ? __typeError$1('Cannot use the "in" operator on this value') : member.has(obj);
@@ -11318,14 +11644,14 @@ NteConsentBlockerElement.styles = [r(resetStyle), r(style$2)];
 __runInitializers$1(_init$1, 1, NteConsentBlockerElement);
 const style$1 = "/* The ShadowDOM Styles */\n:host {\n  display: block;\n  overflow: visible;\n  position: relative;\n}\n\n.parallax-wrapper {\n  position: relative;\n  overflow: visible;\n  display: block;\n  height: 100%;\n  width: 100%;\n}\n\n.parallax-container {\n  position: absolute;\n  top: 0;\n  left: 0;\n  right: 0;\n  bottom: 0;\n  background-size: 100% auto;\n  background-position: center center;\n  background-repeat: no-repeat;\n}\n\nslot {\n  display: none;\n}\n\n::slotted(*) {\n  display: none !important;\n}";
 var __create = Object.create;
-var __defProp$1 = Object.defineProperty;
-var __getOwnPropDesc$1 = Object.getOwnPropertyDescriptor;
+var __defProp$2 = Object.defineProperty;
+var __getOwnPropDesc$2 = Object.getOwnPropertyDescriptor;
 var __knownSymbol = (name, symbol) => (symbol = Symbol[name]) ? symbol : /* @__PURE__ */ Symbol.for("Symbol." + name);
 var __typeError = (msg) => {
   throw TypeError(msg);
 };
-var __defNormalProp = (obj, key, value) => key in obj ? __defProp$1(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
-var __name = (target, value) => __defProp$1(target, "name", { value, configurable: true });
+var __defNormalProp = (obj, key, value) => key in obj ? __defProp$2(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
+var __name = (target, value) => __defProp$2(target, "name", { value, configurable: true });
 var __decoratorStart = (base) => [, , , __create(base?.[__knownSymbol("metadata")] ?? null)];
 var __decoratorStrings = ["class", "method", "getter", "setter", "accessor", "field", "value", "get", "set"];
 var __expectFn = (fn) => fn !== void 0 && typeof fn !== "function" ? __typeError("Function expected") : fn;
@@ -11339,7 +11665,7 @@ var __decorateElement = (array, flags, name, decorators, target, extra) => {
   var fn, it, done, ctx, access, k = flags & 7, s = !!(flags & 8), p = !!(flags & 16);
   var j = k > 3 ? array.length + 1 : k ? s ? 1 : 2 : 0, key = __decoratorStrings[k + 5];
   var initializers = k > 3 && (array[j - 1] = []), extraInitializers = array[j] || (array[j] = []);
-  var desc = k && (!p && !s && (target = target.prototype), k < 5 && (k > 3 || !p) && __getOwnPropDesc$1(k < 4 ? target : { get [name]() {
+  var desc = k && (!p && !s && (target = target.prototype), k < 5 && (k > 3 || !p) && __getOwnPropDesc$2(k < 4 ? target : { get [name]() {
     return __privateGet(this, extra);
   }, set [name](x) {
     return __privateSet(this, extra, x);
@@ -11357,7 +11683,7 @@ var __decorateElement = (array, flags, name, decorators, target, extra) => {
     else if (typeof it !== "object" || it === null) __typeError("Object expected");
     else __expectFn(fn = it.get) && (desc.get = fn), __expectFn(fn = it.set) && (desc.set = fn), __expectFn(fn = it.init) && initializers.unshift(fn);
   }
-  return k || __decoratorMetadata(array, target), desc && __defProp$1(target, name, desc), p ? k ^ 4 ? extra : desc : target;
+  return k || __decoratorMetadata(array, target), desc && __defProp$2(target, name, desc), p ? k ^ 4 ? extra : desc : target;
 };
 var __accessCheck = (obj, member, msg) => member.has(obj) || __typeError("Cannot " + msg);
 var __privateIn = (member, obj) => Object(obj) !== obj ? __typeError('Cannot use the "in" operator on this value') : member.has(obj);
@@ -11452,14 +11778,14 @@ NteParallaxBg = __decorateElement(_init, 0, "NteParallaxBg", _NteParallaxBg_deco
 NteParallaxBg.styles = [r(style$1), r(resetStyle)];
 __runInitializers(_init, 1, NteParallaxBg);
 const style = "/* The ShadowDOM Styles - defined inline in the component via css`` tag */\n:host {\n  display: block;\n  position: fixed;\n  bottom: 1rem;\n  left: 1rem;\n  z-index: 9999;\n}\n\n.switcher {\n  display: flex;\n  align-items: center;\n  gap: 0.5rem;\n  background: #fff;\n  border: 1px solid #e0e0e0;\n  border-radius: 8px;\n  padding: 0.375rem 0.625rem;\n  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);\n  font-family: system-ui, -apple-system, sans-serif;\n  font-size: 0.8125rem;\n}\n\n.label {\n  color: #666;\n  user-select: none;\n  white-space: nowrap;\n}\n\nselect {\n  appearance: none;\n  -webkit-appearance: none;\n  background: #f5f5f5 url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23666'/%3E%3C/svg%3E\") no-repeat right 0.5rem center;\n  border: 1px solid #ddd;\n  border-radius: 4px;\n  padding: 0.25rem 1.5rem 0.25rem 0.5rem;\n  font-size: 0.8125rem;\n  font-family: inherit;\n  color: #333;\n  cursor: pointer;\n  min-width: 100px;\n  outline: none;\n  transition: border-color 0.15s ease;\n}\n\nselect:hover {\n  border-color: #bbb;\n}\n\nselect:focus {\n  border-color: #888;\n}";
-var __defProp = Object.defineProperty;
-var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
-var __decorateClass = (decorators, target, key, kind) => {
-  var result = kind > 1 ? void 0 : kind ? __getOwnPropDesc(target, key) : target;
+var __defProp$1 = Object.defineProperty;
+var __getOwnPropDesc$1 = Object.getOwnPropertyDescriptor;
+var __decorateClass$1 = (decorators, target, key, kind) => {
+  var result = kind > 1 ? void 0 : kind ? __getOwnPropDesc$1(target, key) : target;
   for (var i2 = decorators.length - 1, decorator; i2 >= 0; i2--)
     if (decorator = decorators[i2])
       result = (kind ? decorator(target, key, result) : decorator(result)) || result;
-  if (kind && result) __defProp(target, key, result);
+  if (kind && result) __defProp$1(target, key, result);
   return result;
 };
 let NteThemeSwitcherElement = class extends i {
@@ -11486,14 +11812,14 @@ let NteThemeSwitcherElement = class extends i {
   }
   /** Jeder nicht leere data-*-Wert definiert eine eigene Gruppe mit vollständigen Klassennamen. */
   _readGroups() {
-    const groups = this.getAttributeNames().filter((name) => name.startsWith("data-") && name.length > 5).map((attribute) => ({
+    const groups2 = this.getAttributeNames().filter((name) => name.startsWith("data-") && name.length > 5).map((attribute) => ({
       name: attribute.slice(5),
       prefix: attribute.slice(5) + "-",
       options: this._parseOptions(this.getAttribute(attribute) ?? ""),
       active: "",
       initialClasses: null
     })).filter((group) => group.options.length > 0);
-    if (groups.length > 0) return groups;
+    if (groups2.length > 0) return groups2;
     const options = this._parseOptions(this.themes);
     return options.length > 0 ? [{ name: "theme", prefix: "", options, active: "", initialClasses: null }] : [];
   }
@@ -11579,18 +11905,399 @@ let NteThemeSwitcherElement = class extends i {
   }
 };
 NteThemeSwitcherElement.styles = [r(style), r(resetStyle)];
-__decorateClass([
+__decorateClass$1([
   n({ type: String })
 ], NteThemeSwitcherElement.prototype, "themes", 2);
-__decorateClass([
+__decorateClass$1([
   n({ type: String, reflect: true })
 ], NteThemeSwitcherElement.prototype, "target", 2);
-__decorateClass([
+__decorateClass$1([
   r$1()
 ], NteThemeSwitcherElement.prototype, "_groups", 2);
-NteThemeSwitcherElement = __decorateClass([
+NteThemeSwitcherElement = __decorateClass$1([
   t("nte-theme-switcher")
 ], NteThemeSwitcherElement);
+function elementKey(element) {
+  const path = [];
+  let node = element;
+  while (node && !node.id && node !== document.body) {
+    let index = 1;
+    let sibling = node.previousElementSibling;
+    while (sibling) {
+      if (sibling.localName === node.localName) index++;
+      sibling = sibling.previousElementSibling;
+    }
+    path.unshift(node.localName + ":" + index);
+    node = node.parentElement;
+  }
+  return path.join("/") + "#" + (node?.id ?? "");
+}
+function resolveElement(key) {
+  const separator = key.indexOf("#");
+  if (separator < 0) return null;
+  const id = key.slice(separator + 1);
+  const path = key.slice(0, separator);
+  let node = id ? document.getElementById(id) : document.body;
+  if (path) {
+    for (const step of path.split("/")) {
+      if (!node) return null;
+      const [tag, index] = step.split(":");
+      node = Array.from(node.children).filter((child) => child.localName === tag)[Number(index) - 1];
+    }
+  }
+  return node instanceof HTMLElement && elementKey(node) === key ? node : null;
+}
+class ElementStyleUrl {
+  constructor() {
+    this.parameter = "nte-styles";
+    this.entries = /* @__PURE__ */ new Map();
+  }
+  // Nur vollständig geformte Einträge übernehmen. Die Komponente prüft die erlaubten Optionen.
+  read() {
+    this.entries.clear();
+    const raw = new URL(location.href).searchParams.get(this.parameter);
+    if (!raw) return;
+    let data;
+    try {
+      data = JSON.parse(raw);
+    } catch {
+      return;
+    }
+    if (!data || typeof data !== "object") return;
+    for (const [key, entry] of Object.entries(data)) {
+      if (!entry || typeof entry !== "object") continue;
+      const { style: style2, modifiers, variables } = entry;
+      if (style2 !== void 0 && typeof style2 !== "string") continue;
+      if (!Array.isArray(modifiers) || !modifiers.every((name) => typeof name === "string")) continue;
+      if (!variables || typeof variables !== "object" || Array.isArray(variables)) continue;
+      if (!Object.values(variables).every((value) => typeof value === "string")) continue;
+      this.entries.set(key, { style: style2, modifiers, variables });
+    }
+  }
+  // Eltern zuerst anwenden, da ihr Style die Discovery der Kinder beeinflussen kann.
+  restore(apply) {
+    this.disconnect();
+    this.read();
+    const pending = new Set(this.entries.keys());
+    const restoreAvailable = () => {
+      const targets = /* @__PURE__ */ new Map();
+      for (const key of pending) {
+        const element = resolveElement(key);
+        if (element) targets.set(element, key);
+      }
+      const ordered = Array.from(targets).sort(([a], [b2]) => a.compareDocumentPosition(b2) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1);
+      for (const [element, key] of ordered) {
+        const entry = this.entries.get(key);
+        if (entry && apply(element, entry)) pending.delete(key);
+      }
+      if (!pending.size) this.disconnect();
+    };
+    restoreAvailable();
+    if (pending.size) {
+      this.observer = new MutationObserver(restoreAvailable);
+      this.observer.observe(document.body, {
+        subtree: true,
+        childList: true,
+        attributes: true,
+        attributeFilter: ["class", "id"]
+      });
+    }
+  }
+  // Kein separater Zurück-Schritt pro Tastendruck. Andere Instanzen bleiben erhalten.
+  save(element, style2, modifiers, variable) {
+    const key = elementKey(element);
+    const variables = this.entries.get(key)?.variables ?? {};
+    if (variable) variables[variable] = element.style.getPropertyValue(variable);
+    this.entries.set(key, { style: style2, modifiers, variables });
+    const url = new URL(location.href);
+    url.searchParams.set(this.parameter, JSON.stringify(Object.fromEntries(this.entries)));
+    history.replaceState(history.state, "", url);
+  }
+  // Der Reload stellt auch ursprüngliche Inline-Werte und entfernte Klassen wieder her.
+  reset() {
+    const url = new URL(location.href);
+    if (!url.searchParams.has(this.parameter)) return;
+    url.searchParams.delete(this.parameter);
+    location.replace(url.href);
+  }
+  // Keine Beobachtung nach dem Entfernen des Stylers.
+  disconnect() {
+    this.observer?.disconnect();
+    this.observer = void 0;
+  }
+}
+var __defProp = Object.defineProperty;
+var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+var __decorateClass = (decorators, target, key, kind) => {
+  var result = kind > 1 ? void 0 : kind ? __getOwnPropDesc(target, key) : target;
+  for (var i2 = decorators.length - 1, decorator; i2 >= 0; i2--)
+    if (decorator = decorators[i2])
+      result = (kind ? decorator(target, key, result) : decorator(result)) || result;
+  if (kind && result) __defProp(target, key, result);
+  return result;
+};
+let NteElementStyler = class extends i {
+  constructor() {
+    super(...arguments);
+    this.modifierKey = "Control";
+    this.url = new ElementStyleUrl();
+    this.onKeyDown = (event) => {
+      if (event.key === "Escape") this.clearSelection();
+    };
+    this.pick = (event) => {
+      if (!this.discover || !event.getModifierState(this.modifierKey)) return;
+      const path = event.composedPath();
+      if (path.includes(this)) return;
+      const matches = path.filter((node) => node instanceof HTMLElement && !!this.discover?.(node));
+      const first = matches[0];
+      if (!first) {
+        this.clearSelection();
+        return;
+      }
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      const index = first === this.firstMatch && this.selected ? matches.indexOf(this.selected) + 1 : 0;
+      this.clearSelection();
+      this.firstMatch = first;
+      this.selected = matches[index] ?? first;
+      const frame = { outline: "3px solid Highlight", outlineOffset: "-3px" };
+      this.highlight = this.selected.animate([frame, frame], { duration: 1, fill: "forwards" });
+    };
+  }
+  // Vor Link-Navigation und Click-Handlern der Seite auswählen.
+  async connectedCallback() {
+    super.connectedCallback();
+    document.addEventListener("click", this.pick, true);
+    document.addEventListener("keydown", this.onKeyDown);
+    await this.updateComplete;
+    if (!this.isConnected) return;
+    if (!this.discover && window.elementStylerLoader) {
+      const discover = await this.loadDiscovery(window.elementStylerLoader());
+      this.discover ??= discover;
+    }
+    if (this.isConnected && this.discover) {
+      this.url.restore((element, entry) => this.restoreElement(element, entry));
+    }
+  }
+  // Alle Definitionen müssen vor der Wiederherstellung verfügbar sein.
+  async loadDiscovery(imports) {
+    const loaders = Object.values(imports);
+    const modules = await Promise.all(loaders.map((load) => load()));
+    return (element) => {
+      for (const module of modules) {
+        const definition = module.default(element);
+        if (definition) return definition;
+      }
+      return void 0;
+    };
+  }
+  // Beim Entfernen des Stylers auch den Rahmen im Dokument aufheben.
+  disconnectedCallback() {
+    document.removeEventListener("click", this.pick, true);
+    document.removeEventListener("keydown", this.onKeyDown);
+    this.url.disconnect();
+    this.clearSelection();
+    super.disconnectedCallback();
+  }
+  // Die Animation hinterlässt keine Inline-Styles und folgt Layoutänderungen automatisch.
+  clearSelection() {
+    this.highlight?.cancel();
+    this.highlight = void 0;
+    this.firstMatch = this.selected = void 0;
+  }
+  // Die URL darf nur deklarierte Styles, Modifier und CSS-Variablen beeinflussen.
+  restoreElement(element, entry) {
+    const definition = this.discover?.(element);
+    if (!definition) return false;
+    if (entry.style) {
+      if (!definition.styles || !Object.hasOwn(definition.styles, entry.style)) return true;
+      this.changeStyle(element, definition, entry.style);
+    }
+    const current = this.discover?.(element) ?? definition;
+    const { modifiers } = this.options(element, current);
+    for (const name of modifiers) element.classList.toggle(name, entry.modifiers.includes(name));
+    const styles = current.styles ?? {};
+    for (const option of [current, ...Object.values(styles)]) {
+      for (const name of option.variables ?? []) {
+        const value = entry.variables[name];
+        if (typeof value !== "string" || /[\\;{}"']|url\s*\(/i.test(value)) continue;
+        element.style.setProperty(name, value);
+      }
+    }
+    return true;
+  }
+  // Nur die aktive Auswahl speichern. Fehlende Modifier sind ausdrücklich abgewählt.
+  saveElement(element, variable) {
+    const definition = this.discover?.(element);
+    if (!definition) return;
+    const { active, modifiers } = this.options(element, definition);
+    const style2 = active && Object.hasOwn(definition.styles ?? {}, active) ? active : void 0;
+    this.url.save(element, style2, modifiers.filter((name) => element.classList.contains(name)), variable);
+  }
+  // Nur Modifier entfernen, die beim Wechsel ihre Gültigkeit verlieren.
+  changeStyle(element, definition, value) {
+    const classes = element.classList;
+    const styles = definition.styles ?? {};
+    if (!Object.hasOwn(styles, value)) return;
+    const previous = Object.entries(styles).flatMap(([name, options]) => classes.contains(name) ? options?.modifiers ?? [] : []);
+    classes.remove(...Array.from(classes).filter((name) => name.startsWith("style-")));
+    classes.add(value);
+    const valid = this.options(element, this.discover?.(element) ?? definition);
+    classes.remove(...previous.filter((name) => !valid.modifiers.includes(name)));
+    this.requestUpdate();
+  }
+  // Die aktuelle Klasse entscheidet über zusätzliche Eingabefelder.
+  options(element, definition) {
+    const active = Array.from(element.classList).find((name) => name.startsWith("style-"));
+    const style2 = active ? definition.styles?.[active] : void 0;
+    return {
+      active,
+      modifiers: [.../* @__PURE__ */ new Set([...definition.modifiers ?? [], ...style2?.modifiers ?? []])],
+      variables: [.../* @__PURE__ */ new Set([...definition.variables ?? [], ...style2?.variables ?? []])]
+    };
+  }
+  // Bevorzugt eine ID oder einen eindeutigen Style. Gleiche Geschwister nach Position trennen.
+  cssSelector(element) {
+    if (element.id) return "#" + CSS.escape(element.id);
+    const tag = CSS.escape(element.localName);
+    const style2 = Array.from(element.classList).find((name) => name.startsWith("style-")) ?? element.classList.item(0);
+    const selector = style2 ? tag + "." + CSS.escape(style2) : tag;
+    const root = element.getRootNode();
+    if (root.querySelectorAll(selector).length === 1) return selector;
+    let path = "";
+    for (let node = element; node; node = node.parentElement) {
+      if (node.id) return "#" + CSS.escape(node.id) + " > " + path;
+      const { localName } = node;
+      const name = CSS.escape(localName);
+      const siblings = node.parentElement?.children ?? root.children;
+      const peers = Array.from(siblings).filter((child) => child.localName === localName);
+      const position = peers.length > 1 ? ":nth-of-type(" + (peers.indexOf(node) + 1) + ")" : "";
+      path = name + position + (path ? " > " + path : "");
+      if (root.querySelectorAll(path).length === 1) return path;
+    }
+    return path;
+  }
+  // Nur explizite Inline-Werte der aktiven Optionen übernehmen, keine geerbten Defaults.
+  cssText(element, variables) {
+    const declarations = [];
+    for (const name of variables) {
+      const value = element.style.getPropertyValue(name).trim();
+      if (!value) continue;
+      const priority = element.style.getPropertyPriority(name) ? " !important" : "";
+      declarations.push("  " + name + ": " + value + priority + ";");
+    }
+    if (!declarations.length) return "";
+    return [this.cssSelector(element) + " {", ...declarations, "}"].join("\n");
+  }
+  // Die vollständige Klassenliste als HTML-Attribut kopierbar machen.
+  classAttribute(element) {
+    const classes = Array.from(element.classList).join(" ").replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;");
+    return 'class="' + classes + '"';
+  }
+  // Klick und Tastaturfokus markieren den gesamten Quelltext.
+  selectSource(event) {
+    event.currentTarget.select();
+  }
+  // Ein leeres Feld entfernt den Override. Der berechnete Wert bleibt als Hinweis sichtbar.
+  renderControls(element, definition) {
+    const { active, modifiers, variables } = this.options(element, definition);
+    const names = Object.keys(definition.styles ?? {});
+    const computed = getComputedStyle(element);
+    return b`
+      <section part="panel">
+        <header>${definition.label}
+          <button type="button" aria-label="Schließen" @click=${this.clearSelection}>×</button>
+        </header>
+        ${names.length ? b`
+          <label>Style
+            <select part="style" @change=${(event) => {
+      this.changeStyle(element, definition, event.target.value);
+      this.saveElement(element);
+    }}>
+              ${!active || !names.includes(active) ? b`<option disabled selected>${active ?? "–"}</option>` : A}
+              ${names.map((name) => b`<option ?selected=${name === active}>${name}</option>`)}
+            </select>
+          </label>` : A}
+        ${modifiers.map((name) => b`
+          <label>
+            <input part="modifier" type="checkbox" .checked=${l(element.classList.contains(name))}
+              @change=${(event) => {
+      element.classList.toggle(name, event.target.checked);
+      this.saveElement(element);
+      this.requestUpdate();
+    }}>
+            ${name}
+          </label>`)}
+        <input part="class-source" type="text" readonly aria-label="HTML-Klassen"
+          .value=${this.classAttribute(element)}
+          @focus=${this.selectSource} @click=${this.selectSource}>
+        ${variables.map((name) => b`
+          <label>${name}
+            <input part="variable" type="text" .value=${l(element.style.getPropertyValue(name))}
+              placeholder=${computed.getPropertyValue(name).trim()}
+              @input=${(event) => {
+      const value = event.target.value.trim();
+      if (value) element.style.setProperty(name, value);
+      else element.style.removeProperty(name);
+      this.saveElement(element, name);
+      const output = this.renderRoot.querySelector("[part=css-source]");
+      if (output) output.value = this.cssText(element, variables);
+    }}>
+          </label>`)}
+        <textarea part="css-source" readonly rows="5" spellcheck="false" aria-label="CSS"
+          placeholder="Keine CSS-Variablen gesetzt"
+          .value=${l(this.cssText(element, variables))}
+          @focus=${this.selectSource} @click=${this.selectSource}></textarea>
+        <button type="button" part="reset" @click=${() => this.url.reset()}>
+          Alle Elemente zurücksetzen
+        </button>
+      </section>
+    `;
+  }
+  // Bei jeder Änderung auch zustandsabhängige Definitionen neu auswerten.
+  render() {
+    super.render();
+    const element = this.selected;
+    const definition = element && this.discover?.(element);
+    return b`
+      ${element && definition ? this.renderControls(element, definition) : A}
+      <slot NO-DEFAULT-SLOT></slot>
+    `;
+  }
+};
+NteElementStyler.styles = [r(resetStyle), i$2`
+    :host { position: fixed; top: 1rem; right: 1rem; z-index: 9999; }
+    [part=panel] {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: .5rem;
+      width: min(22rem, 100vw - 2rem);
+      max-height: 65vh;
+      overflow: auto;
+      box-sizing: border-box;
+      padding: .75rem;
+      background: Canvas;
+      color: CanvasText;
+      font: .875rem system-ui;
+    }
+    header, label { display: flex; align-items: center; gap: .5rem; }
+    header { justify-content: space-between; }
+    input[type=text], select { min-width: 0; flex: 1; }
+    [readonly] { box-sizing: border-box; width: 100%; font: .8125rem monospace; }
+    textarea { resize: vertical; white-space: pre; overflow: auto; }
+  `];
+__decorateClass([
+  n({ attribute: false })
+], NteElementStyler.prototype, "discover", 2);
+__decorateClass([
+  n({ attribute: "modifier-key" })
+], NteElementStyler.prototype, "modifierKey", 2);
+__decorateClass([
+  r$1()
+], NteElementStyler.prototype, "selected", 2);
+NteElementStyler = __decorateClass([
+  t("nte-element-styler")
+], NteElementStyler);
 function showFormmailerProgress() {
   let stopped = false;
   void Feedback.loading({ title: "Bitte warten...", message: "Die Übertragung wird gestartet" });
@@ -11636,7 +12343,7 @@ registerFormPreset({
     try {
       cancelProgress = showFormmailerProgress();
       await sleep$2(2e3);
-      const api = new i$3(window.micx_subscription, window.micx_endpoint);
+      const api = new r$2(window.micx_subscription, window.micx_endpoint);
       await api.sendData(formContext.value);
       cancelProgress?.();
       formContext.getElements().forEach((element) => element.setAttribute("disabled", "true"));
@@ -11663,4 +12370,5 @@ registerFormPreset({
     }
   }
 });
+window.elementStylerLoader = () => /* @__PURE__ */ Object.assign({ "../../theme/elements/hero-button-bar/hero-button-bar.styler.ts": () => __vitePreload(() => import("./assets/hero-button-bar.styler-B7XMo7QR.js"), true ? [] : void 0), "../../theme/elements/nte-card/nte-card.styler.ts": () => __vitePreload(() => import("./assets/nte-card.styler-C-ik2pmx.js"), true ? [] : void 0), "../../theme/elements/nte-navbar/nte-navbar.styler.ts": () => __vitePreload(() => import("./assets/nte-navbar.styler-ChctsGWf.js"), true ? [] : void 0), "../../theme/elements/ntl-2col/ntl-2col.styler.ts": () => __vitePreload(() => import("./assets/ntl-2col.styler-eCOu7U6L.js"), true ? [] : void 0), "../../theme/elements/ntl-card-row/ntl-card-row.styler.ts": () => __vitePreload(() => import("./assets/ntl-card-row.styler-CMgVOd01.js"), true ? [] : void 0), "../../theme/elements/ntl-hero/classes/hero-box.styler.ts": () => __vitePreload(() => import("./assets/hero-box.styler-DD8Skw2S.js"), true ? [] : void 0), "../../theme/elements/ntl-hero/ntl-hero.styler.ts": () => __vitePreload(() => import("./assets/ntl-hero.styler-DKWrerVL.js"), true ? [] : void 0) });
 //# sourceMappingURL=leuffen-tjs2.js.map

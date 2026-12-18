@@ -1,0 +1,27 @@
+{% assign breadcrumb_root = demo_navigation_root | prepend: '/' | replace: '//', '/' %}
+{% assign root_prefix = breadcrumb_root | append: '/' %}
+{% assign breadcrumb_segments = page.url | split: '/' %}
+{% assign breadcrumb_path = '' %}
+<header id="header" class="container-fluid:lg:container px-0 py-4">
+  <nav class="border rounded px-3 py-2" aria-label="Brotkrümelnavigation">
+    <a href="{{ brand_url | escape }}">Startseite</a>
+    {% for segment in breadcrumb_segments %}
+      {% if segment == empty or forloop.last %}{% continue %}{% endif %}
+      {% assign breadcrumb_path = breadcrumb_path | append: '/' | append: segment %}
+      {% assign breadcrumb_prefix = breadcrumb_path | append: '/' %}
+      {% assign prefix_at_root = breadcrumb_prefix | slice: 0, root_prefix.size %}
+      {% if breadcrumb_path == breadcrumb_root or breadcrumb_root != '/' and prefix_at_root != root_prefix %}{% continue %}{% endif %}
+      {% assign breadcrumb_html = breadcrumb_path | append: '.html' %}
+      {% assign breadcrumb_index = breadcrumb_prefix | append: 'index.html' %}
+      {% assign breadcrumb_parent = site.pages | where: 'url', breadcrumb_html | first %}
+      {% unless breadcrumb_parent %}{% assign breadcrumb_parent = site.pages | where: 'url', breadcrumb_prefix | first %}{% endunless %}
+      {% unless breadcrumb_parent %}{% assign breadcrumb_parent = site.pages | where: 'url', breadcrumb_index | first %}{% endunless %}
+      {% if breadcrumb_parent %}
+        <span aria-hidden="true"> / </span>
+        <a href="{{ breadcrumb_parent.url | relative_url | escape }}">{{ breadcrumb_parent.nav_title | default: breadcrumb_parent.short_title | default: breadcrumb_parent.title | escape }}</a>
+      {% endif %}
+    {% endfor %}
+    <span aria-hidden="true"> / </span>
+    <span aria-current="page">{{ page.nav_title | default: page.short_title | default: page.title | escape }}</span>
+  </nav>
+</header>

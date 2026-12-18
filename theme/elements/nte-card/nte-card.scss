@@ -2,3 +2,18 @@
 
 // Registriert die Baseline für eigenständige Cards im gemeinsamen Theme-Layer.
 @include default.style-default();
+
+// Der Host clippt seinen Inhalt, deshalb muss die gesamte Card skalieren.
+nte-card:has(> a[slot="link"][href], > [slot="link"] a[href]) {
+  &:is(:hover, :focus-within) {
+    filter: brightness(0.98) drop-shadow(0 4px 8px rgb(0 0 0 / 12%));
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition: filter 180ms ease, transform 180ms ease;
+
+    &:is(:hover, :focus-within) {
+      transform: scale(1.015);
+    }
+  }
+}

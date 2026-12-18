@@ -21,7 +21,10 @@ shiller:
 {: layout="2;ntl-hero.with-box-overlay"}
 
 ![](https://cdn.leuffen.de//leu-stock/v2/212/125-58_gfedcba/AdobeStock_437404171.webp)
-{: slot="bg"}
+![](https://cdn.leuffen.de//leu-stock/v2/365/c_gfedcba/AdobeStock_1353436823.webp)
+![](https://cdn.leuffen.de//leu-stock/v2/255/233-139_gfedcba/AdobeStock_288652571.webp)
+![](https://cdn.leuffen.de//leu-stock/v2/31/c_gfedcba/AdobeStock_114414482.webp)
+{: layout="nte-image" slot="bg"}
 
 ---
 {: layout="2.5;.hero-box"}
@@ -36,9 +39,10 @@ shiller:
 [<nte-icon class="bi bi-calendar-plus-fill" aria-hidden="true"></nte-icon> <span>Jetzt <strong>Termin</strong> vereinbaren</span>](/misc/termin-redirect.html){: .btn .btn-primary}
 [<nte-icon class="bi bi-people-fill" aria-hidden="true"></nte-icon> <span><strong>Infos für Zuweiser</strong></span>](/services/online-zuweiser.html){: .btn .btn-primary}
 
-[<nte-icon class="bi bi-card-heading" aria-hidden="true"></nte-icon> <span><strong>Rezept</strong> online anfragen</span>](/services/online-rezept.html){: .btn .btn-primary}
-[<nte-icon class="bi bi-box-arrow-up-right" aria-hidden="true"></nte-icon> <span><strong>Überweisung</strong> an Facharzt</span>](/services/online-ueberweisung.html){: .btn .btn-primary}
-[<nte-icon class="bi bi-camera-video-fill" aria-hidden="true"></nte-icon> <span><strong>Videosprechstunde</strong></span>](/services/online-videosprechstunde.html){: .btn .btn-primary}
+[<nte-icon class="bi bi-card-heading" aria-hidden="true"></nte-icon> <span><strong>Rezept</strong> online anfragen</span>](/services/online-rezept.html){: .btn .btn-outline-primary}
+[<nte-icon class="bi bi-box-arrow-up-right" aria-hidden="true"></nte-icon> <span><strong>Überweisung</strong> an Facharzt</span>](/services/online-ueberweisung.html){: .btn .btn-outline-primary}
+
+[<nte-icon class="bi bi-camera-video-fill" aria-hidden="true"></nte-icon> <span><strong>Videosprechstunde</strong></span>](/services/online-videosprechstunde.html){: .btn .btn-outline-primary}
 
 
 
@@ -113,11 +117,17 @@ Coronaimpfung ab sofort nach Terminvereinbarung
 
 Wir bieten eine umfassende Vorsorgeuntersuchung an, um Krankheiten frühzeitig zu erkennen und zu behandeln.
 
+[Unsere Leistungen](/themes/medic/leistungen.html)
+{: slot="link"}
+
 ### Diagnostik
 
 ![](https://cdn.leuffen.de//leu-stock/v2/22/460-307_gfedcba/AdobeStock_484261570.webp)
 
 Unsere Praxis ist mit modernsten Diagnosegeräten ausgestattet, um eine genaue und schnelle Diagnose zu gewährleisten.
+
+[Unsere Leistungen](/themes/medic/leistungen.html)
+{: slot="link"}
 
 ### Therapie
 
@@ -125,12 +135,15 @@ Unsere Praxis ist mit modernsten Diagnosegeräten ausgestattet, um eine genaue u
 
 Wir bieten eine breite Palette von Therapien an, um eine effektive Behandlung zu gewährleisten.
 
+[Unsere Leistungen](/themes/medic/leistungen.html)
+{: slot="link"}
+
+
 ---
 {: layout="2;.container"}
 
 
-[Unsere Leistungen](/themes/medic/leistungen.html){: .btn .btn-primary .btn-lg}
-{: .text-center}
+
 
 
 

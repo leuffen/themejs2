@@ -5,7 +5,7 @@ order: 50
 short_title: Orthopädie
 title: Orthopädie
 layout_override:
-  header: none
+  header: breadcrumbs
 ---
 
 # Schwerpunkte & Leistungen

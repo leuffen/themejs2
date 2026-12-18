@@ -6,6 +6,8 @@ short_title: Leistungen
 submenu_title: Übersicht
 title: Leistungen
 description: Fünf Beispiele für Leistungsseiten im Medic-Theme.
+layout_override:
+  header: breadcrumbs
 ---
 
 ## Leistungsseiten im Vergleich

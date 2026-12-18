@@ -16,8 +16,18 @@
     );
     @include cardRow.with-item-separators($separator-color: var(--nt-border));
 
+    // Der Desktop-Trenner darf nicht an der Clipping-Kante der Card liegen.
+    &[mode='desktop'] > nte-card:not(:last-child) {
+      border-inline-end: var(--item-separator-width) solid var(--item-separator-color);
+    }
+
+    &[mode='desktop'] > nte-card:not(:last-child)::after {
+      content: none;
+    }
+
     // Die Fläche folgt dem vorhandenen Container und erzeugt keinen 100vw-Überlauf.
     background: var(--nt-surface-raised);
+    border-block-end: 3px solid var(--nt-accent);
     color: var(--nt-text);
 
     &::part(header) {

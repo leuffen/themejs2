@@ -70,7 +70,7 @@ let n$3 = class n {
     return this.cssText;
   }
 };
-const r$4 = (t2) => new n$3("string" == typeof t2 ? t2 : t2 + "", void 0, s$2), i$6 = (t2, ...e4) => {
+const r$6 = (t2) => new n$3("string" == typeof t2 ? t2 : t2 + "", void 0, s$2), i$5 = (t2, ...e4) => {
   const o2 = 1 === t2.length ? t2[0] : e4.reduce((e5, s2, o3) => e5 + ((t3) => {
     if (true === t3._$cssResult$) return t3.cssText;
     if ("number" == typeof t3) return t3;
@@ -86,12 +86,12 @@ const r$4 = (t2) => new n$3("string" == typeof t2 ? t2 : t2 + "", void 0, s$2), 
 }, c$2 = e$6 ? (t2) => t2 : (t2) => t2 instanceof CSSStyleSheet ? ((t3) => {
   let e4 = "";
   for (const s2 of t3.cssRules) e4 += s2.cssText;
-  return r$4(e4);
+  return r$6(e4);
 })(t2) : t2;
-const { is: i$5, defineProperty: e$5, getOwnPropertyDescriptor: h$2, getOwnPropertyNames: r$3, getOwnPropertySymbols: o$6, getPrototypeOf: n$2 } = Object, a$1 = globalThis, c$1 = a$1.trustedTypes, l$1 = c$1 ? c$1.emptyScript : "", p$3 = a$1.reactiveElementPolyfillSupport, d$1 = (t2, s2) => t2, u$2 = { toAttribute(t2, s2) {
+const { is: i$4, defineProperty: e$5, getOwnPropertyDescriptor: h$2, getOwnPropertyNames: r$5, getOwnPropertySymbols: o$6, getPrototypeOf: n$2 } = Object, a$1 = globalThis, c$1 = a$1.trustedTypes, l$3 = c$1 ? c$1.emptyScript : "", p$3 = a$1.reactiveElementPolyfillSupport, d$1 = (t2, s2) => t2, u$1 = { toAttribute(t2, s2) {
   switch (s2) {
     case Boolean:
-      t2 = t2 ? l$1 : null;
+      t2 = t2 ? l$3 : null;
       break;
     case Object:
     case Array:
@@ -116,9 +116,9 @@ const { is: i$5, defineProperty: e$5, getOwnPropertyDescriptor: h$2, getOwnPrope
       }
   }
   return i4;
-} }, f$1 = (t2, s2) => !i$5(t2, s2), b$1 = { attribute: true, type: String, converter: u$2, reflect: false, useDefault: false, hasChanged: f$1 };
+} }, f$2 = (t2, s2) => !i$4(t2, s2), b$1 = { attribute: true, type: String, converter: u$1, reflect: false, useDefault: false, hasChanged: f$2 };
 Symbol.metadata ??= /* @__PURE__ */ Symbol("metadata"), a$1.litPropertyMetadata ??= /* @__PURE__ */ new WeakMap();
-let y$2 = class y extends HTMLElement {
+let y$1 = class y extends HTMLElement {
   static addInitializer(t2) {
     this._$Ei(), (this.l ??= []).push(t2);
   }
@@ -153,7 +153,7 @@ let y$2 = class y extends HTMLElement {
   static finalize() {
     if (this.hasOwnProperty(d$1("finalized"))) return;
     if (this.finalized = true, this._$Ei(), this.hasOwnProperty(d$1("properties"))) {
-      const t3 = this.properties, s2 = [...r$3(t3), ...o$6(t3)];
+      const t3 = this.properties, s2 = [...r$5(t3), ...o$6(t3)];
       for (const i4 of s2) this.createProperty(i4, t3[i4]);
     }
     const t2 = this[Symbol.metadata];
@@ -215,14 +215,14 @@ let y$2 = class y extends HTMLElement {
   _$ET(t2, s2) {
     const i4 = this.constructor.elementProperties.get(t2), e4 = this.constructor._$Eu(t2, i4);
     if (void 0 !== e4 && true === i4.reflect) {
-      const h2 = (void 0 !== i4.converter?.toAttribute ? i4.converter : u$2).toAttribute(s2, i4.type);
+      const h2 = (void 0 !== i4.converter?.toAttribute ? i4.converter : u$1).toAttribute(s2, i4.type);
       this._$Em = t2, null == h2 ? this.removeAttribute(e4) : this.setAttribute(e4, h2), this._$Em = null;
     }
   }
   _$AK(t2, s2) {
     const i4 = this.constructor, e4 = i4._$Eh.get(t2);
     if (void 0 !== e4 && this._$Em !== e4) {
-      const t3 = i4.getPropertyOptions(e4), h2 = "function" == typeof t3.converter ? { fromAttribute: t3.converter } : void 0 !== t3.converter?.fromAttribute ? t3.converter : u$2;
+      const t3 = i4.getPropertyOptions(e4), h2 = "function" == typeof t3.converter ? { fromAttribute: t3.converter } : void 0 !== t3.converter?.fromAttribute ? t3.converter : u$1;
       this._$Em = e4;
       const r2 = h2.fromAttribute(s2, t3.type);
       this[e4] = r2 ?? this._$Ej?.get(e4) ?? r2, this._$Em = null;
@@ -231,7 +231,7 @@ let y$2 = class y extends HTMLElement {
   requestUpdate(t2, s2, i4, e4 = false, h2) {
     if (void 0 !== t2) {
       const r2 = this.constructor;
-      if (false === e4 && (h2 = this[t2]), i4 ??= r2.getPropertyOptions(t2), !((i4.hasChanged ?? f$1)(h2, s2) || i4.useDefault && i4.reflect && h2 === this._$Ej?.get(t2) && !this.hasAttribute(r2._$Eu(t2, i4)))) return;
+      if (false === e4 && (h2 = this[t2]), i4 ??= r2.getPropertyOptions(t2), !((i4.hasChanged ?? f$2)(h2, s2) || i4.useDefault && i4.reflect && h2 === this._$Ej?.get(t2) && !this.hasAttribute(r2._$Eu(t2, i4)))) return;
       this.C(t2, s2, i4);
     }
     false === this.isUpdatePending && (this._$ES = this._$EP());
@@ -299,11 +299,11 @@ let y$2 = class y extends HTMLElement {
   firstUpdated(t2) {
   }
 };
-y$2.elementStyles = [], y$2.shadowRootOptions = { mode: "open" }, y$2[d$1("elementProperties")] = /* @__PURE__ */ new Map(), y$2[d$1("finalized")] = /* @__PURE__ */ new Map(), p$3?.({ ReactiveElement: y$2 }), (a$1.reactiveElementVersions ??= []).push("2.1.2");
-const t$2 = globalThis, i$4 = (t2) => t2, s$1 = t$2.trustedTypes, e$4 = s$1 ? s$1.createPolicy("lit-html", { createHTML: (t2) => t2 }) : void 0, h$1 = "$lit$", o$5 = `lit$${Math.random().toFixed(9).slice(2)}$`, n$1 = "?" + o$5, r$2 = `<${n$1}>`, l = document, c = () => l.createComment(""), a = (t2) => null === t2 || "object" != typeof t2 && "function" != typeof t2, u$1 = Array.isArray, d = (t2) => u$1(t2) || "function" == typeof t2?.[Symbol.iterator], f = "[ 	\n\f\r]", v$1 = /<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g, _$1 = /-->/g, m$2 = />/g, p$2 = RegExp(`>|${f}(?:([^\\s"'>=/]+)(${f}*=${f}*(?:[^ 	
-\f\r"'\`<>=]|("|')|))|$)`, "g"), g$1 = /'/g, $ = /"/g, y$1 = /^(?:script|style|textarea|title)$/i, x = (t2) => (i4, ...s2) => ({ _$litType$: t2, strings: i4, values: s2 }), b = x(1), E = /* @__PURE__ */ Symbol.for("lit-noChange"), A = /* @__PURE__ */ Symbol.for("lit-nothing"), C = /* @__PURE__ */ new WeakMap(), P = l.createTreeWalker(l, 129);
+y$1.elementStyles = [], y$1.shadowRootOptions = { mode: "open" }, y$1[d$1("elementProperties")] = /* @__PURE__ */ new Map(), y$1[d$1("finalized")] = /* @__PURE__ */ new Map(), p$3?.({ ReactiveElement: y$1 }), (a$1.reactiveElementVersions ??= []).push("2.1.2");
+const t$2 = globalThis, i$3 = (t2) => t2, s$1 = t$2.trustedTypes, e$4 = s$1 ? s$1.createPolicy("lit-html", { createHTML: (t2) => t2 }) : void 0, h$1 = "$lit$", o$5 = `lit$${Math.random().toFixed(9).slice(2)}$`, n$1 = "?" + o$5, r$4 = `<${n$1}>`, l$2 = document, c = () => l$2.createComment(""), a = (t2) => null === t2 || "object" != typeof t2 && "function" != typeof t2, u = Array.isArray, d = (t2) => u(t2) || "function" == typeof t2?.[Symbol.iterator], f$1 = "[ 	\n\f\r]", v$1 = /<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g, _$1 = /-->/g, m$2 = />/g, p$2 = RegExp(`>|${f$1}(?:([^\\s"'>=/]+)(${f$1}*=${f$1}*(?:[^ 	
+\f\r"'\`<>=]|("|')|))|$)`, "g"), g$1 = /'/g, $ = /"/g, y2 = /^(?:script|style|textarea|title)$/i, x = (t2) => (i4, ...s2) => ({ _$litType$: t2, strings: i4, values: s2 }), b = x(1), E = /* @__PURE__ */ Symbol.for("lit-noChange"), A = /* @__PURE__ */ Symbol.for("lit-nothing"), C = /* @__PURE__ */ new WeakMap(), P = l$2.createTreeWalker(l$2, 129);
 function V(t2, i4) {
-  if (!u$1(t2) || !t2.hasOwnProperty("raw")) throw Error("invalid template strings array");
+  if (!u(t2) || !t2.hasOwnProperty("raw")) throw Error("invalid template strings array");
   return void 0 !== e$4 ? e$4.createHTML(i4) : i4;
 }
 const N = (t2, i4) => {
@@ -312,9 +312,9 @@ const N = (t2, i4) => {
   for (let i5 = 0; i5 < s2; i5++) {
     const s3 = t2[i5];
     let a2, u2, d2 = -1, f2 = 0;
-    for (; f2 < s3.length && (c2.lastIndex = f2, u2 = c2.exec(s3), null !== u2); ) f2 = c2.lastIndex, c2 === v$1 ? "!--" === u2[1] ? c2 = _$1 : void 0 !== u2[1] ? c2 = m$2 : void 0 !== u2[2] ? (y$1.test(u2[2]) && (n3 = RegExp("</" + u2[2], "g")), c2 = p$2) : void 0 !== u2[3] && (c2 = p$2) : c2 === p$2 ? ">" === u2[0] ? (c2 = n3 ?? v$1, d2 = -1) : void 0 === u2[1] ? d2 = -2 : (d2 = c2.lastIndex - u2[2].length, a2 = u2[1], c2 = void 0 === u2[3] ? p$2 : '"' === u2[3] ? $ : g$1) : c2 === $ || c2 === g$1 ? c2 = p$2 : c2 === _$1 || c2 === m$2 ? c2 = v$1 : (c2 = p$2, n3 = void 0);
+    for (; f2 < s3.length && (c2.lastIndex = f2, u2 = c2.exec(s3), null !== u2); ) f2 = c2.lastIndex, c2 === v$1 ? "!--" === u2[1] ? c2 = _$1 : void 0 !== u2[1] ? c2 = m$2 : void 0 !== u2[2] ? (y2.test(u2[2]) && (n3 = RegExp("</" + u2[2], "g")), c2 = p$2) : void 0 !== u2[3] && (c2 = p$2) : c2 === p$2 ? ">" === u2[0] ? (c2 = n3 ?? v$1, d2 = -1) : void 0 === u2[1] ? d2 = -2 : (d2 = c2.lastIndex - u2[2].length, a2 = u2[1], c2 = void 0 === u2[3] ? p$2 : '"' === u2[3] ? $ : g$1) : c2 === $ || c2 === g$1 ? c2 = p$2 : c2 === _$1 || c2 === m$2 ? c2 = v$1 : (c2 = p$2, n3 = void 0);
     const x2 = c2 === p$2 && t2[i5 + 1].startsWith("/>") ? " " : "";
-    l2 += c2 === v$1 ? s3 + r$2 : d2 >= 0 ? (e4.push(a2), s3.slice(0, d2) + h$1 + s3.slice(d2) + o$5 + x2) : s3 + o$5 + (-2 === d2 ? i5 : x2);
+    l2 += c2 === v$1 ? s3 + r$4 : d2 >= 0 ? (e4.push(a2), s3.slice(0, d2) + h$1 + s3.slice(d2) + o$5 + x2) : s3 + o$5 + (-2 === d2 ? i5 : x2);
   }
   return [V(t2, l2 + (t2[s2] || "<?>") + (2 === i4 ? "</svg>" : 3 === i4 ? "</math>" : "")), e4];
 };
@@ -334,7 +334,7 @@ class S {
           const i5 = v2[a2++], s2 = r2.getAttribute(t3).split(o$5), e5 = /([.?@])?(.*)/.exec(i5);
           d2.push({ type: 1, index: l2, name: e5[2], strings: s2, ctor: "." === e5[1] ? I : "?" === e5[1] ? L : "@" === e5[1] ? z : H }), r2.removeAttribute(t3);
         } else t3.startsWith(o$5) && (d2.push({ type: 6, index: l2 }), r2.removeAttribute(t3));
-        if (y$1.test(r2.tagName)) {
+        if (y2.test(r2.tagName)) {
           const t3 = r2.textContent.split(o$5), i5 = t3.length - 1;
           if (i5 > 0) {
             r2.textContent = s$1 ? s$1.emptyScript : "";
@@ -351,7 +351,7 @@ class S {
     }
   }
   static createElement(t2, i4) {
-    const s2 = l.createElement("template");
+    const s2 = l$2.createElement("template");
     return s2.innerHTML = t2, s2;
   }
 }
@@ -372,7 +372,7 @@ class R {
     return this._$AM._$AU;
   }
   u(t2) {
-    const { el: { content: i4 }, parts: s2 } = this._$AD, e4 = (t2?.creationScope ?? l).importNode(i4, true);
+    const { el: { content: i4 }, parts: s2 } = this._$AD, e4 = (t2?.creationScope ?? l$2).importNode(i4, true);
     P.currentNode = e4;
     let h2 = P.nextNode(), o2 = 0, n3 = 0, r2 = s2[0];
     for (; void 0 !== r2; ) {
@@ -382,7 +382,7 @@ class R {
       }
       o2 !== r2?.index && (h2 = P.nextNode(), o2++);
     }
-    return P.currentNode = l, e4;
+    return P.currentNode = l$2, e4;
   }
   p(t2) {
     let i4 = 0;
@@ -417,7 +417,7 @@ class k {
     this._$AH !== t2 && (this._$AR(), this._$AH = this.O(t2));
   }
   _(t2) {
-    this._$AH !== A && a(this._$AH) ? this._$AA.nextSibling.data = t2 : this.T(l.createTextNode(t2)), this._$AH = t2;
+    this._$AH !== A && a(this._$AH) ? this._$AA.nextSibling.data = t2 : this.T(l$2.createTextNode(t2)), this._$AH = t2;
   }
   $(t2) {
     const { values: i4, _$litType$: s2 } = t2, e4 = "number" == typeof s2 ? this._$AC(t2) : (void 0 === s2.el && (s2.el = S.createElement(V(s2.h, s2.h[0]), this.options)), s2);
@@ -432,7 +432,7 @@ class k {
     return void 0 === i4 && C.set(t2.strings, i4 = new S(t2)), i4;
   }
   k(t2) {
-    u$1(this._$AH) || (this._$AH = [], this._$AR());
+    u(this._$AH) || (this._$AH = [], this._$AR());
     const i4 = this._$AH;
     let s2, e4 = 0;
     for (const h2 of t2) e4 === i4.length ? i4.push(s2 = new k(this.O(c()), this.O(c()), this, this.options)) : s2 = i4[e4], s2._$AI(h2), e4++;
@@ -440,8 +440,8 @@ class k {
   }
   _$AR(t2 = this._$AA.nextSibling, s2) {
     for (this._$AP?.(false, true, s2); t2 !== this._$AB; ) {
-      const s3 = i$4(t2).nextSibling;
-      i$4(t2).remove(), t2 = s3;
+      const s3 = i$3(t2).nextSibling;
+      i$3(t2).remove(), t2 = s3;
     }
   }
   setConnected(t2) {
@@ -525,7 +525,7 @@ const D = (t2, i4, s2) => {
   return h2._$AI(t2), h2;
 };
 const s = globalThis;
-let i$3 = class i extends y$2 {
+let i$2 = class i extends y$1 {
   constructor() {
     super(...arguments), this.renderOptions = { host: this }, this._$Do = void 0;
   }
@@ -547,9 +547,9 @@ let i$3 = class i extends y$2 {
     return E;
   }
 };
-i$3._$litElement$ = true, i$3["finalized"] = true, s.litElementHydrateSupport?.({ LitElement: i$3 });
+i$2._$litElement$ = true, i$2["finalized"] = true, s.litElementHydrateSupport?.({ LitElement: i$2 });
 const o$4 = s.litElementPolyfillSupport;
-o$4?.({ LitElement: i$3 });
+o$4?.({ LitElement: i$2 });
 (s.litElementVersions ??= []).push("4.2.2");
 class Debouncer {
   /**
@@ -1361,7 +1361,7 @@ const t$1 = (t2) => (e4, o2) => {
     customElements.define(t2, e4);
   }) : customElements.define(t2, e4);
 };
-const o$3 = { attribute: true, type: String, converter: u$2, reflect: false, hasChanged: f$1 }, r$1 = (t2 = o$3, e4, r2) => {
+const o$3 = { attribute: true, type: String, converter: u$1, reflect: false, hasChanged: f$2 }, r$3 = (t2 = o$3, e4, r2) => {
   const { kind: n3, metadata: i4 } = r2;
   let s2 = globalThis.litPropertyMetadata.get(i4);
   if (void 0 === s2 && globalThis.litPropertyMetadata.set(i4, s2 = /* @__PURE__ */ new Map()), "setter" === n3 && ((t2 = Object.create(t2)).wrapped = true), s2.set(r2.name, t2), "accessor" === n3) {
@@ -1383,12 +1383,12 @@ const o$3 = { attribute: true, type: String, converter: u$2, reflect: false, has
   throw Error("Unsupported decorator location: " + n3);
 };
 function n2(t2) {
-  return (e4, o2) => "object" == typeof o2 ? r$1(t2, e4, o2) : ((t3, e5, o3) => {
+  return (e4, o2) => "object" == typeof o2 ? r$3(t2, e4, o2) : ((t3, e5, o3) => {
     const r2 = e5.hasOwnProperty(o3);
     return e5.constructor.createProperty(o3, t3), r2 ? Object.getOwnPropertyDescriptor(e5, o3) : void 0;
   })(t2, e4, o2);
 }
-function r(r2) {
+function r$2(r2) {
   return n2({ ...r2, state: true, attribute: false });
 }
 const e$3 = (e4, t2, c2) => (c2.configurable = true, c2.enumerable = true, Reflect.decorate && "object" != typeof t2 && Object.defineProperty(e4, t2, c2), c2);
@@ -1410,8 +1410,8 @@ function o$2(o2) {
   };
 }
 const o$1 = (o2) => o2 ?? A;
-const t = { CHILD: 2 }, e$1 = (t2) => (...e4) => ({ _$litDirective$: t2, values: e4 });
-let i$2 = class i2 {
+const t = { ATTRIBUTE: 1, CHILD: 2, PROPERTY: 3, BOOLEAN_ATTRIBUTE: 4 }, e$1 = (t2) => (...e4) => ({ _$litDirective$: t2, values: e4 });
+let i$1 = class i2 {
   constructor(t2) {
   }
   get _$AU() {
@@ -1427,8 +1427,8 @@ let i$2 = class i2 {
     return this.render(...e4);
   }
 };
-const m$1 = {}, p$1 = (o2, t2 = m$1) => o2._$AH = t2;
-const i$1 = e$1(class extends i$2 {
+const r$1 = (o2) => void 0 === o2.strings, m$1 = {}, p$1 = (o2, t2 = m$1) => o2._$AH = t2;
+const i3 = e$1(class extends i$1 {
   constructor() {
     super(...arguments), this.key = A;
   }
@@ -1439,7 +1439,7 @@ const i$1 = e$1(class extends i$2 {
     return t2 !== this.key && (p$1(r2), this.key = t2), e4;
   }
 });
-class e extends i$2 {
+class e extends i$1 {
   constructor(i4) {
     if (super(i4), this.it = A, i4.type !== t.CHILD) throw Error(this.constructor.directiveName + "() can only be used in child bindings");
   }
@@ -1455,12 +1455,12 @@ class e extends i$2 {
 }
 e.directiveName = "unsafeHTML", e.resultType = 1;
 const o = e$1(e);
-var i3 = class {
+var r = class {
   constructor(e4, t2) {
     this.subscription_id = e4, this.endpoint_url = t2, console.log("MicxFormmailer constructor");
   }
   async sendData(e4, t2 = "default") {
-    console.log("MicxFormmailer send data", e4), e4.__sending_hostname = window.location.href, e4.__micxlib_rev = y2, e4.__debug_info = JSON.stringify({
+    console.log("MicxFormmailer send data", e4), e4.__sending_hostname = window.location.href, e4.__micxlib_rev = v, e4.__debug_info = JSON.stringify({
       userAgent: navigator.userAgent,
       webdriver: navigator.webdriver,
       window_chrome: !!window.chrome
@@ -1484,12 +1484,12 @@ var i3 = class {
     await r2.json();
   }
 };
-async function u(e4) {
+async function l$1(e4) {
   return new Promise((t2) => {
     window.setTimeout(() => t2(), e4);
   });
 }
-var p = class e2 {
+var f = class e2 {
   static RATIO_SHORTCUTS = {
     a: "1-1",
     b: "4-3",
@@ -1527,7 +1527,7 @@ var p = class e2 {
       extensions: s2.split("_")
     };
   }
-}, m = class {
+}, p = class {
   rules;
   constructor(e4) {
     let t2 = (e4 ?? "").trim();
@@ -1575,7 +1575,7 @@ var p = class e2 {
     else break;
     return t2;
   }
-}, h = class e3 {
+}, m = class e3 {
   static RATIO_SHORTCUTS = {
     "1-1": "a",
     "4-3": "b",
@@ -1621,108 +1621,115 @@ var p = class e2 {
     let t2 = this.widths.join("-"), n3 = this.extensions.join("_"), r2 = this.ratio;
     return r2 = r2.replace(/([0-9\-]+)/, (t3) => e3.RATIO_SHORTCUTS[t3] ?? t3), t2 = t2.replace(/([0-9]+)/g, (t3) => e3.WIDTH_SHORTCUTS[t3] ?? t3), `v2/${this.id}/${r2}_${t2}/${this.filename}.${n3}`;
   }
-}, g = class {
+}, h = /* @__PURE__ */ new WeakMap(), g = class {
   base;
-  path;
+  suffix;
+  source;
   origUri;
-  sizeAdjustment = 1;
-  debug = false;
+  dimensions;
+  widths;
+  loadListeners;
+  sizeAdjustment;
   constructor(e4, t2, n3) {
-    this.image = e4, this.logger = n3;
-    let r2 = e4.getAttribute("data-src") || e4.getAttribute("src");
-    n3.debug("Constructor image with URI: " + r2, e4), this.origUri = r2, r2.replace(/^(.*?\/)(v2\/.*)$/, (e5, t3, n4) => (this.base = t3, this.path = n4, ""));
+    this.image = e4, this.logger = n3, this.source = e4.getAttribute("data-src") || e4.src, this.origUri = new URL(this.source, e4.baseURI).href;
+    let r2 = this.origUri.match(/^(.*?\/)(v2\/[^?#]+)([?#].*)?$/);
+    if (!r2) throw Error("Invalid CDN image URL: " + this.origUri);
+    if (this.base = r2[1], this.suffix = r2[3] || "", this.dimensions = f.decode(r2[2]), this.widths = this.dimensions.widths.map(Number).filter((e5) => Number.isFinite(e5) && e5 > 0).sort((e5, t3) => e5 - t3), !this.widths.length) throw Error("No valid CDN image widths: " + this.origUri);
     let i4 = e4.getAttribute("data-size-adjust");
     if (i4) try {
-      t2 = new m(i4).getSizeAdjustment();
+      t2 = new p(i4).getSizeAdjustment();
     } catch (t3) {
       n3.error(`Failed to parse attribute 'data-size-adjust="${i4}"' for image`, e4, t3);
     }
-    this.sizeAdjustment = t2;
-    let a2 = p.decode(this.path);
-    if (this.setOptimalImageDimensions(a2), !r2.endsWith(".svg")) {
-      if (this.image.getAttribute("loading") === "eager") {
-        this.loadHiRes(a2);
-        return;
-      }
-      (async () => {
-        await this.image.decode().catch(() => {
-        }), this.loadHiRes(a2);
-      })();
-    }
+    this.sizeAdjustment = t2, h.get(e4)?.dispose(), h.set(e4, this), this.setOptimalImageDimensions(this.dimensions), !this.dimensions.extensions.includes("svg") && (e4.getAttribute("loading") === "eager" ? this.loadHiRes() : e4.decode().catch(() => {
+    }).then(() => this.loadHiRes()));
+  }
+  static cancel(e4) {
+    let t2 = h.get(e4);
+    t2 && (t2.dispose(), h.delete(e4), e4.style.backgroundImage = "none", e4.classList.remove("micx-image-loader", "loaded"));
+  }
+  dispose() {
+    this.loadListeners?.abort();
+  }
+  isCurrent() {
+    return this.image.isConnected && h.get(this.image) === this && (this.image.getAttribute("data-src") || this.image.src) === this.source;
   }
   reload() {
-    let e4 = p.decode(this.path);
-    this.loadHiRes(e4);
+    this.loadHiRes();
   }
-  async loadHiRes(e4) {
-    if (await waitForLoad(), await waitForLoad(this.image), await u(40), !this.image.isConnected) return;
-    let t2 = null, n3 = window.innerWidth || document.documentElement.clientWidth, i4 = t2 = this.image.getBoundingClientRect().width;
-    (t2 === 0 || t2 === null) && (t2 = n3), t2 = Math.round(t2 * this.sizeAdjustment);
-    let a2 = parseInt(e4.widths[0]);
-    for (let n4 of e4.widths) {
-      let e5 = parseInt(n4);
-      if (e5 < t2) break;
-      a2 = e5;
-    }
-    this.logger.debug("MicxCdnImgElement: Best fitting width for " + e4.filename + " is " + a2 + "px (clientBoundingRect = " + i4 + " windowWidth=" + n3 + " px, sizeAdjustment=" + this.sizeAdjustment + ")");
-    let o2 = new h(e4.id, e4.filename);
-    o2.setReatio(e4.aspectRatio), o2.addWidth(a2), o2.setExtensions(e4.extensions);
-    let s2 = this.base + "/" + o2.toString();
-    this.image.style.backgroundSize = "cover", this.image.style.backgroundImage = "url(" + this.origUri + ")", this.image.setAttribute("src", s2), this.image.addEventListener("load", () => {
+  bestWidth(e4) {
+    return this.widths.find((t2) => t2 >= e4) ?? this.widths[this.widths.length - 1];
+  }
+  async loadHiRes() {
+    if (await l$1(40), !this.isCurrent() || this.dimensions.extensions.includes("svg")) return;
+    let e4 = window.innerWidth || document.documentElement.clientWidth, t2 = this.image.getBoundingClientRect().width || e4, n3 = this.bestWidth(Math.round(t2 * this.sizeAdjustment));
+    this.logger.debug("MicxCdnImgElement: Best fitting width for " + this.dimensions.filename + " is " + n3 + "px (renderedWidth=" + t2 + ", sizeAdjustment=" + this.sizeAdjustment + ")");
+    let r2 = new m(this.dimensions.id, this.dimensions.filename);
+    r2.setReatio(this.dimensions.aspectRatio), r2.addWidth(n3), r2.setExtensions(this.dimensions.extensions);
+    let i4 = this.base + r2.toString() + this.suffix;
+    if (this.loadListeners?.abort(), this.image.src === i4 && this.image.complete && this.image.naturalWidth > 0) {
       this.image.style.backgroundImage = "none", this.image.classList.add("loaded");
-    });
+      return;
+    }
+    let a2 = new AbortController();
+    this.loadListeners = a2;
+    let o2 = {
+      signal: a2.signal,
+      once: true
+    };
+    this.image.addEventListener("load", () => {
+      this.isCurrent() && this.image.src === i4 && (this.image.style.backgroundImage = "none", this.image.classList.add("loaded")), a2.abort();
+    }, o2), this.image.addEventListener("error", () => {
+      a2.abort();
+    }, o2), this.image.classList.remove("loaded"), this.image.style.backgroundSize = "cover", this.image.style.backgroundImage = 'url("' + this.origUri.replace(/["\\]/g, "\\$&") + '")', this.image.src !== i4 && (this.image.src = i4);
   }
   setOptimalImageDimensions(e4) {
-    let t2 = e4.aspectRatio.split("/").map((e5) => parseInt(e5)), n3 = t2[0] / t2[1], r2 = parseInt(e4.widths[0]);
-    for (let t3 of e4.widths) {
-      let e5 = parseInt(t3);
-      if (e5 < innerWidth) break;
-      r2 = e5;
-    }
-    this.image.setAttribute("width", r2.toString()), this.image.setAttribute("height", (r2 / n3).toString()), this.image.classList.add("micx-image-loader"), this.image.hasAttribute("alt") === false && this.image.setAttribute("alt", e4.filename);
+    let [t2, n3] = e4.aspectRatio.split("/").map(Number), r2 = t2 / n3, i4 = this.bestWidth(window.innerWidth);
+    this.image.setAttribute("width", i4.toString()), this.image.setAttribute("height", Math.round(i4 / r2).toString()), this.image.classList.add("micx-image-loader"), this.image.hasAttribute("alt") || this.image.setAttribute("alt", e4.filename);
   }
-}, _ = new Debouncer(500, 1e3), v = class extends LoggingMixin(HTMLElement) {
+}, _ = class extends LoggingMixin(HTMLElement) {
   static get observedAttributes() {
     return ["default-size-adjust"];
   }
   _observer;
-  _seen = /* @__PURE__ */ new WeakSet();
+  _sources = /* @__PURE__ */ new WeakMap();
+  _debounceResize = new Debouncer(500, 1e3);
   _imageDefaultSizeAdjustment = 1;
   _windowWidth = window.innerWidth;
   onResize = async () => {
-    await _.wait(), this._windowWidth !== window.innerWidth && (this._windowWidth = window.innerWidth, this.log("Resize event detected, reprocessing images"), this.querySelectorAll("img").forEach((e4) => {
-      let t2 = e4.getAttribute("data-src") || e4.src || "";
-      if (!p.isCdnImage(t2)) {
-        this.debug("Image is not a CDN image, skipping:", e4);
-        return;
-      }
-      new g(e4, this._imageDefaultSizeAdjustment, this.getLogger());
-    }));
+    await this._debounceResize.wait(), !(!this.isConnected || this._windowWidth === window.innerWidth) && (this._windowWidth = window.innerWidth, this.updateDefaultSizeAdjustment(), this.log("Resize event detected, reprocessing images"), this.querySelectorAll("img").forEach((e4) => this.processImage(e4, true)));
   };
   async connectedCallback() {
-    this.debug("MicxCdnImageLoader connected to DOM"), await waitForDomContentLoaded(), this.updateDefaultSizeAdjustment(), this.startObserving(), window.addEventListener("resize", this.onResize);
+    this.debug("MicxCdnImageLoader connected to DOM"), await waitForDomContentLoaded(), this.isConnected && (this._windowWidth = window.innerWidth, this.updateDefaultSizeAdjustment(), this.startObserving(), window.addEventListener("resize", this.onResize));
   }
   disconnectedCallback() {
     this.stopObserving(), window.removeEventListener("resize", this.onResize);
   }
   startObserving() {
-    this._observer || (this.querySelectorAll("img").forEach((e4) => this._enqueue(e4)), this._observer = new MutationObserver((e4) => {
-      for (let t2 of e4) if (!(t2.type !== "childList" || t2.addedNodes.length === 0)) for (let e5 = 0; e5 < t2.addedNodes.length; e5++) {
-        let n3 = t2.addedNodes[e5];
-        if (n3.nodeType !== Node.ELEMENT_NODE) continue;
-        let r2 = n3, i4 = Array.from(r2.getElementsByTagName("img"));
-        i4.length > 0 && i4.forEach((e6) => this._enqueue(e6)), r2.tagName === "IMG" && this._enqueue(r2);
+    this._observer || (this._observer = new MutationObserver((e4) => {
+      let t2 = /* @__PURE__ */ new Set(), n3 = /* @__PURE__ */ new Map();
+      for (let r2 of e4) {
+        if (r2.type === "attributes") {
+          if (r2.target instanceof HTMLImageElement) {
+            let e5 = r2.attributeName === "data-src" && r2.oldValue === r2.target.getAttribute("data-src");
+            n3.set(r2.target, e5 || n3.get(r2.target) === true);
+          }
+          continue;
+        }
+        for (let e5 of r2.addedNodes) e5 instanceof Element && (e5 instanceof HTMLImageElement ? t2.add(e5) : e5.querySelectorAll("img").forEach((e6) => t2.add(e6)));
       }
+      for (let e5 of t2) this.contains(e5) && this.processImage(e5, true);
+      for (let [e5, r2] of n3) !t2.has(e5) && this.contains(e5) && this.processImage(e5, r2);
     }), this._observer.observe(this, {
       childList: true,
-      subtree: true
-    }));
+      subtree: true,
+      attributes: true,
+      attributeOldValue: true,
+      attributeFilter: ["data-src", "src"]
+    }), this.querySelectorAll("img").forEach((e4) => this.processImage(e4, true)));
   }
   stopObserving() {
-    this._observer &&= (this._observer.disconnect(), void 0);
-  }
-  _enqueue(e4) {
-    this._seen.has(e4) || (this._seen.add(e4), queueMicrotask(() => this.onImageAdded(e4)));
+    this._observer?.disconnect(), this._observer = void 0;
   }
   updateDefaultSizeAdjustment() {
     let e4 = this.getAttribute("default-size-adjust");
@@ -1731,7 +1738,7 @@ var p = class e2 {
       return;
     }
     try {
-      this._imageDefaultSizeAdjustment = new m(e4).getSizeAdjustment();
+      this._imageDefaultSizeAdjustment = new p(e4).getSizeAdjustment();
     } catch (t2) {
       this.error("Failed to parse default-size-adjust=", e4, t2), this._imageDefaultSizeAdjustment = 1;
     }
@@ -1739,31 +1746,50 @@ var p = class e2 {
   attributeChangedCallback(e4, t2, n3) {
     this.debug("Properties changed:", e4), e4 === "default-size-adjust" && this.updateDefaultSizeAdjustment();
   }
-  onImageAdded(e4) {
-    if (this.debug("onImageAdded image:", e4), !p.isCdnImage(e4.src || e4.getAttribute("data-src"))) {
-      this.debug("Image is not a CDN image, skipping:", e4);
+  processImage(e4, t2 = false) {
+    let n3 = e4.getAttribute("data-src") || e4.src || "", r2 = this._sources.get(e4);
+    if (!f.isCdnImage(n3)) {
+      this._sources.delete(e4), g.cancel(e4);
       return;
     }
-    if (e4.hasAttribute("loading") || e4.setAttribute("loading", "lazy"), !e4.hasAttribute("src")) {
-      if (!e4.hasAttribute("data-src")) {
-        this.warn("Image without src or data-src found, skipping:", e4);
-        return;
-      }
-      e4.src = e4.getAttribute("data-src");
+    if (!(!t2 && r2 === n3)) try {
+      let t3 = new URL(n3, e4.baseURI).href;
+      e4.hasAttribute("loading") || e4.setAttribute("loading", "lazy"), e4.getAttribute("data-src") !== n3 && e4.setAttribute("data-src", n3), r2 !== n3 && (g.cancel(e4), e4.src !== t3 && (e4.src = t3)), this._sources.set(e4, n3), new g(e4, this._imageDefaultSizeAdjustment, this.getLogger());
+    } catch (t3) {
+      g.cancel(e4), this.error("Failed to process CDN image:", n3, e4, t3);
     }
-    e4.hasAttribute("data-src") || e4.setAttribute("data-src", e4.src), this.debug("new CDN image:", e4, "with default size adjustment:", this._imageDefaultSizeAdjustment), new g(e4, this._imageDefaultSizeAdjustment, this.getLogger());
   }
 };
-customElements.define("micx-cdn-image-loader", v);
-var y2 = "2.0.0";
+customElements.define("micx-cdn-image-loader", _);
+var v = "2.0.0";
+const l = e$1(class extends i$1 {
+  constructor(r2) {
+    if (super(r2), r2.type !== t.PROPERTY && r2.type !== t.ATTRIBUTE && r2.type !== t.BOOLEAN_ATTRIBUTE) throw Error("The `live` directive is not allowed on child or event bindings");
+    if (!r$1(r2)) throw Error("`live` bindings can only contain a single expression");
+  }
+  render(r2) {
+    return r2;
+  }
+  update(i4, [t$12]) {
+    if (t$12 === E || t$12 === A) return t$12;
+    const o2 = i4.element, l2 = i4.name;
+    if (i4.type === t.PROPERTY) {
+      if (t$12 === o2[l2]) return E;
+    } else if (i4.type === t.BOOLEAN_ATTRIBUTE) {
+      if (!!t$12 === o2.hasAttribute(l2)) return E;
+    } else if (i4.type === t.ATTRIBUTE && o2.getAttribute(l2) === t$12 + "") return E;
+    return p$1(i4), t$12;
+  }
+});
 export {
   A,
   BreakPointMixin as B,
-  sleep as C,
+  l as C,
   Debouncer as D,
   EventBindingsMixin as E,
   FormDataAccessor as F,
-  i3 as G,
+  sleep as G,
+  r as H,
   LoggingMixin as L,
   Stopwatch as S,
   LoaderMixin as a,
@@ -1774,23 +1800,23 @@ export {
   breakpointMap as f,
   getBreakpointMinWidth as g,
   Listen as h,
-  i$3 as i,
+  i$2 as i,
   SlotVisibilityMixin as j,
-  r as k,
+  r$2 as k,
   n$3 as l,
   waitForReady as m,
   n2 as n,
   o$1 as o,
-  i$1 as p,
+  i3 as p,
   o as q,
-  r$4 as r,
+  r$6 as r,
   session_storage as s,
   t$1 as t,
   e$2 as u,
   waitForPreVisual as v,
   waitForDomContentLoaded as w,
-  i$6 as x,
-  y$2 as y,
+  i$5 as x,
+  y$1 as y,
   o$2 as z
 };
-//# sourceMappingURL=vendor-BRcVz69Z.js.map
+//# sourceMappingURL=vendor-j6qZ9Ky6.js.map

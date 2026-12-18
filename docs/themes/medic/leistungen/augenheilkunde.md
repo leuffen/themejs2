@@ -4,6 +4,8 @@ ptags: [nav]
 order: 40
 short_title: Augenheilkunde
 title: Augenheilkunde
+layout_override:
+  header: breadcrumbs
 ---
 
 ---

@@ -2,7 +2,7 @@
 layout: blank
 # Website-Defaults. none oder null blendet den jeweiligen Bereich aus.
 navbar: medic   # medic | leuffen | none
-header: dommer  # dommer
+header: default # default | breadcrumbs | none
 footer: medic   # medic | osman | raven | leuffen | none
 ---
 {% comment %}Nur Demo-Seiten überschreiben einzelne Werte. Explizites null bleibt erhalten.{% endcomment %}
@@ -20,7 +20,7 @@ footer: medic   # medic | osman | raven | leuffen | none
 {% assign location = site.data.general.standorte[location_id] | default: site.data.general.standorte.default %}
 
 {% comment %}Der Dommer-Intro-Button darf auf Seiten ohne Header umbrechen.{% endcomment %}
-<div{% unless header == 'dommer' %} class="dommer-frame-landing"{% endunless %}>
+<div{% unless header == 'default' %} class="dommer-frame-landing"{% endunless %}>
 {% if navbar == 'medic' %}
   {% include layout/navbar/medic.html %}
 {% elsif navbar == 'leuffen' %}
@@ -28,8 +28,10 @@ footer: medic   # medic | osman | raven | leuffen | none
 {% endif %}
 
 {% comment %}Rechtslayouts geben den Titel im eigenen Inhalt aus.{% endcomment %}
-{% if header == 'dommer' and layout.show_title != false %}
-  {% include layout/header/dommer.html %}
+{% if header == 'default' and layout.show_title != false %}
+  {% include layout/header/default.html %}
+{% elsif header == 'breadcrumbs' and layout.show_title != false %}
+  {% include layout/header/breadcrumbs.html %}
 {% endif %}
 
 <!-- Lässt Content Pane die bestehenden Markdown-Sections unverändert aufbauen. -->

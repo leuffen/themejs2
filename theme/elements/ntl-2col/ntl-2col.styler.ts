@@ -23,7 +23,7 @@ const discover: DiscoverElement = element => {
     ],
     styles: {
       "style-default": {
-        variables: ["--background", "--wrapper-shadow"],
+        variables: ["--background", "--wrapper-shadow", "--aside-aspect-ratio", "--aside-aspect-ratio-mobile"],
         modifiers: [
           "is-open", "with-frame", "is-featured", "is-primary",
           ...(element.querySelector(':scope > p[slot="aside"].auto') ? ["is-text-first"] : []),

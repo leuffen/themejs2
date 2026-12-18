@@ -4,6 +4,8 @@ ptags: [nav]
 order: 10
 short_title: Innere Medizin
 title: Innere Medizin
+layout_override:
+  header: breadcrumbs
 ---
 
 ## Professionelle Diagnostik und Behandlung von Begleiterkrankungen des Diabetes (KHK, Karotisstenose)
