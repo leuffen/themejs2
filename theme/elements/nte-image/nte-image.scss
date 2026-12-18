@@ -1,0 +1,10 @@
+@use "with-zoom-pan";
+@use "no-indicators";
+
+nte-image.with-zoom-pan {
+  @include with-zoom-pan.with-zoom-pan();
+}
+
+nte-image.no-indicators {
+  @include no-indicators.no-indicators();
+}
