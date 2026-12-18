@@ -1735,7 +1735,7 @@ function nextrap_element(features2 = {}) {
 }
 const style$z = "@layer nt-reset {\n  *,\n  *::before,\n  *::after {\n    box-sizing: border-box;\n  }\n  :where(:not(dialog, [popover])),\n  *::before,\n  *::after {\n    margin: 0;\n    padding: 0;\n  }\n  :where(input, button, textarea, select) {\n    font: inherit;\n    color: inherit;\n  }\n  :where(slot) {\n    display: contents;\n  }\n}";
 const resetStyle = style$z;
-const style$y = ":host {\n  --container-width: var(--nt-container-width, 100%);\n  --nte-navbar-position: static;\n  --nte-navbar-scroll-threshold: 1;\n  --nte-navbar-top: 0;\n  --nte-navbar-background: Canvas;\n  --nte-navbar-background-at-top: var(--nte-navbar-background);\n  --nte-navbar-shadow: 0 0.25rem 1rem color-mix(in srgb, currentColor 12%, transparent);\n  --nte-navbar-overlay-offset: 0px;\n  display: block;\n  position: var(--nte-navbar-position);\n  inset-block-start: var(--nte-navbar-top);\n  z-index: var(--nt-navbar-z-index, 10);\n  width: 100%;\n  background: var(--nte-navbar-background);\n  transition: background-color 0.2s ease-in-out, box-shadow 0.2s ease-in-out;\n}\n\n:host(.with-shadow) {\n  box-shadow: var(--nte-navbar-shadow);\n}\n\n:host(.with-shadow-on-scroll.is-below-threshold) {\n  box-shadow: var(--nte-navbar-shadow);\n}\n\n:host(.with-transparent-at-top:not(.is-below-threshold)) {\n  background: transparent;\n  box-shadow: none;\n}\n\n:host(.with-overlay-at-top:not(.is-below-threshold)) {\n  margin-block-end: calc(-1 * var(--nte-navbar-overlay-offset));\n}\n\n#navbar {\n  display: block;\n  width: 100%;\n}";
+const style$y = ":host {\n  --container-width: var(--nt-container-width, 100%);\n  --nte-navbar-position: static;\n  --nte-navbar-scroll-threshold: 1;\n  --nte-navbar-top: 0;\n  --nte-navbar-background: Canvas;\n  --nte-navbar-background-at-top: var(--nte-navbar-background);\n  --nte-navbar-shadow: 0 0.25rem 1rem color-mix(in srgb, currentColor 12%, transparent);\n  --nte-navbar-overlay-offset: 0px;\n  display: block;\n  position: var(--nte-navbar-position);\n  inset-block-start: var(--nte-navbar-top);\n  z-index: var(--nt-navbar-z-index, 10);\n  width: 100%;\n  background: var(--nte-navbar-background);\n  transition: background-color 0.2s ease-in-out, box-shadow 0.2s ease-in-out;\n}\n\n:host(.with-shadow),\n:host(.with-shadow-on-scroll.is-below-threshold) {\n  box-shadow: var(--nte-navbar-shadow);\n}\n\n:host(.with-transparent-at-top:not(.is-below-threshold)) {\n  background: transparent;\n  box-shadow: none;\n}\n\n:host(.with-overlay-at-top:not(.is-below-threshold)) {\n  margin-block-end: calc(-1 * var(--nte-navbar-overlay-offset));\n}\n\n#navbar {\n  display: block;\n  width: 100%;\n}";
 var __create$l = Object.create;
 var __defProp$p = Object.defineProperty;
 var __getOwnPropDesc$u = Object.getOwnPropertyDescriptor;
@@ -1827,7 +1827,7 @@ let NteNavbar = _NteNavbar;
 _init$l = __decoratorStart$l(_a$l);
 NteNavbar = __decorateElement$l(_init$l, 0, "NteNavbar", _NteNavbar_decorators, NteNavbar);
 __runInitializers$l(_init$l, 1, NteNavbar);
-const style$x = ":host {\n  --height: auto;\n  --height-scrolled: var(--height);\n  --background: transparent;\n  --text-color: var(--nt-text);\n  display: block;\n  position: relative;\n  isolation: isolate;\n  width: 100%;\n  block-size: var(--height);\n  max-block-size: var(--height);\n  min-block-size: 0;\n  overflow: clip;\n  color: var(--text-color);\n  background: var(--background);\n  transition: block-size 0.2s ease-in-out, max-block-size 0.2s ease-in-out, opacity 0.2s ease-in-out;\n}\n\n:host(.with-shrink-on-scroll) {\n  max-block-size: var(--height);\n}\n\n:host(.is-navbar-below-threshold.with-shrink-on-scroll) {\n  block-size: var(--height-scrolled);\n  max-block-size: var(--height-scrolled);\n}\n\n:host(.with-collapse-on-scroll),\n:host(.hide-on-scroll) {\n  max-block-size: var(--height);\n}\n\n:host(.is-navbar-below-threshold.with-collapse-on-scroll),\n:host(.is-navbar-below-threshold.hide-on-scroll) {\n  block-size: 0;\n  max-block-size: 0;\n  opacity: 0;\n}\n\n#line {\n  width: 100%;\n  block-size: 100%;\n  min-block-size: 0;\n}\n\n#container {\n  width: min(100%, var(--container-width, var(--nt-container-width, 100%)));\n  block-size: 100%;\n  min-block-size: 0;\n  margin-inline: auto;\n  display: grid;\n  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);\n  align-items: center;\n}\n\n.region {\n  min-width: 0;\n  min-block-size: 0;\n  block-size: 100%;\n  display: flex;\n  align-items: center;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n.region ::slotted(*) {\n  min-width: 0;\n  max-width: 100%;\n  overflow: hidden;\n  text-overflow: ellipsis;\n}\n\n#start {\n  justify-content: flex-start;\n}\n\n#center {\n  justify-content: center;\n  justify-self: center;\n}\n\n#end {\n  justify-content: flex-end;\n}\n\n#container:has(> #center > slot.slot-empty) {\n  display: flex;\n  justify-content: space-between;\n}\n\n#container:has(> #center > slot.slot-empty) #start,\n#container:has(> #center > slot.slot-empty) #end {\n  flex: 0 1 auto;\n}\n\n#container:has(> #center > slot.slot-empty) #center {\n  display: none;\n}\n\n.region:has(> slot.slot-empty) {\n  visibility: hidden;\n  pointer-events: none;\n}";
+const style$x = ":host {\n  --height: auto;\n  --height-scrolled: var(--height);\n  --background: transparent;\n  --text-color: var(--nt-text);\n  display: block;\n  position: relative;\n  isolation: isolate;\n  width: 100%;\n  block-size: var(--height);\n  max-block-size: var(--height);\n  min-block-size: 0;\n  overflow: clip;\n  color: var(--text-color);\n  background: var(--background);\n  transition: block-size 0.2s ease-in-out, max-block-size 0.2s ease-in-out, opacity 0.2s ease-in-out, transform 0.2s ease-in-out;\n}\n\n:host(.is-navbar-below-threshold.with-shrink-on-scroll) {\n  block-size: var(--height-scrolled);\n  max-block-size: var(--height-scrolled);\n}\n\n:host(.is-navbar-scrolled.with-collapse-on-scroll),\n:host(.is-navbar-below-threshold.with-collapse-at-threshold) {\n  block-size: 0;\n  max-block-size: 0;\n  opacity: 0;\n}\n\n:host(.is-navbar-scrolled.with-collapse-on-scroll) {\n  transform: translateY(-100%);\n}\n\n#line {\n  width: 100%;\n  block-size: 100%;\n  min-block-size: 0;\n}\n\n#container {\n  width: min(100%, var(--container-width, var(--nt-container-width, 100%)));\n  block-size: 100%;\n  min-block-size: 0;\n  margin-inline: auto;\n  display: grid;\n  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);\n  align-items: center;\n}\n\n.region {\n  min-width: 0;\n  min-block-size: 0;\n  block-size: 100%;\n  display: flex;\n  align-items: center;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n.region ::slotted(*) {\n  min-width: 0;\n  max-width: 100%;\n  overflow: hidden;\n  text-overflow: ellipsis;\n}\n\n#start {\n  justify-content: flex-start;\n}\n\n#center {\n  justify-content: center;\n  justify-self: center;\n}\n\n#end {\n  justify-content: flex-end;\n}\n\n#container:has(> #center > slot.slot-empty) {\n  display: flex;\n  justify-content: space-between;\n}\n\n#container:has(> #center > slot.slot-empty) #start,\n#container:has(> #center > slot.slot-empty) #end {\n  flex: 0 1 auto;\n}\n\n#container:has(> #center > slot.slot-empty) #center {\n  display: none;\n}\n\n.region:has(> slot.slot-empty) {\n  visibility: hidden;\n  pointer-events: none;\n}";
 var __create$k = Object.create;
 var __defProp$o = Object.defineProperty;
 var __getOwnPropDesc$t = Object.getOwnPropertyDescriptor;
@@ -3032,7 +3032,7 @@ if (!customElements.get("nte-spinner")) {
   customElements.define("nte-spinner", NteSpinnerElement);
 }
 const NTE_FEEDBACK_DEFAULT_AUTO_CLOSE_MS = 1e4;
-const style$q = ':host {\n  position: relative;\n  z-index: 9999;\n}\n\n#mini-loader {\n  position: fixed;\n  inset: 0 0 auto;\n  width: 100%;\n  max-width: none;\n  height: 2px;\n  margin: 0;\n  padding: 0;\n  border: 0;\n  overflow: hidden;\n  background: transparent;\n  pointer-events: none;\n  z-index: 2147483647;\n  opacity: 1;\n}\n\n#mini-loader::backdrop {\n  background: transparent;\n  pointer-events: none;\n}\n\n#mini-loader.ready {\n  animation: mini-loader-finish 160ms ease-out 180ms forwards;\n}\n\n#mini-loader-value {\n  display: block;\n  width: 100%;\n  height: 100%;\n  background: var(--nt-primary);\n  transform: scaleX(0);\n  transform-origin: left center;\n  animation: mini-loader-progress 10s linear forwards;\n  transition: transform 180ms ease-out;\n}\n\n@keyframes mini-loader-progress {\n  0% {\n    transform: scaleX(0);\n  }\n  2% {\n    transform: scaleX(0.5);\n  }\n  10% {\n    transform: scaleX(0.75);\n  }\n  50% {\n    transform: scaleX(0.9);\n  }\n  100% {\n    transform: scaleX(0.95);\n  }\n}\n@keyframes mini-loader-finish {\n  to {\n    opacity: 0;\n  }\n}\n#dialog {\n  width: var(--nte-feedback-dialog-width, min(100vw - 2rem, 42rem));\n  max-height: var(--nte-feedback-dialog-max-height, calc(100vh - 2rem));\n  margin: 0;\n  padding: 0;\n  background: var(--nt-surface-raised);\n  border: var(--nt-border-width) solid var(--nt-border);\n  border-radius: var(--nt-border-radius-xl);\n  box-shadow: 0 0.5rem 1rem rgb(from var(--nt-text) r g b/0.15), 0 0.125rem 0.25rem rgb(from var(--nt-text) r g b/0.075);\n  color: var(--nt-text);\n  position: fixed;\n  inset: 50% auto auto 50%;\n  transform: translate(-50%, -50%);\n  overflow: visible;\n}\n\n#dialog:not([open]) {\n  display: none;\n}\n\n#dialog::backdrop {\n  background: rgb(from var(--nt-dark) r g b/0.5);\n  backdrop-filter: blur(6px);\n}\n\n#dialog.shake {\n  animation: dialog-shake 0.35s ease;\n}\n\n#panel {\n  position: relative;\n  display: grid;\n  gap: var(--nte-feedback-panel-gap, 1rem);\n  overflow: auto;\n  max-height: var(--nte-feedback-dialog-max-height, calc(100vh - 2rem));\n  padding: var(--nt-spacing-component);\n}\n\n#header {\n  display: grid;\n  grid-template-columns: minmax(0, 1fr) auto;\n  gap: var(--nte-feedback-header-gap, 1rem);\n  align-items: start;\n}\n\n#close {\n  appearance: none;\n  display: inline-grid;\n  place-items: center;\n  inline-size: var(--close-btn-size, 2.5rem);\n  block-size: var(--close-btn-size, 2.5rem);\n  padding: 0;\n  border: 0;\n  border-radius: var(--close-btn-border-radius, 999px);\n  background: var(--close-btn-background, transparent);\n  color: var(--close-btn-color, inherit);\n  cursor: pointer;\n  transition: background-color 0.15s ease, color 0.15s ease, opacity 0.15s ease;\n}\n#close::before {\n  content: "";\n  display: block;\n  inline-size: var(--close-btn-icon-size, 1.25rem);\n  block-size: var(--close-btn-icon-size, 1.25rem);\n  background-color: currentColor;\n  mask: var(--nt-icon-close) center/contain no-repeat;\n}\n#close:hover {\n  background: var(--close-btn-hover-background, color-mix(in srgb, currentColor 8%, transparent));\n}\n#close:focus-visible {\n  outline: 2px solid var(--nt-focus, currentColor);\n  outline-offset: 2px;\n}\n#close:disabled {\n  opacity: 0.5;\n  cursor: not-allowed;\n}\n\n#spinner {\n  justify-self: center;\n  width: 110px;\n}\n\n#content {\n  display: grid;\n  gap: var(--nte-feedback-content-gap, 0.75rem);\n}\n\n#details-summary {\n  cursor: pointer;\n}\n\n#details-content {\n  white-space: pre-wrap;\n  word-break: break-word;\n}\n\n#actions {\n  display: flex;\n  flex-wrap: wrap;\n  justify-content: flex-end;\n  gap: var(--nte-feedback-actions-gap, 0.75rem);\n}\n\n#assistive-context {\n  position: absolute;\n  width: 1px;\n  height: 1px;\n  padding: 0;\n  margin: -1px;\n  overflow: hidden;\n  clip: rect(0, 0, 0, 0);\n  white-space: nowrap;\n  border: 0;\n}\n\n.btn {\n  --btn-txt: var(--nt-text-on-primary, #fff);\n  --btn-bg: var(--nt-primary, #0d6efd);\n  --btn-bg-hover: var(--nt-primary-hover, var(--btn-bg));\n  --btn-bg-active: var(--nt-primary-active, var(--btn-bg));\n  --btn-padding-x: var(--nt-btn-padding-x, 1rem);\n  box-sizing: border-box;\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  appearance: none;\n  -webkit-appearance: none;\n  padding: var(--nt-btn-padding-y, 0.5rem) var(--btn-padding-x);\n  background-color: var(--btn-bg);\n  color: var(--btn-txt) !important;\n  border-radius: var(--nt-border-radius, var(--nt-radius, 0.375rem));\n  border: var(--nt-border-width, 1px) solid var(--btn-bg);\n  font: inherit;\n  font-weight: 500;\n  text-decoration: none;\n  text-align: center;\n  cursor: pointer;\n}\n.btn:focus-visible {\n  outline: 2px solid var(--nt-primary, #0d6efd);\n  outline-offset: 2px;\n}\n.btn {\n  transition: none;\n}\n.btn:link, .btn:visited {\n  color: var(--btn-txt) !important;\n}\n.btn:hover {\n  background-color: var(--btn-bg-hover);\n  color: var(--btn-txt) !important;\n  text-decoration: none;\n}\n.btn:active {\n  background-color: var(--btn-bg-active);\n  color: var(--btn-txt) !important;\n}\n.btn.disabled, .btn[disabled] {\n  background-color: rgb(from var(--btn-bg) r g b/0.5);\n  color: rgb(from var(--nt-text, currentColor) r g b/0.5) !important;\n  cursor: not-allowed;\n  pointer-events: none;\n}\n\n.btn[part~=button-primary] {\n  --btn-bg: var(--nt-primary) !important;\n  --btn-bg-hover: var(--nt-primary-hover, var(--nt-primary)) !important;\n  --btn-bg-active: var(--nt-primary-active, var(--nt-primary)) !important;\n  --btn-txt: var(--nt-text-on-primary, #fff) !important;\n  border-color: var(--nt-primary) !important;\n}\n\n.btn[part~=button-secondary] {\n  --btn-bg: var(--nt-secondary) !important;\n  --btn-bg-hover: var(--nt-secondary-hover, var(--nt-secondary)) !important;\n  --btn-bg-active: var(--nt-secondary-active, var(--nt-secondary)) !important;\n  --btn-txt: var(--nt-text-on-secondary, #fff) !important;\n  border-color: var(--nt-secondary) !important;\n}\n\n.btn[part~=button-danger] {\n  --btn-bg: var(--nt-danger) !important;\n  --btn-bg-hover: var(--nt-danger-hover, var(--nt-danger)) !important;\n  --btn-bg-active: var(--nt-danger-active, var(--nt-danger)) !important;\n  --btn-txt: var(--nt-text-on-danger, #fff) !important;\n  border-color: var(--nt-danger) !important;\n}\n\n@media (prefers-reduced-motion: reduce) {\n  #mini-loader-value {\n    animation: none;\n    transform: scaleX(0.5);\n    transition: none;\n  }\n  #mini-loader.ready {\n    animation-duration: 1ms;\n    animation-delay: 0s;\n  }\n  #dialog.shake {\n    animation: none;\n  }\n}\n@keyframes dialog-shake {\n  0%, 100% {\n    transform: translate(-50%, -50%) translateX(0);\n  }\n  15% {\n    transform: translate(-50%, -50%) translateX(-10px);\n  }\n  30% {\n    transform: translate(-50%, -50%) translateX(10px);\n  }\n  45% {\n    transform: translate(-50%, -50%) translateX(-8px);\n  }\n  60% {\n    transform: translate(-50%, -50%) translateX(8px);\n  }\n  75% {\n    transform: translate(-50%, -50%) translateX(-4px);\n  }\n}';
+const style$q = ':host {\n  position: relative;\n  z-index: 9999;\n}\n\n#mini-loader {\n  position: fixed;\n  inset: 0 0 auto;\n  width: 100%;\n  max-width: none;\n  height: 2px;\n  margin: 0;\n  padding: 0;\n  border: 0;\n  overflow: hidden;\n  background: transparent;\n  pointer-events: none;\n  z-index: 2147483647;\n  opacity: 1;\n}\n\n#mini-loader::backdrop {\n  background: transparent;\n  pointer-events: none;\n}\n\n#mini-loader.ready {\n  animation: mini-loader-finish 160ms ease-out 180ms forwards;\n}\n\n#mini-loader-value {\n  display: block;\n  width: 100%;\n  height: 100%;\n  background: var(--nt-primary);\n  transform: scaleX(0);\n  transform-origin: left center;\n  animation: mini-loader-progress 10s linear forwards;\n  transition: transform 180ms ease-out;\n}\n\n@keyframes mini-loader-progress {\n  0% {\n    transform: scaleX(0);\n  }\n  2% {\n    transform: scaleX(0.5);\n  }\n  10% {\n    transform: scaleX(0.75);\n  }\n  50% {\n    transform: scaleX(0.9);\n  }\n  100% {\n    transform: scaleX(0.95);\n  }\n}\n@keyframes mini-loader-finish {\n  to {\n    opacity: 0;\n  }\n}\n#dialog {\n  width: var(--nte-feedback-dialog-width, min(100vw - 2rem, 42rem));\n  max-height: var(--nte-feedback-dialog-max-height, calc(100vh - 2rem));\n  margin: 0;\n  padding: 0;\n  background: var(--nt-surface-raised);\n  border: var(--nt-border-width) solid var(--nt-border);\n  border-radius: var(--nt-border-radius-xl);\n  box-shadow: 0 0.5rem 1rem rgb(from var(--nt-text) r g b/0.15), 0 0.125rem 0.25rem rgb(from var(--nt-text) r g b/0.075);\n  color: var(--nt-text);\n  position: fixed;\n  inset: 50% auto auto 50%;\n  transform: translate(-50%, -50%);\n  overflow: visible;\n}\n\n#dialog:not([open]) {\n  display: none;\n}\n\n#dialog::backdrop {\n  background: rgb(from var(--nt-dark) r g b/0.5);\n  backdrop-filter: blur(6px);\n}\n\n#dialog.shake {\n  animation: dialog-shake 0.35s ease;\n}\n\n#panel {\n  position: relative;\n  display: grid;\n  gap: var(--nte-feedback-panel-gap, 1rem);\n  overflow: auto;\n  max-height: var(--nte-feedback-dialog-max-height, calc(100vh - 2rem));\n  padding: var(--nt-spacing-component);\n}\n\n#header {\n  display: grid;\n  grid-template-columns: minmax(0, 1fr) auto;\n  gap: var(--nte-feedback-header-gap, 1rem);\n  align-items: start;\n}\n\n#close {\n  appearance: none;\n  display: inline-grid;\n  place-items: center;\n  inline-size: var(--close-btn-size, 2.5rem);\n  block-size: var(--close-btn-size, 2.5rem);\n  padding: 0;\n  border: 0;\n  border-radius: var(--close-btn-border-radius, 999px);\n  background: var(--close-btn-background, transparent);\n  color: var(--close-btn-color, inherit);\n  cursor: pointer;\n  transition: background-color 0.15s ease, color 0.15s ease, opacity 0.15s ease;\n}\n#close::before {\n  content: "";\n  display: block;\n  inline-size: var(--close-btn-icon-size, 1.25rem);\n  block-size: var(--close-btn-icon-size, 1.25rem);\n  background-color: currentColor;\n  mask: var(--nt-icon-close) center/contain no-repeat;\n}\n#close:hover {\n  background: var(--close-btn-hover-background, color-mix(in srgb, currentColor 8%, transparent));\n}\n#close:focus-visible {\n  outline: 2px solid var(--nt-focus, currentColor);\n  outline-offset: 2px;\n}\n#close:disabled {\n  opacity: 0.5;\n  cursor: not-allowed;\n}\n\n#spinner {\n  justify-self: center;\n  width: 110px;\n}\n\n#content {\n  display: grid;\n  gap: var(--nte-feedback-content-gap, 0.75rem);\n}\n\n#details-summary {\n  cursor: pointer;\n}\n\n#details-content {\n  white-space: pre-wrap;\n  word-break: break-word;\n}\n\n#actions {\n  display: flex;\n  flex-wrap: wrap;\n  justify-content: flex-end;\n  gap: var(--nte-feedback-actions-gap, 0.75rem);\n}\n\n#assistive-context {\n  position: absolute;\n  width: 1px;\n  height: 1px;\n  padding: 0;\n  margin: -1px;\n  overflow: hidden;\n  clip: rect(0, 0, 0, 0);\n  white-space: nowrap;\n  border: 0;\n}\n\n.btn {\n  --btn-txt: var(--nt-text-on-primary, #fff);\n  --btn-bg: var(--nt-primary, #0d6efd);\n  --btn-bg-hover: var(--nt-primary-hover, var(--btn-bg));\n  --btn-bg-active: var(--nt-primary-active, var(--btn-bg));\n  --btn-padding-x: var(--nt-btn-padding-x, 1rem);\n  box-sizing: border-box;\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n}\n.btn:has(> nte-icon) {\n  gap: var(--btn-gap, 0.4em);\n}\n.btn {\n  appearance: none;\n  -webkit-appearance: none;\n  padding: var(--nt-btn-padding-y, 0.5rem) var(--btn-padding-x);\n  background-color: var(--btn-bg);\n  color: var(--btn-txt) !important;\n  border-radius: var(--nt-border-radius, var(--nt-radius, 0.375rem));\n  border: var(--nt-border-width, 1px) solid var(--btn-bg);\n  font: inherit;\n  font-weight: 500;\n  text-decoration: none;\n  text-align: center;\n  cursor: pointer;\n}\n.btn:focus-visible {\n  outline: 2px solid var(--nt-primary, #0d6efd);\n  outline-offset: 2px;\n}\n.btn {\n  transition: none;\n}\n.btn:link, .btn:visited {\n  color: var(--btn-txt) !important;\n}\n.btn:hover {\n  background-color: var(--btn-bg-hover);\n  color: var(--btn-txt) !important;\n  text-decoration: none;\n}\n.btn:active {\n  background-color: var(--btn-bg-active);\n  color: var(--btn-txt) !important;\n}\n.btn.disabled, .btn[disabled] {\n  background-color: rgb(from var(--btn-bg) r g b/0.5);\n  color: rgb(from var(--nt-text, currentColor) r g b/0.5) !important;\n  cursor: not-allowed;\n  pointer-events: none;\n}\n\n.btn[part~=button-primary] {\n  --btn-bg: var(--nt-primary) !important;\n  --btn-bg-hover: var(--nt-primary-hover, var(--nt-primary)) !important;\n  --btn-bg-active: var(--nt-primary-active, var(--nt-primary)) !important;\n  --btn-txt: var(--nt-text-on-primary, #fff) !important;\n  border-color: var(--nt-primary) !important;\n}\n\n.btn[part~=button-secondary] {\n  --btn-bg: var(--nt-secondary) !important;\n  --btn-bg-hover: var(--nt-secondary-hover, var(--nt-secondary)) !important;\n  --btn-bg-active: var(--nt-secondary-active, var(--nt-secondary)) !important;\n  --btn-txt: var(--nt-text-on-secondary, #fff) !important;\n  border-color: var(--nt-secondary) !important;\n}\n\n.btn[part~=button-danger] {\n  --btn-bg: var(--nt-danger) !important;\n  --btn-bg-hover: var(--nt-danger-hover, var(--nt-danger)) !important;\n  --btn-bg-active: var(--nt-danger-active, var(--nt-danger)) !important;\n  --btn-txt: var(--nt-text-on-danger, #fff) !important;\n  border-color: var(--nt-danger) !important;\n}\n\n@media (prefers-reduced-motion: reduce) {\n  #mini-loader-value {\n    animation: none;\n    transform: scaleX(0.5);\n    transition: none;\n  }\n  #mini-loader.ready {\n    animation-duration: 1ms;\n    animation-delay: 0s;\n  }\n  #dialog.shake {\n    animation: none;\n  }\n}\n@keyframes dialog-shake {\n  0%, 100% {\n    transform: translate(-50%, -50%) translateX(0);\n  }\n  15% {\n    transform: translate(-50%, -50%) translateX(-10px);\n  }\n  30% {\n    transform: translate(-50%, -50%) translateX(10px);\n  }\n  45% {\n    transform: translate(-50%, -50%) translateX(-8px);\n  }\n  60% {\n    transform: translate(-50%, -50%) translateX(8px);\n  }\n  75% {\n    transform: translate(-50%, -50%) translateX(-4px);\n  }\n}';
 var __create$e = Object.create;
 var __defProp$i = Object.defineProperty;
 var __getOwnPropDesc$n = Object.getOwnPropertyDescriptor;
@@ -4057,7 +4057,7 @@ function serializeInputOptions(value) {
 }
 const NTE_INPUT_CONTROL_ID = "main-control";
 const NTE_INPUT_VALIDATION_ID = "validation-content";
-const style$p = '@charset "UTF-8";\n:host {\n  display: block;\n}\n\n:host(.inline) {\n  display: inline-block;\n}\n\n:where(#wrapper),\n:where(#field) {\n  display: grid;\n  gap: 0.5rem;\n}\n\n:where(#label) {\n  margin: 0;\n  font-weight: 600;\n}\n\n:where(#label-area[hidden]) {\n  display: none;\n}\n\n:where(#label[hidden]) {\n  display: none;\n}\n\n:where(#control-shell) {\n  display: flex;\n  align-items: stretch;\n  gap: 0.5rem;\n  min-height: 2.75rem;\n  border: 1px solid #ced4da;\n}\n\n:where(#control) {\n  display: flex;\n  flex: 1 1 auto;\n  align-items: stretch;\n  min-width: 0;\n  padding: 0.625rem 0.75rem;\n}\n\n:where(#control-input) {\n  display: flex;\n  flex: 1 1 auto;\n  align-items: stretch;\n  min-width: 0;\n}\n\n:where(#control-input) > * {\n  flex: 1 1 auto;\n  min-width: 0;\n}\n\n:where(#start),\n:where(#end) {\n  display: flex;\n  flex: 0 0 auto;\n  align-items: stretch;\n  align-self: stretch;\n}\n\n:where(#start.slot-empty),\n:where(#end.slot-empty) {\n  display: none;\n}\n\n:where(#start)::slotted(*),\n:where(#end)::slotted(*) {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  align-self: stretch;\n  box-sizing: border-box;\n  height: 100%;\n  max-height: 100%;\n}\n\n:where(#control-shell:focus-within) {\n  border-color: #0d6efd;\n}\n\n:where(#length-indicators) {\n  display: flex;\n  flex: 0 0 auto;\n  flex-wrap: wrap;\n  align-items: baseline;\n  justify-content: flex-end;\n  font-weight: normal;\n}\n\n:where(#wrapper > #length-indicators:has(> #length-min:not([part~=length-min-met]), > #length-max[part~=length-max-reached])),\n:where(#length-disclosure[data-length-error] > #length-indicators) {\n  font-weight: bold;\n}\n\n:where(#length-disclosure) {\n  display: none;\n  flex: 0 0 auto;\n  grid-template-rows: 0fr;\n  opacity: 0;\n  overflow: hidden;\n  transition: grid-template-rows 0.2s ease, opacity 0.2s ease;\n  transition: grid-template-rows 0.2s ease, opacity 0.2s ease, display 0.2s allow-discrete;\n}\n\n:where(#length-disclosure > #length-indicators) {\n  min-height: 0;\n  overflow: hidden;\n}\n\n:where(#wrapper:has(#control-input textarea:focus:not([readonly])) > #length-disclosure),\n:where(#length-disclosure[data-length-error]) {\n  display: grid;\n  grid-template-rows: 1fr;\n  opacity: 1;\n}\n\n@starting-style {\n  :where(#wrapper:has(#control-input textarea:focus:not([readonly])) > #length-disclosure),\n  :where(#length-disclosure[data-length-error]) {\n    grid-template-rows: 0fr;\n    opacity: 0;\n  }\n}\n@media (prefers-reduced-motion: reduce) {\n  :where(#length-disclosure) {\n    transition: none;\n  }\n}\n:where(#length-indicators:has(> #length-min + #length-max))::after {\n  content: "·";\n  font-size: 0.8em;\n}\n\n:where(#length-max) {\n  order: 1;\n}\n\n:where(#validation) {\n  display: none;\n  grid-template-rows: 1fr;\n  padding-top: 0.375rem;\n}\n\n:where(#validation slot) {\n  display: contents;\n}\n\n:where(#validation-inner) {\n  min-height: 0;\n  overflow: visible;\n}\n\n:where(#validation-bubble) {\n  position: relative;\n}\n\n:where(#validation-arrow) {\n  position: absolute;\n  top: 0;\n  left: 0.75rem;\n  display: block;\n  width: 0.625rem;\n  height: 0.625rem;\n  background: white;\n  border-top: 1px solid #dc3545;\n  border-left: 1px solid #dc3545;\n  transform: translateY(-50%) rotate(45deg);\n}\n\n:where(#validation-content) {\n  display: block;\n  border: 1px solid #dc3545;\n}\n\n:host([invalid]) :where(#validation:has(slot:not(.slot-empty))) {\n  display: grid;\n  padding-top: 0.175rem;\n}\n\n:where(#input-aid) {\n  display: none;\n  grid-template-rows: 0fr;\n}\n\n:where(#input-aid slot) {\n  display: contents;\n}\n\n:where(#input-aid-inner) {\n  min-height: 0;\n  overflow: visible;\n}\n\n:where(#input-aid-bubble) {\n  position: relative;\n  opacity: 0;\n}\n\n:where(#input-aid-arrow) {\n  position: absolute;\n  top: 0;\n  left: 0.75rem;\n  display: block;\n  width: 0.625rem;\n  height: 0.625rem;\n  background: white;\n  border-top: 1px solid #0d6efd;\n  border-left: 1px solid #0d6efd;\n  transform: translateY(-50%) rotate(45deg);\n}\n\n:where(#input-aid-content) {\n  display: block;\n  border: 1px solid #0d6efd;\n}\n\n:where(#input-aid:has(slot:not(.slot-empty))) {\n  display: grid;\n}\n\n:host(:focus-within) :where(#input-aid:has(slot:not(.slot-empty))) {\n  grid-template-rows: 1fr;\n  padding-top: 0.375rem;\n}\n\n:host(:focus-within) :where(#input-aid:has(slot:not(.slot-empty))) :where(#input-aid-bubble) {\n  opacity: 1;\n  transform: translateY(0);\n}\n\n:where(#label-area) {\n  min-width: 0;\n}\n\n:where(#description-trigger) {\n  border: 0;\n  padding: 0;\n  background: transparent;\n  color: inherit;\n  cursor: help;\n  anchor-name: --nte-input-description-anchor;\n}\n\n:where(#label-area:has(#description-slot.slot-empty) #description-trigger) {\n  display: none;\n}\n\n:where(#description-popover) {\n  position-anchor: --nte-input-description-anchor;\n  position-area: bottom center;\n  margin: 0.5rem 0 0;\n  box-sizing: border-box;\n  inline-size: max-content;\n  max-inline-size: min(400px, 50vw);\n  overflow-wrap: anywhere;\n  padding: 0.75rem 1rem;\n  border: 1px solid var(--nt-border-color, #ced4da);\n  border-radius: var(--nt-border-radius, 0.375rem);\n  color: var(--nt-text, #212529);\n  background: var(--nt-body, #fff);\n  box-shadow: 0 0.5rem 1rem color-mix(in srgb, var(--nt-text, #212529) 15%, transparent);\n}';
+const style$p = '@charset "UTF-8";\n:host {\n  display: block;\n}\n\n:where(#wrapper),\n:where(#field) {\n  display: grid;\n  gap: 0.5rem;\n}\n\n:where(#label) {\n  margin: 0;\n  font-weight: 600;\n}\n\n:where(#label-area[hidden]) {\n  display: none;\n}\n\n:where(#label[hidden]) {\n  display: none;\n}\n\n:where(#control-shell) {\n  display: flex;\n  align-items: stretch;\n  gap: 0.5rem;\n  min-height: 2.75rem;\n}\n\n:host(:not([type=checkbox])) :where(#control-shell) {\n  border: 1px solid #ced4da;\n}\n\n:where(#control) {\n  display: flex;\n  flex: 1 1 auto;\n  align-items: stretch;\n  min-width: 0;\n  padding: 0.625rem 0.75rem;\n}\n\n:where(#control-input) {\n  display: flex;\n  flex: 1 1 auto;\n  align-items: stretch;\n  min-width: 0;\n}\n\n:where(#control-input) > * {\n  flex: 1 1 auto;\n  min-width: 0;\n}\n\n:where(#start),\n:where(#end) {\n  display: flex;\n  flex: 0 0 auto;\n  align-items: stretch;\n  align-self: stretch;\n}\n\n:where(#start.slot-empty),\n:where(#end.slot-empty) {\n  display: none;\n}\n\n:where(#start)::slotted(*),\n:where(#end)::slotted(*) {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  align-self: stretch;\n  box-sizing: border-box;\n  height: 100%;\n  max-height: 100%;\n}\n\n:host(:not([type=checkbox])) :where(#control-shell:focus-within) {\n  border-color: #0d6efd;\n}\n\n:where(#length-indicators) {\n  display: flex;\n  flex: 0 0 auto;\n  flex-wrap: wrap;\n  align-items: baseline;\n  justify-content: flex-end;\n  font-weight: normal;\n}\n\n:where(#wrapper > #length-indicators:has(> #length-min:not([part~=length-min-met]), > #length-max[part~=length-max-reached])),\n:where(#length-disclosure[data-length-error] > #length-indicators) {\n  font-weight: bold;\n}\n\n:where(#length-disclosure) {\n  display: none;\n  flex: 0 0 auto;\n  grid-template-rows: 0fr;\n  opacity: 0;\n  overflow: hidden;\n  transition: grid-template-rows 0.2s ease, opacity 0.2s ease;\n  transition: grid-template-rows 0.2s ease, opacity 0.2s ease, display 0.2s allow-discrete;\n}\n\n:where(#length-disclosure > #length-indicators) {\n  min-height: 0;\n  overflow: hidden;\n}\n\n:where(#wrapper:has(#control-input textarea:focus:not([readonly])) > #length-disclosure),\n:where(#length-disclosure[data-length-error]) {\n  display: grid;\n  grid-template-rows: 1fr;\n  opacity: 1;\n}\n\n@starting-style {\n  :where(#wrapper:has(#control-input textarea:focus:not([readonly])) > #length-disclosure),\n  :where(#length-disclosure[data-length-error]) {\n    grid-template-rows: 0fr;\n    opacity: 0;\n  }\n}\n@media (prefers-reduced-motion: reduce) {\n  :where(#length-disclosure) {\n    transition: none;\n  }\n}\n:where(#length-indicators:has(> #length-min + #length-max))::after {\n  content: "·";\n  font-size: 0.8em;\n}\n\n:where(#length-max) {\n  order: 1;\n}\n\n:where(#validation) {\n  display: none;\n  grid-template-rows: 1fr;\n  padding-top: 0.375rem;\n}\n\n:where(#validation slot) {\n  display: contents;\n}\n\n:where(#validation-inner) {\n  min-height: 0;\n  overflow: visible;\n}\n\n:where(#validation-bubble) {\n  position: relative;\n}\n\n:where(#validation-arrow) {\n  position: absolute;\n  top: 0;\n  left: 0.75rem;\n  display: block;\n  width: 0.625rem;\n  height: 0.625rem;\n  background: white;\n  border-top: 1px solid #dc3545;\n  border-left: 1px solid #dc3545;\n  transform: translateY(-50%) rotate(45deg);\n}\n\n:where(#validation-content) {\n  display: block;\n  border: 1px solid #dc3545;\n}\n\n:host([invalid]) :where(#validation:has(slot:not(.slot-empty))) {\n  display: grid;\n  padding-top: 0.175rem;\n}\n\n:where(#input-aid) {\n  display: none;\n  grid-template-rows: 0fr;\n}\n\n:where(#input-aid slot) {\n  display: contents;\n}\n\n:where(#input-aid-inner) {\n  min-height: 0;\n  overflow: visible;\n}\n\n:where(#input-aid-bubble) {\n  position: relative;\n  opacity: 0;\n}\n\n:where(#input-aid-arrow) {\n  position: absolute;\n  top: 0;\n  left: 0.75rem;\n  display: block;\n  width: 0.625rem;\n  height: 0.625rem;\n  background: white;\n  border-top: 1px solid #0d6efd;\n  border-left: 1px solid #0d6efd;\n  transform: translateY(-50%) rotate(45deg);\n}\n\n:where(#input-aid-content) {\n  display: block;\n  border: 1px solid #0d6efd;\n}\n\n:where(#input-aid:has(slot:not(.slot-empty))) {\n  display: grid;\n}\n\n:host(:focus-within) :where(#input-aid:has(slot:not(.slot-empty))) {\n  grid-template-rows: 1fr;\n  padding-top: 0.375rem;\n}\n\n:host(:focus-within) :where(#input-aid:has(slot:not(.slot-empty))) :where(#input-aid-bubble) {\n  opacity: 1;\n  transform: translateY(0);\n}\n\n:where(#label-area) {\n  min-width: 0;\n}\n\n:where(#description-trigger) {\n  border: 0;\n  padding: 0;\n  background: transparent;\n  color: inherit;\n  cursor: help;\n  anchor-name: --nte-input-description-anchor;\n}\n\n:where(#label-area:has(#description-slot.slot-empty) #description-trigger) {\n  display: none;\n}\n\n:where(#description-popover) {\n  position-anchor: --nte-input-description-anchor;\n  position-area: bottom center;\n  margin: 0.5rem 0 0;\n  box-sizing: border-box;\n  inline-size: max-content;\n  max-inline-size: min(400px, 50vw);\n  overflow-wrap: anywhere;\n  padding: 0.75rem 1rem;\n  border: 1px solid var(--nt-border-color, #ced4da);\n  border-radius: var(--nt-border-radius, 0.375rem);\n  color: var(--nt-text, #212529);\n  background: var(--nt-body, #fff);\n  box-shadow: 0 0.5rem 1rem color-mix(in srgb, var(--nt-text, #212529) 15%, transparent);\n}';
 var __create$d = Object.create;
 var __defProp$h = Object.defineProperty;
 var __getOwnPropDesc$m = Object.getOwnPropertyDescriptor;
@@ -4226,7 +4226,7 @@ let _NteInput = class _NteInput2 extends (_a$d = nextrap_element({
   }
   render() {
     const plugin = __privateGet$b(this, _plugin);
-    const isHoverLabel = this.classList.contains("hoverlabel");
+    const isHoverLabel = this.classList.contains("with-hoverlabel");
     const pluginHtml = plugin?.render(this.renderContext);
     const labelTemplate = b`
       <label id="label" part="label" for=${this._labelFor} ?hidden=${!this.label && !this.hasAttribute("label") || Boolean(plugin?.isLabelHidden())}>
@@ -10454,8 +10454,16 @@ class LeuffenVacationModal extends HTMLElement {
     const openhours = new OfficeHours();
     openhours.loadStruct(data);
     console.log("[leuffen-vacation-modal] openhours loaded", openhours);
+    const rememberClose = this.getAttribute("remember-close") === "yes";
     for (const popup of openhours.getActivePopups()) {
       if (!this.isConnected) break;
+      const key = rememberClose ? `leuffen:closed:${JSON.stringify(popup)}` : null;
+      if (key) {
+        try {
+          if (window.sessionStorage.getItem(key) === "1") continue;
+        } catch {
+        }
+      }
       console.log("[leuffen-vacation-modal] showing announcement modal");
       await LeuffenVacationDialog.show({
         title: popup.title,
@@ -10463,13 +10471,19 @@ class LeuffenVacationModal extends HTMLElement {
         type: popup.type,
         variant: popup.variant
       });
+      if (key) {
+        try {
+          window.sessionStorage.setItem(key, "1");
+        } catch {
+        }
+      }
     }
   }
 }
 if (!customElements.get("leuffen-vacation-modal")) {
   customElements.define("leuffen-vacation-modal", LeuffenVacationModal);
 }
-const style$c = ":host {\n  --gap: var(--nt-spacing-layout);\n  --container-width: var(--nt-container-width, 100%);\n  --inner-padding: var(--nt-space-3);\n  --section-bg: transparent;\n  --cols: 6;\n  --breakpoint: lg;\n  background: var(--section-bg);\n  display: block;\n}\n\n#container {\n  margin-left: var(--container-margin-left, auto);\n  margin-right: var(--container-margin-right, auto);\n  width: var(--container-render-width, var(--container-width));\n  box-sizing: border-box;\n}\n\n#wrapper {\n  box-sizing: border-box;\n  --aside-width: 100%;\n  display: flex;\n  flex-direction: column;\n  flex-wrap: wrap;\n  gap: var(--gap);\n  align-items: stretch;\n}\n\n#wrapper:has(#top > .slot-empty):has(#main > .slot-empty):has(#aside > .slot-empty):has(#bottom > .slot-empty) {\n  display: none !important;\n}\n\n#wrapper:has(#main > .slot-empty) #aside::after {\n  content: none !important;\n}\n\n*:has(> .slot-empty) {\n  display: none !important;\n}\n\n#header,\n#footer,\n#top,\n#bottom {\n  width: 100%;\n  box-sizing: border-box;\n}\n\n#top {\n  order: 0;\n  flex: 0 0 auto;\n}\n\n#main {\n  box-sizing: border-box;\n  order: 1;\n  min-width: 0;\n}\n\n#aside {\n  box-sizing: border-box;\n  order: 2;\n  min-width: 0;\n}\n\n#bottom {\n  order: 3;\n  flex: 0 0 auto;\n}\n\n:host([mode=mobile]) #container {\n  margin-left: 0;\n  margin-right: 0;\n  width: 100%;\n}\n:host([mode=mobile]) #main,\n:host([mode=mobile]) #aside {\n  width: 100%;\n  flex: 0 0 100%;\n}\n\n:host([mode=mobile].mobile-reverse) #aside {\n  order: 1;\n}\n:host([mode=mobile].mobile-reverse) #main {\n  order: 2;\n}\n\n:host([mode=desktop].desktop-reverse) #wrapper {\n  flex-direction: row-reverse;\n}\n\n:host([mode=desktop]) #wrapper {\n  flex-direction: row;\n  --main-width: calc(100% * var(--cols, 1) / 12);\n}\n:host([mode=desktop]) #wrapper:has(#aside > .slot-empty) {\n  flex-direction: column;\n}\n:host([mode=desktop]) #wrapper:has(#aside > .slot-empty) #main {\n  width: 100%;\n  flex-basis: 100%;\n}\n:host([mode=desktop]) #wrapper #main {\n  width: var(--main-width);\n  flex: 0 0 var(--main-width);\n  box-sizing: border-box;\n  display: flex;\n  flex-direction: column;\n  justify-content: flex-start;\n}\n:host([mode=desktop]) #wrapper #aside {\n  flex: 1 1 1px;\n  box-sizing: border-box;\n}\n:host([mode=desktop]) #aside {\n  width: auto;\n  min-width: 0;\n  flex: 1 1 1px;\n  box-sizing: border-box;\n}\n:host([mode=desktop]) #aside:has(.slot-empty) {\n  display: none;\n}";
+const style$c = ":host {\n  --gap: var(--nt-spacing-layout);\n  --container-width: var(--nt-container-width, 100%);\n  --inner-padding: var(--nt-space-3);\n  --section-bg: transparent;\n  --cols: 6;\n  --breakpoint: lg;\n  background: var(--section-bg);\n  display: block;\n}\n\n#container {\n  margin-left: var(--container-margin-left, auto);\n  margin-right: var(--container-margin-right, auto);\n  width: var(--container-render-width, var(--container-width));\n  box-sizing: border-box;\n}\n\n#wrapper {\n  box-sizing: border-box;\n  --aside-width: 100%;\n  display: flex;\n  flex-direction: column;\n  flex-wrap: wrap;\n  gap: var(--gap);\n  align-items: stretch;\n}\n\n#wrapper:has(#top > .slot-empty):has(#main > .slot-empty):has(#aside > .slot-empty):has(#bottom > .slot-empty) {\n  display: none !important;\n}\n\n#wrapper:has(#main > .slot-empty) #aside::after {\n  content: none !important;\n}\n\n*:has(> .slot-empty) {\n  display: none !important;\n}\n\n#header,\n#footer,\n#top,\n#bottom {\n  width: 100%;\n  box-sizing: border-box;\n}\n\n#top {\n  order: 0;\n  flex: 0 0 auto;\n}\n\n#main {\n  box-sizing: border-box;\n  order: 1;\n  min-width: 0;\n}\n\n#aside {\n  box-sizing: border-box;\n  order: 2;\n  min-width: 0;\n}\n\n#bottom {\n  order: 3;\n  flex: 0 0 auto;\n}\n\n:host(:is(.is-mobile, :not(.is-tablet, .is-desktop, [mode=tablet], [mode=desktop]))) #container {\n  margin-left: 0;\n  margin-right: 0;\n  width: 100%;\n}\n:host(:is(.is-mobile, :not(.is-tablet, .is-desktop, [mode=tablet], [mode=desktop]))) #main,\n:host(:is(.is-mobile, :not(.is-tablet, .is-desktop, [mode=tablet], [mode=desktop]))) #aside {\n  width: 100%;\n  flex: 0 0 auto;\n}\n\n:host(:is(.is-desktop, [mode=desktop]:not(.is-mobile, .is-tablet))) #wrapper {\n  flex-direction: row;\n  --main-width: calc(100% * var(--cols, 1) / 12);\n}\n:host(:is(.is-desktop, [mode=desktop]:not(.is-mobile, .is-tablet))) #wrapper:has(#aside > .slot-empty) {\n  flex-direction: column;\n}\n:host(:is(.is-desktop, [mode=desktop]:not(.is-mobile, .is-tablet))) #wrapper:has(#aside > .slot-empty) #main {\n  width: 100%;\n  flex-basis: 100%;\n}\n:host(:is(.is-desktop, [mode=desktop]:not(.is-mobile, .is-tablet))) #wrapper #main {\n  width: var(--main-width);\n  flex: 0 0 var(--main-width);\n  display: flex;\n  flex-direction: column;\n}\n:host(:is(.is-desktop, [mode=desktop]:not(.is-mobile, .is-tablet))) #wrapper #aside {\n  flex: 1 1 1px;\n}";
 var __getOwnPropDesc$d = Object.getOwnPropertyDescriptor;
 var __decorateClass$4 = (decorators, target, key, kind) => {
   var result = kind > 1 ? void 0 : kind ? __getOwnPropDesc$d(target, key) : target;
@@ -10523,7 +10537,7 @@ Ntl2Col.styles = [r(resetStyle), r(style$c)];
 Ntl2Col = __decorateClass$4([
   t("ntl-2col")
 ], Ntl2Col);
-const style$b = ':host {\n  --breakpoint: lg;\n  display: block;\n}\n\n#wrapper {\n  display: flex;\n  flex-direction: column;\n}\n\n.column {\n  box-sizing: border-box;\n  min-width: 0;\n}\n\n::slotted(.d-none) {\n  display: none !important;\n}\n\n:host(:not(.preserve-empty)) .column:has(> slot.slot-empty) {\n  display: none !important;\n}\n\n:host(:not(.preserve-empty):has(> [slot=start].d-none):not(:has(> [slot=start]:not(.d-none)))) #start,\n:host(:not(.preserve-empty):has(> [slot=end].d-none):not(:has(> [slot=end]:not(.d-none)))) #end,\n:host(:not(.preserve-empty):has(> :is(:not([slot]), [slot=""]).d-none):not(:has(> :is(:not([slot]), [slot=""]):not(.d-none)))) #center {\n  display: none !important;\n}\n\n:host(:not(.mobile):is(.desktop, [mode=desktop])) #wrapper {\n  flex-direction: row;\n}\n\n:host(:not(.mobile):is(.desktop, [mode=desktop])) #start {\n  flex: var(--grid-cols, var(--start-cols, 4)) 1 0px;\n}\n\n:host(:not(.mobile):is(.desktop, [mode=desktop])) #center {\n  flex: var(--grid-cols, var(--center-cols, 6)) 1 0px;\n}\n\n:host(:not(.mobile):is(.desktop, [mode=desktop])) #end {\n  flex: var(--grid-cols, var(--end-cols, 4)) 1 0px;\n}\n\n:host(.reverse) #wrapper {\n  flex-direction: column-reverse;\n}\n\n:host(.reverse:not(.mobile):is(.desktop, [mode=desktop])) #wrapper {\n  flex-direction: row-reverse;\n}';
+const style$b = ':host {\n  --breakpoint: lg;\n  display: block;\n}\n\n#wrapper {\n  display: flex;\n  flex-direction: column;\n}\n\n.column {\n  box-sizing: border-box;\n  min-width: 0;\n}\n\n::slotted(.d-none) {\n  display: none !important;\n}\n\n:host(:not(.with-empty-columns)) .column:has(> slot.slot-empty) {\n  display: none !important;\n}\n\n:host(:not(.with-empty-columns):has(> [slot=start].d-none):not(:has(> [slot=start]:not(.d-none)))) #start,\n:host(:not(.with-empty-columns):has(> [slot=end].d-none):not(:has(> [slot=end]:not(.d-none)))) #end,\n:host(:not(.with-empty-columns):has(> :is(:not([slot]), [slot=""]).d-none):not(:has(> :is(:not([slot]), [slot=""]):not(.d-none)))) #center {\n  display: none !important;\n}\n\n:host(:not(.is-mobile, .is-tablet):is(.is-desktop, [mode=desktop])) #wrapper {\n  flex-direction: row;\n}\n\n:host(:not(.is-mobile, .is-tablet):is(.is-desktop, [mode=desktop])) #start {\n  flex: var(--grid-cols, var(--start-cols, 4)) 1 0px;\n}\n\n:host(:not(.is-mobile, .is-tablet):is(.is-desktop, [mode=desktop])) #center {\n  flex: var(--grid-cols, var(--center-cols, 6)) 1 0px;\n}\n\n:host(:not(.is-mobile, .is-tablet):is(.is-desktop, [mode=desktop])) #end {\n  flex: var(--grid-cols, var(--end-cols, 4)) 1 0px;\n}\n\n:host(.is-reversed) #wrapper {\n  flex-direction: column-reverse;\n}\n\n:host(.is-reversed:not(.is-mobile, .is-tablet):is(.is-desktop, [mode=desktop])) #wrapper {\n  flex-direction: row-reverse;\n}';
 var __getOwnPropDesc$c = Object.getOwnPropertyDescriptor;
 var __decorateClass$3 = (decorators, target, key, kind) => {
   var result = kind > 1 ? void 0 : kind ? __getOwnPropDesc$c(target, key) : target;
@@ -10948,7 +10962,7 @@ __decorateElement$6(_init$6, 4, "slottedElements", _slottedElements_dec, NteSlid
 NteSliderElement = __decorateElement$6(_init$6, 0, "NteSliderElement", _NteSliderElement_decorators, NteSliderElement);
 NteSliderElement.styles = [r(style$7), r(resetStyle)];
 __runInitializers$6(_init$6, 1, NteSliderElement);
-const style$6 = '/* The ShadowDOM Styles */\n:host {\n  --container-width: var(--nt-container-width, 100%);\n  --min-width: unset;\n  --max-width: unset;\n  --gutter-x: var(--nt-spacing-layout);\n  --gutter-y: var(--nt-spacing-layout);\n  --breakpoint: xl;\n  display: block;\n  box-sizing: border-box;\n}\n\n#container {\n  margin: 0 auto;\n  width: var(--container-width);\n  box-sizing: border-box;\n}\n\n#header:has(.slot-empty),\n#main:has(.slot-empty),\n#footer:has(.slot-empty) {\n  display: none !important;\n}\n\n#main {\n  display: flex;\n  flex-wrap: wrap;\n  justify-content: center;\n  gap: var(--gutter-y, 0px) var(--gutter-x, 0px);\n}\n#main ::slotted(*) {\n  box-sizing: border-box;\n  flex: 0 1 calc(8.3333333333% * var(--cols, 12) - var(--gutter-x, 0px) * (12 - var(--cols, 12)) / 12);\n  width: calc(8.3333333333% * var(--cols, 12) - var(--gutter-x, 0px) * (12 - var(--cols, 12)) / 12);\n  min-width: var(--min-width);\n  max-width: var(--max-width);\n  overflow: hidden;\n}\n\n:host([cols="1"]) {\n  --cols: 1;\n}\n\n#main ::slotted([cols="1"]) {\n  --cols: 1;\n}\n\n:host([cols="2"]) {\n  --cols: 2;\n}\n\n#main ::slotted([cols="2"]) {\n  --cols: 2;\n}\n\n:host([cols="3"]) {\n  --cols: 3;\n}\n\n#main ::slotted([cols="3"]) {\n  --cols: 3;\n}\n\n:host([cols="4"]) {\n  --cols: 4;\n}\n\n#main ::slotted([cols="4"]) {\n  --cols: 4;\n}\n\n:host([cols="5"]) {\n  --cols: 5;\n}\n\n#main ::slotted([cols="5"]) {\n  --cols: 5;\n}\n\n:host([cols="6"]) {\n  --cols: 6;\n}\n\n#main ::slotted([cols="6"]) {\n  --cols: 6;\n}\n\n:host([cols="7"]) {\n  --cols: 7;\n}\n\n#main ::slotted([cols="7"]) {\n  --cols: 7;\n}\n\n:host([cols="8"]) {\n  --cols: 8;\n}\n\n#main ::slotted([cols="8"]) {\n  --cols: 8;\n}\n\n:host([cols="9"]) {\n  --cols: 9;\n}\n\n#main ::slotted([cols="9"]) {\n  --cols: 9;\n}\n\n:host([cols="10"]) {\n  --cols: 10;\n}\n\n#main ::slotted([cols="10"]) {\n  --cols: 10;\n}\n\n:host([cols="11"]) {\n  --cols: 11;\n}\n\n#main ::slotted([cols="11"]) {\n  --cols: 11;\n}\n\n:host([cols="12"]) {\n  --cols: 12;\n}\n\n#main ::slotted([cols="12"]) {\n  --cols: 12;\n}\n\n:host([mode=desktop]) #main {\n  flex-direction: row;\n}\n\n:host([mode=mobile]) #container {\n  width: 100%;\n}\n:host([mode=mobile]) #main {\n  flex-direction: column;\n}\n:host([mode=mobile]) #main ::slotted(*) {\n  --gutter-x: 0px;\n  flex: 0 0 100%;\n  width: 100%;\n}';
+const style$6 = '/* The ShadowDOM Styles */\n:host {\n  --container-width: var(--nt-container-width, 100%);\n  --min-width: unset;\n  --max-width: unset;\n  --gutter-x: var(--nt-spacing-layout);\n  --gutter-y: var(--nt-spacing-layout);\n  --breakpoint: xl;\n  display: block;\n  box-sizing: border-box;\n}\n\n#container {\n  margin: 0 auto;\n  width: var(--container-width);\n  max-width: 100%;\n  box-sizing: border-box;\n}\n\n#header:has(.slot-empty),\n#main:has(.slot-empty),\n#footer:has(.slot-empty) {\n  display: none !important;\n}\n\n#main {\n  display: flex;\n  flex-wrap: wrap;\n  justify-content: center;\n  gap: var(--gutter-y, 0px) var(--gutter-x, 0px);\n}\n#main ::slotted(*) {\n  box-sizing: border-box;\n  flex: 0 1 calc(8.3333333333% * var(--cols, 12) - var(--gutter-x, 0px) * (12 - var(--cols, 12)) / 12);\n  width: calc(8.3333333333% * var(--cols, 12) - var(--gutter-x, 0px) * (12 - var(--cols, 12)) / 12);\n  min-width: var(--min-width);\n  max-width: var(--max-width);\n  overflow: hidden;\n}\n\n:host([cols="1"]) {\n  --cols: 1;\n}\n\n#main ::slotted([cols="1"]) {\n  --cols: 1;\n}\n\n:host([cols="2"]) {\n  --cols: 2;\n}\n\n#main ::slotted([cols="2"]) {\n  --cols: 2;\n}\n\n:host([cols="3"]) {\n  --cols: 3;\n}\n\n#main ::slotted([cols="3"]) {\n  --cols: 3;\n}\n\n:host([cols="4"]) {\n  --cols: 4;\n}\n\n#main ::slotted([cols="4"]) {\n  --cols: 4;\n}\n\n:host([cols="5"]) {\n  --cols: 5;\n}\n\n#main ::slotted([cols="5"]) {\n  --cols: 5;\n}\n\n:host([cols="6"]) {\n  --cols: 6;\n}\n\n#main ::slotted([cols="6"]) {\n  --cols: 6;\n}\n\n:host([cols="7"]) {\n  --cols: 7;\n}\n\n#main ::slotted([cols="7"]) {\n  --cols: 7;\n}\n\n:host([cols="8"]) {\n  --cols: 8;\n}\n\n#main ::slotted([cols="8"]) {\n  --cols: 8;\n}\n\n:host([cols="9"]) {\n  --cols: 9;\n}\n\n#main ::slotted([cols="9"]) {\n  --cols: 9;\n}\n\n:host([cols="10"]) {\n  --cols: 10;\n}\n\n#main ::slotted([cols="10"]) {\n  --cols: 10;\n}\n\n:host([cols="11"]) {\n  --cols: 11;\n}\n\n#main ::slotted([cols="11"]) {\n  --cols: 11;\n}\n\n:host([cols="12"]) {\n  --cols: 12;\n}\n\n#main ::slotted([cols="12"]) {\n  --cols: 12;\n}\n\n:host([mode=desktop]) #main {\n  flex-direction: row;\n}\n\n:host([mode=mobile]) #main {\n  flex-direction: column;\n}\n:host([mode=mobile]) #main ::slotted(*) {\n  --gutter-x: 0px;\n  flex: 0 0 100%;\n  width: 100%;\n}';
 var __create$5 = Object.create;
 var __defProp$7 = Object.defineProperty;
 var __getOwnPropDesc$7 = Object.getOwnPropertyDescriptor;
@@ -12041,6 +12055,20 @@ let NteElementStyler = class extends i {
     super(...arguments);
     this.modifierKey = "Control";
     this.url = new ElementStyleUrl();
+    this.original = /* @__PURE__ */ new Map();
+    this.frames = /* @__PURE__ */ new Map();
+    this.positionKey = "nte-element-styler.position";
+    this.fitPanel = () => {
+      if (!this.position || !this.selected) return;
+      const { width, height } = this.getBoundingClientRect();
+      const { clientWidth, clientHeight } = document.documentElement;
+      const x = Math.max(0, Math.min(this.position.x, clientWidth - width));
+      const y2 = Math.max(0, Math.min(this.position.y, clientHeight - height));
+      this.style.right = "auto";
+      this.style.left = x + "px";
+      this.style.top = y2 + "px";
+      return { x, y: y2 };
+    };
     this.onKeyDown = (event) => {
       if (event.key === "Escape") this.clearSelection();
     };
@@ -12058,15 +12086,89 @@ let NteElementStyler = class extends i {
       event.stopImmediatePropagation();
       const index = first === this.firstMatch && this.selected ? matches.indexOf(this.selected) + 1 : 0;
       this.clearSelection();
+      const controls = this.renderRoot.querySelector("[part=controls]");
+      if (controls) controls.scrollTop = 0;
       this.firstMatch = first;
       this.selected = matches[index] ?? first;
+      for (const element of this.original.keys()) this.updateFrame(element);
       const frame = { outline: "3px solid Highlight", outlineOffset: "-3px" };
       this.highlight = this.selected.animate([frame, frame], { duration: 1, fill: "forwards" });
     };
   }
+  // Nur freigegebene Klassen und Inline-Werte bestimmen, ob ein Rahmen nötig ist.
+  snapshot(element, definition) {
+    const { active, modifiers, variables } = this.options(element, definition);
+    return JSON.stringify([
+      active,
+      modifiers.filter((name) => element.classList.contains(name)),
+      variables.map((name) => [name, element.style.getPropertyValue(name)])
+    ]);
+  }
+  // Vor dem ersten Eingriff auch die Vorgaben einer geladenen Vorschau festhalten.
+  rememberOriginal(element, definition) {
+    if (!this.original.has(element)) {
+      this.original.set(element, this.snapshot(element, definition));
+    }
+  }
+  // Beim Wechsel die bisherige Auswahl gestrichelt markieren, falls sie geändert wurde.
+  updateFrame(element) {
+    this.frames.get(element)?.cancel();
+    this.frames.delete(element);
+    if (!element.isConnected) {
+      this.original.delete(element);
+      return;
+    }
+    const definition = this.discover?.(element);
+    if (!definition || element === this.selected) return;
+    if (this.original.get(element) === this.snapshot(element, definition)) {
+      this.original.delete(element);
+      return;
+    }
+    const frame = { outline: "2px dashed Highlight", outlineOffset: "-2px" };
+    this.frames.set(element, element.animate([frame, frame], { duration: 1, fill: "forwards" }));
+  }
+  // Bei gesperrtem Session Storage funktioniert das Verschieben weiterhin im Speicher.
+  readPosition() {
+    try {
+      const point = JSON.parse(sessionStorage.getItem(this.positionKey) ?? "null");
+      if (Number.isFinite(point?.x) && Number.isFinite(point?.y)) {
+        this.position = { x: point.x, y: point.y };
+      }
+    } catch {
+    }
+  }
+  // Pointer Capture hält Maus, Stift oder Finger auch außerhalb des Griffs fest.
+  startDrag(event) {
+    if (this.drag || !event.isPrimary || event.button !== 0) return;
+    const { left, top } = this.getBoundingClientRect();
+    event.currentTarget.setPointerCapture(event.pointerId);
+    this.drag = { id: event.pointerId, dx: event.clientX - left, dy: event.clientY - top };
+  }
+  // Der Abstand zum Griff bleibt während der Bewegung konstant.
+  movePanel(event) {
+    if (this.drag?.id !== event.pointerId) return;
+    this.position = { x: event.clientX - this.drag.dx, y: event.clientY - this.drag.dy };
+    this.position = this.fitPanel();
+  }
+  // Erst beim Loslassen schreiben, auch wenn der Browser die Geste abbricht.
+  endDrag(event) {
+    if (this.drag?.id !== event.pointerId) return;
+    this.drag = void 0;
+    if (!this.position) return;
+    try {
+      sessionStorage.setItem(this.positionKey, JSON.stringify(this.position));
+    } catch {
+    }
+  }
   // Vor Link-Navigation und Click-Handlern der Seite auswählen.
   async connectedCallback() {
     super.connectedCallback();
+    this.readPosition();
+    window.addEventListener("resize", this.fitPanel);
+    if (typeof ResizeObserver !== "undefined") {
+      this.panelObserver = new ResizeObserver(this.fitPanel);
+      this.panelObserver.observe(this);
+    }
     document.addEventListener("click", this.pick, true);
     document.addEventListener("keydown", this.onKeyDown);
     await this.updateComplete;
@@ -12078,6 +12180,11 @@ let NteElementStyler = class extends i {
     if (this.isConnected && this.discover) {
       this.url.restore((element, entry) => this.restoreElement(element, entry));
     }
+  }
+  // Nach dem Öffnen auch bei unveränderter Panelgröße die Position wiederherstellen.
+  updated(changed) {
+    super.updated(changed);
+    if (changed.has("selected")) this.fitPanel();
   }
   // Alle Definitionen müssen vor der Wiederherstellung verfügbar sein.
   async loadDiscovery(imports) {
@@ -12095,36 +12202,58 @@ let NteElementStyler = class extends i {
   disconnectedCallback() {
     document.removeEventListener("click", this.pick, true);
     document.removeEventListener("keydown", this.onKeyDown);
+    window.removeEventListener("resize", this.fitPanel);
+    this.panelObserver?.disconnect();
+    this.original.clear();
     this.url.disconnect();
     this.clearSelection();
     super.disconnectedCallback();
   }
   // Die Animation hinterlässt keine Inline-Styles und folgt Layoutänderungen automatisch.
   clearSelection() {
+    this.drag = void 0;
     this.highlight?.cancel();
     this.highlight = void 0;
+    for (const frame of this.frames.values()) frame.cancel();
+    this.frames.clear();
     this.firstMatch = this.selected = void 0;
   }
   // Die URL darf nur deklarierte Styles, Modifier und CSS-Variablen beeinflussen.
   restoreElement(element, entry) {
     const definition = this.discover?.(element);
     if (!definition) return false;
+    this.rememberOriginal(element, definition);
     if (entry.style) {
       if (!definition.styles || !Object.hasOwn(definition.styles, entry.style)) return true;
       this.changeStyle(element, definition, entry.style);
     }
     const current = this.discover?.(element) ?? definition;
     const { modifiers } = this.options(element, current);
-    for (const name of modifiers) element.classList.toggle(name, entry.modifiers.includes(name));
-    const styles = current.styles ?? {};
-    for (const option of [current, ...Object.values(styles)]) {
+    for (const name of modifiers) {
+      this.toggleModifier(element, current, modifiers, name, entry.modifiers.includes(name));
+    }
+    const restored = this.discover?.(element) ?? current;
+    const styles = restored.styles ?? {};
+    for (const option of [restored, ...Object.values(styles)]) {
       for (const name of option.variables ?? []) {
         const value = entry.variables[name];
         if (typeof value !== "string" || /[\\;{}"']|url\s*\(/i.test(value)) continue;
         element.style.setProperty(name, value);
       }
     }
+    if (this.selected) this.updateFrame(element);
     return true;
+  }
+  // Abwählen der letzten Option stellt die Profilvorgabe wieder her.
+  toggleModifier(element, definition, allowed, name, enabled) {
+    if (enabled) {
+      for (const group of definition.exclusiveModifiers ?? []) {
+        if (group.includes(name)) {
+          element.classList.remove(...group.filter((other) => other !== name && allowed.includes(other)));
+        }
+      }
+    }
+    element.classList.toggle(name, enabled);
   }
   // Nur die aktive Auswahl speichern. Fehlende Modifier sind ausdrücklich abgewählt.
   saveElement(element, variable) {
@@ -12205,12 +12334,20 @@ let NteElementStyler = class extends i {
     const computed = getComputedStyle(element);
     return b`
       <section part="panel">
-        <header>${definition.label}
-          <button type="button" aria-label="Schließen" @click=${this.clearSelection}>×</button>
+        <header part="header">
+          <div part="handle" title="Zum Verschieben ziehen"
+            @pointerdown=${this.startDrag} @pointermove=${this.movePanel}
+            @lostpointercapture=${this.endDrag}>
+            <span>${definition.label}</span>
+          </div>
+          <button type="button" part="close" aria-label="Schließen"
+            @click=${this.clearSelection}>×</button>
         </header>
+        <div part="controls">
         ${names.length ? b`
           <label>Style
             <select part="style" @change=${(event) => {
+      this.rememberOriginal(element, definition);
       this.changeStyle(element, definition, event.target.value);
       this.saveElement(element);
     }}>
@@ -12222,7 +12359,8 @@ let NteElementStyler = class extends i {
           <label>
             <input part="modifier" type="checkbox" .checked=${l(element.classList.contains(name))}
               @change=${(event) => {
-      element.classList.toggle(name, event.target.checked);
+      this.rememberOriginal(element, definition);
+      this.toggleModifier(element, definition, modifiers, name, event.target.checked);
       this.saveElement(element);
       this.requestUpdate();
     }}>
@@ -12234,8 +12372,10 @@ let NteElementStyler = class extends i {
         ${variables.map((name) => b`
           <label>${name}
             <input part="variable" type="text" .value=${l(element.style.getPropertyValue(name))}
+              list=${definition.suggestions?.[name]?.length ? "values-" + name : A}
               placeholder=${computed.getPropertyValue(name).trim()}
               @input=${(event) => {
+      this.rememberOriginal(element, definition);
       const value = event.target.value.trim();
       if (value) element.style.setProperty(name, value);
       else element.style.removeProperty(name);
@@ -12243,14 +12383,21 @@ let NteElementStyler = class extends i {
       const output = this.renderRoot.querySelector("[part=css-source]");
       if (output) output.value = this.cssText(element, variables);
     }}>
+            ${definition.suggestions?.[name]?.length ? b`
+              <datalist id=${"values-" + name}>
+                ${definition.suggestions[name].map((value) => b`<option value=${value}></option>`)}
+              </datalist>` : A}
           </label>`)}
         <textarea part="css-source" readonly rows="5" spellcheck="false" aria-label="CSS"
           placeholder="Keine CSS-Variablen gesetzt"
           .value=${l(this.cssText(element, variables))}
           @focus=${this.selectSource} @click=${this.selectSource}></textarea>
-        <button type="button" part="reset" @click=${() => this.url.reset()}>
-          Alle Elemente zurücksetzen
-        </button>
+        </div>
+        <footer part="actions">
+          <button type="button" part="reset" @click=${() => this.url.reset()}>
+            Alle Elemente zurücksetzen
+          </button>
+        </footer>
       </section>
     `;
   }
@@ -12267,22 +12414,62 @@ let NteElementStyler = class extends i {
 };
 NteElementStyler.styles = [r(resetStyle), i$2`
     :host { position: fixed; top: 1rem; right: 1rem; z-index: 9999; }
+    /* Nur die Optionen scrollen. Titel und Aktionen bleiben erreichbar. */
     [part=panel] {
       display: grid;
       grid-template-columns: minmax(0, 1fr);
-      gap: .5rem;
-      width: min(22rem, 100vw - 2rem);
-      max-height: 65vh;
-      overflow: auto;
+      grid-template-rows: auto minmax(0, 1fr) auto;
+      width: min(23rem, 100vw - 2rem);
+      max-height: min(42rem, 100dvh - 2rem);
+      overflow: hidden;
       box-sizing: border-box;
-      padding: .75rem;
       background: Canvas;
       color: CanvasText;
       font: .875rem system-ui;
+      border: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+      border-radius: .75rem;
+      box-shadow: 0 .5rem 1.75rem #0003, 0 2px 6px #0001;
     }
-    header, label { display: flex; align-items: center; gap: .5rem; }
-    header { justify-content: space-between; }
+    /* Der Griff umfasst den Titel, das Schließen bleibt eine eigene Aktion. */
+    header, footer, label, [part=handle] { display: flex; align-items: center; gap: .5rem; }
+    header, footer { padding: .25rem .5rem; background: color-mix(in srgb, currentColor 5%, Canvas); }
+    [part=handle] {
+      flex: 1;
+      min-width: 0;
+      cursor: grab;
+      touch-action: none;
+      user-select: none;
+      font-weight: 600;
+      min-height: 2rem;
+    }
+    [part=handle]:active { cursor: grabbing; }
+    [part=handle]::before { content: '⠿'; opacity: .55; }
+    [part=handle] span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+    /* Dezente Aktionen lassen den Eingaben den Vorrang. */
+    footer { justify-content: flex-end; }
+    button {
+      background: transparent;
+      color: inherit;
+      border: 0;
+      border-radius: .375rem;
+      font: .8125rem system-ui;
+      padding: .375rem .5rem;
+      cursor: pointer;
+    }
+    button:hover, button:focus-visible { background: color-mix(in srgb, currentColor 10%, transparent); }
+    [part=close] { width: 2rem; height: 2rem; padding: 0; font-size: 1.25rem; }
+    /* Lange Variablennamen dürfen die Wertefelder nicht verdrängen. */
+    [part=controls] {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: .5rem;
+      overflow: auto;
+      overscroll-behavior: contain;
+      padding: .75rem;
+      overflow-wrap: anywhere;
+    }
     input[type=text], select { min-width: 0; flex: 1; }
+    [part=variable] { flex: 0 0 40%; margin-left: auto; box-sizing: border-box; }
     [readonly] { box-sizing: border-box; width: 100%; font: .8125rem monospace; }
     textarea { resize: vertical; white-space: pre; overflow: auto; }
   `];
@@ -12324,9 +12511,11 @@ function showFormmailerProgress() {
 registerFormPreset({
   // Zeigt pro ungültigem Absendeversuch eine Meldung mit den betroffenen Feldern.
   onInvalidSubmit({ invalidElements }) {
-    const fieldNames = (controls) => [...new Set(controls.map(
-      (control) => control.getAttribute("label")?.trim() || control.getAttribute("aria-label")?.trim() || control.getAttribute("name") || "Pflichtfeld"
-    ))].join(", ");
+    const fieldNames = (controls) => [...new Set(controls.map((control) => {
+      const label = [control.getAttribute("aria-label"), control.getAttribute("label")].map((text) => text?.trim()).find((text) => text && text.length <= 60);
+      const name = control.getAttribute("name")?.trim().replaceAll("_", " ");
+      return label || (name ? name.charAt(0).toUpperCase() + name.slice(1) : "Pflichtfeld");
+    }))].join(", ");
     const missing = invalidElements.filter((control) => {
       if (control.validity) return control.validity.valueMissing;
       const { value } = control;
@@ -12370,5 +12559,5 @@ registerFormPreset({
     }
   }
 });
-window.elementStylerLoader = () => /* @__PURE__ */ Object.assign({ "../../theme/elements/hero-button-bar/hero-button-bar.styler.ts": () => __vitePreload(() => import("./assets/hero-button-bar.styler-B7XMo7QR.js"), true ? [] : void 0), "../../theme/elements/nte-card/nte-card.styler.ts": () => __vitePreload(() => import("./assets/nte-card.styler-C-ik2pmx.js"), true ? [] : void 0), "../../theme/elements/nte-navbar/nte-navbar.styler.ts": () => __vitePreload(() => import("./assets/nte-navbar.styler-ChctsGWf.js"), true ? [] : void 0), "../../theme/elements/ntl-2col/ntl-2col.styler.ts": () => __vitePreload(() => import("./assets/ntl-2col.styler-eCOu7U6L.js"), true ? [] : void 0), "../../theme/elements/ntl-card-row/ntl-card-row.styler.ts": () => __vitePreload(() => import("./assets/ntl-card-row.styler-CMgVOd01.js"), true ? [] : void 0), "../../theme/elements/ntl-hero/classes/hero-box.styler.ts": () => __vitePreload(() => import("./assets/hero-box.styler-DD8Skw2S.js"), true ? [] : void 0), "../../theme/elements/ntl-hero/ntl-hero.styler.ts": () => __vitePreload(() => import("./assets/ntl-hero.styler-DKWrerVL.js"), true ? [] : void 0) });
+window.elementStylerLoader = () => /* @__PURE__ */ Object.assign({ "../../theme/elements/btn/btn.styler.ts": () => __vitePreload(() => import("./assets/btn.styler-TXEfNLEf.js"), true ? [] : void 0), "../../theme/elements/element-options.styler.ts": () => __vitePreload(() => import("./assets/element-options.styler-D35XRPGh.js"), true ? [] : void 0), "../../theme/elements/hero-button-bar/hero-button-bar.styler.ts": () => __vitePreload(() => import("./assets/hero-button-bar.styler-Bg_GbXLU.js"), true ? [] : void 0), "../../theme/elements/id_footer/id_footer.styler.ts": () => __vitePreload(() => import("./assets/id_footer.styler-SR_68e-V.js"), true ? [] : void 0), "../../theme/elements/id_header-breadcrumbs/id_header-breadcrumbs.styler.ts": () => __vitePreload(() => import("./assets/id_header-breadcrumbs.styler-D6yEKuVO.js"), true ? [] : void 0), "../../theme/elements/id_navbar-contact/id_navbar-contact.styler.ts": () => __vitePreload(() => import("./assets/id_navbar-contact.styler-B6i6EG6X.js"), true ? [] : void 0), "../../theme/elements/nte-card/nte-card.styler.ts": () => __vitePreload(() => import("./assets/nte-card.styler-AJPHIb2v.js"), true ? [] : void 0), "../../theme/elements/nte-image/nte-image.styler.ts": () => __vitePreload(() => import("./assets/nte-image.styler-CnYH2dHr.js"), true ? [] : void 0), "../../theme/elements/nte-navbar/nte-navbar.styler.ts": () => __vitePreload(() => import("./assets/nte-navbar.styler-CwTdZ8aR.js"), true ? [] : void 0), "../../theme/elements/ntl-2col/ntl-2col.styler.ts": () => __vitePreload(() => import("./assets/ntl-2col.styler-D2m3aC1Q.js"), true ? [] : void 0), "../../theme/elements/ntl-card-row/ntl-card-row.styler.ts": () => __vitePreload(() => import("./assets/ntl-card-row.styler-CcR0w49F.js"), true ? [] : void 0), "../../theme/elements/ntl-hero/classes/hero-box.styler.ts": () => __vitePreload(() => import("./assets/hero-box.styler-Dy6mSNIt.js"), true ? [] : void 0), "../../theme/elements/ntl-hero/ntl-hero.styler.ts": () => __vitePreload(() => import("./assets/ntl-hero.styler-Dinjbz07.js"), true ? [] : void 0) });
 //# sourceMappingURL=leuffen-tjs2.js.map
