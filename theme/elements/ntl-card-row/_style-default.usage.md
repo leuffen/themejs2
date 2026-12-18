@@ -8,16 +8,14 @@ description: Ordnet gleichwertige Bild- und Textkarten im responsiven Zwölfspal
 `--cols` im Bereich 1 bis 12; direkte Unterabschnitte werden zu `nte-card`.
 Bilder belegen `image`, Kartenüberschriften `header` und Aktionen `footer`.
 Der Style streckt die Karten und ihre optionalen Footer auf eine gemeinsame Höhe.
-Zusätzlich richtet die gemeinsame Nextrap-Koordination belegte Card-Header
-je sichtbarer Reihe an deren natürlicher Maximalhöhe aus. Einzelne Cards
-pro Reihe behalten ihre natürliche Höhe. Text-, Größen- und Fontänderungen
-werden neu berücksichtigt; versteckte, entfernte oder verschachtelte Cards
-gehören nicht zur äußeren Gruppe. Autoren setzen keine feste Headerhöhe.
+Jeder Card-Header behält seine natürliche Inhaltshöhe. Unterschiedlich lange
+Titel und Kurztexte dürfen daher zu unterschiedlichen Content-Startpunkten
+führen. Es gibt keine JavaScript-Messung oder feste Headerhöhe.
 
 Für [Icon-/Badge-Header](../nte-card/_header.usage.md) Titel, Marker und
 Kurztext durchgehend mit `.header` zuordnen. Weitere Inhalte bleiben unter
 dem Header. Die Bild-Overlay-Komposition `is-featured` behält ihre eigene
-Regionen-Geometrie und nimmt nicht an der Headerkoordination teil.
+Regionen-Geometrie.
 
 Modifier am Layout: `is-content-only` blendet ausschließlich den Header
 und Footer der Reihe aus und entfernt Card-Rahmen; `with-item-separators` ergänzt

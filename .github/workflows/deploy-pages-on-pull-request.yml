@@ -61,14 +61,14 @@ jobs:
         if: github.head_ref == 'refactor/mobile-first-modifiers'
         run: npm pkg delete 'dependencies.@nextrap/style-flow' 'dependencies.@nextrap/nte-downloads' 'dependencies.@nextrap/ntl-columns' 'dependencies.@nextrap/ntl-image-gallery'
 
-      # Dieser PR prüft die Card-API und noch unveröffentlichte Basispakete als echte npm-Workspaces.
+      # Die PR-Vorschau bezieht noch unveröffentlichte Basispakete als echte npm-Workspaces.
       # Der genaue Quellstand bleibt reproduzierbar; installierte Pakete werden nicht überschrieben.
       - name: Check out Nextrap workspaces for the hero and card preview
         if: github.event.pull_request.head.ref == 'docs/hero-cards-privatleistungen'
         uses: actions/checkout@v7
         with:
           repository: nextrap/nextrap-monorepo
-          ref: efa2285fef199d8e1aa6b3707a368cc9a658dfbb
+          ref: 9b1bbd695a0d033ab0eb114314f203fedb9659a9
           path: workspaces/nextrap-monorepo
           persist-credentials: false
 
@@ -238,41 +238,16 @@ jobs:
                   if (action) check(flow.getAttribute("mode") === "desktop" ? a.left >= m.right - 1 && a.top < m.bottom && a.bottom > m.top : a.top >= m.bottom - 1 && near(box(action).width, a.width), "Flowline action: " + flow.textContent.trim().slice(0, 45));
                   else check(getComputedStyle(aside).display === "none", "Empty Flowline aside");
                 }
-                let groupsChecked = 0;
-                for (const row of all("ntl-card-row")) {
-                  const groups = [], cards = [...row.querySelectorAll(":scope > nte-card")];
-                  for (const card of cards) {
-                    const g = groups.find(g => near(box(g[0]).top, box(card).top));
-                    if (g) g.push(card); else groups.push([card]);
-                    marker(card.querySelector(':scope > :is(nte-icon,.badge)[slot="header"]'), card.querySelector(':scope > :is(h1,h2,h3,h4,h5,h6)[slot="header"]'));
-                    if (row.getAttribute("mode") === "mobile") check(!part(card, "header").style.getPropertyValue("min-block-size"), "Mobile header minimum retained");
-                  }
-                  for (const g of groups.filter(g => g.length > 1)) {
-                    const heights = g.map(c => box(part(c, "header")).height), starts = g.map(c => box(part(c, "content")).top);
-                    check(Math.max(...heights) - Math.min(...heights) <= 1 && Math.max(...starts) - Math.min(...starts) <= 1, "Card header/content alignment"); groupsChecked++;
-                  }
+                const cards = all("ntl-card-row > nte-card");
+                for (const card of cards) {
+                  marker(card.querySelector(':scope > :is(nte-icon,.badge)[slot="header"]'), card.querySelector(':scope > :is(h1,h2,h3,h4,h5,h6)[slot="header"]'));
                 }
                 check(document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1, "Page horizontal overflow");
                 for (const e of all("h1,h2,h3,p,li,.btn")) if (e.clientWidth) check(e.scrollWidth <= e.clientWidth + 1, "Content overflow: " + e.textContent.trim().slice(0, 45));
-                return { width: innerWidth, heroMode: hero.getAttribute("mode"), groupsChecked, fontErrors: [...document.fonts].filter(f => f.status === "error").map(f => f.family), errors };
+                return { width: innerWidth, heroMode: hero.getAttribute("mode"), cardsChecked: cards.length, fontErrors: [...document.fonts].filter(f => f.status === "error").map(f => f.family), errors };
               });
               console.log(JSON.stringify(result)); failures.push(...result.errors.map(e => width + ": " + e));
             }
-            await settle(1280);
-            const before = await page.evaluate(() => {
-              const card = document.querySelector("main#main ntl-card-row > nte-card"), height = card.shadowRoot.querySelector('[part~="header"]').getBoundingClientRect().height;
-              card.querySelector("h3").textContent += " Zusätzliche ausführliche Beschreibung".repeat(12); return height;
-            });
-            await page.waitForFunction(before => {
-              const h = [...document.querySelector("main#main ntl-card-row").querySelectorAll(":scope > nte-card")].map(c => c.shadowRoot.querySelector('[part~="header"]'));
-              return h[0].getBoundingClientRect().height > before + 1 && h[1].style.getPropertyValue("min-block-size") && Math.abs(h[0].getBoundingClientRect().height - h[1].getBoundingClientRect().height) <= 1;
-            }, {}, before);
-            await settle(393);
-            const reset = await page.evaluate(() => {
-              const h = [...document.querySelectorAll("main#main ntl-card-row > nte-card")].map(c => c.shadowRoot.querySelector('[part~="header"]'));
-              return h.every(e => !e.style.getPropertyValue("min-block-size")) && h[0].getBoundingClientRect().height > h[1].getBoundingClientRect().height + 1;
-            });
-            if (!reset) failures.push("Desktop-to-mobile: computed header minima not reset");
             if (failures.length) throw new Error(failures.join("\n"));
           } finally {
             await browser?.close();

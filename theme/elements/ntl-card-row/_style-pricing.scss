@@ -16,8 +16,6 @@
       $container-border-radius: 0
     );
 
-    @include cardRow.with-aligned-headers();
-
     // Der Content Flow trägt den Außenabstand; hier wird nur die Einleitung gesetzt.
     &::part(header) {
       max-width: 48rem;

@@ -56,5 +56,6 @@ gezielte `&shy;`-Trennstellen verbessern die Lesbarkeit.
 
 Die Komposition gilt für eigenständige Default-Cards sowie die gemeinsame
 Card-Baseline in Layouts. Die [Kartenreihe](../ntl-card-row/_style-default.usage.md)
-und [Pricing](../ntl-card-row/_style-pricing.usage.md) ergänzen die Ausrichtung
-der Header innerhalb ihrer sichtbaren Reihen.
+und [Pricing](../ntl-card-row/_style-pricing.usage.md) verwenden dieselbe
+CSS-Komposition. Jeder Header wächst mit seinem eigenen Inhalt; die Höhen
+werden nicht zwischen benachbarten Cards synchronisiert.

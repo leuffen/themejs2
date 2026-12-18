@@ -7,10 +7,9 @@ description: Vergleicht Angebote und Laborpakete mit gemeinsamem Header, Preis, 
 `style-pricing` verwendet dieselben Card-Flächen, Abstände und Marker-Header
 wie die Default-Reihe. `--cols: 4` zeigt drei, `--cols: 6` zwei Karten in
 der breiten Ansicht. Mobil stapeln sich die Karten. Leistungslisten bleiben
-auch in schmalen Drittel-Cards einspaltig. Die gemeinsame Nextrap-Koordination
-richtet die belegten Header je sichtbarer Reihe aus. Einzelne Cards pro
-Reihe erhalten keine reservierte Höhe; geänderte Inhalte werden erneut
-vermessen. Es gibt keinen Autorenwert für eine feste Headerhöhe.
+auch in schmalen Drittel-Cards einspaltig. Jeder Header wächst mit seinem
+eigenen Inhalt. Eine gemeinsame Headerhöhe oder ein identischer Startpunkt
+der Preise wird nicht erzwungen; es gibt keine Messlogik oder feste Headerhöhe.
 
 Der Preis steht als H4 direkt innerhalb der Card; `layout="!;"` erhält die
 Überschrift ohne zusätzlichen Abschnitt. Titel, optionales Icon und
