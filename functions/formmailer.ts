@@ -45,12 +45,14 @@ function showFormmailerProgress(): () => void {
 registerFormPreset({
   // Zeigt pro ungültigem Absendeversuch eine Meldung mit den betroffenen Feldern.
   onInvalidSubmit({ invalidElements }) {
-    const fieldNames = (controls: HTMLElement[]) => [...new Set(controls.map((control) =>
-      control.getAttribute("label")?.trim()
-      || control.getAttribute("aria-label")?.trim()
-      || control.getAttribute("name")
-      || "Pflichtfeld"
-    ))].join(", ");
+    const fieldNames = (controls: HTMLElement[]) => [...new Set(controls.map((control) => {
+      // Lange Feldtexte wie die Datenschutzerklärung gehören nicht in die Fehlerübersicht.
+      const label = [control.getAttribute("aria-label"), control.getAttribute("label")]
+        .map((text) => text?.trim())
+        .find((text) => text && text.length <= 60);
+      const name = control.getAttribute("name")?.trim().replaceAll("_", " ");
+      return label || (name ? name.charAt(0).toUpperCase() + name.slice(1) : "Pflichtfeld");
+    }))].join(", ");
     const missing = invalidElements.filter((control: HTMLElement & { validity?: ValidityState; value?: unknown }) => {
       if (control.validity) return control.validity.valueMissing;
       const { value } = control;

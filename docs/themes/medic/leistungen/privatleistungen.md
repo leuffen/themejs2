@@ -42,7 +42,7 @@ Persönliche Vorsorge und Beratung.
 ### Unsere Diagnostik
 {: .header section-class="with-image-background" }
 
-![](https://cdn.leuffen.de//leu-stock/v2/212/125-58_gfedcba/AdobeStock_437404171.webp)
+![](https://cdn.leuffen.de//leu-stock/v2/290/206-135_gfedcba/AdobeStock_197740438.webp)
 {: slot="image" }
 
 #[nte-icon.header.bi.bi-heart-pulse aria-hidden="true"]

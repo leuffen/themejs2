@@ -2,6 +2,17 @@ import type { DiscoverElement } from "@nextrap/nte-theme-switcher";
 
 // Scrollzustände setzt die Navbar selbst. Nur die konfigurierbaren Klassen anbieten.
 const discover: DiscoverElement = element => {
+  if (element.matches("nte-navbar > nte-navbar-line:has(> nte-nav)")) {
+    return {
+      label: "nte-navbar-line (Hauptnavigation)",
+      modifiers: ["with-shrink-on-scroll"],
+      variables: [
+        "--background", "--text-color", "--height",
+        ...(element.matches(".with-shrink-on-scroll") ? ["--height-scrolled"] as const : []),
+      ],
+    };
+  }
+
   if (!element.matches("nte-navbar")) return undefined;
 
   return {
