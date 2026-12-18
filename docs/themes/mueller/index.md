@@ -40,7 +40,7 @@ Außerhalb der Öffnungszeiten erreichen Sie den Notdienst unter [112](tel:112).
 
 ### Unsere Sprechzeiten
 
-{% include components/site/opening-hours.html class="table style-open-hours open-hours-compact mueller-start-hours" %}
+{% include components/site/opening-hours.html class="table style-open-hours is-compact mueller-start-hours" %}
 
 ---
 {: layout="/2;"}
@@ -48,7 +48,7 @@ Außerhalb der Öffnungszeiten erreichen Sie den Notdienst unter [112](tel:112).
 <leuffen-announcements class="container style-full-output-box" type="info" display-mode="full"></leuffen-announcements>
 
 ## Ein Herz für Sie und Ihre Gesundheit
-{: layout="ntl-2col.default-framed" data-kicker="Arztpraxis Dr. med. Max Mustermann in Musterstadt" }
+{: layout="ntl-2col.with-frame" data-kicker="Arztpraxis Dr. med. Max Mustermann in Musterstadt" }
 
 Wir bieten erstklassige medizinische Leistungen auf höchstem Niveau im Bereich
 Innere Medizin und Diabetologie. Professionelle Betreuung,
@@ -120,7 +120,7 @@ einfühlsam behandeln.“
 — Dr. med. Max Mustermann
 
 ## Ein Team mit Herz
-{: layout="ntl-2col.default-framed" data-kicker="Ein kompetentes Team für moderne Medizin" }
+{: layout="ntl-2col.with-frame" data-kicker="Ein kompetentes Team für moderne Medizin" }
 
 ![Symbolbild eines Praxisteams](https://cdn.leuffen.de//leu-stock/v2/14/251-167_gfedcba/professional-team-of-dentists-and-assistants-posin-2022-05-30-22-50-17-utc.webp)
 

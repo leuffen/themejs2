@@ -1,5 +1,5 @@
 ---
-{: layout="1.5;ntl-card-row.default-content-only.align-buttons" section-style="--cols: 6"}
+{: layout="1.5;ntl-card-row.is-content-only.align-buttons" section-style="--cols: 6"}
 
 ### <nte-icon class="bi bi-clipboard2-pulse feature-icon" aria-hidden="true"></nte-icon> Diagnostik
 {: #diagnostik .header .icon-heading}

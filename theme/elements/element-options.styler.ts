@@ -9,14 +9,14 @@ const options: Record<string, Options> = {
   "table": {
     styles: {
       "style-default": {},
-      "style-open-hours": { modifiers: ["open-hours-compact", "open-hours-dividers"] },
-      "style-timeline": { modifiers: ["timeline-horizontal"] },
+      "style-open-hours": { modifiers: ["is-compact", "with-dividers"] },
+      "style-timeline": { modifiers: ["is-horizontal"] },
     },
   },
   "ul": {
     styles: {
       "style-default": {},
-      "style-specialties": { modifiers: ["specialties-horizontal"] },
+      "style-specialties": { modifiers: ["is-horizontal"] },
     },
   },
   "leuffen-announcements": {
@@ -41,9 +41,9 @@ const options: Record<string, Options> = {
   },
   "nte-accordion": {
     styles: {
-      "style-default": { modifiers: ["details-end", "marker-start", "marker-plus"] },
-      "style-faq": { modifiers: ["details-end"] },
-      "style-process": { modifiers: ["details-end", "marker-start", "marker-plus"] },
+      "style-default": { modifiers: ["with-details-end", "with-marker-start", "with-marker-plus"] },
+      "style-faq": { modifiers: ["with-details-end"] },
+      "style-process": { modifiers: ["with-details-end", "with-marker-start", "with-marker-plus"] },
     },
   },
   "nte-download": {
@@ -64,18 +64,18 @@ const options: Record<string, Options> = {
   },
   "nte-input": {
     styles: {
-      "style-default": { modifiers: ["hoverlabel"] },
+      "style-default": { modifiers: ["with-hoverlabel"] },
     },
   },
   "nte-nav": {
-    exclusiveModifiers: [["nav-horizontal", "nav-vertical"]],
+    exclusiveModifiers: [["is-horizontal", "is-vertical"]],
     styles: {
-      "style-default": { modifiers: ["nav-horizontal", "nav-vertical", "default-dark", "default-compact"] },
+      "style-default": { modifiers: ["is-horizontal", "is-vertical", "is-dark", "is-compact"] },
     },
   },
   "nte-offcanvas": {
     styles: {
-      "style-default": { modifiers: ["default-full-width"] },
+      "style-default": { modifiers: ["is-full-width"] },
     },
   },
   "ntl-image-gallery": {

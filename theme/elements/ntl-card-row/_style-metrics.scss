@@ -44,16 +44,7 @@
     }
 
     // Verbindet Kennzahlen optisch mit einer benachbarten dunklen Testimonial-Fläche.
-    &.metrics-dark {
-      box-sizing: border-box;
-      padding-block-start: 0;
-      color: color-mix(in srgb, var(--nt-text-on-secondary) 72%, transparent);
-      background: var(--nt-secondary);
-
-      > nte-card::after {
-        display: none;
-      }
-    }
+    &.is-dark { @include cardRow.is-dark(metrics); }
   }
 
   // Übersetzt Card-Children in reduzierte Kennzahlblöcke mit hervorgehobenem Wert.
@@ -88,26 +79,11 @@
         font-size: clamp(2.5rem, 5vw, 3.75rem);
         line-height: 1.2;
       }
-
-      // Entfernt überflüssigen Außenraum am Ende kurzer Kennzahlbeschreibungen.
     }
 
     // Zentriert den mobilen Kennzahlen-Stack und begrenzt seine Zeilenlänge.
     &[mode="mobile"] > nte-card {
       text-align: center;
-    }
-
-    // Bewahrt Wertkontrast und sekundäre Textrollen auf der dunklen Services-Bühne.
-    &.metrics-dark > nte-card {
-      color: color-mix(in srgb, var(--nt-text-on-secondary) 72%, transparent);
-
-      &::part(header) {
-        color: var(--nt-text-on-secondary);
-      }
-
-      strong:first-child {
-        color: var(--nt-primary);
-      }
     }
   }
 }

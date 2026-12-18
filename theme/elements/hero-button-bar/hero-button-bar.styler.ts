@@ -3,7 +3,7 @@ import type { DiscoverElement } from "@nextrap/nte-theme-switcher";
 // Andere Button-Gruppen auf der Seite bleiben außerhalb der Hero-Vorschau.
 const discover: DiscoverElement = element => {
   if (element.matches("ntl-hero .hero-button-bar")) {
-    return { label: ".hero-button-bar", modifiers: ["desktop"], variables: ["--nt-space-3"] };
+    return { label: ".hero-button-bar", modifiers: ["is-desktop"], variables: ["--nt-space-3"] };
   }
   if (element.matches("ntl-hero .hero-button-bar > p > .btn")) {
     return {

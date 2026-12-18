@@ -25,7 +25,7 @@
 }
 
 // Rückt die Avatargruppe im Desktop-Zustand neben den zugehörigen Vertrauenshinweis.
-.trust-list.desktop {
+.trust-list.is-desktop {
   transform: translateX(-5.5rem);
 }
 
@@ -45,7 +45,7 @@
 }
 
 // Positioniert den Hinweis auf Desktop rechts neben der leicht verschobenen Avatargruppe.
-.trust-copy.desktop {
+.trust-copy.is-desktop {
   box-sizing: border-box;
   width: 14.5rem;
   margin-top: -2.35rem;

@@ -1,6 +1,6 @@
 // Die Spaltenzahl folgt den vorhandenen Gruppen, auch bei einem Style-Wechsel.
 @mixin style-leuffen() {
-  .variant-leuffen #footer.style-default:not(.default-compact),
+  .variant-leuffen #footer.style-default:not(.is-compact),
   #footer.style-leuffen {
     --footer-background: var(--nt-secondary);
     --footer-text-color: var(--nt-text-on-secondary);
@@ -17,7 +17,7 @@
       text-align: start;
       font-size: var(--nt-font-size-small);
 
-      &.desktop {
+      &.is-desktop {
         grid-template-columns: none;
         grid-auto-flow: column;
         grid-auto-columns: minmax(0, 1fr);

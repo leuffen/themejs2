@@ -21,6 +21,12 @@
       ],
       // Nutzt bis zum Paketrelease den lokalen Einstieg der Icon-Komponente.
       "@nextrap/nte-icon": ["workspaces/nextrap-monorepo/nextrap-elements/nte-icon/index.ts"],
+      // Lokale Komponenten liefern auch die zur Sass-API passenden Shadow-Styles.
+      "@nextrap/nte-downloads": ["workspaces/nextrap-monorepo/nextrap-elements/nte-downloads/index.ts"],
+      "@nextrap/nte-navbar": ["workspaces/nextrap-monorepo/nextrap-elements/nte-navbar/index.ts"],
+      "@nextrap/nte-input": ["workspaces/nextrap-monorepo/nextrap-elements/nte-input/index.ts"],
+      "@nextrap/ntl-2col": ["workspaces/nextrap-monorepo/nextrap-layout/ntl-2col/index.ts"],
+      "@nextrap/ntl-columns": ["workspaces/nextrap-monorepo/nextrap-layout/ntl-columns/index.ts"],
       // Nur die zur Flow-Migration geänderten Runtime-Layouts nutzen die Preview-Quellen.
       "@nextrap/ntl-card-row": ["workspaces/nextrap-monorepo/nextrap-layout/ntl-card-row/index.ts"],
       "@nextrap/ntl-card-grid": ["workspaces/nextrap-monorepo/nextrap-layout/ntl-card-grid/index.ts"],

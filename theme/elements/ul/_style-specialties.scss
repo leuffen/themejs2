@@ -19,8 +19,8 @@
       margin: 0;
     }
 
-    // TrunkJS schaltet den umbruchfähigen Zeilenmodus per xl:specialties-horizontal.
-    &.specialties-horizontal {
+    // TrunkJS schaltet den umbruchfähigen Zeilenmodus per xl:is-horizontal.
+    &.is-horizontal {
       display: flex;
       flex-wrap: wrap;
       gap: var(--nt-space-2) var(--nt-space-4);

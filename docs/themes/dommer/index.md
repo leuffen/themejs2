@@ -31,7 +31,7 @@ shiller:
 {: .section-h3 layout="3" .sec-box .sec-slide}
 
 ---
-{: layout="1.5;ntl-columns.dommer-intro.dommer-start-content" section-class="md:desktop xl:preserve-empty" section-style="--start-cols: 2.5; --center-cols: 6; --end-cols: 2.25;"}
+{: layout="1.5;ntl-columns.dommer-intro.dommer-start-content" section-class="md:is-desktop xl:with-empty-columns" section-style="--start-cols: 2.5; --center-cols: 6; --end-cols: 2.25;"}
 
 ---
 {: layout="2;section.dommer-intro-main"}

@@ -24,8 +24,6 @@
     }
 
     // Die Website kann die volle Breite über TrunkJS gezielt einschalten.
-    &.default-full-width::part(offcanvas) {
-      width: 100vw;
-    }
+    &.is-full-width { @include offcanvas.is-full-width(); }
   }
 }

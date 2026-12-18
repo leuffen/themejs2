@@ -259,14 +259,14 @@
     }
 
     // Stapelt Hero-Inhalt und Tarifkarte auf kleinen Ansichten in natürlicher Lesereihenfolge.
-    &[mode="mobile"],
-    &[mode="tablet"] {
+    &#{twoCol.$mode-mobile},
+    &#{twoCol.$mode-tablet} {
       --cols: 12;
       --gap: var(--nt-space-7);
     }
 
     // Verdichtet den Hero bei 320 und 375 Pixeln und verhindert breite Review- oder Tarifzeilen.
-    &[mode="mobile"] {
+    &#{twoCol.$mode-mobile} {
       padding-block: var(--nt-space-7);
 
       &::part(main) {
@@ -316,7 +316,7 @@
     }
 
     // Entspricht im mittleren Stack der zentrierten col-sm-9-Geometrie der Komposition.
-    &[mode="tablet"] {
+    &#{twoCol.$mode-tablet} {
       &::part(main) {
         padding-right: 0;
       }

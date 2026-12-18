@@ -5,7 +5,7 @@ const discover: DiscoverElement = element => {
   const hero = element.parentElement;
   if (!hero?.matches("ntl-hero")) return undefined;
 
-  if (element.matches(".hero-box, ntl-hero.style-dommer > .box")) {
+  if (element.matches(".hero-box")) {
     return {
       label: ".hero-box",
       variables: [

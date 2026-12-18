@@ -38,8 +38,8 @@
       color: var(--nt-text-muted);
     }
 
-    // TrunkJS aktiviert den Zeilenmodus über xl:timeline-horizontal.
-    &.timeline-horizontal {
+    // TrunkJS aktiviert den Zeilenmodus über xl:is-horizontal.
+    &.is-horizontal {
       tbody {
         display: table-row-group;
       }

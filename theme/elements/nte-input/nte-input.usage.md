@@ -17,5 +17,5 @@ Voraussetzung sind die registrierten Komponenten `nte-input` und
 ## Kontakt
 {: layout="ntl-2col.style-form" }
 
-#[nte-input.hoverlabel type="email" name="email" label="E-Mail" required]
+#[nte-input.with-hoverlabel type="email" name="email" label="E-Mail" required]
 ```

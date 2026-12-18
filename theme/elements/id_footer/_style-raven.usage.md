@@ -8,7 +8,7 @@ Für automatische Umschaltung unter Raven und Dommer
 
 ```html
 <footer id="footer" class="style-raven">
-  <div class="footer-groups xl:desktop">
+  <div class="footer-groups xl:is-desktop">
     <section aria-labelledby="footer-raven-brand">
       <strong id="footer-raven-brand">Praxis am Markt</strong>
     </section>

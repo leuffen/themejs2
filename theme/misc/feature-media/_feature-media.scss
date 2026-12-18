@@ -42,7 +42,7 @@
 }
 
 // Verschiebt das dekorative Raster für Kompositionen mit einem rechten Bildakzent an die gegenüberliegende Ecke.
-.feature-media.dots-end {
+.feature-media.is-dots-end {
   min-height: clamp(18rem, 86vw, 27rem);
 
   // Richtet das bereits proportionale Foto rechts aus und legt das Mockup wie in der dunklen Bühne links darüber.
@@ -74,13 +74,13 @@ ntl-2col.style-feature[mode="mobile"] {
   }
 
   // Bewahrt den dekorativen unteren Fotoüberstand, ohne dafür eine künstliche Mindesthöhe einzuziehen.
-  .feature-media:not(.dots-end):not(:has(img + img))::after {
+  .feature-media:not(.is-dots-end):not(:has(img + img))::after {
     bottom: calc(var(--nt-space-5) * -1);
   }
 }
 
 // Setzt die Tablet-Koordinaten im selben Cascade-Layer wie die Grundkomposition durch.
-ntl-2col.style-feature[mode="tablet"] .feature-media:not(.dots-end) {
+ntl-2col.style-feature[mode="tablet"] .feature-media:not(.is-dots-end) {
   img + img {
     bottom: 0;
   }
@@ -104,7 +104,7 @@ ntl-2col.style-feature[mode="tablet"] .feature-media:not(.dots-end) {
 }
 
 // Vergrößert dieselbe Komposition erst im vom Responsive-System gesetzten Desktop-Zustand.
-.feature-media.desktop {
+.feature-media.is-desktop {
   width: min(calc(100% - var(--nt-space-5)), 40.0625rem);
   min-height: clamp(30rem, 46vw, 39rem);
   margin-inline: var(--nt-space-3) auto;
@@ -127,12 +127,12 @@ ntl-2col.style-feature[mode="tablet"] .feature-media:not(.dots-end) {
 }
 
 // Lässt das linke Raster wie im Original über Foto und Abschnittskante hinausragen.
-.feature-media.desktop:not(.dots-end)::after {
+.feature-media.is-desktop:not(.is-dots-end)::after {
   inset: auto auto calc(var(--nt-space-7) * -1) calc(var(--nt-space-7) * -1);
 }
 
 // Spiegelt denselben Überstand für Medienkompositionen mit rechtem Raster.
-.feature-media.desktop.dots-end {
+.feature-media.is-desktop.is-dots-end {
   // Hält das Foto auch bei kleineren Desktopbreiten am originalen 75-Prozent-Anteil.
   img:first-child {
     width: 75%;

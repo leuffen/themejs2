@@ -2,16 +2,13 @@
 
 // Registriert die vollständige Komposition am gewählten Element.
 @mixin style-default() {
-  ntl-hero:is(.style-default, .style-dommer) {
+  ntl-hero.style-default {
     @include hero.default-style($background: var(--nt-surface-muted));
 
-    &.default-compact, &.style-dommer.dommer-inner {
-      --min-height: 18rem;
-      --max-height: 25rem;
-    }
+    &.is-compact { @include hero.is-compact(); }
 
     // Das Bild füllt den Hero. Die Box im Grid darf ihn über die Viewporthöhe hinaus vergrößern.
-    &:has(> .hero-box), &.style-dommer:has(> .box) {
+    &:has(> .hero-box) {
       &::part(root) {
         height: auto;
         min-height: clamp(var(--min-height), 100vh - var(--height-offset, 0px), var(--max-height));
@@ -29,9 +26,9 @@
       }
 
       // Ohne Bild bleibt auch auf dem Desktop nur die Inhaltsbox.
-      &:is([mode="mobile"], [mode="tablet"]):not(.default-box-overlay),
+      &:is([mode="mobile"], [mode="tablet"]):not(.with-box-overlay),
       &:not(:has(> [slot="bg"])) {
-        > :is(.hero-box, .box) {
+        > .hero-box {
           --hero-panel-surface: var(--nt-surface-raised);
           --hero-panel-text: var(--nt-text);
           --hero-panel-shadow: none;

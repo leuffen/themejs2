@@ -15,10 +15,10 @@ Theme-Basis und die registrierten Navbar- und Nav-Komponenten stellen
 Darstellung und Verhalten bereit; die Inhalte bleiben im Markup.
 
 ```html
-<nte-navbar class="default-sticky default-border">
+<nte-navbar class="is-sticky with-border">
   <nte-navbar-line>
     <a class="brand-logo" slot="start" href="/">Praxis</a>
-    <nte-nav slot="end" class="nav-horizontal" aria-label="Hauptnavigation">
+    <nte-nav slot="end" class="is-horizontal" aria-label="Hauptnavigation">
       <nte-nav-item href="/kontakt.html">Kontakt</nte-nav-item>
     </nte-nav>
   </nte-navbar-line>

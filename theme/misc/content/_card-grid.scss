@@ -32,11 +32,11 @@
 }
 
 // Aktiviert zwei gleichwertige Spalten über die vorhandene Responsive-Klasse.
-.card-grid.desktop {
+.card-grid.is-desktop {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
-.card-grid.desktop::before {
+.card-grid.is-desktop::before {
   content: "";
   position: absolute;
   top: 0;
@@ -49,11 +49,11 @@
 }
 
 // Bewahrt die innere Trennung im zweispaltigen Desktop-Raster.
-.card-grid.desktop > section {
+.card-grid.is-desktop > section {
   padding-inline: var(--nt-spacing-component);
 }
 
 // Zieht eine nachgelagerte Sprechzeiten-Tabelle unter beiden Informationsspalten über die komplette Rasterbreite.
-.card-grid.desktop > section:has(> table.style-open-hours) {
+.card-grid.is-desktop > section:has(> table.style-open-hours) {
   grid-column: 1 / -1;
 }

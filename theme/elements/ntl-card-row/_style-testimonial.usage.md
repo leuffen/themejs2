@@ -5,9 +5,9 @@ description: Stellt Erfahrungsberichte mit Portrait und Quelle als Raster oder v
 # Erfahrungsberichte
 
 `style-testimonial` verwendet dieselbe Card-Komposition für Portrait, Zitat
-und Quellenangabe. `--cols` steuert die Breite. `testimonial-list` ergänzt eine
+und Quellenangabe. `--cols` steuert die Breite. `is-list` ergänzt eine
 versetzte vertikale Folge; dafür Karten breiter als eine halbe Reihe wählen,
-etwa `--cols: 7`. `testimonial-dark` schaltet die äußere Bühne auf die sekundäre
+etwa `--cols: 7`. `is-dark` schaltet die äußere Bühne auf die sekundäre
 Fläche. Beide Modifier bleiben unabhängig von der visuellen Variant.
 
 `with-horizontal-flow` aktiviert den nativen mobilen Nextrap-Scroller.
@@ -18,7 +18,7 @@ diesen Modifier verwendet die Komponente ihren regulären Mobile-Stack.
 
 ```markdown
 ## Stimmen aus der Zusammenarbeit
-{: layout="ntl-card-row.style-testimonial.testimonial-dark.with-horizontal-flow" section-style="--cols: 4; --visible-cols-mobile: 1.15;" }
+{: layout="ntl-card-row.style-testimonial.is-dark.with-horizontal-flow" section-style="--cols: 4; --visible-cols-mobile: 1.15;" }
 
 ### Anna
 
@@ -41,7 +41,7 @@ Ben, Teamkoordination
 
 ```markdown
 ## Erfahrungen
-{: layout="ntl-card-row.style-testimonial.testimonial-list" section-style="--cols: 7;" }
+{: layout="ntl-card-row.style-testimonial.is-list" section-style="--cols: 7;" }
 
 ### Beratung
 > Unsere Fragen wurden verständlich beantwortet.

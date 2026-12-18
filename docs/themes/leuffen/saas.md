@@ -153,7 +153,7 @@ Need a new website? Leuffen is quick, affordable, and ready to tell your story. 
 
 <!-- Ordnet vier austauschbare Stimmen als versetzte, responsive Vertrauenskette an. -->
 ## Loved by businesses and individuals across the globe
-{: layout="ntl-card-row.style-testimonial.testimonial-list" section-style="--cols: 7;" }
+{: layout="ntl-card-row.style-testimonial.is-list" section-style="--cols: 7;" }
 
 ### Erika Musterfrau
 

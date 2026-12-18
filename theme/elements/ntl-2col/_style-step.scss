@@ -165,8 +165,8 @@
     }
 
     // Entfernt im Stack feste Medienhöhen und bewahrt die natürliche Bildproportion.
-    &[mode="mobile"],
-    &[mode="tablet"] {
+    &#{twoCol.$mode-mobile},
+    &#{twoCol.$mode-tablet} {
       --cols: 12;
 
       // Im Stack steht wie in der Komposition erst die Anleitung, dann das zugehörige Bild.
@@ -175,7 +175,7 @@
     }
 
     // Reduziert Flächenraum und Überschrift auf schmalen Viewports ohne die Inhaltsreihenfolge zu ändern.
-    &[mode="mobile"] {
+    &#{twoCol.$mode-mobile} {
       padding-block: var(--nt-space-5);
 
       &::part(wrapper) {

@@ -24,7 +24,7 @@
     }
 
     // Bewusste Ribbon-Komposition bleibt eine Ausnahme vom normalen Seitenrhythmus.
-    > :where(ntl-card-row.style-ribbon.ribbon-overlap) {
+    > :where(ntl-card-row.style-ribbon.is-overlapping) {
       margin-block-start: 0;
     }
   }

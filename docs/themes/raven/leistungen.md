@@ -25,7 +25,7 @@ Die Unterseiten nutzen dieselbe klare medizinische Sprache wie die Startseite, b
 
 <!-- Zeigt den wiederkehrenden Artikelaufbau aus Bild, Leitgedanke, Fließtext und nachgelagerten Detailpunkten. -->
 ## Orthopädie, Unfallchirurgie und Sporttraumatologie
-{: #sporttraumatologie .kicker-line layout="ntl-2col.with-justify-top" section-style="--cols: 7;" data-kicker="Beispiel: Artikelabschnitt" }
+{: #sporttraumatologie .kicker-line layout="ntl-2col.is-aligned-top" section-style="--cols: 7;" data-kicker="Beispiel: Artikelabschnitt" }
 
 Eine fundierte Therapie beginnt mit einer präzisen medizinischen Einordnung.
 {: .lead-serif }
@@ -58,7 +58,7 @@ Versorgung akuter orthopädischer und unfallchirurgischer Fragestellungen mit kl
 
 <!-- Dreht die Bild-/Text-Verteilung für aufeinanderfolgende Unterseitenabschnitte, ohne einen weiteren Style einzuführen. -->
 ## Funktionelle Orthopädie & Präzisionsdiagnostik
-{: #funktionelle-orthopaedie .kicker-line layout="ntl-2col.reverse-desktop.with-justify-top.default-open" section-style="--cols: 7;" data-kicker="Beispiel: alternierender Artikel" }
+{: #funktionelle-orthopaedie .kicker-line layout="ntl-2col.is-reversed-desktop.is-aligned-top.is-open" section-style="--cols: 7;" data-kicker="Beispiel: alternierender Artikel" }
 
 Die richtige Therapie beginnt mit der richtigen Diagnose.
 {: .lead-serif }
@@ -104,7 +104,7 @@ Funktionelle Orthopädie als Grundlage präziser Diagnostik und individualisiert
 
 <!-- Demonstriert lange strukturierte Profildaten seitlich neben dem einordnenden Text statt als nachgelagerten Vollbreitenblock. -->
 ## Werdegang und fachlicher Hintergrund
-{: .kicker-line layout="ntl-2col.with-justify-top" section-style="--cols: 5;" data-kicker="Beispiel: strukturierte Daten" }
+{: .kicker-line layout="ntl-2col.is-aligned-top" section-style="--cols: 5;" data-kicker="Beispiel: strukturierte Daten" }
 
 Universitäre Ausbildung und klinische Erfahrung in Orthopädie, Unfallchirurgie und Sportmedizin.
 {: .lead-serif }
@@ -121,7 +121,7 @@ Universitäre Ausbildung und klinische Erfahrung in Orthopädie, Unfallchirurgie
 
 <!-- Übernimmt die kompakte organisatorische Informationsform der Kontakt-Unterseite als normale Markdown-Liste. -->
 ## Patienten&shy;informationen
-{: .kicker-line layout="ntl-2col.reverse.with-justify-top.default-open" .aside section-style="--cols: 6;" data-kicker="Beispiel: Informationsliste" }
+{: .kicker-line layout="ntl-2col.is-reversed.is-aligned-top.is-open" .aside section-style="--cols: 6;" data-kicker="Beispiel: Informationsliste" }
 
 Organisatorische Hinweise für einen Termin lassen sich ohne Sonderkomponente als klar gegliederte Liste pflegen.
 {: .lead-serif }
@@ -134,7 +134,7 @@ Organisatorische Hinweise für einen Termin lassen sich ohne Sonderkomponente al
 
 <!-- Schließt Unterseiten mit einer klaren nächsten Aktion statt einem weiteren Inhaltsraster ab. -->
 ## Wie geht es weiter?
-{: .kicker-line layout="ntl-2col.style-card.reverse" .aside data-kicker="Weiterführende Seiten" section-style="--cols: 6;" }
+{: .kicker-line layout="ntl-2col.style-card.is-reversed" .aside data-kicker="Weiterführende Seiten" section-style="--cols: 6;" }
 
 Vertiefende Inhalte können von jeder Unterseite gezielt zum medizinischen Ansatz, zum Profil oder zur Kontaktaufnahme führen.
 {: .lead-serif }

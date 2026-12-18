@@ -14,7 +14,7 @@ layout: blank
 <nte-navbar id="navbar" class="style-default">
   <nte-navbar-line class="style-default navbar-line">
     <a slot="start" class="brand-logo fw-bold" href="{{ brand_url | escape }}">{{ location.name | escape }}</a>
-    <nte-nav id="nav-horizontal" slot="end" class="style-default nav-horizontal" aria-label="Hauptnavigation" style="--nte-nav-flow: row; --nte-nav-align: stretch; width: auto">
+    <nte-nav id="nav-horizontal" slot="end" class="style-default is-horizontal" aria-label="Hauptnavigation" style="--nte-nav-flow: row; --nte-nav-align: stretch; width: auto">
       {% include components/navigation/main.html tag="nav" root=navigation_root lang=page.lang %}
       <nte-nav-item href="/" style="--order: 10" class="style-default" role="listitem">Zurück /</nte-nav-item>
     </nte-nav>
@@ -24,7 +24,7 @@ layout: blank
 
 <!-- Verschiebt die vorhandenen Links unterhalb von XL in das mobile Menü. -->
 <nte-offcanvas id="navigation-sidebar" aria-label="Mobile Hauptnavigation">
-  <nte-nav id="nav-vertical" class="style-default nav-vertical" aria-label="Mobile Hauptnavigation" style="--nte-nav-flow: column; --nte-nav-align: stretch"></nte-nav>
+  <nte-nav id="nav-vertical" class="style-default is-vertical" aria-label="Mobile Hauptnavigation" style="--nte-nav-flow: column; --nte-nav-align: stretch"></nte-nav>
   <tj-element-relocator source="#nav-horizontal" target="#nav-vertical" class="-xl:relocate"></tj-element-relocator>
 </nte-offcanvas>
 {% endunless %}

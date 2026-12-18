@@ -67,15 +67,15 @@ Dann freuen wir uns auf Ihre Bewerbung. Gerne per Email.
 ## Bewirb dich jetzt
 {: layout="2.1;ntl-2col.style-cta" .top data-kicker="Interesse geweckt?" }
 
-#[nte-input.style-default.hoverlabel type="select" name="Anrede" label="Anrede" data-options="Frau; Herr; Divers" required]
-#[nte-input.style-default.hoverlabel type="text" name="Name" label="Name" required]
-#[nte-input.style-default.hoverlabel type="email" name="E-Mail" label="E-Mail" required data-invalid-msg="Bitte geben Sie eine gültige E-Mail Adresse ein"]
-#[nte-input.style-default.hoverlabel type="tel" name="Telefon" label="Telefon" required]
+#[nte-input.style-default.with-hoverlabel type="select" name="Anrede" label="Anrede" data-options="Frau; Herr; Divers" required]
+#[nte-input.style-default.with-hoverlabel type="text" name="Name" label="Name" required]
+#[nte-input.style-default.with-hoverlabel type="email" name="E-Mail" label="E-Mail" required data-invalid-msg="Bitte geben Sie eine gültige E-Mail Adresse ein"]
+#[nte-input.style-default.with-hoverlabel type="tel" name="Telefon" label="Telefon" required]
 
 ---
 {: layout=".aside" }
 
-#[nte-input.style-default.hoverlabel type="text" name="Bewerbung als" label="Bewerbung als" required]
-#[nte-input.style-default.hoverlabel type="textarea" minlength="50" maxlength="250" name="Ihre Nachricht (optional)" label="Ihre Nachricht (optional)" style="height: 120px;"]
+#[nte-input.style-default.with-hoverlabel type="text" name="Bewerbung als" label="Bewerbung als" required]
+#[nte-input.style-default.with-hoverlabel type="textarea" minlength="50" maxlength="250" name="Ihre Nachricht (optional)" label="Ihre Nachricht (optional)" style="height: 120px;"]
 #[nte-input.style-default type="checkbox" name="Datenschutz" label="Ich habe die Datenschutzerklärung zur Kenntnis genommen. Meine Angaben, einschließlich gegebenenfalls enthaltener Gesundheitsdaten, werden zur Bearbeitung und Beantwortung meines Anliegens verarbeitet." required]
 #[button type="submit" class="btn btn-primary" > Absenden]

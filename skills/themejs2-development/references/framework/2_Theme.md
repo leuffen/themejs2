@@ -35,16 +35,11 @@ Funktional, kurz, Bindestriche; kein redundanter Elementname:
 
 ### § 2.1.4 Modifier
 
-Im selben Style-Mixin registrieren, über Element-Entry einbinden.
-`<style-name>-<modifier>`: `open-hours-vertical`, `open-hours-horizontal`,
-`open-hours-dark`. Allgemeiner Name (`dark`) nur dokumentierte Ausnahme.
-Modifier am selben Element, keine zweite Style-Klasse.
+Entwicklungsziel ist flaches, deklaratives Markup und CSS, dessen Herkunft im Browser-Inspektor nachvollziehbar bleibt. Pro Element ein Grundstil (`style-*`), am Body das Profil (`variant-*`). Zustände und Darstellungswechsel heißen `is-*` (z. B. `is-inverted`, `is-highlighted`), additive Features `with-*` (z. B. `with-frame`). Utilities wie `text-center` bleiben unverändert.
 
-```html
-<table class="style-open-hours open-hours-dark"></table>
-```
+Mobile First ohne Klasse. TrunkJS schaltet z. B. `xl:is-desktop` oder `:md:is-tablet:xl:is-desktop`. `is-mobile` nur als expliziter Platzhalter bei Bedarf. Nur unterstützte Modi anbieten.
 
-[SCSS-Beispiel](references/2_Theme/_style-demonstration.scss).
+Nextrap exportiert pro visuellem Modifier ein gleichnamiges, selektorunabhängiges Sass-Mixin. Wiederholte Kombinationen im ThemeJS2-Profil am Element einbinden. Instanzklassen für Ausnahmen reservieren. Basis → Elementstil → Profil → lokale Ausnahme. Werte über CSS-Variablen im externen Sass am Ziel setzen. Nur Abweichungen deklarieren, verschachtelte Selektoren und redundante Resets vermeiden. Im Inspektor Herkunft und Rückfall nach Entfernen des Overrides prüfen. Siehe `docs/modifier-naming.md`.
 
 ### § 2.1.5 Format der Usage-Beispiele
 

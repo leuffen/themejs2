@@ -7,14 +7,14 @@ const discover: DiscoverElement = element => {
   return {
     label: "ntl-2col",
     exclusiveModifiers: [
-      ["reverse", "reverse-desktop", "reverse-mobile"],
-      ["breakout-start", "breakout-end"],
-      ["with-justify-top", "with-justify-center", "with-justify-bottom"],
-      ["default-open", "default-framed", "default-featured", "default-primary"],
+      ["is-reversed", "is-reversed-desktop", "is-reversed-mobile"],
+      ["with-breakout-start", "with-breakout-end"],
+      ["is-aligned-top", "is-centered", "is-aligned-bottom"],
+      ["is-open", "with-frame", "is-featured", "is-primary"],
     ],
     modifiers: [
-      "reverse", "reverse-desktop", "reverse-mobile", "breakout-start", "breakout-end",
-      "with-justify-top", "with-justify-center", "with-justify-bottom", "with-main-sticky-top",
+      "is-reversed", "is-reversed-desktop", "is-reversed-mobile", "with-breakout-start", "with-breakout-end",
+      "is-aligned-top", "is-centered", "is-aligned-bottom", "with-main-sticky-top",
     ],
     variables: [
       "--cols", "--breakpoint", "--container-width", "--gap", "--gap-mobile",
@@ -25,14 +25,14 @@ const discover: DiscoverElement = element => {
       "style-default": {
         variables: ["--background", "--wrapper-shadow"],
         modifiers: [
-          "default-open", "default-framed", "default-featured", "default-primary",
-          ...(element.querySelector(':scope > p[slot="aside"].auto') ? ["default-text-first"] : []),
+          "is-open", "with-frame", "is-featured", "is-primary",
+          ...(element.querySelector(':scope > p[slot="aside"].auto') ? ["is-text-first"] : []),
         ],
       },
       "style-card": {},
       "style-cta": {},
       "style-faq": {},
-      "style-feature": { modifiers: ["surface-secondary"] },
+      "style-feature": { modifiers: ["is-secondary"] },
       "style-feature-grid": {},
       "style-form": {},
       "style-hero": {},
@@ -42,7 +42,7 @@ const discover: DiscoverElement = element => {
       "style-subpage-lead": {},
       "style-subscribe": {},
       "style-testimonial": {
-        modifiers: ["testimonial-portrait"],
+        modifiers: ["with-portrait"],
         variables: ["--testimonial-image-size", "--testimonial-image-size-mobile"],
       },
       "style-video": {},

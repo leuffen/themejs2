@@ -10,7 +10,7 @@ title: Raven – Kontakt & Termin
 
 <!-- Der bestehende Raven-Kontakt wird als eigene Demo-Seite gezeigt. -->
 ## Kontakt & Anfahrt
-{: .kicker-line layout="ntl-2col.with-justify-top.default-framed" data-kicker="Musterzentrum für Orthopädie" section-style="--cols: 5;" }
+{: .kicker-line layout="ntl-2col.is-aligned-top.with-frame" data-kicker="Musterzentrum für Orthopädie" section-style="--cols: 5;" }
 
 **Musterzentrum für Orthopädie**  
 Dr. med. Max Mustermann  
@@ -62,6 +62,6 @@ Die Praxis befindet sich im 2. Obergeschoss und ist mit dem Fahrstuhl barrierefr
 
 <!-- Die Schluss-Section bietet einen klaren Kontaktweg im Raven-Theme. -->
 ## Fragen zu Ihren Beschwerden?
-{: .kicker-line layout="ntl-2col.style-card.reverse" .aside data-kicker="Kontakt & Termin" section-style="--cols: 6;" }
+{: .kicker-line layout="ntl-2col.style-card.is-reversed" .aside data-kicker="Kontakt & Termin" section-style="--cols: 6;" }
 
 [Kontakt & Termin]({{ '/themes/raven/kontakt.html' | relative_url }}){: .btn .btn-accent .btn-lead }

@@ -77,7 +77,7 @@ Dies ist ein Typoblindtext. An ihm kann man sehen, ob alle Buchstaben da sind un
 {: layout="1;.box-primary"}
 
 ---
-{: layout="1.5;ntl-2col.container.default-open"}
+{: layout="1.5;ntl-2col.container.is-open"}
 
 # Empfehlung der Redaktion
 {: layout="2"}

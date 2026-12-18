@@ -31,7 +31,7 @@ Alternativen/Optionen:
 [NTL-Katalog](ntl-elements.md). Die
 [`.hero-box`](../../../theme/elements/ntl-hero/classes/_hero-box.usage.md)
 gehört zum Hero. Die [`.hero-button-bar`](../../../theme/elements/hero-button-bar/hero-button-bar.usage.md)
-funktioniert eigenständig. Mit `section-class="xl:desktop"` stehen die
+funktioniert eigenständig. Mit `section-class="xl:is-desktop"` stehen die
 Buttons jedes Absatzes ab XL nebeneinander.
 
 [Bausteinkatalog](../../../docs/content/aerzte/__INDEX.md) und

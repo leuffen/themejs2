@@ -8,8 +8,8 @@ description: Zeigt Zeiträume und berufliche Stationen mobil untereinander und o
 Das eignet sich für berufliche Stationen oder einen Projektverlauf.
 Die Tabellenkopfzeile wird in dieser Darstellung ausgeblendet.
 
-Der Modifier `timeline-horizontal` stellt dieselben Inhalte nebeneinander.
-Mit `xl:timeline-horizontal` schaltet das bereits registrierte TrunkJS
+Der Modifier `is-horizontal` stellt dieselben Inhalte nebeneinander.
+Mit `xl:is-horizontal` schaltet das bereits registrierte TrunkJS
 Responsive den Modifier ab XL zu. Ohne Modifier bleibt die vertikale
 Darstellung erhalten, etwa in einer schmalen Aside-Spalte.
 
@@ -23,7 +23,7 @@ Darstellung erhalten, etwa in einer schmalen Aside-Spalte.
 | --- | --- |
 | 2018–2022 | Fachliche Weiterbildung |
 | Seit 2022 | Tätigkeit in eigener Praxis |
-{: .style-timeline .xl:timeline-horizontal }
+{: .style-timeline .xl:is-horizontal }
 ```
 
 Die Klasse wird direkt der Tabelle zugewiesen; ein zusätzlicher Wrapper ist

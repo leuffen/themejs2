@@ -25,7 +25,7 @@ eine zweite Eingabegruppe gehören in `aside`. Der Style sorgt für
 volle Eingabebreite und eine gemeinsame obere Kante. Er richtet keinen
 Versand ein: `form`, Validierung und Endpoint stellt der Consumer.
 
-Keine eigenen Modifier. `reverse-desktop` und `with-justify-*` sind
+Keine eigenen Modifier. `is-reversed-desktop` und `is-aligned-top`, `is-centered` und `is-aligned-bottom` sind
 dokumentierte Nextrap-Ausnahmen.
 
 [Zugehöriger Style](_style-form.scss)

@@ -2,12 +2,20 @@
 
 // Einzelkarte, Grid und Reihe verwenden dieselben Flächen und Abstände.
 @mixin surface($row: false) {
+  $surface: var(--nt-standard-surface-background, var(--nt-surface-raised));
+  $edge: var(--nt-standard-surface-border, var(--nt-border-width) solid var(--nt-border));
+  $radius: var(--nt-radius);
+  @if $row {
+    $surface: var(--card-background, #{$surface});
+    $edge: var(--card-border, #{$edge});
+    $radius: var(--card-radius, #{$radius});
+  }
   @include card.default-style(
     $innerPadding: var(--nt-spacing-component),
     $gap: var(--nt-spacing-text),
-    $background-color: var(--nt-standard-surface-background, var(--nt-surface-raised)),
-    $border: var(--nt-standard-surface-border, var(--nt-border-width) solid var(--nt-border)),
-    $border-radius: var(--nt-radius)
+    $background-color: $surface,
+    $border: $edge,
+    $border-radius: $radius
   );
   @include card.with-region-bleed(image);
   @if not $row {

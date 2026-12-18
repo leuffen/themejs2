@@ -39,6 +39,6 @@ Ansichten steht zuerst die Anleitung, danach das zugehörige Bild.
 Mehrere Schritte brauchen keine feste Anzahl und keine festen IDs.
 
 Keine eigenen Modifier. Die Reihenfolge auf Desktop kann über die
-dokumentierte Nextrap-Ausnahme `reverse-desktop` gewählt werden.
+dokumentierte Nextrap-Ausnahme `is-reversed-desktop` gewählt werden.
 
 [Zugehöriger Style](_style-step.scss)

@@ -133,7 +133,7 @@ Für eine optimale medizinische Versorgung arbeiten wir eng mit renommierten Aug
 {: .align-grid-items }
 
 ## Über uns
-{: layout="ntl-2col.reverse"}
+{: layout="ntl-2col.is-reversed"}
 
 ![](https://cdn.leuffen.de//osman-k21///v2/18/c_g/DSC06603.webp)
 

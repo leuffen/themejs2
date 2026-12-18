@@ -12,8 +12,7 @@ vorhandenen Nextrap-Tokens. Das Titelbild reicht bis an die Rahmenkanten.
 Die vorhandenen Nextrap-Modifier `with-image-fullsize`,
 `with-image-overlay`, `with-image-bleed`, `with-header-bleed`,
 `with-content-bleed` und `with-footer-bleed` bleiben verfügbar.
-Die Alias-Klassen `img-fullsize`, `img-overlay` und `with-region-bleed`
-werden durch die Komponenten-API bereitgestellt. Bleed beachtet nur die
+Bleed beachtet nur die
 tatsächlich belegten Slots.
 
 ## Markdown mit Content Pane

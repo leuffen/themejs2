@@ -8,14 +8,14 @@ description: Zeigt Kennzahlen mit hervorgehobenen Werten und optionaler dunkler 
 Die Row-Überschrift bleibt für Hilfstechnologien vorhanden, ist aber visuell
 ausgeblendet. Titel und Beschreibungen bleiben normaler Markdown-Content.
 
-`metrics-dark` verwendet die sekundäre Fläche und ihre Kontrastrolle.
+`is-dark` verwendet die sekundäre Fläche und ihre Kontrastrolle.
 `--cols` steuert die Desktop-Breite; mobil werden die Werte zentriert gestapelt.
 
 ## Markdown mit Content Pane
 
 ```markdown
 ## Unsere Arbeit in Zahlen
-{: layout="ntl-card-row.style-metrics.metrics-dark" section-style="--cols: 4;" }
+{: layout="ntl-card-row.style-metrics.is-dark" section-style="--cols: 4;" }
 
 ### Standorte
 

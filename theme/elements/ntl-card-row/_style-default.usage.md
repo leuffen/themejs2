@@ -9,9 +9,9 @@ description: Ordnet gleichwertige Bild- und Textkarten im responsiven Zwölfspal
 Bilder belegen `image`, Kartenüberschriften `header` und Aktionen `footer`.
 Der Style streckt die Karten und ihre optionalen Footer auf eine gemeinsame Höhe.
 
-Modifier am Layout: `default-content-only` blendet ausschließlich den Header
-und Footer der Reihe aus und entfernt Card-Rahmen; `default-separated` ergänzt
-responsive Trenner. `default-featured` zeigt am Desktop alle Cards nach der
+Modifier am Layout: `is-content-only` blendet ausschließlich den Header
+und Footer der Reihe aus und entfernt Card-Rahmen; `with-item-separators` ergänzt
+responsive Trenner. `is-featured` zeigt am Desktop alle Cards nach der
 ersten als Bild-Overlay; ohne Bild greift der normale Card-Stack.
 `with-horizontal-flow` aktiviert den vorhandenen mobilen Nextrap-Scroller.
 `aside` am Card-Kind wählt eine sekundäre Fläche, ohne eine neue Komposition.
@@ -20,7 +20,7 @@ ersten als Bild-Overlay; ohne Bild greift der normale Card-Stack.
 
 ```markdown
 ## Unsere Leistungen
-{: layout="ntl-card-row.default-separated" section-style="--cols: 6;" }
+{: layout="ntl-card-row.with-item-separators" section-style="--cols: 6;" }
 
 ### Beratung
 
@@ -43,7 +43,7 @@ Wir begleiten die Umsetzung.
 
 ```markdown
 ## Beratungsangebote
-{: layout="ntl-card-row.default-content-only" section-style="--cols: 6;" }
+{: layout="ntl-card-row.is-content-only" section-style="--cols: 6;" }
 
 ### Persönlich
 Ein Gespräch vor Ort.
@@ -56,7 +56,7 @@ Eine Beratung per Video.
 
 ```markdown
 ## Aus dem Magazin
-{: layout="ntl-card-row.default-featured" section-style="--cols: 6;" }
+{: layout="ntl-card-row.is-featured" section-style="--cols: 6;" }
 
 ### Schwerpunkt
 ![Schwerpunkt](/assets/schwerpunkt.jpg)

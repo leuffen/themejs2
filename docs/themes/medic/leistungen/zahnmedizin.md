@@ -9,7 +9,7 @@ layout_override:
 ---
 
 ---
-{: layout="2;ntl-hero.default-compact"}
+{: layout="2;ntl-hero.is-compact"}
 
 ![](https://cdn.leuffen.de//leu-stock/v2/25/c_gfedcba/AdobeStock_277374944.webp)
 {: slot="bg"}
@@ -21,7 +21,7 @@ layout_override:
 {: .section-h3 layout="3" .sec-box .sec-slide}
 
 ---
-{: layout="1.5;ntl-columns.dommer-intro.dommer-services" section-class="xl:preserve-empty" section-style="--start-cols: 2.5; --center-cols: 6; --end-cols: 2.25;"}
+{: layout="1.5;ntl-columns.dommer-intro.dommer-services" section-class="xl:with-empty-columns" section-style="--start-cols: 2.5; --center-cols: 6; --end-cols: 2.25;"}
 
 ## Prophylaxe und professionelle Zahnreinigung
 
@@ -117,7 +117,7 @@ Brücken und Prothesen auf Implantaten.
 — Dr. med. dent. Max Mustermann
 
 ---
-{: layout="1.5;ntl-columns.dommer-intro.dommer-services" section-class="xl:preserve-empty" section-style="--start-cols: 2.5; --center-cols: 6; --end-cols: 2.25;"}
+{: layout="1.5;ntl-columns.dommer-intro.dommer-services" section-class="xl:with-empty-columns" section-style="--start-cols: 2.5; --center-cols: 6; --end-cols: 2.25;"}
 
 ## Implantatprothetik
 {: data-kicker="Gut zu wissen" }

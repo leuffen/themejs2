@@ -36,7 +36,7 @@ theme/misc/<name>/
 ## Variants, Selector und Classes
 
 - Lege je Style File nur eine Class, einen Modifier oder ein Child Pairing ab; der Dateiname muss den Selector erkennen lassen.
-- Lege jedes `style-*`, `with-*` und jeden einfachen Modifier wie `reverse` in einer eigenen Datei ab.
+- Lege jedes `style-*`, `with-*` und jeden einfachen Modifier wie `is-reversed` in einer eigenen Datei ab.
 - Verwende `style-*` ausschließlich für `ntl-*`- oder `nte-*`-Elemente. Reine Theme-CSS-Klassen im Light DOM erhalten keinen `style-*`-Namen.
 - Ein Element darf nur eine `style-*`-Class besitzen. Verwende kein `variant-*`.
 - `with-*`-Modifier müssen mit `style-default` kombinierbar bleiben.
@@ -64,7 +64,7 @@ Lies [element-child-structure.md](element-child-structure.md) für Entry Files, 
 
 - Ergänze keine Media Queries.
 - Bevorzuge Lösungen ohne breakpoint-spezifische Zusatzklassen.
-- Braucht eine eigene Theme-Klasse im Light DOM dennoch ein responsives Verhalten, aktiviere es über die vorhandene responsive Klassenlogik im Markup, z. B. `hero__specialties xl:desktop`. Die Baseline bleibt in der semantischen Theme-Klasse; die responsive Klasse schaltet nur den zusätzlichen Zustand.
+- Braucht eine eigene Theme-Klasse im Light DOM dennoch ein responsives Verhalten, aktiviere es über die vorhandene responsive Klassenlogik im Markup, z. B. `hero__specialties xl:is-desktop`. Die Baseline bleibt in der semantischen Theme-Klasse; die responsive Klasse schaltet nur den zusätzlichen Zustand.
 - NTL-Komponenten stellen `mode="mobile|tablet|desktop"` bereit; setze Mode Rules auf die Komponente, der dieses Attribut gehört.
 - Verwende die responsive Klassenlogik nicht, um die interne Breakpoint-Logik von `ntl-*`-Elementen nachzubauen oder zu überschreiben.
 - Children erhalten `mode` nicht automatisch. Adressiere das Child in einer Card Row ausgehend von `ntl-card-row[mode="..."]`, nicht über `nte-card[mode="..."]`.

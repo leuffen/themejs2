@@ -1,5 +1,4 @@
 @use "@nextrap/ntl-card-row" as cardRow;
-@use "@nextrap/nte-card" as card;
 @use "../nte-card/baseline";
 
 // Teilt die Card-Baseline über alle visuellen Variants und optionalen Modifier.
@@ -32,9 +31,6 @@
       @include baseline.surface($row: true);
 
       align-self: stretch;
-      --background-color: var(--card-background, var(--nt-standard-surface-background, var(--nt-surface-raised)));
-      --border: var(--card-border, var(--nt-standard-surface-border, var(--nt-border-width) solid var(--nt-border)));
-      --border-radius: var(--card-radius, var(--nt-radius));
       color: var(--nt-text);
 
       // Verlinkte und unverlinkte Cards füllen dieselbe Zeilenhöhe.
@@ -68,11 +64,8 @@
     }
 
     // Führt die bisher randlose Inhaltsreihe ohne eigene Style-Kopie fort.
-    &.default-content-only {
-      &::part(header),
-      &::part(footer) {
-        display: none;
-      }
+    &.is-content-only {
+      @include cardRow.is-content-only();
 
       > nte-card {
         --border: var(--card-border, 0);
@@ -81,14 +74,12 @@
     }
 
     // Ergänzt bei Bedarf die vorhandenen responsiven Nextrap-Trenner.
-    &.default-separated {
+    &.with-item-separators {
       @include cardRow.with-item-separators($separator-color: var(--nt-border));
     }
 
     // Das erste Bild bleibt eine normale Card; weitere Bilder tragen den Text als Overlay.
-    &.default-featured[mode="desktop"] > nte-card:not(:first-of-type) {
-      @include card.with-image-overlay();
-    }
+    &.is-featured { @include cardRow.is-featured(); }
 
     @include baseline.row-images();
 
