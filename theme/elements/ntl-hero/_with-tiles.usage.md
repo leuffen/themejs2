@@ -1,12 +1,12 @@
 ---
-description: Hero-Abschluss als deckendes Schachbrett mit zunehmenden Feldbreiten.
+description: Hero-Abschluss aus deckenden und sichtbaren, größer werdenden Quadraten.
 ---
 
 # Schachbrett
 
 `with-tiles` wechselt zwischen vollständig deckender Fläche und
-vollständig sichtbarem Bild. Drei getrennte Spalten teilen dieselben
-Zeilengrenzen; kein Feld überlappt ein anderes.
+vollständig sichtbarem Bild. Die Zellen sind in jeder Größenstufe
+quadratisch. Drei getrennte Spalten verhindern Überlappungen.
 
 ```markdown
 {: layout="2;ntl-hero.with-tiles.is-compact"
@@ -18,15 +18,21 @@ Bild und direkte `.hero-box` entsprechen dem
 
 | Maß | Bei `--hero-tile-size: 12px` |
 | --- | --- |
-| Gemeinsame Zeilenhöhe | 12 px |
-| Spaltenbreiten | 12 / 24 / 48 px |
+| Kleine Quadrate | 12 × 12 px |
+| Mittlere Quadrate | 24 × 24 px |
+| Große Quadrate | 48 × 48 px |
 | Gesamter Bildrand | 84 px |
-| Erste Zeile | Fläche / Bild / Fläche |
-| Zweite Zeile | Bild / Fläche / Bild |
+| Vertikale Wiederholungsperioden | 24 / 48 / 96 px |
 
 `--hero-tile-size` steht am Hero und ist eine positive CSS-Länge
-(mindestens 1 px). Sie bestimmt Zeilenhöhe und Grundbreite; die weiteren
-Spalten sind 2× und 4× so breit. Mit `10px` entsteht ein 70 px breiter Rand.
+(mindestens 1 px). Sie bestimmt Breite und Höhe der kleinsten Zelle;
+die folgenden Quadrate sind in beiden Achsen 2× und 4× so groß.
+Mit `10px` entstehen 10 × 10, 20 × 20 und 40 × 40 px große Zellen.
+
+Jede Spalte wechselt zwischen deckender Fläche und sichtbarem Bild.
+Die mittlere Spalte startet mit Bild, die äußeren mit Fläche.
+Unterschiedliche Größen besitzen eigene Zeilengrenzen; am unteren
+Hero-Rand kann ein Quadrat angeschnitten sein.
 
 Die deckenden Felder übernehmen die vorhandene Hero-Box-Fläche.
 Es gibt keine zusätzliche Teildeckkraft, keine Überlagerung und keine

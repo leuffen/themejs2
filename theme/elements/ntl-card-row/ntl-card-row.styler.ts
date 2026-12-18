@@ -16,7 +16,13 @@ const discover: DiscoverElement = element => {
   }
 
   const cards: `--${string}`[] = ["--card-background", "--card-border", "--card-radius", "--card-shadow"];
-  if (element.querySelector(':scope > nte-card:is([data-card-regions~="image"], :has(> [slot="image"]))')) {
+  const imageCards = element.querySelectorAll(
+    ':scope > nte-card:is([data-card-regions~="image"], :has(> [slot="image"]))',
+  );
+  if (Array.from(imageCards).some(card =>
+    !element.matches(".style-default:not(.is-featured)") ||
+    !card.classList.contains("with-image-background"),
+  )) {
     cards.unshift("--card-image-aspect-ratio");
   }
 

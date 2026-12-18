@@ -1,0 +1,65 @@
+// Das vorhandene Bild füllt die Card hinter allen normal fließenden Textregionen.
+@mixin with-image-background() {
+  nte-card.style-default.with-image-background,
+  ntl-card-row.style-default:not(.is-featured) > nte-card.with-image-background {
+    // Ohne belegten Bild-Slot bleibt die normale Card erhalten.
+    &[data-card-regions~="image"] {
+      --background-color: var(--nt-dark);
+      --nt-text: var(--nt-text-on-dark);
+      --nt-header: var(--nt-text-on-dark);
+      --nt-link: var(--nt-text-on-dark);
+      --nt-link-hover: var(--nt-text-on-dark);
+      --nt-link-active: var(--nt-text-on-dark);
+      --overlay-background: linear-gradient(
+        180deg,
+        color-mix(in srgb, var(--nt-dark) 72%, transparent),
+        color-mix(in srgb, var(--nt-dark) 88%, transparent)
+      );
+
+      color: var(--nt-text-on-dark);
+
+      &::part(link) {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      // Der Bild-Bleed darf das Padding der Textregionen nicht entfernen.
+      &::part(wrapper) {
+        position: relative;
+        isolation: isolate;
+        display: flex;
+        flex-direction: column;
+        padding: var(--inner-padding);
+      }
+
+      &::part(image) {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        min-width: 0;
+        min-height: 0;
+        margin: 0;
+        aspect-ratio: auto;
+        z-index: 0;
+        pointer-events: none;
+      }
+
+      &::part(gradient) {
+        background: var(--overlay-background);
+      }
+
+      // Längerer Inhalt vergrößert die Card auch auf schmalen Bildschirmen.
+      &::part(header),
+      &::part(content),
+      &::part(footer) {
+        position: relative;
+        z-index: 1;
+      }
+
+      > .badge[slot="header"] {
+        background: color-mix(in srgb, var(--nt-text-on-dark) 18%, transparent);
+      }
+    }
+  }
+}

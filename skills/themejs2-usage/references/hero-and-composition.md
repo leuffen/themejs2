@@ -54,6 +54,11 @@ Abstand und die Neigung sind über `--hero-stripe-width`,
 Schachbrett verwendet `--hero-tile-size`. Die Effekte gelten nur
 auf Desktop und entfallen bei reduzierter Bewegung.
 
+Mit [`with-background-fade`](../../../theme/elements/ntl-hero/_with-background-fade.usage.md)
+läuft das Bild unter den folgenden Cards aus. Die Länge steuert
+`--hero-background-fade-height`; die Card-Row beginnt dafür ohne eigene
+Abschnittsüberschrift. Alle Inhalte bleiben im normalen Flow.
+
 Mobile/Tablet stapeln normalerweise Bild und Text. Mit
 [`is-image-hidden-mobile`](../../../theme/elements/ntl-hero/_is-image-hidden-mobile.usage.md)
 entfällt der Bildbereich vollständig. Diese Option funktioniert auch mit

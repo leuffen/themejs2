@@ -14,9 +14,10 @@ Wird von `theme/index.scss` geladen. Consumer verwenden ausschließlich
 - [is-wave](_is-wave.usage.md): weicher S-förmiger Übergang
 - [with-stripes](_with-stripes.usage.md): schräge, deckende Streifen
 - [is-vertical](_is-vertical.usage.md): senkrechte Streifen
-- [with-tiles](_with-tiles.usage.md): Schachbrett mit zunehmenden Feldbreiten
+- [with-tiles](_with-tiles.usage.md): Schachbrett mit größer werdenden Quadraten
 - [with-reveal](_with-reveal.usage.md): einmaliger Bildaufbau
 - [with-motion](_with-motion.usage.md): variable Abstände der Streifen
+- [with-background-fade](_with-background-fade.usage.md): Bildauslauf unter folgenden Cards
 - [is-image-hidden-mobile](_is-image-hidden-mobile.usage.md): Hintergrund in
   Mobile/Tablet ausblenden; mit allen vier Styles kombinierbar
 

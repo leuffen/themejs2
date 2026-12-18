@@ -10,7 +10,7 @@ layout_override:
 ---
 
 ---
-{: layout="2;ntl-hero.with-curve.is-compact" }
+{: layout="2;ntl-hero.with-curve.with-background-fade.is-compact" }
 
 ![](https://cdn.leuffen.de//leu-stock/v2/212/125-58_gfedcba/AdobeStock_437404171.webp)
 {: slot="bg" }
@@ -23,8 +23,8 @@ layout_override:
 
 Informationen zu Untersuchungen, Laborpaketen und persönlicher Beratung.
 
-## Vorsorge und Diagnostik
-{: layout="ntl-card-row" section-style="--cols: 6;" }
+---
+{: layout="2;ntl-card-row" section-style="--cols: 6;" }
 
 ### Gesundheits-Check-up
 {: .header }
@@ -40,7 +40,10 @@ Persönliche Vorsorge und Beratung.
 {: .list .list-status-plain .list-item-tick }
 
 ### Unsere Diagnostik
-{: .header }
+{: .header section-class="with-image-background" }
+
+![](https://cdn.leuffen.de//leu-stock/v2/212/125-58_gfedcba/AdobeStock_437404171.webp)
+{: slot="image" }
 
 #[nte-icon.header.bi.bi-heart-pulse aria-hidden="true"]
 

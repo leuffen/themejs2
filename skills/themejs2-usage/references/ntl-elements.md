@@ -19,11 +19,12 @@ Styles/Modifier. Usage-Vertrag vor Upstream-Beispiel; Paketstand prüfen.
 
 | Style | Modifier/Content-Klassen |
 | --- | --- |
-| Hero default | Direkte `.hero-box` und `bg`; Eine Familie aus `with-curve`, `with-stripes`, `with-tiles`, `with-box-overlay`; Kurve mit `is-concave`/`is-wave`, Streifen mit `is-vertical`; optional `is-compact`, `with-reveal`, bei Streifen `with-motion`; `--hero-stripe-width/gap/slant`, `--hero-tile-size` |
+| Hero default | Direkte `.hero-box` und `bg`; Eine Familie aus `with-curve`, `with-stripes`, `with-tiles`, `with-box-overlay`; Kurve mit `is-concave`/`is-wave`, Streifen mit `is-vertical`; optional `is-compact`, `with-reveal`, bei Streifen `with-motion`; `--hero-stripe-width`, `--hero-stripe-gap`, `--hero-stripe-slant`, `--hero-tile-size`; `with-background-fade` mit `--hero-background-fade-height` für den Auslauf hinter Folgeabschnitten |
 | Alle Hero-Styles | `is-image-hidden-mobile` blendet den `bg`-Slot in Mobile/Tablet ohne reservierten Bildbereich aus |
 | Hero image-text | `.box`, `with-glass`, `is-overlapping`, `is-compact` |
 | Hero campaign | `.hero-copy`, `.trust-list`, `.hero-form` |
 | Card Row ribbon | `is-dark`, `is-content-only`, `is-overlapping` (nicht Mobile; passender Vorgänger nötig) |
+| Card mit Bildhintergrund | `with-image-background` auf Default-Card beziehungsweise einzelner Card in Default-Row; vorhandener `image`-Slot, alle Textregionen darüber; `--overlay-background` |
 | Card-Header | Heading, direktes `nte-icon` und Unterzeile jeweils mit `.header` im gemeinsamen `header`-Slot; übriger Content im Default-Slot |
 | 2col flowline | Optionales direktes `nte-icon` in Main, Aktion als `.aside`-Absatz; Mobile/Tablet stapeln, Icon bleibt links |
 | 2col testimonial | `.testimonial-quote`, `.testimonial-person`, `.testimonial-role`; `with-portrait`, `is-reversed-desktop` |

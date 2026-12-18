@@ -27,23 +27,29 @@
         --_hero-stripe-gap: calc(
           var(--_hero-stripe-base-gap) * var(--_tjs-hero-stripe-gap-factor, 1)
         );
-        --_hero-stripe-one: var(--_hero-stripe-gap);
-        --_hero-stripe-two: calc(2 * var(--_hero-stripe-gap) + var(--_hero-stripe-width));
-        --_hero-stripe-three: calc(3 * var(--_hero-stripe-gap) + 3 * var(--_hero-stripe-width));
+        --_hero-stripe-one: calc(var(--_hero-stripe-gap) + var(--_tjs-hero-reveal-offset, 0px));
+        --_hero-stripe-two: calc(
+          2 * var(--_hero-stripe-gap) + var(--_hero-stripe-width) +
+          var(--_tjs-hero-reveal-offset, 0px)
+        );
+        --_hero-stripe-three: calc(
+          3 * var(--_hero-stripe-gap) + 3 * var(--_hero-stripe-width) +
+          var(--_tjs-hero-reveal-offset, 0px)
+        );
         --_hero-decoration-width: calc(
           var(--_hero-stripe-slant) + 3 * var(--_hero-stripe-gap) +
-          7 * var(--_hero-stripe-width)
+          7 * var(--_hero-stripe-width) + var(--_tjs-hero-reveal-offset, 0px)
         );
 
         inset-inline-start: 100%;
-        transform: translateX(var(--_tjs-hero-reveal-offset, 0px));
-        // Drei geschlossene Parallelogramme; die Verbindungswege oben haben keine Fläche.
+        // Die linke Fläche bleibt fest verbunden; nur die rechten Kanten gleiten beim Reveal.
+        // Geschlossene Teilpfade verbinden sich ausschließlich entlang der oberen Kante.
         clip-path: polygon(
-          calc(var(--_hero-stripe-one) + var(--_hero-stripe-slant)) 0,
+          0 0,
           calc(var(--_hero-stripe-one) + var(--_hero-stripe-slant) + var(--_hero-stripe-width)) 0,
           calc(var(--_hero-stripe-one) + var(--_hero-stripe-width)) 100%,
-          var(--_hero-stripe-one) 100%,
-          calc(var(--_hero-stripe-one) + var(--_hero-stripe-slant)) 0,
+          0 100%,
+          0 0,
 
           calc(var(--_hero-stripe-two) + var(--_hero-stripe-slant)) 0,
           calc(var(--_hero-stripe-two) + var(--_hero-stripe-slant) + 2 * var(--_hero-stripe-width)) 0,
@@ -56,7 +62,7 @@
           calc(var(--_hero-stripe-three) + 4 * var(--_hero-stripe-width)) 100%,
           var(--_hero-stripe-three) 100%,
           calc(var(--_hero-stripe-three) + var(--_hero-stripe-slant)) 0,
-          calc(var(--_hero-stripe-one) + var(--_hero-stripe-slant)) 0
+          0 0
         );
       }
     }

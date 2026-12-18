@@ -17,9 +17,18 @@ const discover: DiscoverElement = element => {
 
   // Nur direkte Kinder können Breite und Hervorhebung ihrer Reihe überschreiben.
   const parent = element.parentElement;
-  if (element.matches('[data-card-regions~="image"], :has(> [slot="image"])')) {
-    if (!parent?.matches("ntl-card-row.style-stories")) variables.push("--image-aspect-ratio");
-    if (element.matches(".with-image-overlay")) variables.push("--overlay-background");
+  const hasImage = element.matches('[data-card-regions~="image"], :has(> [slot="image"])');
+  const supportsImageBackground = element.matches(".style-default") ||
+    !!parent?.matches("ntl-card-row.style-default:not(.is-featured)");
+  const imageBackground = hasImage && supportsImageBackground &&
+    element.classList.contains("with-image-background");
+  if (hasImage && supportsImageBackground) modifiers.push("with-image-background");
+  if (imageBackground) modifiers.splice(modifiers.indexOf("with-image-bleed"), 1);
+  if (hasImage) {
+    if (!imageBackground && !parent?.matches("ntl-card-row.style-stories")) {
+      variables.push("--image-aspect-ratio");
+    }
+    if (imageBackground || element.matches(".with-image-overlay")) variables.push("--overlay-background");
   }
   if (element.matches(".style-default") ||
       parent?.matches("ntl-card-grid.style-default, ntl-card-row:is(.style-default, .style-ribbon, .style-pricing)")) {
@@ -36,6 +45,10 @@ const discover: DiscoverElement = element => {
     label: "nte-card",
     suggestions: { "--image-aspect-ratio": ["1 / 1", "4 / 3", "3 / 2", "16 / 9"] },
     modifiers,
+    exclusiveModifiers: [
+      ["with-image-background", "with-image-overlay"],
+      ["with-image-background", "with-image-fullsize"],
+    ],
     variables,
     styles: element.classList.contains("style-parent") ? undefined : { "style-default": {} },
   };

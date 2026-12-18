@@ -33,6 +33,13 @@ Ein kurzer Überblick über das Ergebnis.
 {: slot="footer" }
 ```
 
+## Vollständiger Bildhintergrund
+
+[`with-image-background`](_with-image-background.usage.md) legt Header,
+Content und Footer über das vorhandene Bild. Der Inhalt bestimmt die
+Höhe; Mobile behält diese Komposition. Die Privatleistungen-Demo zeigt
+die Variante an der Card „Unsere Diagnostik“.
+
 ## Bild-Overlay
 
 ```markdown

@@ -73,7 +73,7 @@ Eine S-förmige Kante mit weich auslaufendem Übergang.
 ## Raum für klare Inhalte
 {: layout="3" .kicker-line data-kicker="Schräge Streifen" }
 
-Drei deckende Streifen mit 3, 6 und 12 Pixeln Breite und jeweils 10 Pixeln Abstand.
+Die Fläche bleibt links vollständig deckend. Auf die erste Streifenkante folgen 10 Pixel Bild, 6 Pixel Band, 10 Pixel Bild und 12 Pixel Band.
 
 ---
 {: layout="2;ntl-hero.with-stripes.is-vertical.is-compact" }
@@ -101,7 +101,7 @@ Dieselben festen Breiten und Abstände mit senkrechten Streifen.
 ## Raum für klare Inhalte
 {: layout="3" .kicker-line data-kicker="Schachbrett" }
 
-Deckende Fläche und sichtbares Bild wechseln sich ab: 12, 24 und 48 Pixel breite Felder.
+Deckende Fläche und sichtbares Bild wechseln sich in Quadraten ab: 12 × 12, 24 × 24 und 48 × 48 Pixel.
 
 ---
 {: layout="2;ntl-hero.with-stripes.with-reveal.is-compact" }

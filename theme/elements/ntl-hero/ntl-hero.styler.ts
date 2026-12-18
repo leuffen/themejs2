@@ -35,6 +35,10 @@ const discover: DiscoverElement = element => {
     if (element.classList.contains("with-tiles")) geometry.push("--hero-tile-size");
   }
 
+  if (background && element.matches('.with-background-fade[mode="desktop"]')) {
+    geometry.push("--hero-background-fade-height");
+  }
+
   return {
     label: "ntl-hero",
     variables: ["--breakpoint"],
@@ -48,7 +52,10 @@ const discover: DiscoverElement = element => {
     ],
     styles: {
       "style-default": {
-        modifiers: [...transitionModifiers, ...imageModifiers],
+        modifiers: [
+          ...transitionModifiers, ...imageModifiers,
+          ...(background ? ["with-background-fade"] : []),
+        ],
         variables: [...sizing, ...geometry],
       },
       "style-image-text": {

@@ -1,4 +1,4 @@
-// Gemeinsame Zeilengrenzen erzeugen ein Schachbrett ohne überlappende Felder.
+// Jede getrennte Spalte verwendet quadratische Zellen ihrer jeweiligen Größe.
 @mixin with-tiles() {
   ntl-hero.style-default.with-tiles:not(.with-box-overlay) {
     --hero-tile-size: 12px;
@@ -23,8 +23,13 @@
         );
         --_hero-tile-checker-b: repeating-linear-gradient(
           to bottom,
-          transparent 0 var(--_hero-tile-size),
-          #000 var(--_hero-tile-size) calc(2 * var(--_hero-tile-size))
+          transparent 0 calc(2 * var(--_hero-tile-size)),
+          #000 calc(2 * var(--_hero-tile-size)) calc(4 * var(--_hero-tile-size))
+        );
+        --_hero-tile-checker-c: repeating-linear-gradient(
+          to bottom,
+          #000 0 calc(4 * var(--_hero-tile-size)),
+          transparent calc(4 * var(--_hero-tile-size)) calc(8 * var(--_hero-tile-size))
         );
 
         border-radius: 0;
@@ -32,7 +37,7 @@
           linear-gradient(#000, #000),
           var(--_hero-tile-checker-a),
           var(--_hero-tile-checker-b),
-          var(--_hero-tile-checker-a);
+          var(--_hero-tile-checker-c);
         mask-size:
           calc(100% - var(--_hero-tile-edge)) 100%,
           var(--_hero-tile-size) 100%,

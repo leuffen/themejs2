@@ -5,8 +5,11 @@ description: Drei deckende Hero-Streifen mit festen Breiten und einstellbarer Ne
 # Streifen
 
 `with-stripes` zeichnet drei deckende Bänder mit **3, 6 und 12 px**
-horizontaler Breite. Zwischen den Bändern liegen **10 px** vollständig
-sichtbares Bild; ein gleich großer erster Spalt trennt sie von der Textfläche.
+horizontaler Breite. Die Textfläche reicht lückenlos bis zur rechten
+Kante des ersten Bandes; auch links der schrägen Kante bleibt das Bild
+vollständig verdeckt. Das erste Band geht dadurch in die deckende Fläche
+über. Danach folgen **10 px** sichtbares Bild, das **6-px-Band**,
+weitere **10 px** Bild und das **12-px-Band**.
 Es gibt keine Teildeckkraft oder ausgeblendete Streifenenden.
 
 Im vollständigen [Hero-Beispiel](_with-curve.usage.md) nur die Layout-Zeile
@@ -20,7 +23,7 @@ ersetzen; Bild, direkte `.hero-box` und Text bleiben gleich:
 | Property am Hero | Default | Wirkung |
 | --- | --- | --- |
 | `--hero-stripe-width` | `3px` | Grundbreite; die weiteren Bänder sind 2× und 4× so breit. |
-| `--hero-stripe-gap` | `10px` | Zwischenräume und erster Spalt zur Textfläche. |
+| `--hero-stripe-gap` | `10px` | Offene Zwischenräume; derselbe Abstand gehört links der ersten Bandkante zur deckenden Fläche. |
 | `--hero-stripe-slant` | `64px` | Horizontaler Versatz der oberen gegenüber der unteren Bandkante; 0–160 px. |
 
 Die Neigung wird als seitlicher Versatz über die gesamte Hero-Höhe
@@ -33,7 +36,8 @@ positive CSS-Längen und sind mindestens 1 px groß.
 0,6× bis 1,6×, bei 10 px also 6–16 px. Die Textfläche bleibt fest;
 Bandbreiten und Deckkraft ändern sich nicht.
 [`with-reveal`](_with-reveal.usage.md) ergänzt den einmaligen Bildaufbau
-und ein kurzes Einschieben der Bänder.
+und ein kurzes Einschieben der Kontur. Ihre linke Flächenkante bleibt
+fest mit der Textbox verbunden; beim Reveal entsteht dort keine Lücke.
 
 Der Abschluss gilt für Desktop mit Hintergrundbild. Mobile/Tablet stapeln
 Bild und Box; optional blendet

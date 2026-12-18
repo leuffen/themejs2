@@ -1,7 +1,9 @@
 @use "./style-default" as default;
+@use "./with-image-background" as image-background;
 
 // Registriert die Baseline für eigenständige Cards im gemeinsamen Theme-Layer.
 @include default.style-default();
+@include image-background.with-image-background();
 
 // Der Host clippt seinen Inhalt, deshalb muss die gesamte Card skalieren.
 nte-card:has(> a[slot="link"][href], > [slot="link"] a[href]) {

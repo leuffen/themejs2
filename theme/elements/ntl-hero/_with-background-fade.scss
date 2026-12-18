@@ -1,0 +1,30 @@
+// Verlängert ausschließlich die Bildebene hinter die folgenden Inhaltsabschnitte.
+@mixin with-background-fade() {
+  ntl-hero.style-default.with-background-fade[mode="desktop"]:has(> [slot="bg"]) {
+    --hero-background-fade-height: 20rem;
+    --_hero-background-fade-height: max(0px, var(--hero-background-fade-height));
+
+    position: relative;
+    z-index: 0;
+
+    &::part(background) {
+      inset-block-end: auto;
+      height: calc(100% + var(--_hero-background-fade-height));
+      mask-image: linear-gradient(
+        to bottom,
+        #000 0,
+        #000 calc(100% - var(--_hero-background-fade-height)),
+        transparent 100%
+      );
+      mask-mode: alpha;
+      mask-repeat: no-repeat;
+      pointer-events: none;
+    }
+
+    // Spätere Abschnitte malen ihre Flächen vor dem auslaufenden Hero-Bild.
+    // Ihre eigene Positionierung und der normale Content-Flow bleiben erhalten.
+    & ~ * {
+      isolation: isolate;
+    }
+  }
+}

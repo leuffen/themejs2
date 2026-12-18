@@ -237,6 +237,21 @@ jobs:
                   : curveHidden && b.top >= bg.bottom - 1 &&
                     near(b.width, box(part(hero, "content")).width),
                   "Hero curve/stack");
+                const firstRow = all("ntl-card-row")[0], heroRoot = box(part(hero, "root"));
+                const backgroundStyle = getComputedStyle(part(hero, "background"));
+                const rowHeader = part(firstRow, "header"), rowHeaderSlot = rowHeader.querySelector("slot");
+                check(hero.classList.contains("with-background-fade") &&
+                  (!rowHeaderSlot || rowHeaderSlot.assignedElements().length === 0) &&
+                  getComputedStyle(rowHeader).display === "none", "Cards follow hero without section heading");
+                if (desktop) {
+                  check(near(bg.height - heroRoot.height, 20 * parseFloat(getComputedStyle(document.documentElement).fontSize)) &&
+                    near(bg.top, heroRoot.top) && bg.bottom > box(firstRow).top &&
+                    backgroundStyle.maskImage !== "none" && getComputedStyle(firstRow).isolation === "isolate",
+                    "Background fade behind first card row");
+                } else {
+                  check(backgroundStyle.maskImage === "none" && bg.bottom <= b.top + 1,
+                    "No background extension in mobile stack");
+                }
                 for (const flow of all("ntl-2col.style-flowline")) {
                   const main = part(flow, "main"), aside = part(flow, "aside"), m = box(main), a = box(aside);
                   const assigned = main.querySelector("slot").assignedElements(), icon = assigned.find(e => e.matches("nte-icon"));
@@ -248,6 +263,30 @@ jobs:
                 const cards = all("ntl-card-row > nte-card");
                 for (const card of cards) {
                   marker(card.querySelector(':scope > :is(nte-icon,.badge)[slot="header"]'), card.querySelector(':scope > :is(h1,h2,h3,h4,h5,h6)[slot="header"]'));
+                }
+                const overlay = s.querySelector("nte-card.with-image-background");
+                check(!!overlay && overlay.matches('[data-card-regions~="image"]'), "Overlay card image slot");
+                if (overlay) {
+                  const wrapper = part(overlay, "wrapper"), imagePart = part(overlay, "image");
+                  const w = box(wrapper), i = box(imagePart), wrapperStyle = getComputedStyle(wrapper);
+                  const imageStyle = getComputedStyle(imagePart), gradientStyle = getComputedStyle(part(overlay, "gradient"));
+                  check(imageStyle.position === "absolute" && imageStyle.aspectRatio === "auto" &&
+                    near(i.left, w.left + parseFloat(wrapperStyle.borderLeftWidth)) &&
+                    near(i.top, w.top + parseFloat(wrapperStyle.borderTopWidth)) &&
+                    near(i.right, w.right - parseFloat(wrapperStyle.borderRightWidth)) &&
+                    near(i.bottom, w.bottom - parseFloat(wrapperStyle.borderBottomWidth)),
+                    "Image fills entire overlay card");
+                  check(gradientStyle.backgroundImage !== "none" && wrapperStyle.isolation === "isolate" &&
+                    parseFloat(wrapperStyle.paddingTop) > 0, "Full overlay and text padding");
+                  for (const region of ["header", "content", "footer"]) {
+                    const el = part(overlay, region), style = getComputedStyle(el), r = box(el);
+                    if (style.display !== "none") check(style.position === "relative" &&
+                      Number(style.zIndex) > Number(imageStyle.zIndex) &&
+                      r.left >= w.left && r.right <= w.right + 1 && r.top >= w.top && r.bottom <= w.bottom + 1,
+                      "Overlay " + region + " remains above image inside card");
+                  }
+                  check(getComputedStyle(overlay.querySelector(':scope > [slot="header"]:is(h1,h2,h3,h4,h5,h6)')).color ===
+                    getComputedStyle(overlay).color, "Overlay heading uses foreground color");
                 }
                 check(document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1, "Page horizontal overflow");
                 for (const e of all("h1,h2,h3,p,li,.btn")) if (e.clientWidth) check(e.scrollWidth <= e.clientWidth + 1, "Content overflow: " + e.textContent.trim().slice(0, 45));
@@ -337,8 +376,11 @@ jobs:
                       check(CSS.supports("clip-path", pseudo.clipPath) && pseudo.clipPath.startsWith("polygon("), label + " valid stripe contour");
                       const x = pseudo.clipPath.replace(/^polygon\((?:nonzero,\s*)?|\)$/g, "").split(",").map(point => parseFloat(point.trim()));
                       const gap = x[5] - x[1];
-                      check(near(x[1] - x[0], 3) && near(x[6] - x[5], 6) && near(x[11] - x[10], 12),
-                        label + " fixed 3/6/12px bands");
+                      const slant = h.classList.contains("is-vertical") ? 0 : parseFloat(getComputedStyle(h).getPropertyValue("--hero-stripe-slant"));
+                      const revealOffset = parseFloat(pseudo.getPropertyValue("--_tjs-hero-reveal-offset")) || 0;
+                      check([x[0], x[3], x[4], x[15]].every(v => near(v, 0)) && pseudo.transform === "none" &&
+                        near(x[2], gap + 3 + revealOffset) && near(x[1] - x[2], slant), label + " continuous left surface");
+                      check(near(x[6] - x[5], 6) && near(x[11] - x[10], 12), label + " fixed 6/12px free bands");
                       check(near(x[10] - x[6], gap) && (motion ? gap >= 5.99 && gap <= 16.01 : near(gap, 10)),
                         label + " open equal gaps");
                       check(pseudo.opacity === "1" && mask === "none", label + " opaque bands");
@@ -347,8 +389,14 @@ jobs:
                       check(outerCurve ? parseFloat(pseudo.borderEndEndRadius) > 0 :
                         mask && mask !== "none" && CSS.supports("mask-image", mask), label + " valid contour");
                       if (tiles) {
+                        const patterns = mask.match(/repeating-linear-gradient\((?:[^()]|\([^()]*\))*\)/g) || [];
                         check(pseudo.maskSize.endsWith("12px 100%, 24px 100%, 48px 100%") &&
-                          !/rgba\([^)]*, 0\.[1-9]/.test(mask), label + " disjoint binary checkerboard");
+                          !/rgba\([^)]*, 0\.[1-9]/.test(mask) && patterns.length === 3 &&
+                          patterns.every((pattern, column) => {
+                            const side = 12 * 2 ** column, stops = [...pattern.matchAll(/([\d.]+)px/g)].map(m => Number(m[1]));
+                            return stops.includes(side) && Math.max(...stops) === 2 * side &&
+                              stops.every(v => [0, side, 2 * side].includes(v));
+                          }), label + " disjoint square binary checkerboard");
                       }
                     }
                     check(getComputedStyle(panel).clipPath === "none" && getComputedStyle(panel).maskImage === "none", label + " text unmasked");
@@ -404,9 +452,14 @@ jobs:
               tile.style.setProperty("--hero-tile-size", "18px");
               await frame();
               const x = points(read(stripe));
-              if (![near(x[1] - x[0], 4), near(x[6] - x[5], 8), near(x[11] - x[10], 16),
-                near(x[5] - x[1], 14), near(x[0] - x[3], 32)].every(Boolean)) errors.push("Custom stripe dimensions");
-              if (!read(tile).maskSize.endsWith("18px 100%, 36px 100%, 72px 100%")) errors.push("Custom tile size");
+              if (![near(x[0], 0), near(x[3], 0), near(x[2], 18), near(x[6] - x[5], 8),
+                near(x[11] - x[10], 16), near(x[5] - x[1], 14), near(x[1] - x[2], 32)].every(Boolean)) errors.push("Custom stripe dimensions");
+              const tileStyle = read(tile), patterns = tileStyle.maskImage.match(/repeating-linear-gradient\((?:[^()]|\([^()]*\))*\)/g) || [];
+              if (!tileStyle.maskSize.endsWith("18px 100%, 36px 100%, 72px 100%") || patterns.length !== 3 ||
+                !patterns.every((pattern, column) => {
+                  const side = 18 * 2 ** column, stops = [...pattern.matchAll(/([\d.]+)px/g)].map(m => Number(m[1]));
+                  return stops.includes(side) && Math.max(...stops) === 2 * side;
+                })) errors.push("Custom square tile size");
               const animation = document.getAnimations().find(a => a.animationName === "tjs-hero-stripe-gap");
               if (!animation) errors.push("Stripe gap animation missing");
               else {
@@ -415,11 +468,25 @@ jobs:
                   animation.currentTime = time;
                   await frame();
                   const p = points(read(moving));
-                  if (!near(p[5] - p[1], gap) || !near(p[1] - p[0], 3) ||
+                  if (!near(p[5] - p[1], gap) || !near(p[0], 0) || !near(p[3], 0) ||
                       !near(p[6] - p[5], 6) || !near(p[11] - p[10], 12)) errors.push("Gap motion phase " + time);
                 }
               }
-              return { page: "hero/uebergaenge", customProperties: true, gapMotion: "6–16px", errors };
+              const reveal = heroes[6].getAnimations({ subtree: true }).find(a => a.animationName === "tjs-hero-edge-enter");
+              if (!reveal) errors.push("Stripe reveal animation missing");
+              else {
+                reveal.pause();
+                for (const time of [0, 450, 900]) {
+                  reveal.currentTime = time;
+                  await frame();
+                  const style = read(heroes[6]), p = points(style);
+                  const offset = parseFloat(style.getPropertyValue("--_tjs-hero-reveal-offset")) || 0;
+                  if (![p[0], p[3], p[4], p[15]].every(v => near(v, 0)) || style.transform !== "none" ||
+                    !near(p[2], 13 + offset) || !near(p[5] - p[1], 10)) errors.push("Continuous surface during reveal " + time);
+                }
+              }
+              return { page: "hero/uebergaenge", customProperties: true, squareTiles: true,
+                continuousRevealSurface: true, gapMotion: "6–16px", errors };
             });
             console.log(JSON.stringify(geometryOptions));
             failures.push(...geometryOptions.errors);
