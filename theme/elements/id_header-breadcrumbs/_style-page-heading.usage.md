@@ -11,7 +11,7 @@ Für Serviceübersichten und Leistungsdetailseiten mit eigener Titelhierarchie.
 ## Verwendung
 
 Im [vollständigen Breadcrumb-Beispiel](_breadcrumbs.usage.md) die Klasse
-`style-soft-band` auf dem vorhandenen `header#header` durch
+`style-soft-band` auf dem vorhandenen `header#header-breadcrumbs` durch
 `style-page-heading` ersetzen; alle Strukturklassen und Inhalte beibehalten.
 
 Mobil verwendet der Titel `--nt-fs-h2`, ab `lg:is-desktop` den Token `--nt-fs-h1`.

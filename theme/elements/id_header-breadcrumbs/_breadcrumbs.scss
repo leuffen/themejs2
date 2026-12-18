@@ -1,16 +1,16 @@
 // Gemeinsame, in allen Breadcrumb-Styles unveränderte Navigation und zugängliche Linkflächen.
 @mixin breadcrumbs() {
-  :where(#header):has(> .breadcrumbs) {
+  :where(#header-breadcrumbs) {
     min-inline-size: 0;
     overflow-wrap: anywhere;
   }
 
-  :where(#header) > .breadcrumbs {
+  :where(#header-breadcrumbs) > .breadcrumbs {
     min-inline-size: 0;
     color: var(--nt-text);
   }
 
-  :where(#header) .breadcrumb-list {
+  :where(#header-breadcrumbs) .breadcrumb-list {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -22,11 +22,11 @@
     line-height: var(--nt-line-height-base);
   }
 
-  :where(#header).is-desktop .breadcrumb-list {
+  :where(#header-breadcrumbs).is-desktop .breadcrumb-list {
     font-size: var(--nt-font-size-small);
   }
 
-  :where(#header) .breadcrumb-item {
+  :where(#header-breadcrumbs) .breadcrumb-item {
     display: flex;
     align-items: center;
     gap: var(--nt-space-2);
@@ -36,7 +36,7 @@
     min-block-size: 2.75rem;
   }
 
-  :where(#header) :is(.breadcrumb-link, .breadcrumb-back) {
+  :where(#header-breadcrumbs) :is(.breadcrumb-link, .breadcrumb-back) {
     display: inline-flex;
     align-items: center;
     gap: var(--nt-space-2);
@@ -47,27 +47,27 @@
     text-underline-offset: .15em;
   }
 
-  :where(#header) :is(.breadcrumb-link, .breadcrumb-back):hover {
+  :where(#header-breadcrumbs) :is(.breadcrumb-link, .breadcrumb-back):hover {
     color: var(--nt-link-hover);
   }
 
-  :where(#header) .breadcrumb-current {
+  :where(#header-breadcrumbs) .breadcrumb-current {
     color: var(--nt-text);
     font-weight: var(--nt-font-weight-bold);
   }
 
-  :where(#header) .breadcrumb-separator {
+  :where(#header-breadcrumbs) .breadcrumb-separator {
     flex: none;
     color: var(--nt-text-muted);
     font-weight: var(--nt-font-weight-base);
   }
 
   // Nicht aktive Kompositionsteile verschwinden auch aus dem Accessibility Tree.
-  :where(#header) :is(.breadcrumb-back, .breadcrumb-home, .breadcrumb-title) {
+  :where(#header-breadcrumbs) :is(.breadcrumb-back, .breadcrumb-home, .breadcrumb-title) {
     display: none;
   }
 
-  :where(#header) > .breadcrumb-title {
+  :where(#header-breadcrumbs) > .breadcrumb-title {
     min-inline-size: 0;
     margin: 0;
     color: var(--nt-header);

@@ -7,7 +7,7 @@ description: Gemeinsame Struktur und responsive Basis der fünf Breadcrumb-Heade
 Der bestehende Include `layout/header/breadcrumbs.html` liefert einen
 semantischen Pfad, den Link zum letzten vorhandenen Vorfahren und den
 Seitentitel. Alle Teile bleiben im DOM, damit der Styler ausschließlich
-die eine `style-*`-Klasse auf `header#header` wechseln muss.
+die eine `style-*`-Klasse auf `header#header-breadcrumbs` wechseln muss.
 
 Theme-Basis und `nte-icon` kommen aus `@leuffen/themejs2`; das vorhandene
 `tj-responsive` im Website-Frame aktiviert `lg:is-desktop` ab 992 px.
@@ -21,7 +21,7 @@ ermittelt URLs und Labels aus den vorhandenen Seiten und berücksichtigt
 
 ```html
 <!-- Ein gemeinsames Markup unterstützt alle fünf Kompositionen. -->
-<header id="header" class="style-soft-band container-fluid:lg:container px-0 py-4 lg:is-desktop">
+<header id="header-breadcrumbs" class="style-soft-band container-fluid:lg:container px-0 py-4 lg:is-desktop">
   <nav class="breadcrumbs" aria-label="Brotkrümelnavigation">
     <ol class="breadcrumb-list" role="list">
       <li class="breadcrumb-item">
@@ -56,7 +56,7 @@ ermittelt URLs und Labels aus den vorhandenen Seiten und berücksichtigt
 
 Es gilt genau eine `style-*`-Klasse. Der bisherige `style-default` gehört
 zum separaten Bild-/Titel-Header und wird hier nicht zusätzlich gesetzt.
-Der Styler erkennt nur `header#header` mit direktem `nav.breadcrumbs`.
+Der Styler erkennt den eigenständigen Frame `header#header-breadcrumbs`.
 Gespeicherte Auswahlen im URL-Parameter `nte-styles` können den
 Include-Default übersteuern.
 

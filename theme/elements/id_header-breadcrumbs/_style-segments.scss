@@ -1,6 +1,6 @@
 // Fasst die vorhandenen Hierarchieebenen als verbundene, umbrechbare Segmente.
 @mixin style-segments() {
-  :where(#header).style-segments .breadcrumb-list {
+  :where(#header-breadcrumbs).style-segments .breadcrumb-list {
     inline-size: fit-content;
     max-inline-size: 100%;
     gap: 0;
@@ -9,15 +9,15 @@
     border-radius: var(--nt-border-radius);
   }
 
-  :where(#header).style-segments .breadcrumb-item {
+  :where(#header-breadcrumbs).style-segments .breadcrumb-item {
     padding-inline: var(--nt-space-3);
   }
 
-  :where(#header).style-segments .breadcrumb-item + .breadcrumb-item {
+  :where(#header-breadcrumbs).style-segments .breadcrumb-item + .breadcrumb-item {
     border-inline-start: var(--nt-border-width) solid var(--nt-border);
   }
 
-  :where(#header).style-segments .breadcrumb-current {
+  :where(#header-breadcrumbs).style-segments .breadcrumb-current {
     background: var(--nt-primary-subtle);
     border-start-end-radius: var(--nt-border-radius);
     border-end-end-radius: var(--nt-border-radius);

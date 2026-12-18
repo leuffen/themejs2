@@ -11,7 +11,7 @@ Für tiefe Leistungsstrukturen und kompakte Servicebereiche.
 ## Verwendung
 
 Im [vollständigen Breadcrumb-Beispiel](_breadcrumbs.usage.md) die Klasse
-`style-soft-band` auf dem vorhandenen `header#header` durch
+`style-soft-band` auf dem vorhandenen `header#header-breadcrumbs` durch
 `style-segments` ersetzen; alle Strukturklassen und Inhalte beibehalten.
 
 Die Segmente dürfen umbrechen; vollständige Labels und alle Vorfahren bleiben zugänglich.

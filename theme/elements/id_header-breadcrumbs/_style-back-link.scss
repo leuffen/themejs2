@@ -1,34 +1,34 @@
 // Führt zum aufgelösten Elternbereich und stellt die aktuelle Seite als Titel dar.
 @mixin style-back-link() {
-  :where(#header).style-back-link {
+  :where(#header-breadcrumbs).style-back-link {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
     gap: var(--nt-space-2);
   }
 
-  :where(#header).style-back-link .breadcrumb-list {
+  :where(#header-breadcrumbs).style-back-link .breadcrumb-list {
     display: none;
   }
 
-  :where(#header).style-back-link .breadcrumb-back {
+  :where(#header-breadcrumbs).style-back-link .breadcrumb-back {
     display: inline-flex;
   }
 
-  :where(#header).style-back-link > .breadcrumb-title {
+  :where(#header-breadcrumbs).style-back-link > .breadcrumb-title {
     display: block;
     font-size: var(--nt-fs-h2);
   }
 
   // TrunkJS schaltet nur diese Desktop-Anordnung; die mobile Basis benötigt keine Klasse.
-  :where(#header).style-back-link.is-desktop {
+  :where(#header-breadcrumbs).style-back-link.is-desktop {
     flex-direction: row;
     align-items: center;
     justify-content: space-between;
     gap: var(--nt-space-4);
   }
 
-  :where(#header).style-back-link.is-desktop > .breadcrumb-title {
+  :where(#header-breadcrumbs).style-back-link.is-desktop > .breadcrumb-title {
     font-size: var(--nt-fs-h4);
   }
 }

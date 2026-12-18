@@ -1,4 +1,4 @@
-{% comment %}Löst vorhandene Vorfahren einmal für Pfad und Rücklink aller fünf Header-Styles auf.{% endcomment %}
+{% comment %}Löst vorhandene Vorfahren einmal für Pfad und Rücklink aller fünf Breadcrumb-Styles auf.{% endcomment %}
 {% assign breadcrumb_root = demo_navigation_root | prepend: '/' | replace: '//', '/' %}
 {% assign root_prefix = breadcrumb_root | append: '/' %}
 {% assign breadcrumb_segments = page.url | split: '/' %}
@@ -7,7 +7,7 @@
 {% assign breadcrumb_current_url = page.url | replace: '/index.html', '/' | relative_url %}
 {% assign breadcrumb_back_url = brand_url %}
 {% assign breadcrumb_back_title = 'Startseite' %}
-<header id="header" class="style-soft-band container-fluid:lg:container px-0 py-4 lg:is-desktop">
+<header id="header-breadcrumbs" class="style-soft-band container-fluid:lg:container px-0 py-4 lg:is-desktop">
   <nav class="breadcrumbs" aria-label="Brotkrümelnavigation">
     <ol class="breadcrumb-list" role="list">
       {% unless brand_url == breadcrumb_current_url %}

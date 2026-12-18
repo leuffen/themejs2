@@ -11,7 +11,7 @@ Für kurze Formularpfade und tiefe Detailseiten mit direktem Rückweg.
 ## Verwendung
 
 Im [vollständigen Breadcrumb-Beispiel](_breadcrumbs.usage.md) die Klasse
-`style-soft-band` auf dem vorhandenen `header#header` durch
+`style-soft-band` auf dem vorhandenen `header#header-breadcrumbs` durch
 `style-back-link` ersetzen; alle Strukturklassen und Inhalte beibehalten.
 
 Mobil stehen Link und Titel untereinander; ab `lg:is-desktop` nebeneinander, mit kompakterem Titel.
