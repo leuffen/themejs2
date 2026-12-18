@@ -44,7 +44,6 @@ shiller:
 
 [<nte-icon class="bi bi-card-heading" aria-hidden="true"></nte-icon> <span><strong>Rezept</strong> online anfragen</span>](/services/online-rezept.html){: .btn .btn-outline-primary}
 [<nte-icon class="bi bi-box-arrow-up-right" aria-hidden="true"></nte-icon> <span><strong>Überweisung</strong> an Facharzt</span>](/services/online-ueberweisung.html){: .btn .btn-outline-primary}
-
 [<nte-icon class="bi bi-camera-video-fill" aria-hidden="true"></nte-icon> <span><strong>Videosprechstunde</strong></span>](/services/online-videosprechstunde.html){: .btn .btn-outline-primary}
 
 
