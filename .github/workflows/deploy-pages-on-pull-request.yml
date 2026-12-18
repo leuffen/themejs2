@@ -61,7 +61,18 @@ jobs:
         if: github.head_ref == 'refactor/mobile-first-modifiers'
         run: npm pkg delete 'dependencies.@nextrap/style-flow' 'dependencies.@nextrap/nte-downloads' 'dependencies.@nextrap/ntl-columns' 'dependencies.@nextrap/ntl-image-gallery'
 
-      # Installiert die veröffentlichten Projektabhängigkeiten ohne lokale Workspace-Verknüpfungen.
+      # Dieser PR prüft die Card-API und noch unveröffentlichte Basispakete als echte npm-Workspaces.
+      # Der genaue Quellstand bleibt reproduzierbar; installierte Pakete werden nicht überschrieben.
+      - name: Check out Nextrap workspaces for the hero and card preview
+        if: github.event.pull_request.head.ref == 'docs/hero-cards-privatleistungen'
+        uses: actions/checkout@v7
+        with:
+          repository: nextrap/nextrap-monorepo
+          ref: 9b1bbd695a0d033ab0eb114314f203fedb9659a9
+          path: workspaces/nextrap-monorepo
+          persist-credentials: false
+
+      # npm bindet vorhandene Workspaces ein und installiert die übrigen Abhängigkeiten aus der Registry.
       - name: Install dependencies
         run: |
           # Verhindert die Installation mit einer versehentlich zurückgesetzten npm-Version.
