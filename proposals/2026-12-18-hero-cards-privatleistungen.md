@@ -510,11 +510,13 @@ mit normaler Größe ohne zusätzlichen Schatten und erreicht in etwa
 Reduced Motion oder fehlende Trigger-Unterstützung liefern eine statische
 Hervorhebung ohne vorzeitig gestartete Ersatzanimation. [neu]
 
-Der native `view()`-Trigger bezieht sich auf den nächsten Scrollcontainer:
-bei normalen Cards den Dokument-Viewport, bei scrollenden Reihen deren
-Scrollfläche. Entfernen und erneutes Setzen der Klasse kann eine neue
-Animationsinstanz erzeugen. Es wird kein zusätzlicher Controller und
-keine neue Abhängigkeit eingebunden. [neu]
+Der native `view()`-Trigger bezieht sich auf den nächsten Scrollcontainer.
+Bei normalen Cards ist das der Dokument-Viewport. Mobile Card-Rows mit
+`with-horizontal-flow` bleiben statisch hervorgehoben, weil ihre lokale
+Scrollfläche sonst bereits außerhalb des Viewports auslösen würde.
+Entfernen und erneutes Setzen der Klasse kann eine neue Animationsinstanz
+erzeugen. Es wird kein zusätzlicher Controller und keine neue Abhängigkeit
+eingebunden. [neu]
 
 ```markdown
 ## Persönliche Beratung
@@ -885,7 +887,7 @@ auf einzelnen Seiten.
 | Hero-Vergleich | Sechs Formen; links durchgehend deckende Streifenfläche, 6/12-px-Bänder und 10-px-Spalten; binäre quadratische Zellen mit 1×/2×/4×-Seitenlängen |
 | Hintergrund-Fade | Bild und Kontur bis zur gemeinsamen Unterkante verlängert und gemeinsam ausgeblendet; kein Bruch bei konkaver Kurve oder Streifen; Textbereich vollständig deckend; Cards im normalen Flow darüber; Mobile ohne Verlängerung |
 | Overlay-Card | Mit/ohne Bild bei Parent-Wechseln wirksam; Header, Content und Footer über dem Overlay im normalen Flow; explizite Text-Bleeds bleiben nutzbar; kein Avatarrest oder heller Pricing-Header [geändert] |
-| Card-Highlight | Eigenständig und in Rows gleich wirksam; nativer Trigger wartet auf Sichtbarkeit, Reduced Motion und fehlende Unterstützung bleiben statisch; Entfernen der Klasse stellt den vorherigen Zustand wieder her [neu] |
+| Card-Highlight | Eigenständig und in Rows gleich wirksam; nativer Trigger wartet auf Sichtbarkeit; Reduced Motion, fehlende Unterstützung und mobile Horizontal-Reihen bleiben statisch; Entfernen der Klasse stellt den vorherigen Zustand wieder her [neu] |
 | Animation | Aufbau und Dauerbewegung getrennt; Reduced Motion liefert statische Enddarstellung; Hover/Fokus pausiert Dauerbewegung |
 | Mobile Bild-Ausblendung | Alle vier Styles einschließlich Overlay/Glass/Overlap ohne Bildreserve; Desktop stellt das Bild wieder her |
 

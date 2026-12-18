@@ -227,7 +227,7 @@ jobs:
               const lengthPx = (value, basis) => {
                 const input = value.trim(), expression = input.startsWith("calc(") ? input.slice(5, -1) : input;
                 if (expression === "0") return 0;
-                const pattern = /([+-]?\s*(?:\d+(?:\.\d*)?|\.\d+))\s*(px|%)/g;
+                const pattern = /([+-]?\s*(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?)\s*(px|%)/g;
                 const terms = [...expression.matchAll(pattern)];
                 if (!terms.length || expression.replace(pattern, "").trim()) return NaN;
                 return terms.reduce((sum, term) => sum + Number(term[1].replace(/\s/g, "")) *
@@ -411,17 +411,19 @@ jobs:
                 const lengthPx = (value, basis) => {
                   const input = value.trim(), expression = input.startsWith("calc(") ? input.slice(5, -1) : input;
                   if (expression === "0") return 0;
-                  const pattern = /([+-]?\s*(?:\d+(?:\.\d*)?|\.\d+))\s*(px|%)/g;
+                  const pattern = /([+-]?\s*(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?)\s*(px|%)/g;
                   const terms = [...expression.matchAll(pattern)];
                   if (!terms.length || expression.replace(pattern, "").trim()) return NaN;
                   return terms.reduce((sum, term) => sum + Number(term[1].replace(/\s/g, "")) *
                     (term[2] === "%" ? basis / 100 : 1), 0);
                 };
-                const points = style => style.clipPath.replace(/^polygon\((?:nonzero,\s*)?|\)$/g, "")
-                  .split(",").map(point => {
-                    const x = point.trim().match(/^(calc\([^)]*\)|[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:px|%)?)/)?.[0];
-                    return x === undefined ? NaN : lengthPx(x, parseFloat(style.width));
+                const points = style => {
+                  const clip = style.clipPath, width = parseFloat(style.width);
+                  return clip.replace(/^polygon\((?:nonzero,\s*)?|\)$/g, "").split(",").map(point => {
+                    const x = point.trim().match(/^(calc\([^)]*\)|[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?(?:px|%)?)/)?.[0];
+                    return x === undefined ? NaN : lengthPx(x, width);
                   });
+                };
                 const expected = ["with-curve", "with-curve is-concave with-background-fade", "with-curve is-wave", "with-stripes",
                   "with-stripes is-vertical", "with-tiles", "with-stripes with-reveal",
                   "with-stripes with-reveal with-motion with-background-fade", "with-tiles with-reveal",
@@ -453,7 +455,7 @@ jobs:
                       const revealOffset = parseFloat(pseudo.getPropertyValue("--_tjs-hero-reveal-offset")) || 0;
                       check([x[0], x[3], x[4], x[15]].every(v => near(v, 0)) && pseudo.transform === "none" &&
                         near(x[2] - p.width, gap + 3 + revealOffset) && near(x[1] - x[2], slant), label + " continuous left surface");
-                      check(near(x[6] - x[5], 6) && near(x[11] - x[10], 12), label + " fixed 6/12px free bands");
+                      check(near(x[6] - x[5], 6) && near(x[11] - x[10], 12), label + " fixed 6/12px free bands: " + pseudo.clipPath);
                       check(near(x[10] - x[6], gap) && (motion ? gap >= 5.99 && gap <= 16.01 : near(gap, 10)),
                         label + " open equal gaps");
                       check(pseudo.opacity === "1" && mask === "none", label + " opaque bands");
@@ -537,17 +539,19 @@ jobs:
               const lengthPx = (value, basis) => {
                 const input = value.trim(), expression = input.startsWith("calc(") ? input.slice(5, -1) : input;
                 if (expression === "0") return 0;
-                const pattern = /([+-]?\s*(?:\d+(?:\.\d*)?|\.\d+))\s*(px|%)/g;
+                const pattern = /([+-]?\s*(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?)\s*(px|%)/g;
                 const terms = [...expression.matchAll(pattern)];
                 if (!terms.length || expression.replace(pattern, "").trim()) return NaN;
                 return terms.reduce((sum, term) => sum + Number(term[1].replace(/\s/g, "")) *
                   (term[2] === "%" ? basis / 100 : 1), 0);
               };
-              const points = style => style.clipPath.replace(/^polygon\((?:nonzero,\s*)?|\)$/g, "")
-                .split(",").map(point => {
-                  const x = point.trim().match(/^(calc\([^)]*\)|[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:px|%)?)/)?.[0];
-                  return x === undefined ? NaN : lengthPx(x, parseFloat(style.width));
+              const points = style => {
+                const clip = style.clipPath, width = parseFloat(style.width);
+                return clip.replace(/^polygon\((?:nonzero,\s*)?|\)$/g, "").split(",").map(point => {
+                  const x = point.trim().match(/^(calc\([^)]*\)|[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?(?:px|%)?)/)?.[0];
+                  return x === undefined ? NaN : lengthPx(x, width);
                 });
+              };
               const frame = () => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
               const near = (a, b) => Math.abs(a - b) <= .1;
               stripe.style.setProperty("--hero-stripe-width", "4px");
@@ -654,6 +658,10 @@ jobs:
               const settle = async () => {
                 await Promise.all([card.updateComplete, ...(row.isConnected ? [row.updateComplete] : [])]);
                 await frame(); await card.updateComplete; await frame();
+                if (row.isConnected) {
+                  const deadline = performance.now() + 5000;
+                  while (row.getAttribute("mode") !== "desktop" && performance.now() < deadline) await frame();
+                }
               };
               const cases = [null, "style-default", "style-default is-featured", "style-pricing",
                 "style-stories", "style-ribbon", "style-testimonial", "style-tool-gallery", null];
@@ -669,10 +677,10 @@ jobs:
                   } else fixture.replaceChildren(card);
                   let heightWithImage;
                   for (const withImage of [true, false]) {
-                    if (withImage) card.prepend(image); else image.remove();
+                    if (withImage) card.append(image); else image.remove();
                     await settle();
                     const context = label + (withImage ? " with image" : " without image");
-                    if (parentStyle) check(row.getAttribute("mode") === "desktop", context + ": active desktop composition");
+                    if (parentStyle) check(row.getAttribute("mode") === "desktop", context + ": active desktop composition, mode=" + row.getAttribute("mode"));
                     const host = getComputedStyle(card), scale = host.transform === "none" ? 1 : new DOMMatrixReadOnly(host.transform).a;
                     check(scale > 1 && host.boxShadow !== "none", context + ": direct highlight");
                     check(host.animationName === "none", context + ": reduced motion is static");
@@ -692,7 +700,7 @@ jobs:
                         near(parseFloat(mediaStyle.height), wrapper.clientHeight) &&
                         near(i.width, m.width) && near(i.height, m.height), context + ": complete image including slot carrier");
                     } else {
-                      check(mediaStyle.display === "none" && near(w.height, heightWithImage), context + ": no image reserve");
+                      check(mediaStyle.display === "none" && near(w.height, heightWithImage), context + ": no image reserve, heights=" + heightWithImage + "/" + w.height);
                     }
                     let previousBottom = w.top;
                     for (const region of ["header", "content", "footer"]) {
@@ -726,7 +734,7 @@ jobs:
             // Native Sichtbarkeitstrigger dürfen den Highlight-Aufbau nicht vor dem Eintritt starten.
             await page.emulateMediaFeatures([{ name: "prefers-reduced-motion", value: "no-preference" }]);
             const nativeHighlight = await page.evaluate(async () => {
-              window.scrollTo(0, 0);
+              window.scrollTo({ top: 0, left: 0, behavior: "instant" });
               const fixture = document.createElement("section");
               fixture.style.cssText = "margin:3rem;padding:2rem;";
               const card = document.createElement("nte-card");
@@ -740,26 +748,64 @@ jobs:
                 CSS.supports("trigger-scope", "--tjs-card-highlight-show");
               const style = getComputedStyle(card), errors = [];
               const scale = style.transform === "none" ? 1 : new DOMMatrixReadOnly(style.transform).a;
+              const animation = card.getAnimations().find(a => a.animationName === "tjs-card-highlight-enter");
+              const initial = { top: card.getBoundingClientRect().top, scale, boxShadow: style.boxShadow,
+                animationName: style.animationName, currentTime: animation?.currentTime ?? null,
+                progress: animation?.effect.getComputedTiming().progress ?? null };
+              const shadowLengths = [...style.boxShadow.matchAll(/([+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?)px/g)].map(m => Number(m[1]));
+              const invisibleShadow = style.boxShadow === "none" ||
+                (shadowLengths.length === 4 && shadowLengths.every(value => Math.abs(value) < .001));
               if (supported) {
-                if (card.getBoundingClientRect().top <= innerHeight || Math.abs(scale - 1) > .001 ||
-                  style.boxShadow !== "none" || !style.animationName.includes("tjs-card-highlight-enter")) {
-                  errors.push("Highlight must wait outside viewport");
+                if (initial.top <= innerHeight || Math.abs(scale - 1) > .001 || initial.progress !== 0 ||
+                  !invisibleShadow || !style.animationName.includes("tjs-card-highlight-enter")) {
+                  errors.push("Highlight must wait outside viewport: " + JSON.stringify(initial));
                 }
               } else if (style.animationName !== "none" || scale <= 1 || style.boxShadow === "none") {
-                errors.push("Static highlight fallback without native trigger");
+                errors.push("Static highlight fallback without native trigger: " + JSON.stringify(initial));
               }
-              return { supported, errors };
+              return { supported, initial, errors };
             });
             if (nativeHighlight.supported) {
-              await page.evaluate(() => document.getElementById("card-highlight-viewport-probe").scrollIntoView({ block: "center" }));
+              await page.evaluate(() => document.getElementById("card-highlight-viewport-probe").scrollIntoView({ block: "center", behavior: "instant" }));
               await page.waitForFunction(() => {
                 const card = document.getElementById("card-highlight-viewport-probe"), style = getComputedStyle(card);
-                return new DOMMatrixReadOnly(style.transform).a >= 1.049 && style.boxShadow !== "none";
+                return new DOMMatrixReadOnly(style.transform).a >= 1.049 && style.boxShadow !== "none" &&
+                  card.getAnimations().find(a => a.animationName === "tjs-card-highlight-enter")?.effect.getComputedTiming().progress === 1;
               }, { timeout: 5000 });
             }
             await page.evaluate(() => document.getElementById("card-highlight-viewport-probe").parentElement.remove());
             console.log(JSON.stringify({ cardViewportHighlight: true, ...nativeHighlight }));
             failures.push(...nativeHighlight.errors);
+            // Die lokale Scrollfläche einer mobilen Horizontal-Reihe darf nicht vorzeitig auslösen.
+            await page.setViewport({ width: 393, height: 852, deviceScaleFactor: 1 });
+            await page.evaluate(async () => {
+              window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+              const fixture = document.createElement("section"), row = document.createElement("ntl-card-row");
+              fixture.style.cssText = "margin:3rem;padding:1rem;";
+              row.id = "card-highlight-horizontal-probe"; row.className = "style-default with-horizontal-flow";
+              for (let index = 0; index < 3; index++) {
+                const card = document.createElement("nte-card");
+                card.className = "style-parent is-highlighted";
+                card.innerHTML = "<h3>Mobile Card</h3><p>Statische Hervorhebung in der Scrollfläche.</p>";
+                row.append(card);
+              }
+              fixture.append(row); document.querySelector("main#main").append(fixture);
+              await row.updateComplete;
+            });
+            await page.waitForFunction(() => document.getElementById("card-highlight-horizontal-probe").getAttribute("mode") === "mobile");
+            const horizontalHighlight = await page.evaluate(() => {
+              const row = document.getElementById("card-highlight-horizontal-probe");
+              const card = row.querySelector("nte-card"), style = getComputedStyle(card);
+              const main = row.shadowRoot.querySelector('[part~="main"]');
+              const errors = [];
+              if (row.getBoundingClientRect().top <= innerHeight || getComputedStyle(main).overflowX !== "auto" ||
+                style.animationName !== "none" || new DOMMatrixReadOnly(style.transform).a <= 1 || style.boxShadow === "none") {
+                errors.push("Mobile horizontal Card-Row must keep its highlight static outside the viewport");
+              }
+              row.parentElement.remove();
+              return { cardHorizontalHighlight: true, errors };
+            });
+            console.log(JSON.stringify(horizontalHighlight)); failures.push(...horizontalHighlight.errors);
             if (failures.length) throw new Error(failures.join("\n"));
           } finally {
             await browser?.close();

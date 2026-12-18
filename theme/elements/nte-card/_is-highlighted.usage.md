@@ -35,12 +35,15 @@ Text und Bild bleiben dabei sichtbar. `with-image-background` ist kombinierbar.
 | Native `timeline-trigger`, `animation-trigger` und `trigger-scope` unterstützt | Aufbau beim Eintritt in den sichtbaren Bereich; `play-once` erhält danach den Endzustand. |
 | Verlassen und erneuter Eintritt | Kein erneuter Aufbau derselben Animationsinstanz. |
 | Reduced Motion oder fehlende Trigger-Unterstützung | Statische Hervorhebung ohne vorzeitig gestartete Ersatzanimation. |
+| Mobile Card-Row mit `with-horizontal-flow` | Statische Hervorhebung; deren eigene Scrollfläche belegt keine Sichtbarkeit im Dokument-Viewport. |
 | Klasse entfernen und erneut setzen | Eine neue Animationsinstanz kann erneut aufbauen. |
 
 Der native `view()`-Trigger bezieht sich auf den nächsten Scrollcontainer.
-Bei normalen Cards ist das der Dokument-Viewport, bei horizontal
-scrollenden Reihen die entsprechende Scrollfläche. Es wird kein zusätzlicher
-Sichtbarkeitscontroller und keine neue Abhängigkeit geladen.
+Bei normalen Cards ist das der Dokument-Viewport. Mobile horizontal
+scrollende Card-Rows werden vom animierten Aufbau ausgenommen: Ihre
+lokale Scrollfläche würde sonst bereits außerhalb des Viewports auslösen.
+Es wird kein zusätzlicher Sichtbarkeitscontroller und keine neue
+Abhängigkeit geladen.
 
 Die Umsetzung verwendet das vorhandene öffentliche
 `@nextrap/ntl-card-row`-Mixin `is-highlighted()` direkt am Card-Host.

@@ -36,7 +36,8 @@
     @supports (timeline-trigger: --tjs-card-highlight-show view()) and
       (animation-trigger: --tjs-card-highlight-show play-once none) and
       (trigger-scope: --tjs-card-highlight-show) {
-      nte-card.is-highlighted {
+      // Mobile Horizontal-Reihen haben eine lokale Scrollfläche statt des Viewports.
+      nte-card.is-highlighted:not(ntl-card-row.with-horizontal-flow[mode="mobile"] > nte-card) {
         timeline-trigger: --tjs-card-highlight-show view();
         trigger-scope: --tjs-card-highlight-show;
         animation: tjs-card-highlight-enter .45s ease-out both;
