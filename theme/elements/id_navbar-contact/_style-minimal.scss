@@ -1,0 +1,7 @@
+// Hält die Kontaktlinks einzeilig und grenzt die kompakte Zeile durch eine feine Linie ab.
+@mixin style-minimal() {
+  #navbar-contact.style-minimal::part(line) {
+    box-sizing: border-box;
+    border-block-end: var(--nt-border-width) solid var(--nt-border);
+  }
+}

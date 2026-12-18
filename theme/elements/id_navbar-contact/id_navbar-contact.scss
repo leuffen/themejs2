@@ -1,0 +1,14 @@
+@use "contactbar";
+@use "style-soft-band" as soft-band;
+@use "style-minimal" as minimal;
+@use "style-overview" as overview;
+@use "style-split" as split;
+@use "style-chips" as chips;
+
+// Lädt die Kontaktkompositionen unabhängig von Hauptnavigation und Meldungsleiste.
+@include contactbar.contactbar();
+@include soft-band.style-soft-band();
+@include minimal.style-minimal();
+@include overview.style-overview();
+@include split.style-split();
+@include chips.style-chips();

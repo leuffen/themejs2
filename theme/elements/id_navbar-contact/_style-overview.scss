@@ -1,0 +1,30 @@
+// Gruppiert die Kontaktdaten mit Labels und zeigt Straße und Ort untereinander.
+@mixin style-overview() {
+  #navbar-contact.style-overview::part(line) {
+    box-sizing: border-box;
+    border-block-end: var(--nt-border-width) solid var(--nt-border);
+  }
+
+  #navbar-contact.style-overview .contact-label,
+  #navbar-contact.style-overview .contact-city {
+    display: block;
+  }
+
+  #navbar-contact.style-overview .contact-value {
+    color: var(--nt-text);
+    font-size: var(--nt-font-size-base);
+    font-weight: var(--nt-font-weight-bold);
+  }
+
+  #navbar-contact.style-overview .contact-icon {
+    inline-size: calc(2 * var(--nt-space-4));
+    block-size: calc(2 * var(--nt-space-4));
+    border-radius: var(--nt-border-radius-sm);
+    color: var(--nt-primary);
+    background: var(--nt-primary-subtle);
+  }
+
+  #navbar-contact.style-overview.is-desktop {
+    --height: calc(2.75rem + 3 * var(--nt-space-4));
+  }
+}
