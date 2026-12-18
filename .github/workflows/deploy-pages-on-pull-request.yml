@@ -82,22 +82,33 @@ jobs:
             # Der eingecheckte Lock enthält Links zu hier nicht vorhandenen Leuffen-/TrunkJS-Workspaces.
             # Die PR-Vorschau löst nur tatsächlich eingecheckte Workspaces auf; kein Lock wird geschrieben.
             node --input-type=module -e '
-              import { existsSync, readFileSync, writeFileSync } from "node:fs";
+              import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
               const path = "package.json";
               const pkg = JSON.parse(readFileSync(path, "utf8"));
               pkg.workspaces = pkg.workspaces.filter(entry => existsSync(entry.split("*")[0]));
+              const packages = new Map();
+              for (const group of ["nextrap-elements", "nextrap-layout", "nextrap-base", "nextrap-styles"]) {
+                const base = "workspaces/nextrap-monorepo/" + group;
+                for (const name of readdirSync(base)) {
+                  const directory = base + "/" + name;
+                  if (!existsSync(directory + "/package.json")) continue;
+                  const manifest = JSON.parse(readFileSync(directory + "/package.json", "utf8"));
+                  packages.set(manifest.name, directory);
+                }
+              }
+              // Explizite file-Specs erhalten die Workspace-Auswahl auch in npm-Peer-Gruppen.
+              // Es werden nur vorhandene Root-Abhängigkeiten für diesen Preview-Lauf umgeschrieben.
+              for (const field of ["dependencies", "devDependencies"]) {
+                for (const name of Object.keys(pkg[field] || {})) {
+                  if (!name.startsWith("@nextrap/")) continue;
+                  if (!packages.has(name)) throw new Error("Missing preview workspace: " + name);
+                  pkg[field][name] = "file:" + packages.get(name);
+                }
+              }
               writeFileSync(path, JSON.stringify(pkg, null, 2) + "\n");
             '
-            # Bei der Preview-Auflösung müssen die tatsächlich veröffentlichten Peer-Verträge sichtbar sein.
-            for package in '@leuffen/announcements@^1.0.1' '@nextrap/nte-dialog-component@^2.0.0' '@trunkjs/content-pane@^1.1.3' 'lit@^3.3.3'; do
-              npm view "$package" name version peerDependencies peerDependenciesMeta --json || true
-            done
-            npm install --package-lock=false --loglevel=silly || {
-              for report in "$(npm config get cache)"/_logs/*-eresolve-report.txt; do
-                if [ -f "$report" ]; then cat "$report"; fi
-              done
-              exit 1
-            }
+            npm install --package-lock=false
+            npm ls @leuffen/announcements @nextrap/nte-dialog-component lit
           else
             npm update
           fi
@@ -163,6 +174,111 @@ jobs:
         with:
           source: ./docs
           destination: ./_site
+
+      # Prüft den fertigen HTML-/CSS-/JS-Stand dieses PRs ohne Screenshot-Artefakte.
+      - name: Verify hero and card preview geometry
+        if: github.event.pull_request.head.ref == 'docs/hero-cards-privatleistungen'
+        timeout-minutes: 3
+        run: |
+          node --input-type=module <<'NODE'
+          import http from "node:http";
+          import { readFile, stat } from "node:fs/promises";
+          import { existsSync } from "node:fs";
+          import { resolve, extname, sep } from "node:path";
+          import puppeteer from "puppeteer-core";
+          
+          const root = resolve("_site"), failures = [];
+          const mime = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".svg": "image/svg+xml", ".woff2": "font/woff2", ".json": "application/json" };
+          const server = http.createServer(async (req, res) => {
+            try {
+              let file = resolve(root, "." + decodeURIComponent(new URL(req.url, "http://localhost").pathname));
+              if (file !== root && !file.startsWith(root + sep)) throw new Error("outside site");
+              if ((await stat(file)).isDirectory()) file += "/index.html";
+              res.setHeader("Content-Type", mime[extname(file)] || "application/octet-stream");
+              res.end(await readFile(file));
+            } catch { res.statusCode = 404; res.end("Not found"); }
+          });
+          await new Promise(r => server.listen(0, "127.0.0.1", r));
+          const origin = "http://127.0.0.1:" + server.address().port;
+          const executablePath = process.env.CHROME_BIN || ["/usr/bin/google-chrome", "/usr/bin/chromium", "/usr/bin/chromium-browser"].find(existsSync);
+          let browser;
+          try {
+            if (!executablePath) throw new Error("Runner Chrome not found");
+            browser = await puppeteer.launch({ executablePath, headless: true, args: ["--no-sandbox"], protocolTimeout: 30000 });
+            const page = await browser.newPage();
+            page.on("pageerror", e => failures.push("JS: " + e.message));
+            page.on("response", r => { if (r.url().startsWith(origin + "/assets/") && r.status() >= 400) failures.push(r.status() + " " + r.url()); });
+            await page.setViewport({ width: 1280, height: 1000, deviceScaleFactor: 1 });
+            await page.goto(origin + "/themes/medic/leistungen/privatleistungen.html", { waitUntil: "domcontentloaded" });
+            await page.waitForFunction(() => {
+              const s = document.querySelector("main#main"), cards = s?.querySelectorAll("ntl-card-row > nte-card");
+              return s?.querySelector("ntl-hero.with-curve > .hero-box h1") && s.querySelectorAll("ntl-2col.style-flowline").length === 3 &&
+                s.querySelectorAll("ntl-card-row").length === 3 && cards?.length === 8 && [...cards].every(c => c.shadowRoot?.querySelector('[part~="header"] slot')?.assignedElements().length);
+            });
+            const settle = async width => {
+              await page.setViewport({ width, height: 1000, deviceScaleFactor: 1 });
+              await page.waitForFunction(mode => [...document.querySelectorAll("main#main ntl-hero,main#main ntl-2col.style-flowline,main#main ntl-card-row")].every(e => e.getAttribute("mode") === mode), {}, width >= 1280 ? "desktop" : "mobile");
+              await page.evaluate(async () => { await document.fonts.ready; await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(() => requestAnimationFrame(r)))); });
+            };
+            for (const width of [1440, 1280, 800, 393, 320]) {
+              await settle(width);
+              const result = await page.evaluate(() => {
+                const s = document.querySelector("main#main"), errors = [], box = e => e.getBoundingClientRect();
+                const part = (e, n) => e.shadowRoot.querySelector('[part~="' + n + '"]'), all = q => [...s.querySelectorAll(q)];
+                const check = (ok, message) => { if (!ok) errors.push(message); }, near = (a, b) => Math.abs(a - b) <= 1;
+                const marker = (icon, text) => { if (icon) { const i = box(icon), t = box(text); check(i.width > 0 && near(i.width, i.height) && i.right <= t.left + 1, "Marker square/left: " + text.textContent.trim()); } };
+                const hero = s.querySelector("ntl-hero.with-curve"), panel = hero.querySelector(":scope > .hero-box");
+                const b = box(panel), bg = box(part(hero, "background")), curve = getComputedStyle(panel, "::before"), desktop = hero.getAttribute("mode") === "desktop";
+                check(desktop ? curve.content !== "none" && parseFloat(curve.width) > 0 && b.right + parseFloat(curve.width) <= bg.right + 1 && b.width < bg.width && near(b.left, bg.left) && b.top < bg.bottom : curve.content === "none" && b.top >= bg.bottom - 1 && near(b.width, box(part(hero, "content")).width), "Hero curve/stack");
+                for (const flow of all("ntl-2col.style-flowline")) {
+                  const main = part(flow, "main"), aside = part(flow, "aside"), m = box(main), a = box(aside);
+                  const assigned = main.querySelector("slot").assignedElements(), icon = assigned.find(e => e.matches("nte-icon"));
+                  marker(icon, assigned.find(e => e.matches("h1,h2,h3,h4,h5,h6,p")));
+                  const action = flow.querySelector(':scope > [slot="aside"] .btn');
+                  if (action) check(flow.getAttribute("mode") === "desktop" ? a.left >= m.right - 1 && a.top < m.bottom && a.bottom > m.top : a.top >= m.bottom - 1 && near(box(action).width, a.width), "Flowline action: " + flow.textContent.trim().slice(0, 45));
+                  else check(getComputedStyle(aside).display === "none", "Empty Flowline aside");
+                }
+                let groupsChecked = 0;
+                for (const row of all("ntl-card-row")) {
+                  const groups = [], cards = [...row.querySelectorAll(":scope > nte-card")];
+                  for (const card of cards) {
+                    const g = groups.find(g => near(box(g[0]).top, box(card).top));
+                    if (g) g.push(card); else groups.push([card]);
+                    marker(card.querySelector(':scope > :is(nte-icon,.badge)[slot="header"]'), card.querySelector(':scope > :is(h1,h2,h3,h4,h5,h6)[slot="header"]'));
+                    if (row.getAttribute("mode") === "mobile") check(!part(card, "header").style.getPropertyValue("min-block-size"), "Mobile header minimum retained");
+                  }
+                  for (const g of groups.filter(g => g.length > 1)) {
+                    const heights = g.map(c => box(part(c, "header")).height), starts = g.map(c => box(part(c, "content")).top);
+                    check(Math.max(...heights) - Math.min(...heights) <= 1 && Math.max(...starts) - Math.min(...starts) <= 1, "Card header/content alignment"); groupsChecked++;
+                  }
+                }
+                check(document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1, "Page horizontal overflow");
+                for (const e of all("h1,h2,h3,p,li,.btn")) if (e.clientWidth) check(e.scrollWidth <= e.clientWidth + 1, "Content overflow: " + e.textContent.trim().slice(0, 45));
+                return { width: innerWidth, heroMode: hero.getAttribute("mode"), groupsChecked, fontErrors: [...document.fonts].filter(f => f.status === "error").map(f => f.family), errors };
+              });
+              console.log(JSON.stringify(result)); failures.push(...result.errors.map(e => width + ": " + e));
+            }
+            await settle(1280);
+            const before = await page.evaluate(() => {
+              const card = document.querySelector("main#main ntl-card-row > nte-card"), height = card.shadowRoot.querySelector('[part~="header"]').getBoundingClientRect().height;
+              card.querySelector("h3").textContent += " Zusätzliche ausführliche Beschreibung".repeat(12); return height;
+            });
+            await page.waitForFunction(before => {
+              const h = [...document.querySelector("main#main ntl-card-row").querySelectorAll(":scope > nte-card")].map(c => c.shadowRoot.querySelector('[part~="header"]'));
+              return h[0].getBoundingClientRect().height > before + 1 && h[1].style.getPropertyValue("min-block-size") && Math.abs(h[0].getBoundingClientRect().height - h[1].getBoundingClientRect().height) <= 1;
+            }, {}, before);
+            await settle(393);
+            const reset = await page.evaluate(() => {
+              const h = [...document.querySelectorAll("main#main ntl-card-row > nte-card")].map(c => c.shadowRoot.querySelector('[part~="header"]'));
+              return h.every(e => !e.style.getPropertyValue("min-block-size")) && h[0].getBoundingClientRect().height > h[1].getBoundingClientRect().height + 1;
+            });
+            if (!reset) failures.push("Desktop-to-mobile: computed header minima not reset");
+            if (failures.length) throw new Error(failures.join("\n"));
+          } finally {
+            await browser?.close();
+            await new Promise(r => server.close(r));
+          }
+          NODE
 
       # Verpackt den vollständigen statischen Stand für das nachfolgende Pages-Deployment.
       - name: Upload GitHub Pages artifact
