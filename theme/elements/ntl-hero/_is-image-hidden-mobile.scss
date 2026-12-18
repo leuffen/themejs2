@@ -8,6 +8,11 @@
       display: none;
     }
 
+    // Die vorhandene Stapelregel setzt direkte Bilder ausdrücklich auf display: block.
+    &.style-default:has(> .hero-box) > [slot="bg"] {
+      display: none;
+    }
+
     &::part(root) {
       height: auto;
       min-height: 0;
