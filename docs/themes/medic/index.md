@@ -177,8 +177,6 @@ Unser freundliches und kompetentes Team unterstützt die Ärzte mit langjährige
 ## Häufig gestellte Fragen
 {: layout="ntl-2col.style-faq" }
 
-Hier finden Sie Antworten auf häufige Fragen zu Terminen, Rezepten und Überweisungen.
-
 ---
 {: layout="nte-accordion[initial-open-index='-1']" }
 
