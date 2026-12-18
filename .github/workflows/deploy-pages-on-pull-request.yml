@@ -743,7 +743,7 @@ jobs:
               fixture.append(card); document.querySelector("main#main").append(fixture);
               await card.updateComplete;
               await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
-              const supported = CSS.supports("timeline-trigger", "--tjs-card-highlight-show view()") &&
+              const supported = CSS.supports("timeline-trigger", "--tjs-card-highlight-show view() entry-crossing 100% exit-crossing 0%") &&
                 CSS.supports("animation-trigger", "--tjs-card-highlight-show play-once none") &&
                 CSS.supports("trigger-scope", "--tjs-card-highlight-show");
               const style = getComputedStyle(card), errors = [];
@@ -766,12 +766,61 @@ jobs:
               return { supported, initial, errors };
             });
             if (nativeHighlight.supported) {
+              // Selbst nach Ablauf der Animationsdauer darf eine halbe Card noch nicht aufbauen.
+              const partial = await page.evaluate(async () => {
+                const card = document.getElementById("card-highlight-viewport-probe");
+                const before = card.getBoundingClientRect();
+                window.scrollTo({ top: scrollY + before.top - innerHeight + before.height / 2, behavior: "instant" });
+                await new Promise(r => setTimeout(r, 600));
+                const bounds = card.getBoundingClientRect(), style = getComputedStyle(card);
+                const animation = card.getAnimations().find(a => a.animationName === "tjs-card-highlight-enter");
+                return { top: bounds.top, bottom: bounds.bottom, viewport: innerHeight,
+                  scale: new DOMMatrixReadOnly(style.transform).a, progress: animation?.effect.getComputedTiming().progress };
+              });
+              if (partial.top >= partial.viewport || partial.bottom <= partial.viewport ||
+                Math.abs(partial.scale - 1) > .001 || partial.progress !== 0) {
+                nativeHighlight.errors.push("Partially visible highlight must wait: " + JSON.stringify(partial));
+              }
+              nativeHighlight.partial = partial;
               await page.evaluate(() => document.getElementById("card-highlight-viewport-probe").scrollIntoView({ block: "center", behavior: "instant" }));
               await page.waitForFunction(() => {
                 const card = document.getElementById("card-highlight-viewport-probe"), style = getComputedStyle(card);
                 return new DOMMatrixReadOnly(style.transform).a >= 1.049 && style.boxShadow !== "none" &&
                   card.getAnimations().find(a => a.animationName === "tjs-card-highlight-enter")?.effect.getComputedTiming().progress === 1;
               }, { timeout: 5000 });
+              nativeHighlight.complete = await page.evaluate(() => {
+                const card = document.getElementById("card-highlight-viewport-probe"), bounds = card.getBoundingClientRect();
+                const style = getComputedStyle(card);
+                return { top: bounds.top, bottom: bounds.bottom, viewport: innerHeight,
+                  scale: new DOMMatrixReadOnly(style.transform).a, boxShadow: style.boxShadow };
+              });
+              if (nativeHighlight.complete.top < 0 || nativeHighlight.complete.bottom > nativeHighlight.complete.viewport) {
+                nativeHighlight.errors.push("Highlight should complete fully inside viewport");
+              }
+              // Eine zu hohe Card kann nie vollständig sichtbar werden.
+              const oversized = await page.evaluate(async () => {
+                window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+                const fixture = document.createElement("section"), card = document.createElement("nte-card");
+                fixture.style.cssText = "padding:2rem 3rem 120vh;";
+                card.className = "style-default is-highlighted"; card.style.height = "120vh";
+                card.innerHTML = "<h3>Übergroße Card</h3><p>Kein Aufbau ohne vollständige Sichtbarkeit.</p>";
+                fixture.append(card); document.querySelector("main#main").append(fixture);
+                await card.updateComplete;
+                const before = card.getBoundingClientRect();
+                window.scrollTo({ top: scrollY + before.top + (before.height - innerHeight) / 2, behavior: "instant" });
+                await new Promise(r => setTimeout(r, 600));
+                const bounds = card.getBoundingClientRect(), style = getComputedStyle(card);
+                const animation = card.getAnimations().find(a => a.animationName === "tjs-card-highlight-enter");
+                const result = { top: bounds.top, bottom: bounds.bottom, height: bounds.height,
+                  viewport: innerHeight, scale: new DOMMatrixReadOnly(style.transform).a,
+                  progress: animation?.effect.getComputedTiming().progress };
+                fixture.remove(); return result;
+              });
+              if (oversized.height <= oversized.viewport || oversized.top >= 0 ||
+                oversized.bottom <= oversized.viewport || Math.abs(oversized.scale - 1) > .001 || oversized.progress !== 0) {
+                nativeHighlight.errors.push("Oversized Card must not trigger: " + JSON.stringify(oversized));
+              }
+              nativeHighlight.oversized = oversized;
             }
             await page.evaluate(() => document.getElementById("card-highlight-viewport-probe").parentElement.remove());
             console.log(JSON.stringify({ cardViewportHighlight: true, ...nativeHighlight }));

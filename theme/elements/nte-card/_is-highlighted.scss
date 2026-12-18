@@ -33,12 +33,13 @@
 
   // Ohne native Trigger oder bei Reduced Motion gilt der statische Endzustand.
   @media (prefers-reduced-motion: no-preference) {
-    @supports (timeline-trigger: --tjs-card-highlight-show view()) and
+    @supports (timeline-trigger: --tjs-card-highlight-show view() entry-crossing 100% exit-crossing 0%) and
       (animation-trigger: --tjs-card-highlight-show play-once none) and
       (trigger-scope: --tjs-card-highlight-show) {
       // Mobile Horizontal-Reihen haben eine lokale Scrollfläche statt des Viewports.
       nte-card.is-highlighted:not(ntl-card-row.with-horizontal-flow[mode="mobile"] > nte-card) {
-        timeline-trigger: --tjs-card-highlight-show view();
+        timeline-trigger: --tjs-card-highlight-show view()
+          entry-crossing 100% exit-crossing 0%;
         trigger-scope: --tjs-card-highlight-show;
         animation: tjs-card-highlight-enter .45s ease-out both;
         animation-trigger: --tjs-card-highlight-show play-once none;

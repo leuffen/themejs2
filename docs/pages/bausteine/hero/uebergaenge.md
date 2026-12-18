@@ -64,7 +64,8 @@ Innenbogen bis zum Ende des Bildauslaufs fort.
    section-style="--overlay-background: linear-gradient(135deg, color-mix(in srgb, var(--nt-primary) 88%, transparent), color-mix(in srgb, var(--nt-dark) 92%, transparent));" }
 
 Diese Card verwendet nur das farbige Overlay. Ihre Hervorhebung baut sich
-beim Sichtbarwerden auf, sofern der Browser CSS-Sichtbarkeitstrigger unterstützt.
+erst bei vollständiger Sichtbarkeit auf, sofern der Browser die
+CSS-Sichtbarkeitstrigger unterstützt.
 
 ---
 {: layout="2;ntl-hero.with-curve.is-wave.is-compact" }
@@ -203,6 +204,7 @@ In Mobile und Tablet bleibt nur diese Textbox. Auf Desktop ist das Bild sichtbar
    section-style="--overlay-background: rgb(20 45 70 / 85%);" }
 
 Overlay und Hervorhebung funktionieren hier ohne Card-Row und ohne Bild.
-Mit nativen CSS-Sichtbarkeitstriggern kommt die Card beim Anzeigen leicht
-nach vorne und baut dabei ihren Schatten auf. Bei reduzierter Bewegung
-oder fehlender Unterstützung bleibt sie statisch hervorgehoben.
+Mit nativen CSS-Sichtbarkeitstriggern kommt die Card erst bei vollständiger
+Sichtbarkeit leicht nach vorne und baut dabei ihren Schatten auf.
+Bei reduzierter Bewegung oder fehlender Unterstützung bleibt sie statisch
+hervorgehoben.

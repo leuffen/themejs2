@@ -14,7 +14,8 @@ und Footer über eine Farbfläche und ein optionales Bild.
 unabhängig vom Parent-Style. Dazu gehören `is-highlighted`,
 `with-image-background`, die vorhandenen Image-/Bleed-Optionen und
 `aside`. [Highlight](_is-highlighted.usage.md) baut die Hervorhebung beim
-Sichtbarwerden auf; die automatische Klasse `style-parent` bleibt erhalten.
+vollständigen Sichtbarwerden auf; die automatische Klasse `style-parent`
+bleibt erhalten.
 
 ```markdown
 ## Einblick

@@ -10,6 +10,7 @@
 | 2026-12-18 | dermatthes | §§ 1, 3, 4.3–4.6, 5.4, 10–12: linke Streifenfläche geschlossen, Tiles quadratisch, Hero-Hintergrund-Fade und vollständige Overlay-Card ergänzt; Demo ohne zusätzliche Abschnittsüberschrift |
 | 2026-12-18 | dermatthes | §§ 1, 4.3, 4.6, 5.4, 10–12: Konturen über die volle Hintergrundverlängerung fortgeführt und gemeinsam ausgeblendet; Overlay-Card ohne Bild ermöglicht und Vergleichsbeispiele ergänzt |
 | 2026-12-18 | dermatthes | §§ 1, 5.4–5.5, 10–12: Card-Modifier vom Parent entkoppelt, gemeinsame Modifier-Cascade und Highlight-Aufbau beim Sichtbarwerden ergänzt |
+| 2026-12-18 | dermatthes | §§ 1, 5.5, 12: Highlight-Start auf vollständige Sichtbarkeit präzisiert; teilweise sichtbare und übergroße Cards lösen nicht aus |
 
 ## § 1 Ziel und Umfang
 
@@ -27,7 +28,7 @@ Card-Header, Preisangebote und Listen erweitern die vorhandenen Bausteine.
 | Bild-Hero mit dekorativem Übergang | `with-curve`, `with-stripes` oder `with-tiles` mit vorhandener `.hero-box`; Untervarianten nach § 4 | Erweiterte Modifier |
 | Hero-Bild hinter Folgeabschnitten | `with-background-fade`; erste Card-Row ohne zusätzliche Überschrift | Bild und Kontur gemeinsam verlängern und ausblenden |
 | Vollständige Overlay-Card | `with-image-background`, optional mit vorhandenem Bild-Slot | Header, Content und Footer über dem Overlay; ohne Bild und unabhängig vom Parent [geändert] |
-| Hervorgehobene Card | `is-highlighted` direkt an der Card | Aufbau mit Schatten beim Sichtbarwerden; statischer Fallback [neu] |
+| Hervorgehobene Card | `is-highlighted` direkt an der Card | Aufbau mit Schatten erst bei vollständiger Sichtbarkeit; statischer Fallback [neu] |
 | Optionale Hero-Bewegung | `with-reveal` für Aufbau, `with-motion` für Streifen | Reines CSS; Text bleibt ruhig |
 | Bild auf schmalen Ansichten ausblenden | `is-image-hidden-mobile` für alle Hero-Styles | Allgemeine Option |
 | Icon, Titel und Untertitel im Card-Header | Bestehenden `header`-Slot und `.header` verwenden; Komposition automatisch erkennen | Bestehenden Card-Style ergänzen |
@@ -503,12 +504,20 @@ einmal; die Styles verwenden vorhandene öffentliche Nextrap-Mixins. [neu]
 
 `is-highlighted` hebt die gesamte Card auf 105 Prozent an und ergänzt
 einen dezenten Schatten aus vorhandenen Tokens. Unterstützt der Browser
-native CSS-Sichtbarkeitstrigger, beginnt sie beim ersten Sichtbarwerden
-mit normaler Größe ohne zusätzlichen Schatten und erreicht in etwa
-0,45 Sekunden die Hervorhebung. Inhalt und Link bleiben sichtbar.
+native CSS-Sichtbarkeitstrigger mit der vollständigen Crossing-Range,
+beginnt sie erst bei vollständiger Sichtbarkeit mit normaler Größe
+und ohne zusätzlichen Schatten. In etwa 0,45 Sekunden erreicht sie die
+Hervorhebung. Inhalt und Link bleiben sichtbar.
 `play-once` erhält den Endzustand beim Verlassen und erneuten Eintritt.
 Reduced Motion oder fehlende Trigger-Unterstützung liefern eine statische
 Hervorhebung ohne vorzeitig gestartete Ersatzanimation. [neu]
+
+Die Aktivierungsgrenzen `entry-crossing 100% exit-crossing 0%` verlangen,
+dass die Unterkante bereits innerhalb des sichtbaren Bereichs liegt und
+die Oberkante noch nicht hinausgerollt ist. Teilweise sichtbare Cards
+bleiben bei normaler Größe ohne zusätzlichen Highlight-Schatten.
+Ist die Card höher als der sichtbare Bereich, gibt es keinen passenden
+Aktivierungsbereich; sie baut die Hervorhebung nicht auf. [neu]
 
 Der native `view()`-Trigger bezieht sich auf den nächsten Scrollcontainer.
 Bei normalen Cards ist das der Dokument-Viewport. Mobile Card-Rows mit
@@ -887,7 +896,7 @@ auf einzelnen Seiten.
 | Hero-Vergleich | Sechs Formen; links durchgehend deckende Streifenfläche, 6/12-px-Bänder und 10-px-Spalten; binäre quadratische Zellen mit 1×/2×/4×-Seitenlängen |
 | Hintergrund-Fade | Bild und Kontur bis zur gemeinsamen Unterkante verlängert und gemeinsam ausgeblendet; kein Bruch bei konkaver Kurve oder Streifen; Textbereich vollständig deckend; Cards im normalen Flow darüber; Mobile ohne Verlängerung |
 | Overlay-Card | Mit/ohne Bild bei Parent-Wechseln wirksam; Header, Content und Footer über dem Overlay im normalen Flow; explizite Text-Bleeds bleiben nutzbar; kein Avatarrest oder heller Pricing-Header [geändert] |
-| Card-Highlight | Eigenständig und in Rows gleich wirksam; nativer Trigger wartet auf Sichtbarkeit; Reduced Motion, fehlende Unterstützung und mobile Horizontal-Reihen bleiben statisch; Entfernen der Klasse stellt den vorherigen Zustand wieder her [neu] |
+| Card-Highlight | Eigenständig und in Rows gleich wirksam; nativer Trigger wartet außerhalb und bei teilweiser Sichtbarkeit; Start erst vollständig sichtbar, kein Start bei übergroßer Card; Reduced Motion, fehlende Unterstützung und mobile Horizontal-Reihen bleiben statisch; Entfernen der Klasse stellt den vorherigen Zustand wieder her [neu] |
 | Animation | Aufbau und Dauerbewegung getrennt; Reduced Motion liefert statische Enddarstellung; Hover/Fokus pausiert Dauerbewegung |
 | Mobile Bild-Ausblendung | Alle vier Styles einschließlich Overlay/Glass/Overlap ohne Bildreserve; Desktop stellt das Bild wieder her |
 
@@ -901,7 +910,8 @@ implementiert. Der bereinigte Stand ohne Headerkoordinierung wurde in CI und in 
 Vorschau geprüft. Die neuen Übergänge und die Bild-Ausblendoption werden
 mit dem erweiterten vorhandenen Probe am aktuellen PR-Head geprüft.
 Die jüngste Revision entkoppelt die Darstellungsmodifier der Card von
-ihrem Parent und ergänzt den Highlight-Aufbau beim Sichtbarwerden.
+ihrem Parent und ergänzt den Highlight-Aufbau erst bei vollständiger
+Sichtbarkeit.
 Die Vergleichsseite zeigt eine eigenständige Card sowie die Kombination
 mit Overlay innerhalb einer Reihe. [geändert]
 
