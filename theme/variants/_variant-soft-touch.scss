@@ -1,0 +1,63 @@
+// Die Form folgt dem aktiven Farbprofil und bleibt unabhängig von der Schrift.
+@mixin variant-soft-touch() {
+  $shadow:
+    0 var(--nt-space-1) var(--nt-space-2) color-mix(in srgb, var(--nt-text) 5%, transparent),
+    0 var(--nt-space-3) var(--nt-space-6) color-mix(in srgb, var(--nt-text) 9%, transparent);
+
+  .variant-soft-touch {
+    --nt-radius: 1.25rem;
+    --nt-spacing-section: clamp(var(--nt-space-5), 4vw, var(--nt-space-7));
+  }
+
+  // Der Bogen gehört zur Fläche. Bild und Text behalten ihre volle Höhe.
+  :where(.variant-soft-touch) ntl-hero.style-default > .hero-box {
+    --hero-box-background: linear-gradient(125deg,
+      var(--nt-surface-raised), var(--nt-surface) 65%, var(--nt-surface-muted));
+    --hero-box-color: var(--nt-header);
+  }
+
+  // Das Bild steht auf schmalen Screens separat über der Box.
+  :where(.variant-soft-touch) ntl-hero.style-default[mode="desktop"].with-box-overlay > .hero-box {
+    border-start-end-radius: 12% 50%;
+    border-end-end-radius: 12% 50%;
+    padding-inline-end: max(9%, var(--nt-space-4));
+    box-shadow: $shadow,
+      var(--nt-space-3) 0 0 color-mix(in srgb, var(--nt-accent) 48%, transparent);
+  }
+
+  // Die Serviceaktionen behalten ihre Hover-, Fokus- und Disabled-Farben.
+  :where(.variant-soft-touch) .hero-button-bar > p > .btn-primary {
+    border-radius: var(--nt-radius);
+    box-shadow: 0 var(--nt-space-1) var(--nt-space-3)
+      color-mix(in srgb, var(--nt-primary) 16%, transparent);
+  }
+
+  // Das Informationsband bleibt zusammenhängend, die Leistungskarten stehen einzeln.
+  :where(.variant-soft-touch) ntl-card-row.style-ribbon:not(.is-dark, .is-transparent) {
+    background: linear-gradient(110deg, var(--nt-surface-raised), var(--nt-surface-muted));
+    border-block-end: var(--nt-border-width) solid var(--nt-accent);
+    box-shadow: $shadow;
+  }
+
+  :where(.variant-soft-touch) ntl-card-row.style-default:not(.is-content-only, .is-featured) {
+    --card-shadow: #{$shadow};
+    --card-border: var(--nt-border-width) solid
+      color-mix(in srgb, var(--nt-text) 9%, transparent);
+  }
+
+  // Sanfte Bögen am unteren Rand lassen den Formularbereich frei.
+  :where(.variant-soft-touch) ntl-2col.style-cta {
+    background:
+      radial-gradient(ellipse 52% var(--nt-space-5) at 15% 100%,
+        color-mix(in srgb, var(--nt-accent) 45%, transparent) 97%, transparent 100%),
+      radial-gradient(ellipse 60% var(--nt-space-6) at 92% 100%,
+        color-mix(in srgb, var(--nt-accent) 30%, transparent) 97%, transparent 100%),
+      linear-gradient(160deg, var(--nt-surface), var(--nt-surface-muted));
+  }
+
+  // Die Hinweiszeile nutzt die vorhandene Wrapper-Fläche.
+  :where(.variant-soft-touch) ntl-2col.style-flowline::part(wrapper) {
+    background: linear-gradient(110deg, var(--nt-surface-muted), var(--nt-surface-raised));
+    box-shadow: $shadow;
+  }
+}
