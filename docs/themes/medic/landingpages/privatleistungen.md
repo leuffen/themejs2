@@ -69,6 +69,26 @@ Sprechen Sie uns an – wir beraten Sie zu den passenden Untersuchungen.
 [Jetzt Termin vereinbaren]({{ '/misc/termin-redirect.html' | relative_url }}){: .btn .btn-primary }
 {: .aside }
 
+## Was gehört zu einem persönlichen Check-up?
+{: layout="ntl-2col" }
+
+![](https://cdn.leuffen.de//leu-stock/v2/5/d_gfedcba/AdobeStock_284541276.webp)
+
+Welche Untersuchungen sinnvoll sind, klären wir gemeinsam im Gespräch.
+
+---
+{: layout="nte-accordion[initial-open-index='-1']" }
+
+### Was besprechen wir beim ersten Termin?
+
+Wir sprechen über Ihre Fragen, Vorerkrankungen und bisherigen Befunde. Daraus
+ergibt sich, welche Untersuchungen in Ihrer Situation infrage kommen.
+
+### Wann erfahre ich, was der Check-up kostet?
+
+Vor der Untersuchung erläutern wir Ihnen den Ablauf und die voraussichtlichen
+Kosten.
+
 ## Schritt für Schritt
 {: layout="ntl-card-row" section-style="--cols: 4;" }
 
@@ -104,6 +124,27 @@ Befunde besprechen
 {: .header }
 
 Wir erläutern die Ergebnisse und besprechen mögliche nächste Schritte.
+
+## Wann können Laborwerte weiterhelfen?
+{: layout="ntl-2col.is-reversed-desktop" }
+
+![](https://cdn.leuffen.de//leu-stock/v2/212/125-58_gfedcba/AdobeStock_437404171.webp)
+
+Laborwerte können helfen, konkreten Fragen nachzugehen, etwa wenn Müdigkeit
+länger anhält.
+
+---
+{: layout="nte-accordion[initial-open-index='-1']" }
+
+### Welche Laborwerte kommen infrage?
+
+Die Auswahl hängt von Ihren Beschwerden und bisherigen Befunden ab. Wir
+besprechen mit Ihnen, welche Werte zur Fragestellung passen.
+
+### Wie werden die Ergebnisse eingeordnet?
+
+Wir erklären, was die Ergebnisse aussagen und ob weitere Schritte sinnvoll
+sind.
 
 ## Laborpakete
 {: #laborpakete .header layout="ntl-card-row.style-pricing" section-style="--cols: 4;" }
@@ -158,9 +199,8 @@ Die Paketangaben und Preise sind Beispiele aus der Gestaltungsvorlage.
 Leistungen können je nach Beratungsbedarf nach GOÄ berechnet werden.
 
 ## Welches Laborprofil ist sinnvoll?
-{: layout="ntl-2col.style-flowline" section-style="--background: var(--nt-primary-subtle);" }
+{: layout="ntl-2col.style-cta" }
 
 Wir beraten Sie zur Auswahl und besprechen die Ergebnisse mit Ihnen.
 
-[Beratungstermin vereinbaren]({{ '/misc/termin-redirect.html' | relative_url }}){: .btn .btn-primary }
-{: .aside }
+[Beratungstermin vereinbaren]({{ '/misc/termin-redirect.html' | relative_url }}){: .btn .btn-primary .btn-glow }

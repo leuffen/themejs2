@@ -112,6 +112,13 @@ $profile-scopes: ".variant-default, .variant-raven, .variant-dommer, .variant-os
 
   @layer themes.components {
     @include button.style-button();
+
+    @media (prefers-reduced-motion: no-preference) {
+      .btn {
+        transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+      }
+    }
+
     @include meta.load-css("./elements/leuffen-announcements/leuffen-announcements");
     // Lädt die helle und dunkle Variante des Leuffen-Abspanns.
     @include meta.load-css("./elements/leuffen-footer/leuffen-footer");

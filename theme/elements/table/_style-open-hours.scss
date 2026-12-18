@@ -1,6 +1,9 @@
 // Richtet Tagesangaben und Zeiten unabhängig von der Seitenpalette kompakt aus.
 @mixin style-open-hours() {
   table.style-open-hours {
+    --open-hours-cell-padding-y: var(--nt-space-1);
+    --open-hours-divider-color: var(--nt-border);
+
     width: 100%;
     margin-block-end: var(--nt-spacing-text);
     border-collapse: collapse;
@@ -10,7 +13,7 @@
     // Hält Kopf- und Inhaltszellen auch bei mehrzeiligen Zeitangaben bündig.
     th,
     td {
-      padding: var(--nt-space-1) 0;
+      padding: var(--open-hours-cell-padding-y) 0;
       color: inherit;
       vertical-align: top;
       background: none;
@@ -34,7 +37,7 @@
     // Trennt auf Wunsch die einzelnen Tage ohne einen zusätzlichen Tabellenstil.
     &.with-dividers {
       tr:not(:last-child) > * {
-        border-block-end: var(--nt-border-width) solid var(--nt-border);
+        border-block-end: var(--nt-border-width) solid var(--open-hours-divider-color);
       }
     }
   }

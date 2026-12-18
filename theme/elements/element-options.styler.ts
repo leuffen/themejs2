@@ -9,7 +9,10 @@ const options: Record<string, Options> = {
   "table": {
     styles: {
       "style-default": {},
-      "style-open-hours": { modifiers: ["is-compact", "with-dividers"] },
+      "style-open-hours": {
+        modifiers: ["is-compact", "with-dividers"],
+        variables: ["--open-hours-cell-padding-y", "--open-hours-divider-color"],
+      },
       "style-timeline": { modifiers: ["is-horizontal"] },
     },
   },

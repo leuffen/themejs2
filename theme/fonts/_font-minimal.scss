@@ -8,4 +8,9 @@
     --nt-line-height: 1.55;
     --nt-line-height-header: 1.2;
   }
+
+  // CDN Grotesk erhält in Firefox bei automatischer Strichstärke einen dickeren Unterstrich.
+  .font-minimal a {
+    text-decoration-thickness: 1px;
+  }
 }

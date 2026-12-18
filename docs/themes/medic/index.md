@@ -60,7 +60,7 @@ shiller:
 ### Sprechstundenzeiten
 
 <liweco-collapse-openhour-table>
-{% include components/site/opening-hours.html class="table opening-hours" %}
+{% include components/site/opening-hours.html class="opening-hours style-open-hours with-dividers" %}
 </liweco-collapse-openhour-table>
 
 Wir bitten um eine Terminvereinbarung.

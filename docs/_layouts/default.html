@@ -9,6 +9,7 @@ footer: medic   # medic | osman | raven | leuffen | none
 {% assign navbar = layout.navbar %}
 {% assign header = layout.header %}
 {% assign footer = layout.footer %}
+{% if page.demo_navigation_root == 'themes/medic' and footer == 'medic' %}{% assign footer = 'raven' %}{% endif %}
 {% if page.layout_override contains 'navbar' %}{% assign navbar = page.layout_override.navbar %}{% endif %}
 {% if page.layout_override contains 'header' %}{% assign header = page.layout_override.header %}{% endif %}
 {% if page.layout_override contains 'footer' %}{% assign footer = page.layout_override.footer %}{% endif %}

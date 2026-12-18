@@ -12,7 +12,8 @@
     --nt-standard-surface-border: var(--nt-border-width) solid var(--nt-border);
   }
 
-  .variant-default nte-input::part(control) {
+  // Das native Kästchen braucht keinen zusätzlichen Rahmen um seinen Beschriftungstext.
+  .variant-default nte-input:not([type="checkbox"])::part(control) {
     border: var(--nt-standard-surface-border);
   }
 
