@@ -5,7 +5,7 @@
     column-gap: var(--nt-space-2);
   }
 
-  #navbar-contact.style-chips::part(start) {
+  #navbar-contact.style-chips.is-desktop::part(start) {
     flex: 0 1 auto;
     gap: var(--nt-space-2);
   }

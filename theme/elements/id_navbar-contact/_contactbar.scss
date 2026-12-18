@@ -9,25 +9,30 @@
 
   #navbar-contact::part(container) {
     box-sizing: border-box;
-    column-gap: var(--nt-space-4);
+    column-gap: var(--nt-space-2);
     padding-inline: var(--nt-space-3);
   }
 
   #navbar-contact::part(start) {
-    gap: calc(2 * var(--nt-space-4));
+    flex: 0 0 auto;
+    gap: var(--nt-space-2);
   }
 
   #navbar-contact::part(end) {
-    flex: 0 0 auto;
+    flex: 0 1 auto;
+    min-inline-size: 0;
     max-inline-size: 100%;
   }
 
-  // Die Utility-Layer steuert d-none; diese Regeln setzen keine Sichtbarkeit zurück.
+  // Die Links bleiben bedienbar; nur contact-copy erhält die responsive d-none-Utility.
   #navbar-contact > :is(.contact-phone, .contact-location) {
+    box-sizing: border-box;
     display: inline-flex;
+    flex: 0 0 auto;
     align-items: center;
+    justify-content: center;
     gap: var(--nt-space-2);
-    min-inline-size: 0;
+    min-inline-size: 2.75rem;
     min-block-size: 2.75rem;
     color: var(--nt-link);
     font-size: var(--nt-font-size-base);
@@ -73,6 +78,7 @@
   #navbar-contact > .contact-booking {
     gap: var(--nt-space-2);
     block-size: auto;
+    min-inline-size: 0;
     min-block-size: 2.75rem;
     max-inline-size: 100%;
     margin: 0;
@@ -84,8 +90,24 @@
     flex: 0 0 auto;
   }
 
-  // Die Desktop-Inhalte richten sich an derselben Containerkante wie die Hauptnavigation aus.
+  // Mit Kontakttexten gilt die bisherige Desktop-Verteilung an der Containerkante.
   #navbar-contact.is-desktop::part(container) {
+    column-gap: var(--nt-space-4);
     padding-inline: 0;
+  }
+
+  #navbar-contact.is-desktop::part(start) {
+    flex: 1 1 auto;
+    gap: calc(2 * var(--nt-space-4));
+  }
+
+  #navbar-contact.is-desktop::part(end) {
+    flex: 0 0 auto;
+  }
+
+  #navbar-contact.is-desktop > :is(.contact-phone, .contact-location) {
+    flex: 0 1 auto;
+    justify-content: flex-start;
+    min-inline-size: 0;
   }
 }

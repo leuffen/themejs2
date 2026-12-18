@@ -21,6 +21,7 @@ Kontaktlinks und der schließende Tag bleiben bestehen:
                  class="style-split with-collapse-on-scroll xl:is-desktop">
 ```
 
-Telefon und Anfahrt behalten `-xl:d-none` und sind unter 1200 px ausgeblendet.
-Der Terminbutton bleibt sichtbar. Das automatische Einklappen nutzt weiterhin
-`with-collapse-on-scroll`; Farben und Schrift stammen aus den aktiven Profiles.
+Nur `.contact-copy` erhält `-xl:d-none`: Unter 1200 px bleiben Telefon und
+Anfahrt als Iconlinks sichtbar. Der Terminbutton bleibt verfügbar.
+Das automatische Einklappen nutzt weiterhin `with-collapse-on-scroll`;
+Farben und Schrift stammen aus den aktiven Profiles.
