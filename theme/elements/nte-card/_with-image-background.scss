@@ -1,9 +1,9 @@
 // Overlay über der gesamten Card; das vorhandene Hintergrundbild ist optional.
 @mixin with-image-background() {
-  nte-card.style-default.with-image-background,
-  ntl-card-row.style-default:not(.is-featured) > nte-card.with-image-background {
+  nte-card.with-image-background {
     --nt-text: var(--nt-text-on-dark);
     --nt-header: var(--nt-text);
+    --nt-text-muted: color-mix(in srgb, var(--nt-text) 78%, transparent);
     --nt-link: var(--nt-text);
     --nt-link-hover: var(--nt-text);
     --nt-link-active: var(--nt-text);
@@ -27,6 +27,24 @@
       display: flex;
       flex-direction: column;
       padding: var(--inner-padding);
+      gap: var(--gap);
+    }
+
+    // Block-Bleed folgt den Textregionen; das absolut positionierte Bild zählt nicht mit.
+    &:is(
+      .with-header-bleed[data-card-regions~="header"],
+      .with-content-bleed[data-card-regions~="content"]:not([data-card-regions~="header"]),
+      .with-footer-bleed[data-card-regions~="footer"]:not([data-card-regions~="header"], [data-card-regions~="content"])
+    )::part(wrapper) {
+      padding-block-start: 0;
+    }
+
+    &:is(
+      .with-footer-bleed[data-card-regions~="footer"],
+      .with-content-bleed[data-card-regions~="content"]:not([data-card-regions~="footer"]),
+      .with-header-bleed[data-card-regions~="header"]:not([data-card-regions~="content"], [data-card-regions~="footer"])
+    )::part(wrapper) {
+      padding-block-end: 0;
     }
 
     // Liegt außerhalb der leeren Bildregion und bleibt deshalb auch ohne Bild sichtbar.
@@ -48,8 +66,17 @@
       min-height: 0;
       margin: 0;
       aspect-ratio: auto;
+      border-radius: 0;
       z-index: 0;
       pointer-events: none;
+    }
+
+    // Auch ein kleiner Avatar-Träger wird mit dem expliziten Modifier zum Hintergrund.
+    > [slot="image"] {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      border-radius: 0;
     }
 
     &::part(gradient) {
@@ -62,6 +89,9 @@
     &::part(footer) {
       position: relative;
       z-index: 2;
+      margin: 0;
+      padding: 0;
+      background: transparent;
     }
 
     > .badge[slot="header"] {

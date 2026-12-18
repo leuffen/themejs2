@@ -150,7 +150,7 @@ Styles; TypeScript registriert Web Components. Layer vor CSS-Ausgabe:
 @layer reset, schemes, themes, website;
 @layer themes {
   @layer tokens, base, typography, elements, components, patterns, utilities,
-    variants, colors, fonts;
+    variants, colors, fonts, modifiers;
 }
 ```
 
@@ -166,6 +166,7 @@ Styles; TypeScript registriert Web Components. Layer vor CSS-Ausgabe:
 | themes.variants | Layout, Form, Pairings |
 | themes.colors | Farbprofile |
 | themes.fonts | Typografieprofile |
+| themes.modifiers | Explizite Card-Modifier als lokale Instanzausnahme nach Layout und Profil |
 | website | User Base Styles, Customized Variant, Overrides |
 
 Normale Deklarationen: Priorität links → rechts. `!important` kehrt sie um;

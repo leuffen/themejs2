@@ -9,6 +9,7 @@
 | 2026-12-18 | dermatthes | §§ 1, 4.3–4.4, 10–12: Streifen auf feste deckende Maße und Abstandsmotion umgestellt, Schachbrettfelder und CSS-Variablen präzisiert, Tile-Motion zurückgenommen |
 | 2026-12-18 | dermatthes | §§ 1, 3, 4.3–4.6, 5.4, 10–12: linke Streifenfläche geschlossen, Tiles quadratisch, Hero-Hintergrund-Fade und vollständige Overlay-Card ergänzt; Demo ohne zusätzliche Abschnittsüberschrift |
 | 2026-12-18 | dermatthes | §§ 1, 4.3, 4.6, 5.4, 10–12: Konturen über die volle Hintergrundverlängerung fortgeführt und gemeinsam ausgeblendet; Overlay-Card ohne Bild ermöglicht und Vergleichsbeispiele ergänzt |
+| 2026-12-18 | dermatthes | §§ 1, 5.4–5.5, 10–12: Card-Modifier vom Parent entkoppelt, gemeinsame Modifier-Cascade und Highlight-Aufbau beim Sichtbarwerden ergänzt |
 
 ## § 1 Ziel und Umfang
 
@@ -24,8 +25,9 @@ Card-Header, Preisangebote und Listen erweitern die vorhandenen Bausteine.
 | Anwendungsfall | Entscheidung | Status |
 |---|---|---|
 | Bild-Hero mit dekorativem Übergang | `with-curve`, `with-stripes` oder `with-tiles` mit vorhandener `.hero-box`; Untervarianten nach § 4 | Erweiterte Modifier |
-| Hero-Bild hinter Folgeabschnitten | `with-background-fade`; erste Card-Row ohne zusätzliche Überschrift | Bild und Kontur gemeinsam verlängern und ausblenden [geändert] |
-| Vollständige Overlay-Card | `with-image-background`, optional mit vorhandenem Bild-Slot | Header, Content und Footer über dem Overlay; auch ohne Bild [geändert] |
+| Hero-Bild hinter Folgeabschnitten | `with-background-fade`; erste Card-Row ohne zusätzliche Überschrift | Bild und Kontur gemeinsam verlängern und ausblenden |
+| Vollständige Overlay-Card | `with-image-background`, optional mit vorhandenem Bild-Slot | Header, Content und Footer über dem Overlay; ohne Bild und unabhängig vom Parent [geändert] |
+| Hervorgehobene Card | `is-highlighted` direkt an der Card | Aufbau mit Schatten beim Sichtbarwerden; statischer Fallback [neu] |
 | Optionale Hero-Bewegung | `with-reveal` für Aufbau, `with-motion` für Streifen | Reines CSS; Text bleibt ruhig |
 | Bild auf schmalen Ansichten ausblenden | `is-image-hidden-mobile` für alle Hero-Styles | Allgemeine Option |
 | Icon, Titel und Untertitel im Card-Header | Bestehenden `header`-Slot und `.header` verwenden; Komposition automatisch erkennen | Bestehenden Card-Style ergänzen |
@@ -252,7 +254,7 @@ die Fläche über; danach folgen 10 px Bild, das 6-px-Band, 10 px Bild
 und das 12-px-Band. Formmasken und Clip-Pfade betreffen die Dekoration.
 Beim gemeinsamen Hintergrund-Fade nach § 4.6 bleibt der gesamte
 Textbereich vollständig deckend. Flächenfarben, Typografie und
-Boxabstände verwenden die vorhandenen Tokens. [geändert]
+Boxabstände verwenden die vorhandenen Tokens.
 Es entstehen keine medizinischen Sonderstyles und keine zusätzlichen
 Autoren-Wrapper. Osmans bestehende Desktop-Overlay-Dekoration muss die
 expliziten Übergänge aussparen, damit sie deren Pseudofläche nicht ersetzt.
@@ -262,7 +264,7 @@ Formen mit demselben Bild sowie die drei Animationsbeispiele und die
 mobile Bild-Ausblendung. Innenbogen und bewegte schräge Streifen erhalten
 jeweils einen Hintergrund-Fade mit zwei folgenden Cards; eine Card zeigt
 das Overlay ohne Bild. Die Privatleistungen-Seite bleibt das medizinische
-Anwendungsbeispiel. [geändert]
+Anwendungsbeispiel.
 
 Die Streifenbreiten werden horizontal gemessen. `--hero-stripe-width`
 setzt die Grundbreite (3 px), `--hero-stripe-gap` die offenen Abstände
@@ -271,7 +273,7 @@ gegenüber der unteren Bandkante (64 px, begrenzt auf 0–160 px). Diese
 Neigungssteuerung verwendet eine Länge über die gesamte Bildhöhe
 einschließlich Hintergrundverlängerung; der seitliche Platzbedarf wächst
 bei längerem Text nicht mit der Höhe. `is-vertical` setzt den Versatz
-auf null. [geändert]
+auf null.
 
 `--hero-tile-size` setzt Breite und Höhe der kleinsten Zelle (12 px).
 Die weiteren Quadrate sind in beiden Achsen 2× und 4× so groß; ihre
@@ -349,7 +351,7 @@ Die konkave Kurve und die Streifen setzen sich über die ursprüngliche
 Hero-Unterkante hinweg fort. Bild und Kontur werden erst zusammengezeichnet
 und dann gemeinsam bis zur Seitenfläche ausgeblendet; dadurch entsteht
 kein Bilddurchschlag unter der deckenden linken Fläche. Hero-Höhe,
-Abschnittsabstände und Folgeinhalte bleiben im normalen Flow. [geändert]
+Abschnittsabstände und Folgeinhalte bleiben im normalen Flow.
 
 Der vorhandene `root`-Part trägt eine gemeinsame Maske über Hero-Höhe
 plus Verlängerung. Sie ist bis zur natürlichen Hero-Unterkante vollständig
@@ -358,7 +360,7 @@ der Textbereich bleibt vollständig
 sichtbar. Die bestehenden Formmasken von Kurven und Kacheln werden
 unverändert innerhalb dieser Gruppe gezeichnet.
 [CSS Masking §§ 7.5 und 7.10](https://www.w3.org/TR/css-masking-1/#the-mask-clip)
-beschreibt Masken-Überlauf und gemeinsame Komposition. [neu]
+beschreibt Masken-Überlauf und gemeinsame Komposition.
 
 Die folgende Card-Row beginnt mit einem Trennblock auf Ebene 2 statt
 einer zusätzlichen Überschrift. Ihre Flächen liegen über dem Bildauslauf.
@@ -371,7 +373,7 @@ und Reveal bewegen die durchgehende Kontur über ihre gesamte Höhe;
 die linke Fläche bleibt geschlossen. Auf Mobile/Tablet entfällt die
 Verlängerung; `is-image-hidden-mobile` bleibt wirksam. Ohne Bild hat der
 Modifier keine Wirkung. Eine größere Hintergrundhöhe kann den Bildausschnitt
-unter `object-fit: cover` verändern. [geändert]
+unter `object-fit: cover` verändern.
 
 [Usage und vollständiges Markdown](../theme/elements/ntl-hero/_with-background-fade.usage.md)
 
@@ -460,12 +462,14 @@ eine neue Equal-Header-API wird nicht benötigt.
 Ein vorhandener `image`-Slot liegt dahinter; ohne Bild wirkt das Overlay
 auf dem normalen Card-Hintergrund. Header, Content und Footer bleiben
 darüber im normalen Flex-Flow. Inhalt und Row bestimmen die Card-Höhe;
-Mobile verwendet dieselbe Komposition ohne leere Bildzeile. [geändert]
+Mobile verwendet dieselbe Komposition ohne leere Bildzeile.
 
-Der Modifier gilt für eigenständige Default-Cards und einzelne Cards in
-der Default-Row ohne `is-featured`. Er ist alternativ zu
-`with-image-overlay` und `with-image-fullsize`. Das bestehende
-Image-Overlay überlagert weiterhin nur Bild und Content.
+Der Modifier gilt direkt an jeder `nte-card`, unabhängig vom Parent
+und dessen Style. Seine lokale Bildkomposition erhält Vorrang vor den
+Row- und Profilvorgaben; die umgebende Reihe behält ihre Rasterbreiten
+und Abstände. Er ist alternativ zu `with-image-overlay`,
+`with-image-fullsize` und `with-image-bleed`. Das bestehende Image-Overlay
+überlagert weiterhin nur Bild und Content. [geändert]
 
 `--overlay-background` steuert Farbe oder Verlauf, standardmäßig mit
 72–88 Prozent `--nt-dark`. Alpha im Farbwert bestimmt die Deckkraft;
@@ -473,15 +477,59 @@ Image-Overlay überlagert weiterhin nur Bild und Content.
 `--nt-text-on-dark`. Overlay- und Textfarbe bleiben ohne Bild im Styler
 verfügbar. Die normale Grundfläche sowie Padding, Gap, Radius, Rahmen
 und Shadow bleiben einstellbar. Die Bild-Aspect-Ratio ist hier wirkungslos
-und wird ausgeblendet. Bei neuen Farben oder Bildern Lesbarkeit prüfen. [geändert]
+und wird ausgeblendet. Bei neuen Farben oder Bildern Lesbarkeit prüfen.
 
 Die Card „Unsere Diagnostik“ in § 3 und auf der Medic-Demoseite zeigt die
 Variante. Sie verwendet `section-class="with-image-background"` und
 einen Bildabsatz mit `slot="image"`; `.header` am Titel bleibt erhalten.
 Auf der Hero-Vergleichsseite verwendet „Farbfläche ohne Bild“ denselben
-Modifier ohne Bildabsatz und einen farbigen Verlauf. [geändert]
+Modifier ohne Bildabsatz und einen farbigen Verlauf.
 
 [Usage und Markdown](../theme/elements/nte-card/_with-image-background.usage.md)
+
+### § 5.5 Card-eigene Modifier und Highlight-Aufbau
+
+`is-highlighted`, `with-image-background`, die vorhandenen Image- und
+Bleed-Modifier sowie `aside` stehen direkt an der Card bereit.
+Ein Wechsel zwischen eigenständiger Card, Default-, Pricing-, Stories-
+oder anderer Row schaltet sie nicht ab. Die besonderen `is-featured`-
+Kompositionen und `--cols` behalten ihren jeweiligen Layoutvertrag. [neu]
+
+Der gemeinsame Layer `themes.modifiers` folgt den Element-, Layout- und
+Profilregeln. Dadurch gewinnt die explizite Card-Entscheidung unabhängig
+von spezifischeren Parent-Selektoren. `website`- und Inline-Overrides
+bleiben darüber. Der zentrale Theme-Entry lädt die Card-Registrierung
+einmal; die Styles verwenden vorhandene öffentliche Nextrap-Mixins. [neu]
+
+`is-highlighted` hebt die gesamte Card auf 105 Prozent an und ergänzt
+einen dezenten Schatten aus vorhandenen Tokens. Unterstützt der Browser
+native CSS-Sichtbarkeitstrigger, beginnt sie beim ersten Sichtbarwerden
+mit normaler Größe ohne zusätzlichen Schatten und erreicht in etwa
+0,45 Sekunden die Hervorhebung. Inhalt und Link bleiben sichtbar.
+`play-once` erhält den Endzustand beim Verlassen und erneuten Eintritt.
+Reduced Motion oder fehlende Trigger-Unterstützung liefern eine statische
+Hervorhebung ohne vorzeitig gestartete Ersatzanimation. [neu]
+
+Der native `view()`-Trigger bezieht sich auf den nächsten Scrollcontainer:
+bei normalen Cards den Dokument-Viewport, bei scrollenden Reihen deren
+Scrollfläche. Entfernen und erneutes Setzen der Klasse kann eine neue
+Animationsinstanz erzeugen. Es wird kein zusätzlicher Controller und
+keine neue Abhängigkeit eingebunden. [neu]
+
+```markdown
+## Persönliche Beratung
+{: layout="nte-card.is-highlighted.with-image-background" .header
+   section-style="--overlay-background: rgb(20 45 70 / 85%);" }
+
+Alle Fragen und nächsten Schritte im Überblick.
+```
+
+Dieser eigenständige Baustein benötigt weder Bild noch Card-Row.
+Die Vergleichsseite zeigt ihn zusätzlich zur hervorgehobenen Card in
+einer Reihe. [neu]
+
+[Card-Modifier](../theme/elements/nte-card/_modifiers.usage.md) ·
+[Highlight-Vertrag](../theme/elements/nte-card/_is-highlighted.usage.md)
 
 ## § 6 Flowline für Beratung und Stellenanzeigen
 
@@ -748,7 +796,8 @@ gelten die aktuellen Docs-Regeln und die vorhandenen Templates.
 | Flowline | `style-flowline`, Fläche, Padding, Gap, Radius, Breakpoint | Keine Spalten-/Sticky-/Breakout-Option ohne Wirkung in dieser Komposition |
 | Card-Header-Icon | Vorhandenes `--nte-icon-size` und wirksame Farbe | Nur am tatsächlichen Icon; keine gemeinsame Headerhöhe als Autorenwert |
 | Card | Vorhandene Fläche, Rahmen, Radius, Padding und Gap | Headerdarstellung folgt Inhalt und Parent; `style-parent` erhalten |
-| Overlay-Card | `with-image-background`, `--overlay-background` und `--nt-text`; exklusive Bildkompositionen | Default-Card beziehungsweise Default-Row mit oder ohne Bild; wirkungslose Bildratio und Image-Bleed ausblenden [geändert] |
+| Overlay-Card | `with-image-background`, `--overlay-background` und `--nt-text`; exklusive Bildkompositionen | Direkt an jeder Card, mit oder ohne Bild; wirkungslose Bildratio und Image-Bleed ausblenden [geändert] |
+| Card-Modifier | `is-highlighted`, Image-/Bleed-Modifier und `aside` | Unabhängig vom Parent; layoutgebundene Featured-Komposition und Spaltenbreite bleiben im jeweiligen Kontext [neu] |
 | Card-Row | Gemeinsame Kartenwerte; Pricing mit aufnehmen | Row-Fläche und Card-Flächen getrennt benennen |
 | Tick-Liste | Plain, Kreis, Tick/Cross und tatsächliche Marker-Properties | Vorhandene Klassen exportieren, keinen neuen Tick-Style erfinden |
 | Diagnostik-Gruppe | Bestehende Button-Bar, Buttons und Icons auch außerhalb des Hero entdecken | Scoped auf die echte `.hero-button-bar`; fremde Buttons nicht übernehmen |
@@ -791,9 +840,10 @@ wird gemäß § 5.3 zurückgenommen.
 | Hero | `theme/elements/ntl-hero/_image-transition.scss`; je SCSS/Usage für `with-curve`, `is-concave`, `is-wave`, `with-stripes`, `is-vertical`, `with-tiles`, `with-reveal`, `with-motion`, `is-image-hidden-mobile`, `with-background-fade`; `ntl-hero.scss`, `ntl-hero.usage.md`, `ntl-hero.styler.ts`, `classes/hero-box.styler.ts` | Gemeinsame Dekoration, sechs Formen, optionale Bewegung, allgemeine Bild-Ausblendung, Hintergrund-Fade und wirksame Controls |
 | Hero-Profil | `theme/variants/_variant-osman.scss` | Bestehende Desktop-Overlay-Geometrie nimmt explizite Übergänge aus |
 | Hero-Dokumentation | `docs/pages/bausteine/hero/uebergaenge.md`, `docs/index.md`, `skills/themejs2-usage/references/hero-and-composition.md`, `ntl-elements.md` | Vergleichsseite, Markup und wiederverwendbare Verträge |
-| Hero-Verifikation | `.github/workflows/deploy-pages-on-pull-request.yml` | DOM-/Geometrie-Probe prüft gemeinsame Kontur- und Bildunterkante, Fade-Maske, Streifenmaße und Motion, Quadratgrößen, Overlay mit/ohne Bild und mobile Bild-Ausblendung; Build und Deploy behalten eindeutigen Artifact-Namen [geändert] |
-| Card | `theme/elements/nte-card/_baseline.scss`; `_header.scss`; `_with-image-background.scss` und Usage; `_style-default.usage.md`; `nte-card.scss`, `nte-card.usage.md`, `nte-card.styler.ts` | Natürlicher Icon-/Badge-Header und vollständige Overlay-Komposition mit optionalem Bild [geändert] |
-| Default-Row | `theme/elements/ntl-card-row/_style-default.scss` und `_style-default.usage.md` | Headerkomposition mit natürlichen Höhen anbinden; Flexlayout erhalten |
+| Hero-Verifikation | `.github/workflows/deploy-pages-on-pull-request.yml` | DOM-/Geometrie-Probe prüft gemeinsame Kontur- und Bildunterkante, Fade-Maske, Streifenmaße und Motion, Quadratgrößen, Overlay mit/ohne Bild und mobile Bild-Ausblendung; Build und Deploy behalten eindeutigen Artifact-Namen |
+| Card | `theme/elements/nte-card/_baseline.scss`; `_header.scss`; `_with-image-background.scss` und Usage; `_style-default.usage.md`; `nte-card.scss`, `nte-card.usage.md`, `nte-card.styler.ts` | Natürlicher Icon-/Badge-Header, Overlay mit optionalem Bild und Card-eigene Modifier einschließlich Viewport-Highlight [geändert] |
+| Default-Row | `theme/elements/ntl-card-row/_style-default.scss` und `_style-default.usage.md` | Headerkomposition und Flexlayout erhalten; `aside` als Card-eigene Flächenoption registrieren [geändert] |
+| Card-Modifier | `theme/elements/nte-card/_modifiers.scss`, `_is-highlighted.scss` mit Usages; `theme/index.scss`; Development-Skill und Framework § 2 | Gemeinsame späte Registrierung, vorhandene Nextrap-Mixins, nativer Highlight-Aufbau und synchronisierter Layer-Vertrag [neu] |
 | Pricing | `theme/elements/ntl-card-row/_style-pricing.scss` und `_style-pricing.usage.md`; `ntl-card-row.styler.ts` | Gemeinsame Header-/Card-Basis, einspaltige Paketlisten und Row-Controls |
 | Flowline | `theme/elements/ntl-2col/_style-flowline.scss` und `_style-flowline.usage.md`; `ntl-2col.scss`; `ntl-2col.styler.ts` | Komposition, Mobile-Stack, Registrierung und Optionen |
 | Listen | `theme/elements/element-options.styler.ts` | Vorhandene Listenklassen statt pauschalem Ausschluss anbieten |
@@ -833,8 +883,9 @@ auf einzelnen Seiten.
 | Jede angebotene Styler-Option | Sichtbare Ziel-Property ändert sich; Export reproduziert die Änderung; Reset stellt Ausgangszustand her |
 | Neue Seite und spätere Entfernung von Behandlungen | Genau eine zusätzliche Leistungs-Landingpage, korrekte Navigation und keine internen toten Links |
 | Hero-Vergleich | Sechs Formen; links durchgehend deckende Streifenfläche, 6/12-px-Bänder und 10-px-Spalten; binäre quadratische Zellen mit 1×/2×/4×-Seitenlängen |
-| Hintergrund-Fade | Bild und Kontur bis zur gemeinsamen Unterkante verlängert und gemeinsam ausgeblendet; kein Bruch bei konkaver Kurve oder Streifen; Textbereich vollständig deckend; Cards im normalen Flow darüber; Mobile ohne Verlängerung [geändert] |
-| Overlay-Card | Optionales Bild füllt vollständige Card; Overlay auch ohne Bild sichtbar und einstellbar; Header, Content und Footer darüber im normalen Flow; natürlich wachsende Höhe bei 320/393 px [geändert] |
+| Hintergrund-Fade | Bild und Kontur bis zur gemeinsamen Unterkante verlängert und gemeinsam ausgeblendet; kein Bruch bei konkaver Kurve oder Streifen; Textbereich vollständig deckend; Cards im normalen Flow darüber; Mobile ohne Verlängerung |
+| Overlay-Card | Mit/ohne Bild bei Parent-Wechseln wirksam; Header, Content und Footer über dem Overlay im normalen Flow; explizite Text-Bleeds bleiben nutzbar; kein Avatarrest oder heller Pricing-Header [geändert] |
+| Card-Highlight | Eigenständig und in Rows gleich wirksam; nativer Trigger wartet auf Sichtbarkeit, Reduced Motion und fehlende Unterstützung bleiben statisch; Entfernen der Klasse stellt den vorherigen Zustand wieder her [neu] |
 | Animation | Aufbau und Dauerbewegung getrennt; Reduced Motion liefert statische Enddarstellung; Hover/Fokus pausiert Dauerbewegung |
 | Mobile Bild-Ausblendung | Alle vier Styles einschließlich Overlay/Glass/Overlap ohne Bildreserve; Desktop stellt das Bild wieder her |
 
@@ -847,10 +898,10 @@ Hero, Flowline, CSS-Card-Header und Privatleistungen-Seite sind in PR #135
 implementiert. Der bereinigte Stand ohne Headerkoordinierung wurde in CI und in der
 Vorschau geprüft. Die neuen Übergänge und die Bild-Ausblendoption werden
 mit dem erweiterten vorhandenen Probe am aktuellen PR-Head geprüft.
-Die jüngste Revision führt alle Konturen bis zur verlängerten
-Bildunterkante und blendet Bild und Kontur gemeinsam aus. Die Overlay-Card
-funktioniert zusätzlich ohne Bild; die Vergleichsseite zeigt beide
-Korrekturen. [geändert]
+Die jüngste Revision entkoppelt die Darstellungsmodifier der Card von
+ihrem Parent und ergänzt den Highlight-Aufbau beim Sichtbarwerden.
+Die Vergleichsseite zeigt eine eigenständige Card sowie die Kombination
+mit Overlay innerhalb einer Reihe. [geändert]
 
 Beim Gegenlesen wurden das Header-Routing über `.header`, die Grenzen
 der verschachtelten Button-Gruppe und die getrennte Behandlung von
@@ -862,8 +913,9 @@ Quellstand der ursprünglichen Bestandsanalyse: ThemeJS2
 `9b1bbd695a0d033ab0eb114314f203fedb9659a9`.
 Die eingebundenen Skills-Submodule entsprachen bei diesem Abgleich den
 Remote-Ständen. Diese Revision baut auf ThemeJS2-PR #135 am Commit
-`9eed3b0a75a8d7fbaddd6400238c3ef9b6a951b9` auf und berücksichtigt die
-weiteren Nutzerkorrekturen zur durchgehenden Kontur und zum Overlay ohne Bild.
+`57de1c25b5d001bc1d3ffdcc1374b37b0ff7cfdc` auf. Dessen Hintergrund-Fade
+und bildlose Overlay-Card sind im Workflow 50314838804 erfolgreich geprüft.
+Die neuen Card-Modifier und der Sichtbarkeitsaufbau folgen darauf.
 Build und betroffene Demos werden am neuen PR-Head geprüft; konkrete
 Ergebnisse stehen im PR. [geändert]
 

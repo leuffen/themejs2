@@ -84,7 +84,7 @@ Ein öffentliches `theme()` in `theme/index.scss`. Layers:
 @layer reset, schemes, themes, website;
 @layer themes {
   @layer tokens, base, typography, elements,
-    components, patterns, utilities, variants, colors, fonts;
+    components, patterns, utilities, variants, colors, fonts, modifiers;
 }
 ```
 

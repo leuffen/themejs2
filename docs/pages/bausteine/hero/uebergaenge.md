@@ -60,10 +60,11 @@ Die Cards bleiben im normalen Seitenfluss. Dahinter setzt sich der
 Innenbogen bis zum Ende des Bildauslaufs fort.
 
 ### Farbfläche ohne Bild
-{: .header section-class="with-image-background"
+{: .header section-class="with-image-background is-highlighted"
    section-style="--overlay-background: linear-gradient(135deg, color-mix(in srgb, var(--nt-primary) 88%, transparent), color-mix(in srgb, var(--nt-dark) 92%, transparent));" }
 
-Diese Card verwendet nur das farbige Overlay. Ein Bild ist dafür nicht nötig.
+Diese Card verwendet nur das farbige Overlay. Ihre Hervorhebung baut sich
+beim Sichtbarwerden auf, sofern der Browser CSS-Sichtbarkeitstrigger unterstützt.
 
 ---
 {: layout="2;ntl-hero.with-curve.is-wave.is-compact" }
@@ -193,3 +194,15 @@ Das Bild wird einmalig aufgebaut. Das klare Schachbrett bleibt dabei unveränder
 
 In Mobile und Tablet bleibt nur diese Textbox. Auf Desktop ist das Bild sichtbar.
 
+
+---
+{: layout="2;.container" }
+
+## Eigenständige Card
+{: layout="3;nte-card.is-highlighted.with-image-background" .header
+   section-style="--overlay-background: rgb(20 45 70 / 85%);" }
+
+Overlay und Hervorhebung funktionieren hier ohne Card-Row und ohne Bild.
+Mit nativen CSS-Sichtbarkeitstriggern kommt die Card beim Anzeigen leicht
+nach vorne und baut dabei ihren Schatten auf. Bei reduzierter Bewegung
+oder fehlender Unterstützung bleibt sie statisch hervorgehoben.

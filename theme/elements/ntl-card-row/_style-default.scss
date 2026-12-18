@@ -57,10 +57,6 @@
         line-height: var(--nt-line-height-header);
       }
 
-      // Eine redaktionelle Nebenkarte bleibt eine normale Card mit sekundärer Fläche.
-      &.aside {
-        --background-color: var(--card-background, var(--nt-surface-muted));
-      }
     }
 
     // Führt die bisher randlose Inhaltsreihe ohne eigene Style-Kopie fort.

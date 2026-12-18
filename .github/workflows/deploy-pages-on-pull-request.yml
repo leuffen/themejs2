@@ -630,6 +630,136 @@ jobs:
             });
             console.log(JSON.stringify(geometryOptions));
             failures.push(...geometryOptions.errors);
+            // Explizite Card-Modifier bleiben bei einem Wechsel der Komposition wirksam.
+            await page.emulateMediaFeatures([{ name: "prefers-reduced-motion", value: "reduce" }]);
+            await page.setViewport({ width: 1440, height: 1000, deviceScaleFactor: 1 });
+            const cardModifiers = await page.evaluate(async () => {
+              const errors = [], near = (a, b) => Math.abs(a - b) <= 1;
+              const check = (ok, label) => { if (!ok) errors.push(label); };
+              const part = (card, name) => card.shadowRoot.querySelector('[part~="' + name + '"]');
+              const frame = () => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+              const fixture = document.createElement("section"), row = document.createElement("ntl-card-row");
+              fixture.style.cssText = "margin:3rem;padding:2rem;";
+              const card = document.createElement("nte-card"), lead = document.createElement("nte-card");
+              lead.className = "style-parent"; lead.innerHTML = "<p>Referenzkarte</p>";
+              card.className = "style-default is-highlighted with-image-background";
+              card.innerHTML = '<h3 slot="header">Card-Modifier</h3>' +
+                '<p>Der Inhalt bleibt in allen Kompositionen im normalen Textfluss.</p>' +
+                '<p slot="footer">Weitere Informationen</p><a slot="link" href="#card-modifier-probe"></a>';
+              const image = document.createElement("img");
+              image.slot = "image"; image.alt = "";
+              image.src = "data:image/svg+xml," + encodeURIComponent(
+                '<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360"><rect width="640" height="360" fill="#578396"/></svg>');
+              document.querySelector("main#main").append(fixture);
+              const settle = async () => {
+                await Promise.all([card.updateComplete, ...(row.isConnected ? [row.updateComplete] : [])]);
+                await frame(); await card.updateComplete; await frame();
+              };
+              const cases = [null, "style-default", "style-default is-featured", "style-pricing",
+                "style-stories", "style-ribbon", "style-testimonial", "style-tool-gallery", null];
+              try {
+                for (const parentStyle of cases) {
+                  const label = parentStyle || "standalone";
+                  card.classList.toggle("style-default", parentStyle === null);
+                  card.classList.toggle("style-parent", parentStyle !== null);
+                  card.classList.toggle("is-featured", parentStyle === "style-stories");
+                  if (parentStyle) {
+                    row.className = parentStyle; fixture.replaceChildren(row);
+                    row.replaceChildren(...(parentStyle === "style-default is-featured" ? [lead] : []), card);
+                  } else fixture.replaceChildren(card);
+                  let heightWithImage;
+                  for (const withImage of [true, false]) {
+                    if (withImage) card.prepend(image); else image.remove();
+                    await settle();
+                    const context = label + (withImage ? " with image" : " without image");
+                    if (parentStyle) check(row.getAttribute("mode") === "desktop", context + ": active desktop composition");
+                    const host = getComputedStyle(card), scale = host.transform === "none" ? 1 : new DOMMatrixReadOnly(host.transform).a;
+                    check(scale > 1 && host.boxShadow !== "none", context + ": direct highlight");
+                    check(host.animationName === "none", context + ": reduced motion is static");
+                    const wrapper = part(card, "wrapper"), media = part(card, "image");
+                    const w = wrapper.getBoundingClientRect(), wrapperStyle = getComputedStyle(wrapper);
+                    const surface = getComputedStyle(wrapper, "::before"), mediaStyle = getComputedStyle(media);
+                    check(wrapperStyle.display === "flex" && wrapperStyle.flexDirection === "column" &&
+                      parseFloat(wrapperStyle.paddingTop) > 0, context + ": protected text flow");
+                    check(surface.content !== "none" && surface.backgroundImage !== "none" &&
+                      surface.pointerEvents === "none" && near(parseFloat(surface.width), wrapper.clientWidth) &&
+                      near(parseFloat(surface.height), wrapper.clientHeight), context + ": complete overlay");
+                    if (withImage) {
+                      heightWithImage = w.height;
+                      const i = image.getBoundingClientRect(), m = media.getBoundingClientRect();
+                      check(mediaStyle.position === "absolute" &&
+                        near(parseFloat(mediaStyle.width), wrapper.clientWidth) &&
+                        near(parseFloat(mediaStyle.height), wrapper.clientHeight) &&
+                        near(i.width, m.width) && near(i.height, m.height), context + ": complete image including slot carrier");
+                    } else {
+                      check(mediaStyle.display === "none" && near(w.height, heightWithImage), context + ": no image reserve");
+                    }
+                    let previousBottom = w.top;
+                    for (const region of ["header", "content", "footer"]) {
+                      const element = part(card, region), style = getComputedStyle(element), bounds = element.getBoundingClientRect();
+                      check(style.position === "relative" && Number(style.zIndex) > Number(surface.zIndex) &&
+                        style.backgroundImage === "none" && style.backgroundColor === "rgba(0, 0, 0, 0)" &&
+                        ["paddingTop", "paddingRight", "paddingBottom", "paddingLeft"].every(name => parseFloat(style[name]) === 0) &&
+                        bounds.top >= previousBottom - 1 && bounds.bottom <= w.bottom + 1,
+                        context + ": " + region + " above overlay in natural flow");
+                      previousBottom = bounds.bottom;
+                    }
+                    check(getComputedStyle(card.querySelector("h3")).color === host.color, context + ": foreground preserved");
+                  }
+                  card.classList.add("with-header-bleed", "with-footer-bleed");
+                  await settle();
+                  const wrapperStyle = getComputedStyle(part(card, "wrapper"));
+                  check(parseFloat(wrapperStyle.paddingTop) === 0 && parseFloat(wrapperStyle.paddingBottom) === 0 &&
+                    parseFloat(getComputedStyle(part(card, "header")).marginLeft) < 0 &&
+                    parseFloat(getComputedStyle(part(card, "footer")).marginLeft) < 0, label + ": explicit text bleed with overlay");
+                  card.classList.remove("with-header-bleed", "with-footer-bleed", "with-image-background", "is-highlighted");
+                  await settle();
+                  check(getComputedStyle(part(card, "wrapper"), "::before").content === "none", label + ": overlay reset");
+                  check(getComputedStyle(card).transform === "none", label + ": highlight reset");
+                  card.classList.add("with-image-background", "is-highlighted");
+                }
+              } finally { fixture.remove(); }
+              return { cardParentChanges: cases.length, optionalImage: true, explicitBleed: true, reducedMotion: true, errors };
+            });
+            console.log(JSON.stringify(cardModifiers)); failures.push(...cardModifiers.errors);
+            
+            // Native Sichtbarkeitstrigger dürfen den Highlight-Aufbau nicht vor dem Eintritt starten.
+            await page.emulateMediaFeatures([{ name: "prefers-reduced-motion", value: "no-preference" }]);
+            const nativeHighlight = await page.evaluate(async () => {
+              window.scrollTo(0, 0);
+              const fixture = document.createElement("section");
+              fixture.style.cssText = "margin:3rem;padding:2rem;";
+              const card = document.createElement("nte-card");
+              card.id = "card-highlight-viewport-probe"; card.className = "style-default is-highlighted";
+              card.innerHTML = "<h3>Viewport-Highlight</h3><p>Aufbau beim Anzeigen.</p>";
+              fixture.append(card); document.querySelector("main#main").append(fixture);
+              await card.updateComplete;
+              await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+              const supported = CSS.supports("timeline-trigger", "--tjs-card-highlight-show view()") &&
+                CSS.supports("animation-trigger", "--tjs-card-highlight-show play-once none") &&
+                CSS.supports("trigger-scope", "--tjs-card-highlight-show");
+              const style = getComputedStyle(card), errors = [];
+              const scale = style.transform === "none" ? 1 : new DOMMatrixReadOnly(style.transform).a;
+              if (supported) {
+                if (card.getBoundingClientRect().top <= innerHeight || Math.abs(scale - 1) > .001 ||
+                  style.boxShadow !== "none" || !style.animationName.includes("tjs-card-highlight-enter")) {
+                  errors.push("Highlight must wait outside viewport");
+                }
+              } else if (style.animationName !== "none" || scale <= 1 || style.boxShadow === "none") {
+                errors.push("Static highlight fallback without native trigger");
+              }
+              return { supported, errors };
+            });
+            if (nativeHighlight.supported) {
+              await page.evaluate(() => document.getElementById("card-highlight-viewport-probe").scrollIntoView({ block: "center" }));
+              await page.waitForFunction(() => {
+                const card = document.getElementById("card-highlight-viewport-probe"), style = getComputedStyle(card);
+                return new DOMMatrixReadOnly(style.transform).a >= 1.049 && style.boxShadow !== "none";
+              }, { timeout: 5000 });
+            }
+            await page.evaluate(() => document.getElementById("card-highlight-viewport-probe").parentElement.remove());
+            console.log(JSON.stringify({ cardViewportHighlight: true, ...nativeHighlight }));
+            failures.push(...nativeHighlight.errors);
             if (failures.length) throw new Error(failures.join("\n"));
           } finally {
             await browser?.close();

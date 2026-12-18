@@ -8,6 +8,7 @@ const discover: DiscoverElement = element => {
   if (!element.matches("nte-card")) return undefined;
 
   const modifiers = [
+    "is-highlighted", "with-image-background", "aside",
     "with-image-fullsize", "with-image-overlay", "with-image-bleed",
     "with-header-bleed", "with-content-bleed", "with-footer-bleed",
   ];
@@ -15,14 +16,10 @@ const discover: DiscoverElement = element => {
     "--inner-padding", "--gap", "--background-color", "--border", "--border-radius",
   ];
 
-  // Nur direkte Kinder können Breite und Hervorhebung ihrer Reihe überschreiben.
+  // Rasterbreite und besondere Reihenkompositionen benötigen einen passenden Parent.
   const parent = element.parentElement;
   const hasImage = element.matches('[data-card-regions~="image"], :has(> [slot="image"])');
-  const supportsImageBackground = element.matches(".style-default") ||
-    !!parent?.matches("ntl-card-row.style-default:not(.is-featured)");
-  const imageBackground = supportsImageBackground &&
-    element.classList.contains("with-image-background");
-  if (supportsImageBackground) modifiers.push("with-image-background");
+  const imageBackground = element.classList.contains("with-image-background");
   if (imageBackground) modifiers.splice(modifiers.indexOf("with-image-bleed"), 1);
   if (hasImage && !imageBackground && !parent?.matches("ntl-card-row.style-stories")) {
     variables.push("--image-aspect-ratio");
@@ -37,8 +34,6 @@ const discover: DiscoverElement = element => {
   }
   if (parent?.matches("ntl-card-row")) {
     if (!parent.matches('[mode="mobile"]')) variables.unshift("--cols");
-    modifiers.push("is-highlighted");
-    if (parent.matches(".style-default")) modifiers.push("aside");
     if (parent.matches(".style-pricing, .style-stories")) modifiers.push("is-featured");
   }
 
@@ -49,6 +44,7 @@ const discover: DiscoverElement = element => {
     exclusiveModifiers: [
       ["with-image-background", "with-image-overlay"],
       ["with-image-background", "with-image-fullsize"],
+      ["with-image-background", "with-image-bleed"],
     ],
     variables,
     styles: element.classList.contains("style-parent") ? undefined : { "style-default": {} },

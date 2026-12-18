@@ -1,0 +1,18 @@
+@use "@nextrap/nte-card" as card;
+@use "./with-image-background" as image-background;
+@use "./is-highlighted" as highlighted;
+
+// Explizite Card-Modifier folgen den Kompositionen und Profilen im gemeinsamen Theme-Entry.
+@mixin modifiers() {
+  @include image-background.with-image-background();
+
+  nte-card {
+    @include card.with-modifier-classes();
+
+    &.aside {
+      --background-color: var(--card-background, var(--nt-surface-muted));
+    }
+  }
+
+  @include highlighted.is-highlighted();
+}

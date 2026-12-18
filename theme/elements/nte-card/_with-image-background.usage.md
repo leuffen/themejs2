@@ -10,9 +10,10 @@ normalen Card-Hintergrund. Header, Kurztext, Content, Buttons und Footer
 stehen darüber und bleiben im normalen Textfluss. Lange Inhalte vergrößern
 die Card auch auf Mobile; es entsteht keine zusätzliche Bildzeile.
 
-Der Modifier gilt für eine eigenständige `nte-card.style-default` und
-für einzelne Cards in `ntl-card-row.style-default` ohne `is-featured`.
-Andere Row-Styles behalten ihren bestehenden Vertrag.
+Der Modifier gehört direkt an `nte-card`. Er wirkt bei eigenständigen
+Cards sowie in Rows und Grids unabhängig vom Parent-Style. Die lokale
+Bildkomposition erhält Vorrang; Rasterbreite, Reihenfolge und Abstände
+der umgebenden Reihe bleiben erhalten.
 
 ## Eigenständige Card
 
@@ -105,6 +106,12 @@ dem Stretch ihrer Reihe. `--image-aspect-ratio` wird hier nicht verwendet.
 
 Ohne Bild bleibt die Bildregion ausgeblendet; Overlay, Rundung und
 Padding bleiben erhalten. `with-image-background` ist alternativ zu
-`with-image-fullsize` und `with-image-overlay`. Der bestehende Image-Overlay-Modifier
-überlagert nur Bild und Content; die neue Variante umfasst alle
-Textregionen. Image-Bleed benötigt keine zusätzliche Einstellung.
+`with-image-fullsize`, `with-image-overlay` und `with-image-bleed`.
+Das bestehende Image-Overlay überlagert nur Bild und Content; diese
+Variante umfasst alle Textregionen. Das Hintergrundbild füllt bereits
+die gesamte Card.
+
+Header-, Content- und Footer-Bleed bleiben kombinierbar. Der äußere
+Blockabstand folgt dabei der ersten beziehungsweise letzten belegten
+Textregion; das absolut positionierte Bild erzeugt keine zusätzliche
+Textkante. `is-highlighted` hebt bei Bedarf die vollständige Card an.
