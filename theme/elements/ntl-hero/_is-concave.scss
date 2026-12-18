@@ -1,0 +1,13 @@
+// Die ausgesparte Ellipse liegt vollständig rechts der Textfläche.
+@mixin is-concave() {
+  ntl-hero.style-default.with-curve.is-concave:not(.is-wave, .with-stripes, .with-tiles, .with-box-overlay) {
+    &[mode="desktop"]:has(> [slot="bg"]) > .hero-box::before {
+      border-radius: 0;
+      mask-image: radial-gradient(
+        ellipse 20% 100% at 100% 100%,
+        transparent calc(100% - var(--nt-border-width)),
+        #000 100%
+      );
+    }
+  }
+}

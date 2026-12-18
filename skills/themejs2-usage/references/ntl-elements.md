@@ -19,7 +19,8 @@ Styles/Modifier. Usage-Vertrag vor Upstream-Beispiel; Paketstand prüfen.
 
 | Style | Modifier/Content-Klassen |
 | --- | --- |
-| Hero default | Direkte `.hero-box` und `bg`; `with-curve` alternativ zu `with-box-overlay`, jeweils mit `is-compact` kombinierbar |
+| Hero default | Direkte `.hero-box` und `bg`; Eine Familie aus `with-curve`, `with-stripes`, `with-tiles`, `with-box-overlay`; Kurve mit `is-concave`/`is-wave`, Streifen mit `is-vertical`; optional `is-compact`, `with-reveal`, bei Streifen/Kacheln `with-motion` |
+| Alle Hero-Styles | `is-image-hidden-mobile` blendet den `bg`-Slot in Mobile/Tablet ohne reservierten Bildbereich aus |
 | Hero image-text | `.box`, `with-glass`, `is-overlapping`, `is-compact` |
 | Hero campaign | `.hero-copy`, `.trust-list`, `.hero-form` |
 | Card Row ribbon | `is-dark`, `is-content-only`, `is-overlapping` (nicht Mobile; passender Vorgänger nötig) |
@@ -38,7 +39,7 @@ verwendet den bestehenden Slot auch innerhalb der Default- und Pricing-Row.
 | [ntl-card-row](../../../theme/elements/ntl-card-row/ntl-card-row.usage.md) | `style-default`, `style-feature-list`, `style-footer`, `style-metrics`, `style-pricing`, `style-ribbon`, `style-stories`, `style-testimonial`, `style-timeline`, `style-tool-gallery` |
 | [ntl-columns](../../../theme/elements/ntl-columns/ntl-columns.usage.md) | `style-default` |
 | [ntl-image-gallery](../../../theme/elements/ntl-image-gallery/ntl-image-gallery.usage.md) | `style-default`, `style-masonry`, `style-bento`, `style-justified`; `with-zoom`, `with-motion`, `with-grayscale`, `with-lightbox` |
-| [ntl-hero](../../../theme/elements/ntl-hero/ntl-hero.usage.md) | `style-campaign`, `style-default`, `style-editorial`, `style-image-text`; [.hero-box](../../../theme/elements/ntl-hero/classes/_hero-box.usage.md), [with-curve](../../../theme/elements/ntl-hero/_with-curve.usage.md) |
+| [ntl-hero](../../../theme/elements/ntl-hero/ntl-hero.usage.md) | `style-campaign`, `style-default`, `style-editorial`, `style-image-text`; [.hero-box](../../../theme/elements/ntl-hero/classes/_hero-box.usage.md), [Übergänge](../../../theme/elements/ntl-hero/_with-curve.usage.md), [Bild ausblenden](../../../theme/elements/ntl-hero/_is-image-hidden-mobile.usage.md) |
 | [.hero-button-bar](../../../theme/elements/hero-button-bar/hero-button-bar.usage.md) | Ein Absatz pro Gruppe, optional `xl:is-desktop` für gleich breite Buttons mit Icon oben |
 
 [Hero-Komposition](hero-and-composition.md).

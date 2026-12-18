@@ -1,0 +1,64 @@
+// Ein einmaliger Bildaufbau verwendet ausschließlich die dekorativen Ebenen.
+@mixin with-reveal() {
+  @at-root {
+    // Typisierte interne Werte ermöglichen kontinuierliche Masken-Interpolation.
+    @property --_tjs-hero-reveal {
+      syntax: "<number>";
+      inherits: false;
+      initial-value: 1;
+    }
+
+    @property --_tjs-hero-reveal-offset {
+      syntax: "<length>";
+      inherits: false;
+      initial-value: 0px;
+    }
+
+    @keyframes tjs-hero-edge-enter {
+      from {
+        --_tjs-hero-reveal: 0;
+        --_tjs-hero-reveal-offset: min(24px, var(--nt-space-6));
+      }
+      to {
+        --_tjs-hero-reveal: 1;
+        --_tjs-hero-reveal-offset: 0px;
+      }
+    }
+
+    @keyframes tjs-hero-image-enter {
+      from { clip-path: inset(0 0 0 100%); }
+      to { clip-path: inset(0); }
+    }
+  }
+
+  // Die Barrierefreiheitspräferenz schaltet alle nicht notwendigen Bewegungen ab.
+  @media (prefers-reduced-motion: no-preference) {
+    ntl-hero.style-default.with-reveal:is(.with-curve, .with-stripes, .with-tiles):not(.with-box-overlay) {
+      &[mode="desktop"]:has(> [slot="bg"]):has(> .hero-box) {
+        > .hero-box::before {
+          --_hero-reveal-animation: tjs-hero-edge-enter .9s ease-out both;
+        }
+
+        > [slot="bg"] {
+          animation: tjs-hero-image-enter .9s ease-out both;
+        }
+
+        // Ohne native Trigger startet der Aufbau beim Rendern statt beim Viewport-Eintritt.
+        @supports (timeline-trigger: --tjs-hero-show view()) and
+          (animation-trigger: --tjs-hero-show play-once none) and
+          (trigger-scope: --tjs-hero-show) {
+          timeline-trigger: --tjs-hero-show view();
+          trigger-scope: --tjs-hero-show;
+
+          > .hero-box::before {
+            animation-trigger: --tjs-hero-show play-once none, none;
+          }
+
+          > [slot="bg"] {
+            animation-trigger: --tjs-hero-show play-once none;
+          }
+        }
+      }
+    }
+  }
+}

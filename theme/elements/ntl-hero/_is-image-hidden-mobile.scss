@@ -1,0 +1,63 @@
+// Der Hintergrund entfällt in den gestapelten Modi; der Inhalt bestimmt die Höhe.
+@mixin is-image-hidden-mobile() {
+  ntl-hero.is-image-hidden-mobile:is([mode="mobile"], [mode="tablet"]):has(> [slot="bg"]) {
+    min-height: 0;
+
+    &::part(background),
+    > [slot="bg"] {
+      display: none;
+    }
+
+    &::part(root) {
+      height: auto;
+      min-height: 0;
+      max-height: none;
+    }
+
+    &::part(wrapper),
+    &::part(content) {
+      height: auto;
+      min-height: 0;
+      flex: none;
+    }
+
+    // Auch die überlappende Image-Text-Komposition reserviert keinen Bildabstand.
+    &::part(wrapper) {
+      padding-block-start: 0;
+    }
+
+    &.style-default > .hero-box {
+      --hero-panel-surface: var(--nt-surface-raised);
+      --hero-panel-text: var(--nt-text);
+      --hero-panel-shadow: none;
+      --hero-panel-filter: none;
+      --hero-panel-start: 0px;
+      --hero-panel-width: 100%;
+
+      inline-size: 100%;
+      margin-inline: 0;
+    }
+
+    &.style-image-text {
+      &::after,
+      > .box::before {
+        display: none;
+      }
+
+      > .box {
+        position: relative;
+        inset: auto;
+        inline-size: 100%;
+        max-inline-size: 100%;
+        min-block-size: 0;
+        margin: 0;
+        transform: none;
+      }
+    }
+
+    // Auf Tablet gilt ohne Bild derselbe kompakte Rhythmus wie auf Mobile.
+    &.style-campaign::part(wrapper) {
+      padding-block: var(--nt-space-7);
+    }
+  }
+}

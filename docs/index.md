@@ -26,3 +26,4 @@ order: 0
 - [Karten in vier Profilen]({{ '/pages/bausteine/karten/vergleich.html' | relative_url }})
 - [Raven auf mobilen Geräten]({{ '/pages/bausteine/rahmen/raven-mobile-review.html' | relative_url }})
 - [Leuffen in verschiedenen Bildschirmbreiten]({{ '/pages/bausteine/rahmen/leuffen-responsive-review.html' | relative_url }})
+- [Hero-Übergänge im Vergleich]({{ '/pages/bausteine/hero/uebergaenge.html' | relative_url }}) – `docs/pages/bausteine/hero/uebergaenge.md`

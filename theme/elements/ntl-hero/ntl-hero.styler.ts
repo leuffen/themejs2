@@ -1,35 +1,60 @@
 import type { DiscoverElement } from "@nextrap/nte-theme-switcher";
 
-// Die gestapelte Box wächst mit ihrem Inhalt und hat keine Viewport-Höhe.
+// Optionen folgen dem vorhandenen Inhalt und dem tatsächlich wirksamen Layout.
 const discover: DiscoverElement = element => {
   if (!element.matches("ntl-hero")) return undefined;
 
   const background = element.querySelector(':scope > [slot="bg"]');
   const box = element.querySelector(":scope > .hero-box");
-  const stacked = box && (!background ||
-    element.matches(':is([mode="mobile"], [mode="tablet"]):not(.with-box-overlay)'));
+  const imageHidden = !!background && element.matches(
+    '.is-image-hidden-mobile:is([mode="mobile"], [mode="tablet"])',
+  );
+  const imageModifiers = background ? ["is-image-hidden-mobile"] : [];
+  const stacked = imageHidden || (box && (!background ||
+    element.matches(':is([mode="mobile"], [mode="tablet"]):not(.with-box-overlay)')));
   const sizing: `--${string}`[] = ["--container-width"];
   if (!stacked) sizing.push("--min-height", "--max-height");
-  if (background) sizing.push("--bg-color");
+  if (background && !imageHidden) sizing.push("--bg-color");
+
+  const transitionModifiers = box && background ? [
+    "with-curve", "with-stripes", "with-tiles", "with-box-overlay", "is-compact",
+    ...(element.matches(".with-curve") ? ["is-concave", "is-wave"] : []),
+    ...(element.matches(".with-stripes") ? ["is-vertical"] : []),
+    ...(element.matches(":is(.with-curve, .with-stripes, .with-tiles):not(.with-box-overlay)")
+      ? ["with-reveal"] : []),
+    ...(element.matches(":is(.with-stripes, .with-tiles):not(.with-box-overlay)")
+      ? ["with-motion"] : []),
+  ] : [];
 
   return {
     label: "ntl-hero",
     variables: ["--breakpoint"],
     exclusiveModifiers: [
       ["with-glass", "is-overlapping"],
-      ["with-curve", "with-box-overlay"],
+      ["with-curve", "with-stripes", "with-tiles", "with-box-overlay"],
+      ["is-concave", "is-wave", "with-stripes", "with-tiles", "with-box-overlay"],
+      ["is-vertical", "with-curve", "with-tiles", "with-box-overlay"],
+      ["with-motion", "with-curve", "with-box-overlay"],
+      ["with-reveal", "with-box-overlay"],
     ],
     styles: {
       "style-default": {
-        modifiers: box && background ? ["with-curve", "with-box-overlay", "is-compact"] : [],
+        modifiers: [...transitionModifiers, ...imageModifiers],
         variables: sizing,
       },
       "style-image-text": {
-        modifiers: ["with-glass", "is-overlapping", "is-compact"],
-        variables: ["--container-width", "--top-offset"],
+        modifiers: ["with-glass", "is-overlapping", "is-compact", ...imageModifiers],
+        variables: imageHidden ? ["--container-width"] : ["--container-width", "--top-offset"],
       },
-      "style-editorial": { variables: ["--min-height", "--max-height", "--container-width", "--bg-color"] },
-      "style-campaign": { variables: ["--nt-container-gutter"] },
+      "style-editorial": {
+        modifiers: imageModifiers,
+        variables: imageHidden ? ["--container-width"] :
+          ["--min-height", "--max-height", "--container-width", "--bg-color"],
+      },
+      "style-campaign": {
+        modifiers: imageModifiers,
+        variables: ["--nt-container-gutter"],
+      },
     },
   };
 };

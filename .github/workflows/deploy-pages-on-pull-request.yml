@@ -229,7 +229,15 @@ jobs:
                 const marker = (icon, text) => { if (icon) { const i = box(icon), t = box(text); check(i.width > 0 && near(i.width, i.height) && i.right <= t.left + 1, "Marker square/left: " + text.textContent.trim()); } };
                 const hero = s.querySelector("ntl-hero.with-curve"), panel = hero.querySelector(":scope > .hero-box");
                 const b = box(panel), bg = box(part(hero, "background")), curve = getComputedStyle(panel, "::before"), desktop = hero.getAttribute("mode") === "desktop";
-                check(desktop ? curve.content !== "none" && parseFloat(curve.width) > 0 && b.right + parseFloat(curve.width) <= bg.right + 1 && b.width < bg.width && near(b.left, bg.left) && b.top < bg.bottom : curve.content === "none" && b.top >= bg.bottom - 1 && near(b.width, box(part(hero, "content")).width), "Hero curve/stack");
+                const curveLeft = parseFloat(curve.left), curveWidth = parseFloat(curve.width);
+                const curveHidden = curve.content === "none" || curve.display === "none";
+                check(desktop
+                  ? !curveHidden && near(curveLeft, 0) && near(curveWidth, b.width * 1.25) &&
+                    near(curveWidth * .8, b.width) && b.left + curveLeft + curveWidth <= bg.right + 1 &&
+                    b.width < bg.width && near(b.left, bg.left) && b.top < bg.bottom
+                  : curveHidden && b.top >= bg.bottom - 1 &&
+                    near(b.width, box(part(hero, "content")).width),
+                  "Hero curve/stack");
                 for (const flow of all("ntl-2col.style-flowline")) {
                   const main = part(flow, "main"), aside = part(flow, "aside"), m = box(main), a = box(aside);
                   const assigned = main.querySelector("slot").assignedElements(), icon = assigned.find(e => e.matches("nte-icon"));
@@ -247,6 +255,122 @@ jobs:
                 return { width: innerWidth, heroMode: hero.getAttribute("mode"), cardsChecked: cards.length, fontErrors: [...document.fonts].filter(f => f.status === "error").map(f => f.family), errors };
               });
               console.log(JSON.stringify(result)); failures.push(...result.errors.map(e => width + ": " + e));
+            }
+            // Die zehn Formen-/Motion-Beispiele und die gemeinsamen mobilen Hero-Zustände.
+            await page.emulateMediaFeatures([{ name: "prefers-reduced-motion", value: "no-preference" }]);
+            await page.setViewport({ width: 1440, height: 1000, deviceScaleFactor: 1 });
+            await page.goto(origin + "/pages/bausteine/hero/uebergaenge.html", { waitUntil: "domcontentloaded" });
+            await page.waitForFunction(() => {
+              const heroes = [...document.querySelectorAll("main#main ntl-hero")];
+              return heroes.length === 10 && heroes.every(h => h.querySelector(":scope > .hero-box") &&
+                h.shadowRoot?.querySelector('[part~="background"] slot')?.assignedElements().length);
+            });
+            const osmanBefore = await page.evaluate(() => [document.documentElement, document.body].map(e => e.classList.contains("variant-osman")));
+            await page.evaluate(async () => {
+              const styles = ["style-default", "style-default with-box-overlay", "style-image-text",
+                "style-image-text with-glass", "style-image-text is-overlapping", "style-editorial", "style-campaign"];
+              const fixtures = styles.map((classes, i) => {
+                const h = document.createElement("ntl-hero");
+                h.className = classes + " is-image-hidden-mobile";
+                h.dataset.mobileProbe = String(i);
+                const image = document.createElement("img");
+                image.slot = "bg"; image.alt = "";
+                image.src = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='400'%3E%3Crect width='800' height='400' fill='%23cbd5e1'/%3E%3C/svg%3E";
+                h.append(image);
+                const title = document.createElement("h2"), text = document.createElement("p");
+                title.textContent = "Mobile Probe"; text.textContent = "Der Inhalt bleibt sichtbar.";
+                if (classes.includes("style-editorial")) {
+                  title.slot = "title"; h.append(title, text);
+                } else {
+                  const panel = document.createElement("div");
+                  panel.className = classes.includes("style-image-text") ? "box" : classes.includes("style-campaign") ? "hero-copy" : "hero-box";
+                  panel.append(title, text); h.append(panel);
+                }
+                document.querySelector("main#main").append(h);
+                return h;
+              });
+              await Promise.all(fixtures.map(h => h.updateComplete));
+            });
+            for (const [width, reduced, osman] of [
+              [1440, false, false], [1440, false, true], [1440, true, false],
+              [800, false, false], [393, false, false], [320, false, false], [1440, false, false]
+            ]) {
+              await page.emulateMediaFeatures([{ name: "prefers-reduced-motion", value: reduced ? "reduce" : "no-preference" }]);
+              await page.setViewport({ width, height: 1000, deviceScaleFactor: 1 });
+              await page.evaluate(({ osman, before }) => {
+                [document.documentElement, document.body].forEach((e, i) => e.classList.toggle("variant-osman", osman || before[i]));
+              }, { osman, before: osmanBefore });
+              await page.waitForFunction(width => [...document.querySelectorAll("main#main ntl-hero")].every(h =>
+                h.getAttribute("mode") === (width >= 1280 ? "desktop" : width === 800 && h.classList.contains("style-campaign") ? "tablet" : "mobile")), {}, width);
+              await page.evaluate(async () => { await document.fonts.ready; await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))); });
+              const result = await page.evaluate(({ reduced, osman }) => {
+                const errors = [], all = [...document.querySelectorAll("main#main ntl-hero")];
+                const demos = all.filter(h => !h.hasAttribute("data-mobile-probe")), fixtures = all.filter(h => h.hasAttribute("data-mobile-probe"));
+                const rect = e => e.getBoundingClientRect(), near = (a, b) => Math.abs(a - b) <= 1;
+                const part = (h, name) => h.shadowRoot.querySelector('[part~="' + name + '"]');
+                const check = (ok, label) => { if (!ok) errors.push(label); };
+                const names = style => style.animationName.split(",").map(n => n.trim()).filter(n => n !== "none");
+                const hiddenPseudo = style => style.content === "none" || style.display === "none";
+                const expected = ["with-curve", "with-curve is-concave", "with-curve is-wave", "with-stripes",
+                  "with-stripes is-vertical", "with-tiles", "with-stripes with-reveal",
+                  "with-stripes is-vertical with-reveal with-motion", "with-tiles with-reveal with-motion",
+                  "with-curve is-image-hidden-mobile"];
+                demos.forEach((h, i) => {
+                  const label = "Hero " + (i + 1), panel = h.querySelector(":scope > .hero-box"), image = h.querySelector(':scope > [slot="bg"]');
+                  const p = rect(panel), bg = part(h, "background"), b = rect(bg), content = rect(part(h, "content"));
+                  const pseudo = getComputedStyle(panel, "::before"), imageStyle = getComputedStyle(image), desktop = h.getAttribute("mode") === "desktop";
+                  check(expected[i].split(" ").every(c => h.classList.contains(c)), label + " expected variant");
+                  const reveal = desktop && !reduced && h.classList.contains("with-reveal");
+                  const motion = desktop && !reduced && h.classList.contains("with-motion");
+                  check(names(pseudo).length === Number(reveal) + Number(motion), label + " pseudo animations");
+                  check(names(imageStyle).length === Number(reveal), label + " image reveal");
+                  if (motion) check(pseudo.animationIterationCount.split(",").some(v => v.trim() === "infinite"), label + " continuous motion");
+                  if (desktop) {
+                    const left = parseFloat(pseudo.left), size = parseFloat(pseudo.width), mask = pseudo.maskImage || pseudo.webkitMaskImage;
+                    check(!hiddenPseudo(pseudo) && near(left, 0) && near(size, p.width * 1.25) &&
+                      near(size * .8, p.width) && p.left + left + size <= b.right + 1 &&
+                      p.width < b.width && near(p.left, b.left) && p.top < b.bottom, label + " 125% decoration geometry");
+                    const outerCurve = h.matches(".with-curve:not(.is-concave, .is-wave)");
+                    check(outerCurve ? parseFloat(pseudo.borderEndEndRadius) > 0 :
+                      mask && mask !== "none" && CSS.supports("mask-image", mask), label + " valid contour");
+                    check(getComputedStyle(panel).clipPath === "none" && getComputedStyle(panel).maskImage === "none", label + " text unmasked");
+                  } else {
+                    check(hiddenPseudo(pseudo) && near(p.width, content.width), label + " mobile decoration/width");
+                    if (h.classList.contains("is-image-hidden-mobile")) {
+                      check(getComputedStyle(bg).display === "none" && imageStyle.display === "none", label + " mobile image hidden");
+                    } else {
+                      check(b.height > 0 && p.top >= b.bottom - 1, label + " mobile image before text");
+                    }
+                  }
+                });
+                fixtures.forEach(h => {
+                  const label = "Mobile fixture " + h.dataset.mobileProbe + " (" + h.className + ")";
+                  const bg = part(h, "background"), image = h.querySelector(':scope > [slot="bg"]'), desktop = h.getAttribute("mode") === "desktop";
+                  const content = part(h, "content"), wrapper = part(h, "wrapper"), root = part(h, "root");
+                  check(h.querySelectorAll(':scope > [slot="bg"]').length === 1 && rect(content).height > 0, label + " content/slot retained");
+                  if (desktop) {
+                    check(getComputedStyle(bg).display !== "none" && getComputedStyle(image).display !== "none" &&
+                      rect(bg).height > 0, label + " desktop image restored");
+                  } else {
+                    check(getComputedStyle(bg).display === "none" && getComputedStyle(image).display === "none", label + " hidden image");
+                    check([h, root, wrapper, content].every(e => getComputedStyle(e).minHeight === "0px") &&
+                      getComputedStyle(root).maxHeight === "none" && rect(h).height > 0 && rect(h).height < 500,
+                      label + " natural height without desktop minimum");
+                    const panel = h.querySelector(":scope > .hero-box,:scope > .box");
+                    if (panel) check(near(rect(panel).width, rect(content).width), label + " full-width panel");
+                    if (h.classList.contains("style-image-text")) {
+                      const style = getComputedStyle(panel);
+                      check(style.position === "relative" && style.transform === "none" && style.minBlockSize === "0px" &&
+                        hiddenPseudo(getComputedStyle(panel, "::before")) && getComputedStyle(h, "::after").display === "none",
+                        label + " image-text overlay reset");
+                    }
+                  }
+                });
+                check(document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1, "Demo horizontal overflow");
+                return { page: "hero/uebergaenge", width: innerWidth, reduced, osman, demos: demos.length, fixtures: fixtures.length, errors };
+              }, { reduced, osman });
+              console.log(JSON.stringify(result));
+              failures.push(...result.errors.map(e => width + (reduced ? " reduced" : "") + (osman ? " Osman" : "") + ": " + e));
             }
             if (failures.length) throw new Error(failures.join("\n"));
           } finally {
