@@ -1,0 +1,29 @@
+@keyframes tjs-image-zoom-pan {
+  from {
+    scale: 1.04;
+    translate: -1% 0;
+  }
+  to {
+    scale: 1.1;
+    translate: 2% -1%;
+  }
+}
+
+@mixin with-zoom-pan() {
+  @media (prefers-reduced-motion: no-preference) {
+    // Separate Eigenschaften erhalten das transform des Nextrap-Croppings.
+    > img {
+      animation: tjs-image-zoom-pan var(--zoom-pan-duration, 8s) ease-in-out infinite alternate;
+    }
+
+    > img:nth-of-type(even) {
+      animation-direction: alternate-reverse;
+    }
+
+    // Beim Ausblenden den Ausschnitt halten, beim nächsten Anzeigen fortsetzen.
+    &.slideshow > img:not(.active),
+    &.single-image > img:not(:first-of-type) {
+      animation-play-state: paused;
+    }
+  }
+}
