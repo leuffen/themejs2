@@ -6,6 +6,7 @@
 | 2026-12-18 | dermatthes | §§ 1, 2.2, 3, 5, 7.1, 10–12: Implementierungsstand klargestellt; natürliche Headerhöhen ohne Messcontroller und ohne Grid-Umbau festgelegt |
 | 2026-12-18 | dermatthes | § 8.1: Labor-Sprunglink mit aktueller Seiten-URL für den Base-URL-Vertrag korrigiert |
 | 2026-12-18 | dermatthes | §§ 1, 4, 10–12: sechs Bildübergänge, optionale CSS-Animationen, allgemeine mobile Bild-Ausblendung und Vergleichsseite ergänzt |
+| 2026-12-18 | dermatthes | §§ 1, 4.3–4.4, 10–12: Streifen auf feste deckende Maße und Abstandsmotion umgestellt, Schachbrettfelder und CSS-Variablen präzisiert, Tile-Motion zurückgenommen |
 
 ## § 1 Ziel und Umfang
 
@@ -15,13 +16,13 @@ uneinheitliche Rundungen und zusätzliche Varianten für jeden Anwendungsfall
 würden ihre Pflege erschweren. Ziel ist eine kleine gemeinsame Komposition,
 die Autoren über Markdown verwenden und im Styler einstellen können.
 
-**[geändert] Die Umsetzung ergänzt Hero-Übergänge und eine Flowline, ohne neue Element-Tags.**
+** Die Umsetzung ergänzt Hero-Übergänge und eine Flowline, ohne neue Element-Tags.**
 Card-Header, Preisangebote und Listen erweitern die vorhandenen Bausteine.
 
 | Anwendungsfall | Entscheidung | Status |
 |---|---|---|
 | Bild-Hero mit dekorativem Übergang | `with-curve`, `with-stripes` oder `with-tiles` mit vorhandener `.hero-box`; Untervarianten nach § 4 | Erweiterte Modifier |
-| Optionale Hero-Bewegung | `with-reveal` für Aufbau, `with-motion` für Streifen/Kacheln | Reines CSS; Text bleibt ruhig |
+| Optionale Hero-Bewegung | `with-reveal` für Aufbau, `with-motion` für Streifen | Reines CSS; Text bleibt ruhig |
 | Bild auf schmalen Ansichten ausblenden | `is-image-hidden-mobile` für alle Hero-Styles | Allgemeine Option |
 | Icon, Titel und Untertitel im Card-Header | Bestehenden `header`-Slot und `.header` verwenden; Komposition automatisch erkennen | Bestehenden Card-Style ergänzen |
 | Headerhöhen mehrerer Cards | Natürliche Höhe je Card; keine automatische Synchronisierung | Angleichung entfällt gemäß Nutzerentscheidung |
@@ -209,16 +210,16 @@ Zweiter Einsatzfall: Einstiegsbereich einer Karriereseite mit Teamfoto,
 Oberbegriff, Titel und kurzem Einführungstext. Inhalt und Bild bleiben im
 Markdown; der Hero enthält keine medizinische Sonderlogik.
 
-### § 4.3 [neu] Sechs auswählbare Übergänge
+### § 4.3 Sechs auswählbare Übergänge
 
 | Form | Klassen am Default-Hero | Gestaltung |
 |---|---|---|
 | Nach außen | `with-curve` | Bestehender auswärts gerundeter Bogen |
 | Nach innen | `with-curve is-concave` | Konkaver Bogen am Bildrand |
 | Weiche Welle | `with-curve is-wave` | S-förmiger Verlauf mit weicher Kante |
-| Schräge Streifen | `with-stripes` | Zwei dünne Bänder und ein breiterer transparenter Auslauf |
-| Senkrechte Streifen | `with-stripes is-vertical` | Gleiche Abstufung mit vertikalen Kanten |
-| Kacheln | `with-tiles` | Drei Spalten mit unterschiedlich großen, versetzten Rechtecken |
+| Schräge Streifen | `with-stripes` | Drei deckende Bänder mit 3 / 6 / 12 px Breite und 10 px Abstand |
+| Senkrechte Streifen | `with-stripes is-vertical` | Gleiche feste Maße mit vertikalen Kanten |
+| Kacheln | `with-tiles` | Disjunkte Schachbrettfelder mit 12 / 24 / 48 px breiten Spalten und gemeinsamen 12-px-Zeilen |
 
 Die vorhandene Markdown-Komposition aus § 3 bleibt gleich. Nur die
 Klassen im Hero-Layout wechseln, beispielsweise:
@@ -228,10 +229,12 @@ Klassen im Hero-Layout wechseln, beispielsweise:
 {: layout="2;ntl-hero.with-stripes.is-vertical.with-reveal.is-compact" }
 ```
 
-Eine gemeinsame dekorative Pseudofläche deckt die gesamte Textbox und
-einen zusätzlichen Rand ab. Nur dieser Rand erhält Kurve, Streifen oder
-Kacheln; Text, Links und Fokusrahmen werden nicht maskiert. Flächenfarben,
-Typografie, Abstände und Boxbreite verwenden die vorhandenen Tokens.
+Die Übergänge verwenden eine gemeinsame Textkomposition. Kurven und
+Schachbrett erhalten eine dekorative Fläche mit deckendem Textbereich;
+bei Streifen trägt die Box selbst die feste Fläche und das Pseudo rechts
+daneben ausschließlich die drei Bänder. Nur die Dekoration wird maskiert
+oder geclippt; Text, Links und Fokusrahmen bleiben frei. Flächenfarben,
+Typografie und Boxabstände verwenden die vorhandenen Tokens. [geändert]
 Es entstehen keine medizinischen Sonderstyles und keine zusätzlichen
 Autoren-Wrapper. Osmans bestehende Desktop-Overlay-Dekoration muss die
 expliziten Übergänge aussparen, damit sie deren Pseudofläche nicht ersetzt.
@@ -241,20 +244,35 @@ Formen mit demselben Bild sowie die drei Animationsbeispiele und die
 mobile Bild-Ausblendung. Die Privatleistungen-Seite bleibt ein
 Anwendungsbeispiel und wird nicht zum Variantenkatalog.
 
-### § 4.4 [neu] Zurückhaltende CSS-Animationen
+Die Streifenbreiten werden horizontal gemessen. `--hero-stripe-width`
+setzt die Grundbreite (3 px), `--hero-stripe-gap` die offenen Abstände
+(10 px). `--hero-stripe-slant` setzt den horizontalen Versatz der oberen
+gegenüber der unteren Bandkante (64 px, begrenzt auf 0–160 px). Diese
+Neigungssteuerung verwendet bewusst eine Länge; bei längerem Text wächst
+der seitliche Platzbedarf nicht mit der Hero-Höhe. `is-vertical` setzt
+den Versatz auf null. [neu]
+
+`--hero-tile-size` setzt gemeinsame Zeilenhöhe und Grundbreite (12 px);
+weitere Spalten sind 2× und 4× so breit. Das Muster wechselt zeilenweise
+zwischen Fläche/Bild/Fläche und Bild/Fläche/Bild. Maskenwerte sind nur
+0 oder 1, und die Spalten überlappen sich nicht. Die erste Korrekturfassung
+verzichtet auf einen zusätzlichen Fade. [neu]
+
+### § 4.4 Zurückhaltende CSS-Animationen
 
 | Option | Verhalten | Grenze |
 |---|---|---|
-| `with-reveal` | Bild baut sich in etwa 0,9 Sekunden von rechts auf; Streifen/Kacheln gleiten in ihre Endposition | Für alle sechs Formen, einmal je Animationsinstanz |
-| `with-motion` | Langsamer 16-Sekunden-Zyklus am Rand; Versatzwert höchstens vier Pixel | Nur Streifen/Kacheln; keine Bewegung von Text oder gesamtem Hero |
+| `with-reveal` | Bild baut sich in etwa 0,9 Sekunden von rechts auf; Streifen gleiten in ihre Endposition; das Kachelraster bleibt fest | Für alle sechs Formen, einmal je Animationsinstanz |
+| `with-motion` | Abstände pendeln im 16-Sekunden-Zyklus zwischen 0,6× und 1,6×, bei 10 px also 6–16 px | Nur Streifen; Bandbreiten, Deckkraft und Textfläche bleiben fest |
 | Beide kombiniert | Initialer Aufbau plus anschließende Randbewegung | Zwei getrennte CSS-Animationsplätze |
 | Hover/Fokus innerhalb des Hero | Dauerbewegung pausiert | Einmaliger Aufbau läuft zu Ende |
 | Mobile/Tablet oder reduzierte Bewegung | Statische, vollständig sichtbare Darstellung | Keine versteckten Inhalte durch fehlende Animation |
 
-Die Kachelbewegung verwendet drei über den Rand verteilte Phasen.
-Deckkräfte schwanken langsam zwischen 75 und 100 Prozent ihrer jeweiligen
-Grunddeckkraft; es gibt keine zufällige Bewegung und kein schnelles
-Schachbrettblinken. Das Bild bleibt räumlich stabil.
+Die Abstandsmotion verändert die offenen Spalten zwischen den Streifen,
+ohne deren Breite oder Deckkraft zu verändern. Die Textbox reserviert
+von Anfang an den maximalen Rand; ihr Inhalt bewegt sich nicht mit.
+Tile-Motion entfällt nach der Nutzerkorrektur vorerst vollständig. Bei
+`with-tiles.with-reveal` wird nur das Bild aufgebaut. [geändert]
 
 Native CSS-Animationstrigger starten den Aufbau beim ersten Eintritt in
 den sichtbaren Bereich, sofern der Browser alle dafür verwendeten
@@ -268,15 +286,15 @@ Gestalterische Referenzen sind der
 [Slice Revealer von Codrops](https://tympanus.net/codrops/2018/02/06/slice-revealer/)
 für das versetzte Aufdecken und das
 [Grid-Stagger-Beispiel von Motion](https://motion.dev/examples/js-stagger-grid)
-für zeitlich versetzte Kacheln. Es werden deren Gestaltungsprinzipien
-aufgegriffen, keine zusätzliche Animationsbibliothek eingebunden.
+als ursprüngliche Kachelreferenz. Nach der Nutzerkorrektur bleibt das
+Schachbrett statisch. Es wird keine Animationsbibliothek eingebunden.
 Technische Grundlagen:
 [CSS-Masken](https://www.w3.org/TR/css-masking-1/),
 [typisierte CSS-Properties](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@property),
 [Animation Triggers](https://www.w3.org/TR/2026/WD-animation-triggers-1-20261020/)
 und [Reduced Motion](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion).
 
-### § 4.5 [neu] Allgemeine Option für den mobilen Bildbereich
+### § 4.5 Allgemeine Option für den mobilen Bildbereich
 
 `is-image-hidden-mobile` gilt für `style-default`, `style-image-text`,
 `style-editorial` und `style-campaign`. In `mode="mobile"` und
@@ -634,8 +652,9 @@ gelten die aktuellen Docs-Regeln und die vorhandenen Templates.
 
 | Ziel | Anbieten beziehungsweise ergänzen | Begrenzung |
 |---|---|---|
-| Hero-Übergänge [geändert] | Drei Familien, passende Formuntervarianten, `with-reveal`, bei Streifen/Kacheln `with-motion` | Nur Default mit direkter Box und `bg`; exklusive Familien, keine wirkungslosen Zusatzoptionen |
-| Hero-Bild [neu] | `is-image-hidden-mobile` bei vorhandenem `bg` in allen vier Styles | In Mobile/Tablet unwirksame Höhen-, Hintergrund- und Boxbreiten-Regler ausblenden |
+| Hero-Übergänge | Drei Familien, passende Formuntervarianten, `with-reveal`, bei Streifen `with-motion` | Nur Default mit direkter Box und `bg`; exklusive Familien, keine wirkungslosen Zusatzoptionen |
+| Hero-Geometrie | `--hero-stripe-width`, `--hero-stripe-gap`, `--hero-stripe-slant`, `--hero-tile-size` | Nur bei sichtbarem Desktop-Übergang; Neigung bei `is-vertical` ausblenden |
+| Hero-Bild | `is-image-hidden-mobile` bei vorhandenem `bg` in allen vier Styles | In Mobile/Tablet unwirksame Höhen-, Hintergrund- und Boxbreiten-Regler ausblenden |
 | Flowline | `style-flowline`, Fläche, Padding, Gap, Radius, Breakpoint | Keine Spalten-/Sticky-/Breakout-Option ohne Wirkung in dieser Komposition |
 | Card-Header-Icon | Vorhandenes `--nte-icon-size` und wirksame Farbe | Nur am tatsächlichen Icon; keine gemeinsame Headerhöhe als Autorenwert |
 | Card | Vorhandene Fläche, Rahmen, Radius, Padding und Gap | Headerdarstellung folgt Inhalt und Parent; `style-parent` erhalten |
@@ -678,10 +697,10 @@ wird gemäß § 5.3 zurückgenommen.
 
 | Bereich | Konkrete Dateien | Änderung |
 |---|---|---|
-| Hero [geändert] | `theme/elements/ntl-hero/_image-transition.scss`; je SCSS/Usage für `with-curve`, `is-concave`, `is-wave`, `with-stripes`, `is-vertical`, `with-tiles`, `with-reveal`, `with-motion`, `is-image-hidden-mobile`; `ntl-hero.scss`, `ntl-hero.usage.md`, `ntl-hero.styler.ts`, `classes/hero-box.styler.ts` | Gemeinsame Dekoration, sechs Formen, optionale Bewegung, allgemeine Bild-Ausblendung und wirksame Controls |
-| Hero-Profil [neu] | `theme/variants/_variant-osman.scss` | Bestehende Desktop-Overlay-Geometrie nimmt explizite Übergänge aus |
-| Hero-Dokumentation [neu] | `docs/pages/bausteine/hero/uebergaenge.md`, `docs/index.md`, `skills/themejs2-usage/references/hero-and-composition.md`, `ntl-elements.md` | Vergleichsseite, Markup und wiederverwendbare Verträge |
-| Hero-Verifikation [neu] | `.github/workflows/deploy-pages-on-pull-request.yml` | Vorhandenen DOM-/Geometrie-Probe um Übergänge, Animationen und Bild-Ausblendung erweitern |
+| Hero | `theme/elements/ntl-hero/_image-transition.scss`; je SCSS/Usage für `with-curve`, `is-concave`, `is-wave`, `with-stripes`, `is-vertical`, `with-tiles`, `with-reveal`, `with-motion`, `is-image-hidden-mobile`; `ntl-hero.scss`, `ntl-hero.usage.md`, `ntl-hero.styler.ts`, `classes/hero-box.styler.ts` | Gemeinsame Dekoration, sechs Formen, optionale Bewegung, allgemeine Bild-Ausblendung und wirksame Controls |
+| Hero-Profil | `theme/variants/_variant-osman.scss` | Bestehende Desktop-Overlay-Geometrie nimmt explizite Übergänge aus |
+| Hero-Dokumentation | `docs/pages/bausteine/hero/uebergaenge.md`, `docs/index.md`, `skills/themejs2-usage/references/hero-and-composition.md`, `ntl-elements.md` | Vergleichsseite, Markup und wiederverwendbare Verträge |
+| Hero-Verifikation | `.github/workflows/deploy-pages-on-pull-request.yml` | DOM-/Geometrie-Probe um feste Bänder, Abstandsmotion, Schachbrett und mobile Bild-Ausblendung ergänzen; Build und Deploy mit eindeutigem Artifact-Namen trennen |
 | Card | `theme/elements/nte-card/_baseline.scss`; `_header.scss`; `_style-default.usage.md`; `nte-card.styler.ts` | Header-Grid für Icon/Badge mit natürlicher Höhe, gemeinsame Icongrößen und Slot-Beispiele |
 | Default-Row | `theme/elements/ntl-card-row/_style-default.scss` und `_style-default.usage.md` | Headerkomposition mit natürlichen Höhen anbinden; Flexlayout erhalten |
 | Pricing | `theme/elements/ntl-card-row/_style-pricing.scss` und `_style-pricing.usage.md`; `ntl-card-row.styler.ts` | Gemeinsame Header-/Card-Basis, einspaltige Paketlisten und Row-Controls |
@@ -722,9 +741,9 @@ auf einzelnen Seiten.
 | Medic-Defaults, weiteres Color-/Font-Profil und Dark Scheme | Gleiche Struktur bei passenden Flächen-/Textrollen; kein festes Creme/Navy im Element-Style |
 | Jede angebotene Styler-Option | Sichtbare Ziel-Property ändert sich; Export reproduziert die Änderung; Reset stellt Ausgangszustand her |
 | Neue Seite und spätere Entfernung von Behandlungen | Genau eine zusätzliche Leistungs-Landingpage, korrekte Navigation und keine internen toten Links |
-| Hero-Vergleich [neu] | Sechs unterschiedliche Formen; Dekoration innerhalb des Hero, Text und Fokus unmaskiert |
-| Animation [neu] | Aufbau und Dauerbewegung getrennt; Reduced Motion liefert statische Enddarstellung; Hover/Fokus pausiert Dauerbewegung |
-| Mobile Bild-Ausblendung [neu] | Alle vier Styles einschließlich Overlay/Glass/Overlap ohne Bildreserve; Desktop stellt das Bild wieder her |
+| Hero-Vergleich | Sechs Formen; Streifen 3/6/12 px und 10-px-Spalten, binäres Schachbrett; variable Maße und rein dekorative Kontur prüfen |
+| Animation | Aufbau und Dauerbewegung getrennt; Reduced Motion liefert statische Enddarstellung; Hover/Fokus pausiert Dauerbewegung |
+| Mobile Bild-Ausblendung | Alle vier Styles einschließlich Overlay/Glass/Overlap ohne Bildreserve; Desktop stellt das Bild wieder her |
 
 ### § 12.2 Prüfung dieses Proposals
 
@@ -751,7 +770,7 @@ anschließend beauftragten Hero-Formen, Animationen und die allgemeine
 mobile Bild-Ausblendung. Build und betroffene Demos werden am neuen
 PR-Head geprüft; konkrete Ergebnisse stehen im PR.
 
-**[geändert] Freigegeben sind die Hero-Übergänge mit optionalen CSS-Animationen
+** Freigegeben sind die Hero-Übergänge mit optionalen CSS-Animationen
 und mobiler Bild-Ausblendung, die Flowline, Card-Header mit natürlicher
 Höhe und eine zusätzliche Privatleistungen-Seite.**
 Die automatische Headerkoordinierung entfällt. Die Konsolidierung von

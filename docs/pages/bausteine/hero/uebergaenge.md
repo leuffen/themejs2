@@ -9,7 +9,7 @@ layout_override:
 {: layout=".container" }
 
 Sechs Formen mit identischem Bild und Textaufbau. Darunter folgen drei
-optionale Animationen und ein Beispiel mit ausgeblendetem Bild auf
+Beispiele für Bildaufbau und Abstandsmotion und ein Beispiel mit ausgeblendetem Bild auf
 schmalen Ansichten. Die Auswahl erfolgt über die Hero-Modifier im Styler.
 
 Die Übergänge gelten auf Desktop. In Mobile und Tablet stehen Bild und
@@ -73,7 +73,7 @@ Eine S-förmige Kante mit weich auslaufendem Übergang.
 ## Raum für klare Inhalte
 {: layout="3" .kicker-line data-kicker="Schräge Streifen" }
 
-Zwei dünne Streifen und ein breiterer Streifen lösen die Fläche zum Bild hin auf.
+Drei deckende Streifen mit 3, 6 und 12 Pixeln Breite und jeweils 10 Pixeln Abstand.
 
 ---
 {: layout="2;ntl-hero.with-stripes.is-vertical.is-compact" }
@@ -87,7 +87,7 @@ Zwei dünne Streifen und ein breiterer Streifen lösen die Fläche zum Bild hin 
 ## Raum für klare Inhalte
 {: layout="3" .kicker-line data-kicker="Senkrechte Streifen" }
 
-Dieselbe Abstufung mit geraden, senkrechten Streifen.
+Dieselben festen Breiten und Abstände mit senkrechten Streifen.
 
 ---
 {: layout="2;ntl-hero.with-tiles.is-compact" }
@@ -99,9 +99,9 @@ Dieselbe Abstufung mit geraden, senkrechten Streifen.
 {: layout="2.5;.hero-box" }
 
 ## Raum für klare Inhalte
-{: layout="3" .kicker-line data-kicker="Kacheln" }
+{: layout="3" .kicker-line data-kicker="Schachbrett" }
 
-Unterschiedlich große Kacheln werden zum Bild hin transparenter.
+Deckende Fläche und sichtbares Bild wechseln sich ab: 12, 24 und 48 Pixel breite Felder.
 
 ---
 {: layout="2;ntl-hero.with-stripes.with-reveal.is-compact" }
@@ -127,12 +127,12 @@ Das Bild wird einmalig aufgebaut; danach bleibt dieser Hero ruhig.
 {: layout="2.5;.hero-box" }
 
 ## Raum für klare Inhalte
-{: layout="3" .kicker-line data-kicker="Streifen mit dezenter Bewegung" }
+{: layout="3" .kicker-line data-kicker="Streifen mit Abstandsmotion" }
 
-Nach dem Aufbau bewegen sich die Streifen nur wenige Pixel.
+Nach dem Aufbau schwanken die Abstände zwischen 6 und 16 Pixeln. Die Bandbreiten bleiben fest.
 
 ---
-{: layout="2;ntl-hero.with-tiles.with-reveal.with-motion.is-compact" }
+{: layout="2;ntl-hero.with-tiles.with-reveal.is-compact" }
 
 ![Blauer Farbverlauf als Hintergrund für den Formenvergleich](https://cdn.leuffen.de//leu-stock/v2/103/51-23_gfedcba/AdobeStock_615106897.webp)
 {: slot="bg" }
@@ -141,9 +141,9 @@ Nach dem Aufbau bewegen sich die Streifen nur wenige Pixel.
 {: layout="2.5;.hero-box" }
 
 ## Raum für klare Inhalte
-{: layout="3" .kicker-line data-kicker="Kacheln mit dezenter Bewegung" }
+{: layout="3" .kicker-line data-kicker="Schachbrett mit Bildaufbau" }
 
-Kachelgruppen verändern langsam ihre Deckkraft und Position.
+Das Bild wird einmalig aufgebaut. Das klare Schachbrett bleibt dabei unverändert.
 
 ---
 {: layout="2;ntl-hero.with-curve.is-image-hidden-mobile.is-compact" }

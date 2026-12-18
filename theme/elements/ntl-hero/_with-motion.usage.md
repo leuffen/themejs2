@@ -1,26 +1,22 @@
 ---
-description: Langsame, optionale Bewegung von Hero-Streifen und Kacheln.
+description: Verändert langsam die Abstände der Hero-Streifen.
 ---
 
-# Dezente Randbewegung
+# Abstandsmotion
 
-`with-motion` ergänzt ausschließlich `with-stripes` oder `with-tiles`
-im Default-Hero mit direkter `.hero-box` und Hintergrundbild.
-Im vollständigen [Hero-Beispiel](_with-curve.usage.md) die Layout-Zeile ersetzen:
+`with-motion` ergänzt ausschließlich `with-stripes`. In einem
+16-Sekunden-Zyklus pendeln die Abstände zwischen 0,6× und 1,6× des
+Grundabstands: bei `--hero-stripe-gap: 10px` also zwischen **6 und 16 px**.
 
 ```markdown
-{: layout="2;ntl-hero.with-tiles.with-reveal.with-motion.is-compact" }
+{: layout="2;ntl-hero.with-stripes.with-motion.is-compact" }
 ```
 
-Ein Zyklus dauert 16 Sekunden. Streifen verschieben sich höchstens um
-vier CSS-Pixel. Kacheln driften vertikal um wenige Pixel; drei versetzte
-Gruppen verändern ihre Deckkraft langsam zwischen 75 und 100 Prozent
-ihrer jeweiligen statischen Deckkraft.
+Bandbreiten, Deckkraft und Textfläche bleiben unverändert. Der Hero
+reserviert den größten benötigten Rand von Anfang an; der Text bewegt
+sich nicht mit. Die Bewegung gilt nur auf Desktop und bei
+`prefers-reduced-motion: no-preference`.
 
-Die deckende Textfläche, Überschrift, Buttons und das Bild selbst bleiben
-ruhig. Hover und Fokus innerhalb des Hero pausieren die Randbewegung.
-Der einmalige [Bildaufbau](_with-reveal.usage.md) ist davon unabhängig.
-
-Mobile/Tablet und `prefers-reduced-motion: reduce` bleiben statisch.
-Typisierte interne CSS-Properties ermöglichen kontinuierliche Übergänge;
-diese Implementierungswerte sind keine Styler-Regler.
+Hover oder Fokus innerhalb des Hero pausiert die Abstandsmotion.
+Ein optionaler `with-reveal`-Aufbau läuft davon unabhängig zu Ende.
+Kacheln und Kurven erhalten durch `with-motion` keine Animation.

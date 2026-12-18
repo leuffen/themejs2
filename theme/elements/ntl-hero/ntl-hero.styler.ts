@@ -22,9 +22,18 @@ const discover: DiscoverElement = element => {
     ...(element.matches(".with-stripes") ? ["is-vertical"] : []),
     ...(element.matches(":is(.with-curve, .with-stripes, .with-tiles):not(.with-box-overlay)")
       ? ["with-reveal"] : []),
-    ...(element.matches(":is(.with-stripes, .with-tiles):not(.with-box-overlay)")
+    ...(element.matches(".with-stripes:not(.with-tiles, .with-box-overlay)")
       ? ["with-motion"] : []),
   ] : [];
+
+  const geometry: `--${string}`[] = [];
+  if (box && background && element.matches('[mode="desktop"]:not(.with-box-overlay)')) {
+    if (element.matches(".with-stripes:not(.with-tiles)")) {
+      geometry.push("--hero-stripe-width", "--hero-stripe-gap");
+      if (!element.classList.contains("is-vertical")) geometry.push("--hero-stripe-slant");
+    }
+    if (element.classList.contains("with-tiles")) geometry.push("--hero-tile-size");
+  }
 
   return {
     label: "ntl-hero",
@@ -34,13 +43,13 @@ const discover: DiscoverElement = element => {
       ["with-curve", "with-stripes", "with-tiles", "with-box-overlay"],
       ["is-concave", "is-wave", "with-stripes", "with-tiles", "with-box-overlay"],
       ["is-vertical", "with-curve", "with-tiles", "with-box-overlay"],
-      ["with-motion", "with-curve", "with-box-overlay"],
+      ["with-motion", "with-curve", "with-tiles", "with-box-overlay"],
       ["with-reveal", "with-box-overlay"],
     ],
     styles: {
       "style-default": {
         modifiers: [...transitionModifiers, ...imageModifiers],
-        variables: sizing,
+        variables: [...sizing, ...geometry],
       },
       "style-image-text": {
         modifiers: ["with-glass", "is-overlapping", "is-compact", ...imageModifiers],

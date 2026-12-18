@@ -21,13 +21,12 @@ permissions:
   id-token: write
 
 jobs:
-  deploy:
-    name: Build and deploy pull request site
+  build:
+    name: Build and verify pull request site
     if: github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+    outputs:
+      pages_artifact_name: github-pages-${{ github.run_attempt }}
 
     steps:
       # Checkt exakt den aktuellen Head-Commit des internen Pull Requests aus.
@@ -313,7 +312,7 @@ jobs:
                 const hiddenPseudo = style => style.content === "none" || style.display === "none";
                 const expected = ["with-curve", "with-curve is-concave", "with-curve is-wave", "with-stripes",
                   "with-stripes is-vertical", "with-tiles", "with-stripes with-reveal",
-                  "with-stripes is-vertical with-reveal with-motion", "with-tiles with-reveal with-motion",
+                  "with-stripes is-vertical with-reveal with-motion", "with-tiles with-reveal",
                   "with-curve is-image-hidden-mobile"];
                 demos.forEach((h, i) => {
                   const label = "Hero " + (i + 1), panel = h.querySelector(":scope > .hero-box"), image = h.querySelector(':scope > [slot="bg"]');
@@ -322,17 +321,36 @@ jobs:
                   check(expected[i].split(" ").every(c => h.classList.contains(c)), label + " expected variant");
                   const reveal = desktop && !reduced && h.classList.contains("with-reveal");
                   const motion = desktop && !reduced && h.classList.contains("with-motion");
-                  check(names(pseudo).length === Number(reveal) + Number(motion), label + " pseudo animations");
+                  check(names(pseudo).length === Number(reveal && h.classList.contains("with-stripes")) + Number(motion), label + " pseudo animations");
                   check(names(imageStyle).length === Number(reveal), label + " image reveal");
                   if (motion) check(pseudo.animationIterationCount.split(",").some(v => v.trim() === "infinite"), label + " continuous motion");
                   if (desktop) {
                     const left = parseFloat(pseudo.left), size = parseFloat(pseudo.width), mask = pseudo.maskImage || pseudo.webkitMaskImage;
-                    check(!hiddenPseudo(pseudo) && near(left, 0) && near(size, p.width * 1.25) &&
-                      near(size * .8, p.width) && p.left + left + size <= b.right + 1 &&
-                      p.width < b.width && near(p.left, b.left) && p.top < b.bottom, label + " 125% decoration geometry");
-                    const outerCurve = h.matches(".with-curve:not(.is-concave, .is-wave)");
-                    check(outerCurve ? parseFloat(pseudo.borderEndEndRadius) > 0 :
-                      mask && mask !== "none" && CSS.supports("mask-image", mask), label + " valid contour");
+                    const stripes = h.classList.contains("with-stripes"), tiles = h.classList.contains("with-tiles");
+                    const edge = tiles ? 7 * parseFloat(getComputedStyle(h).getPropertyValue("--hero-tile-size")) : 0;
+                    const shift = pseudo.transform === "none" ? 0 : new DOMMatrixReadOnly(pseudo.transform).m41;
+                    check(!hiddenPseudo(pseudo) && near(left, stripes ? p.width : 0) &&
+                      (stripes || near(size, tiles ? p.width + edge : p.width * 1.25)) &&
+                      p.left + left + size + shift <= b.right + 1 &&
+                      p.width < b.width && near(p.left, b.left) && p.top < b.bottom, label + " decoration containment");
+                    if (stripes) {
+                      check(CSS.supports("clip-path", pseudo.clipPath) && pseudo.clipPath.startsWith("polygon("), label + " valid stripe contour");
+                      const x = pseudo.clipPath.replace(/^polygon\((?:nonzero,\s*)?|\)$/g, "").split(",").map(point => parseFloat(point.trim()));
+                      const gap = x[5] - x[1];
+                      check(near(x[1] - x[0], 3) && near(x[6] - x[5], 6) && near(x[11] - x[10], 12),
+                        label + " fixed 3/6/12px bands");
+                      check(near(x[10] - x[6], gap) && (motion ? gap >= 5.99 && gap <= 16.01 : near(gap, 10)),
+                        label + " open equal gaps");
+                      check(pseudo.opacity === "1" && mask === "none", label + " opaque bands");
+                    } else {
+                      const outerCurve = h.matches(".with-curve:not(.is-concave, .is-wave)");
+                      check(outerCurve ? parseFloat(pseudo.borderEndEndRadius) > 0 :
+                        mask && mask !== "none" && CSS.supports("mask-image", mask), label + " valid contour");
+                      if (tiles) {
+                        check(pseudo.maskSize.endsWith("12px 100%, 24px 100%, 48px 100%") &&
+                          !/rgba\([^)]*, 0\.[1-9]/.test(mask), label + " disjoint binary checkerboard");
+                      }
+                    }
                     check(getComputedStyle(panel).clipPath === "none" && getComputedStyle(panel).maskImage === "none", label + " text unmasked");
                   } else {
                     check(hiddenPseudo(pseudo) && near(p.width, content.width), label + " mobile decoration/width");
@@ -372,6 +390,39 @@ jobs:
               console.log(JSON.stringify(result));
               failures.push(...result.errors.map(e => width + (reduced ? " reduced" : "") + (osman ? " Osman" : "") + ": " + e));
             }
+            // Öffentliche Geometrie-Werte und echte Animationsphasen auf dem fertigen CSS prüfen.
+            const geometryOptions = await page.evaluate(async () => {
+              const errors = [], heroes = [...document.querySelectorAll("main#main ntl-hero")];
+              const stripe = heroes[3], tile = heroes[5], moving = heroes[7];
+              const read = h => getComputedStyle(h.querySelector(":scope > .hero-box"), "::before");
+              const points = s => s.clipPath.replace(/^polygon\((?:nonzero,\s*)?|\)$/g, "").split(",").map(p => parseFloat(p.trim()));
+              const frame = () => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+              const near = (a, b) => Math.abs(a - b) <= .1;
+              stripe.style.setProperty("--hero-stripe-width", "4px");
+              stripe.style.setProperty("--hero-stripe-gap", "14px");
+              stripe.style.setProperty("--hero-stripe-slant", "32px");
+              tile.style.setProperty("--hero-tile-size", "18px");
+              await frame();
+              const x = points(read(stripe));
+              if (![near(x[1] - x[0], 4), near(x[6] - x[5], 8), near(x[11] - x[10], 16),
+                near(x[5] - x[1], 14), near(x[0] - x[3], 32)].every(Boolean)) errors.push("Custom stripe dimensions");
+              if (!read(tile).maskSize.endsWith("18px 100%, 36px 100%, 72px 100%")) errors.push("Custom tile size");
+              const animation = document.getAnimations().find(a => a.animationName === "tjs-hero-stripe-gap");
+              if (!animation) errors.push("Stripe gap animation missing");
+              else {
+                animation.pause();
+                for (const [time, gap] of [[4000, 6], [12000, 16]]) {
+                  animation.currentTime = time;
+                  await frame();
+                  const p = points(read(moving));
+                  if (!near(p[5] - p[1], gap) || !near(p[1] - p[0], 3) ||
+                      !near(p[6] - p[5], 6) || !near(p[11] - p[10], 12)) errors.push("Gap motion phase " + time);
+                }
+              }
+              return { page: "hero/uebergaenge", customProperties: true, gapMotion: "6–16px", errors };
+            });
+            console.log(JSON.stringify(geometryOptions));
+            failures.push(...geometryOptions.errors);
             if (failures.length) throw new Error(failures.join("\n"));
           } finally {
             await browser?.close();
@@ -383,9 +434,22 @@ jobs:
       - name: Upload GitHub Pages artifact
         uses: actions/upload-pages-artifact@v5
         with:
+          name: github-pages-${{ github.run_attempt }}
           path: ./_site
 
+  # Getrennter Job vermeidet den unmittelbaren Artifact-Lookup nach dem Upload.
+  # Der Build-Output erhält bei einem reinen Deploy-Rerun den ursprünglichen Namen.
+  deploy:
+    name: Deploy pull request site
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       # Veröffentlicht den aktuellen Pull-Request-Stand auf der konfigurierten Pages-URL.
       - name: Deploy pull request site
         id: deployment
         uses: actions/deploy-pages@v5
+        with:
+          artifact_name: ${{ needs.build.outputs.pages_artifact_name }}

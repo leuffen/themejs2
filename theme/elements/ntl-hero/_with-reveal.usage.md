@@ -1,31 +1,26 @@
 ---
-description: Einmaliger, dezenter Bildaufbau im Hero mit Bildübergang.
+description: Baut das Hero-Bild einmalig mit CSS auf.
 ---
 
-# Bildaufbau
+# Einmaliger Bildaufbau
 
 `with-reveal` ergänzt `with-curve`, `with-stripes` oder `with-tiles`
-im Default-Hero mit direkter `.hero-box` und Bild im Slot `bg`.
-Im vollständigen [Hero-Beispiel](_with-curve.usage.md) die Layout-Zeile ersetzen:
+im Default-Hero mit direkter `.hero-box` und `bg`. Das Bild wird auf
+Desktop in etwa 0,9 Sekunden von rechts aufgedeckt. Bei Streifen gleiten
+zusätzlich die deckenden Bänder in ihre Endposition. Kurve, Kachelraster
+und Text bleiben dabei fest.
 
 ```markdown
 {: layout="2;ntl-hero.with-stripes.with-reveal.is-compact" }
 ```
 
-Das Bild wird am Desktop in 0,9 Sekunden von rechts freigegeben.
-Streifen gleiten aus einem kleinen rechten Versatz an ihre Position;
-Kachelgruppen erscheinen zeitversetzt. Text und Buttons stehen von Beginn an.
-Die Dekoration verändert keine Layoutmaße.
+Native CSS-Trigger starten die Animation beim ersten Eintritt in den
+sichtbaren Bereich, sofern alle benötigten Properties unterstützt werden.
+Der Fallback startet beim Rendern. Die Animation läuft einmal je
+Animationsinstanz; erneutes Aktivieren des Modifiers oder ein Wechsel
+von Mobile zurück zu Desktop kann sie erneut starten. Es gibt keinen
+JavaScript-Controller und keinen dauerhaften „bereits gezeigt“-Speicher.
 
-Bei nativen CSS-Timeline-Triggern beginnt der Aufbau beim ersten
-Viewport-Eintritt; sonst beim Rendern beziehungsweise Anwenden des Styles.
-Die Animation läuft einmal pro Animationsinstanz. Erneutes Rendern,
-`display: none` mit anschließendem Show oder Mobile → Desktop können
-eine neue Instanz starten; es gibt keine gespeicherte Abspielhistorie.
-
-Mobile/Tablet und `prefers-reduced-motion: reduce` zeigen unmittelbar
-den fertigen statischen Zustand. Ein Bildlade- oder Scroll-Controller wird
-nicht hinzugefügt. Ohne Motion bleibt der Hero nach dem Aufbau vollständig ruhig.
-
-Optional [`with-motion`](_with-motion.usage.md) für Streifen oder Kacheln
-ergänzen. Aufbau und langsame Randbewegung steuern getrennte CSS-Werte.
+Mobile/Tablet und `prefers-reduced-motion: reduce` zeigen die statische,
+vollständig sichtbare Darstellung. Optional lässt sich bei Streifen
+`with-motion` für die unabhängige Abstandsmotion ergänzen.

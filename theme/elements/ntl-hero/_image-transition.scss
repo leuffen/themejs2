@@ -48,14 +48,14 @@
         backdrop-filter: none;
       }
 
-      // Die ersten 80 % dieser Fläche decken die gesamte Textbox ab.
+      // Die Form bestimmt die Randbreite; die Textfläche bleibt unabhängig davon sichtbar.
       > .hero-box::before {
         content: "";
         position: absolute;
         z-index: -1;
         inset-block: 0;
         inset-inline-start: 0;
-        inline-size: 125%;
+        inline-size: var(--_hero-decoration-width, 125%);
         background: var(--hero-box-background, var(--hero-panel-surface));
         mask-mode: alpha;
         mask-repeat: no-repeat;

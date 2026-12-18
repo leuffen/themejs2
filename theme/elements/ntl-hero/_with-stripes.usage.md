@@ -1,25 +1,42 @@
 ---
-description: Drei auslaufende Streifen zwischen Hero-Textfläche und Bild.
+description: Drei deckende Hero-Streifen mit festen Breiten und einstellbarer Neigung.
 ---
 
 # Streifen
 
-`with-stripes` zeigt zwei schmale Bänder und einen breiteren Fade.
-Deckkraft und Belegungsdichte nehmen zum Bild hin ab. Standard ist eine
-Schräge; [`is-vertical`](_is-vertical.usage.md) richtet die Bänder senkrecht aus.
+`with-stripes` zeichnet drei deckende Bänder mit **3, 6 und 12 px**
+horizontaler Breite. Zwischen den Bändern liegen **10 px** vollständig
+sichtbares Bild; ein gleich großer erster Spalt trennt sie von der Textfläche.
+Es gibt keine Teildeckkraft oder ausgeblendete Streifenenden.
 
-Im vollständigen [Kurven-Hero-Beispiel](_with-curve.usage.md) nur die
-Layout-Zeile ersetzen; Bild, direkte `.hero-box` und Text bleiben gleich:
+Im vollständigen [Hero-Beispiel](_with-curve.usage.md) nur die Layout-Zeile
+ersetzen; Bild, direkte `.hero-box` und Text bleiben gleich:
 
 ```markdown
-{: layout="2;ntl-hero.with-stripes.is-compact" }
+{: layout="2;ntl-hero.with-stripes.is-compact"
+   section-style="--hero-stripe-width: 3px; --hero-stripe-gap: 10px; --hero-stripe-slant: 64px;" }
 ```
 
-Der Abschluss gilt für Desktop mit Hintergrundbild. Mobile/Tablet stapeln
-Bild und Box ohne seitliche Dekoration; ohne Bild entfällt der Abschluss.
-Farben und Abstände folgen denselben Hero-Box-Properties und Profilen.
+| Property am Hero | Default | Wirkung |
+| --- | --- | --- |
+| `--hero-stripe-width` | `3px` | Grundbreite; die weiteren Bänder sind 2× und 4× so breit. |
+| `--hero-stripe-gap` | `10px` | Zwischenräume und erster Spalt zur Textfläche. |
+| `--hero-stripe-slant` | `64px` | Horizontaler Versatz der oberen gegenüber der unteren Bandkante; 0–160 px. |
 
-`with-stripes` ist alternativ zu `with-curve`, `with-tiles` und
-`with-box-overlay`. Optional kombinierbar mit
-[`with-reveal`](_with-reveal.usage.md), [`with-motion`](_with-motion.usage.md)
-und [`is-image-hidden-mobile`](_is-image-hidden-mobile.usage.md).
+Die Neigung wird als seitlicher Versatz über die gesamte Hero-Höhe
+eingestellt, nicht als Winkel. Dadurch wächst der seitliche Platzbedarf
+bei längeren Texten nicht unkontrolliert. Breite und Abstand verwenden
+positive CSS-Längen und sind mindestens 1 px groß.
+[`is-vertical`](_is-vertical.usage.md) setzt den Versatz auf null.
+
+[`with-motion`](_with-motion.usage.md) verändert nur die Abstände:
+0,6× bis 1,6×, bei 10 px also 6–16 px. Die Textfläche bleibt fest;
+Bandbreiten und Deckkraft ändern sich nicht.
+[`with-reveal`](_with-reveal.usage.md) ergänzt den einmaligen Bildaufbau
+und ein kurzes Einschieben der Bänder.
+
+Der Abschluss gilt für Desktop mit Hintergrundbild. Mobile/Tablet stapeln
+Bild und Box; optional blendet
+[`is-image-hidden-mobile`](_is-image-hidden-mobile.usage.md) das Bild aus.
+Die Fläche folgt den Hero-Box-Tokens. `with-stripes` ist alternativ zu
+`with-curve`, `with-tiles` und `with-box-overlay`.

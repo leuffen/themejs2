@@ -44,11 +44,14 @@ Für einen dekorativen Bildübergang den Default-Hero mit direkter
 | Weiche S-Kurve | `with-curve is-wave` |
 | Schräge Streifen | `with-stripes` |
 | Senkrechte Streifen | `with-stripes is-vertical` |
-| Auslaufende Kacheln | `with-tiles` |
+| Schachbrett | `with-tiles` |
 
 [Markdown-Grundkomposition](../../../theme/elements/ntl-hero/_with-curve.usage.md).
-Optional `with-reveal` für den einmaligen Aufbau; bei Streifen/Kacheln
-zusätzlich `with-motion` für langsame Bewegung. Die Effekte gelten nur
+Optional `with-reveal` für den einmaligen Aufbau; bei Streifen
+zusätzlich `with-motion` für langsam wechselnde Abstände. Die Streifenbreite, ihr
+Abstand und die Neigung sind über `--hero-stripe-width`,
+`--hero-stripe-gap` und `--hero-stripe-slant` einstellbar. Das
+Schachbrett verwendet `--hero-tile-size`. Die Effekte gelten nur
 auf Desktop und entfallen bei reduzierter Bewegung.
 
 Mobile/Tablet stapeln normalerweise Bild und Text. Mit

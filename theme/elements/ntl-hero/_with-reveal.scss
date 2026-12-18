@@ -1,13 +1,6 @@
 // Ein einmaliger Bildaufbau verwendet ausschließlich die dekorativen Ebenen.
 @mixin with-reveal() {
   @at-root {
-    // Typisierte interne Werte ermöglichen kontinuierliche Masken-Interpolation.
-    @property --_tjs-hero-reveal {
-      syntax: "<number>";
-      inherits: false;
-      initial-value: 1;
-    }
-
     @property --_tjs-hero-reveal-offset {
       syntax: "<length>";
       inherits: false;
@@ -16,11 +9,9 @@
 
     @keyframes tjs-hero-edge-enter {
       from {
-        --_tjs-hero-reveal: 0;
         --_tjs-hero-reveal-offset: min(24px, var(--nt-space-6));
       }
       to {
-        --_tjs-hero-reveal: 1;
         --_tjs-hero-reveal-offset: 0px;
       }
     }
@@ -35,7 +26,7 @@
   @media (prefers-reduced-motion: no-preference) {
     ntl-hero.style-default.with-reveal:is(.with-curve, .with-stripes, .with-tiles):not(.with-box-overlay) {
       &[mode="desktop"]:has(> [slot="bg"]):has(> .hero-box) {
-        > .hero-box::before {
+        &.with-stripes > .hero-box::before {
           --_hero-reveal-animation: tjs-hero-edge-enter .9s ease-out both;
         }
 
@@ -50,7 +41,7 @@
           timeline-trigger: --tjs-hero-show view();
           trigger-scope: --tjs-hero-show;
 
-          > .hero-box::before {
+          &.with-stripes > .hero-box::before {
             animation-trigger: --tjs-hero-show play-once none, none;
           }
 

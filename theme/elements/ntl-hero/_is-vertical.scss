@@ -1,8 +1,6 @@
-// Die vorhandenen Streifen behalten ihre Breite und Deckkraft ohne diagonalen Versatz.
+// Senkrechte Bänder behalten dieselben Breiten und Abstände.
 @mixin is-vertical() {
   ntl-hero.style-default.with-stripes.is-vertical:not(.with-tiles, .with-box-overlay) {
-    --_hero-stripe-direction: to right;
-    --_hero-stripe-height: 100%;
-    --_hero-stripe-factor: 2;
+    --_hero-stripe-slant: 0px;
   }
 }

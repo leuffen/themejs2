@@ -19,7 +19,7 @@ Styles/Modifier. Usage-Vertrag vor Upstream-Beispiel; Paketstand prüfen.
 
 | Style | Modifier/Content-Klassen |
 | --- | --- |
-| Hero default | Direkte `.hero-box` und `bg`; Eine Familie aus `with-curve`, `with-stripes`, `with-tiles`, `with-box-overlay`; Kurve mit `is-concave`/`is-wave`, Streifen mit `is-vertical`; optional `is-compact`, `with-reveal`, bei Streifen/Kacheln `with-motion` |
+| Hero default | Direkte `.hero-box` und `bg`; Eine Familie aus `with-curve`, `with-stripes`, `with-tiles`, `with-box-overlay`; Kurve mit `is-concave`/`is-wave`, Streifen mit `is-vertical`; optional `is-compact`, `with-reveal`, bei Streifen `with-motion`; `--hero-stripe-width/gap/slant`, `--hero-tile-size` |
 | Alle Hero-Styles | `is-image-hidden-mobile` blendet den `bg`-Slot in Mobile/Tablet ohne reservierten Bildbereich aus |
 | Hero image-text | `.box`, `with-glass`, `is-overlapping`, `is-compact` |
 | Hero campaign | `.hero-copy`, `.trust-list`, `.hero-form` |

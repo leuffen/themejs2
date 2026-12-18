@@ -1,61 +1,27 @@
-// Langsame Phasen bewegen ausschließlich die Streifen beziehungsweise Kacheln am Bildrand.
+// Nur die Abstände der Streifen bewegen sich; Bandbreiten und Deckkraft bleiben fest.
 @mixin with-motion() {
   @at-root {
-    @property --_tjs-hero-drift {
-      syntax: "<length>";
-      inherits: false;
-      initial-value: 0px;
-    }
-
-    @property --_tjs-hero-tile-a {
+    @property --_tjs-hero-stripe-gap-factor {
       syntax: "<number>";
       inherits: false;
       initial-value: 1;
     }
 
-    @property --_tjs-hero-tile-b {
-      syntax: "<number>";
-      inherits: false;
-      initial-value: 1;
-    }
-
-    @property --_tjs-hero-tile-c {
-      syntax: "<number>";
-      inherits: false;
-      initial-value: 1;
-    }
-
-    // Der Versatz bleibt auch mit vergrößerten Spacing-Tokens auf vier Pixel begrenzt.
-    @keyframes tjs-hero-edge-motion {
-      0%, 100% {
-        --_tjs-hero-drift: 0px;
-        --_tjs-hero-tile-a: 1;
-        --_tjs-hero-tile-b: 1;
-        --_tjs-hero-tile-c: 1;
-      }
-      33% {
-        --_tjs-hero-drift: min(4px, var(--nt-space-1));
-        --_tjs-hero-tile-a: .86;
-        --_tjs-hero-tile-b: .96;
-        --_tjs-hero-tile-c: .75;
-      }
-      66% {
-        --_tjs-hero-drift: min(2px, var(--nt-space-1));
-        --_tjs-hero-tile-a: .97;
-        --_tjs-hero-tile-b: .78;
-        --_tjs-hero-tile-c: .94;
-      }
+    @keyframes tjs-hero-stripe-gap {
+      0%, 100% { --_tjs-hero-stripe-gap-factor: 1; }
+      25% { --_tjs-hero-stripe-gap-factor: .6; }
+      75% { --_tjs-hero-stripe-gap-factor: 1.6; }
     }
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    ntl-hero.style-default.with-motion:is(.with-stripes, .with-tiles):not(.with-box-overlay) {
+    ntl-hero.style-default.with-motion.with-stripes:not(.with-tiles, .with-box-overlay) {
       &[mode="desktop"]:has(> [slot="bg"]):has(> .hero-box) {
         > .hero-box::before {
-          --_hero-motion-animation: tjs-hero-edge-motion 16s ease-in-out infinite;
+          --_hero-motion-animation: tjs-hero-stripe-gap 16s ease-in-out infinite;
         }
 
-        // Bei Interaktion ruht die Ambient-Bewegung; der einmalige Aufbau läuft zu Ende.
+        // Der einmalige Aufbau läuft bei Interaktion weiter; nur die Abstandsmotion pausiert.
         &:is(:hover, :focus-within) > .hero-box::before {
           animation-play-state: running, paused;
         }

@@ -1,25 +1,25 @@
 ---
-description: Gemeinsame Dekorationsfläche der Hero-Bildübergänge.
+description: Interne gemeinsame Basis der dekorativen Hero-Bildübergänge.
 ---
 
-# Gemeinsame Bildfläche
+# Gemeinsame Übergangsbasis
 
-Interner Sass-Baustein für `with-curve`, `with-stripes` und `with-tiles`;
-keine zusätzliche Autorenklasse. Der Hero-Entry bindet ihn einmal ein.
+Privates Mixin für den Default-Hero mit direkter `.hero-box` und `bg`.
+Es registriert keine zusätzliche Autorenklasse. Kurve, Streifen und
+Schachbrett verwenden dieselbe Textkomposition und die vorhandenen Tokens.
 
-Die direkte `.hero-box` bleibt ein unbeschnittener Inhaltskasten.
-Desktop malt dessen Fläche und rechten Abschluss gemeinsam auf `::before`.
-Die Dekoration ist 125 % der Boxbreite breit; ihre linken 80 % entsprechen
-der vollständigen Textbox. Masken betreffen ausschließlich die Dekoration.
-Masken-Schwarz bezeichnet Deckkraft, keine sichtbare Theme-Farbe.
+Kurven verwenden eine dekorative Fläche von 125 % der Boxbreite.
+Kacheln ergänzen einen aus `--hero-tile-size` berechneten Rand mit einer
+vollständig deckenden Textmaske. Bei Streifen bleibt die feste Boxfläche
+unmaskiert; das Pseudo rechts daneben zeichnet nur die drei Bänder.
 
-Mobile/Tablet und Heroes ohne Bild behalten den vorhandenen Stack.
-Der `with-box-overlay`-Modus verwendet seine eigene Komposition.
-Zwei feste Animationsplätze trennen optionalen Aufbau und Randbewegung.
+Masken und Clip-Pfade betreffen ausschließlich die Dekoration.
+Text, Links und Fokusrahmen bleiben frei. Die maximale Dekorationsbreite
+wird bei der Boxbreite berücksichtigt; die Abstandsmotion verändert die
+Textbreite nicht.
 
-Autorenverträge:
-[Kurven](_with-curve.usage.md), [Streifen](_with-stripes.usage.md),
-[Kacheln](_with-tiles.usage.md).
+Mobile/Tablet verwenden den vorhandenen Stack. Die allgemeine Option
+`is-image-hidden-mobile` kann den Bildbereich ausblenden.
 
 Explizite Übergänge bestimmen die Desktop-Kontur auch innerhalb eines
 Layoutprofils. Farben, Typografie und die übrigen Profileinstellungen

@@ -12,11 +12,11 @@ Wird von `theme/index.scss` geladen. Consumer verwenden ausschließlich
 - [with-curve](_with-curve.usage.md): nach außen gebogener Übergang
 - [is-concave](_is-concave.usage.md): nach innen gebogene Kurve
 - [is-wave](_is-wave.usage.md): weicher S-förmiger Übergang
-- [with-stripes](_with-stripes.usage.md): schräge, abgestufte Streifen
+- [with-stripes](_with-stripes.usage.md): schräge, deckende Streifen
 - [is-vertical](_is-vertical.usage.md): senkrechte Streifen
-- [with-tiles](_with-tiles.usage.md): unterschiedlich große, abgestufte Kacheln
+- [with-tiles](_with-tiles.usage.md): Schachbrett mit zunehmenden Feldbreiten
 - [with-reveal](_with-reveal.usage.md): einmaliger Bildaufbau
-- [with-motion](_with-motion.usage.md): dezente Bewegung von Streifen/Kacheln
+- [with-motion](_with-motion.usage.md): variable Abstände der Streifen
 - [is-image-hidden-mobile](_is-image-hidden-mobile.usage.md): Hintergrund in
   Mobile/Tablet ausblenden; mit allen vier Styles kombinierbar
 
