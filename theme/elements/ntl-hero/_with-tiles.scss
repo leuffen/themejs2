@@ -1,0 +1,54 @@
+// Jede getrennte Spalte verwendet quadratische Zellen ihrer jeweiligen Größe.
+@mixin with-tiles() {
+  ntl-hero.style-default.with-tiles:not(.with-box-overlay) {
+    --hero-tile-size: 12px;
+    --_hero-tile-size: max(1px, var(--hero-tile-size));
+
+    &[mode="desktop"]:has(> [slot="bg"]):has(> .hero-box) {
+      > .hero-box {
+        inline-size: min(
+          80%,
+          var(--hero-box-width, 50%),
+          calc(100% - 7 * var(--_hero-tile-size))
+        );
+      }
+
+      > .hero-box::before {
+        --_hero-tile-edge: calc(7 * var(--_hero-tile-size));
+        --_hero-decoration-width: calc(100% + var(--_hero-tile-edge));
+        --_hero-tile-checker-a: repeating-linear-gradient(
+          to bottom,
+          #000 0 var(--_hero-tile-size),
+          transparent var(--_hero-tile-size) calc(2 * var(--_hero-tile-size))
+        );
+        --_hero-tile-checker-b: repeating-linear-gradient(
+          to bottom,
+          transparent 0 calc(2 * var(--_hero-tile-size)),
+          #000 calc(2 * var(--_hero-tile-size)) calc(4 * var(--_hero-tile-size))
+        );
+        --_hero-tile-checker-c: repeating-linear-gradient(
+          to bottom,
+          #000 0 calc(4 * var(--_hero-tile-size)),
+          transparent calc(4 * var(--_hero-tile-size)) calc(8 * var(--_hero-tile-size))
+        );
+
+        border-radius: 0;
+        mask-image:
+          linear-gradient(#000, #000),
+          var(--_hero-tile-checker-a),
+          var(--_hero-tile-checker-b),
+          var(--_hero-tile-checker-c);
+        mask-size:
+          calc(100% - var(--_hero-tile-edge)) 100%,
+          var(--_hero-tile-size) 100%,
+          calc(2 * var(--_hero-tile-size)) 100%,
+          calc(4 * var(--_hero-tile-size)) 100%;
+        mask-position:
+          left top,
+          right calc(6 * var(--_hero-tile-size)) top 0,
+          right calc(4 * var(--_hero-tile-size)) top 0,
+          right top;
+      }
+    }
+  }
+}

@@ -1,0 +1,61 @@
+// Komponiert Marker, Titel und Kurztext im vorhandenen Header-Slot.
+@mixin header() {
+  &:has(> :is(nte-icon, .badge)[slot="header"]) {
+    &::part(header) {
+      display: grid;
+      grid-template-columns: max-content minmax(0, 1fr);
+      align-content: start;
+      align-items: start;
+      column-gap: var(--nt-space-4);
+      row-gap: var(--nt-space-2);
+    }
+
+    // Der Marker bleibt quadratisch und beansprucht ohne Kurztext nur eine Zeile.
+    > :is(nte-icon, .badge)[slot="header"] {
+      grid-column: 1;
+      grid-row: 1;
+      align-self: start;
+      margin: 0;
+      color: var(--nt-header);
+    }
+
+    > nte-icon[slot="header"] {
+      font-size: var(--nte-icon-size, clamp(var(--nt-space-6), 5vw, var(--nt-space-8)));
+    }
+
+    // Echte Zahlen und Kategorien verwenden dieselbe Geometrie wie ein Icon.
+    > .badge[slot="header"] {
+      display: grid;
+      place-items: center;
+      inline-size: clamp(var(--nt-space-6), 5vw, var(--nt-space-8));
+      block-size: clamp(var(--nt-space-6), 5vw, var(--nt-space-8));
+      padding: 0;
+      background: var(--nt-surface-muted);
+      font-size: var(--nt-fs-h3);
+      line-height: 1;
+    }
+
+    > :is(h1, h2, h3, h4, h5, h6)[slot="header"] {
+      grid-column: 2;
+      grid-row: 1;
+      min-inline-size: 0;
+      color: var(--nt-header);
+      font-size: var(--nt-fs-h3);
+      font-weight: var(--nt-font-weight-header);
+      line-height: var(--nt-line-height-header);
+      overflow-wrap: anywhere;
+    }
+
+    > p[slot="header"]:not(.badge) {
+      grid-column: 2;
+      min-inline-size: 0;
+      overflow-wrap: anywhere;
+    }
+
+    // Ein Badge-Absatz ist kein Kurztext; ohne Text bleibt kein zweiter Track.
+    &:has(> p[slot="header"]:not(.badge)) {
+      > :is(nte-icon, .badge)[slot="header"] { grid-row: 1 / span 2; }
+      > p[slot="header"]:not(.badge) { grid-row: 2; }
+    }
+  }
+}

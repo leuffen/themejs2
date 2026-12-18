@@ -31,6 +31,7 @@ Nextrap `style-default`. Alle Beispiele setzen das registrierte
 | `style-faq` | [Verwendung](_style-faq.usage.md) |
 | `style-feature` | [Verwendung](_style-feature.usage.md) |
 | `style-feature-grid` | [Verwendung](_style-feature-grid.usage.md) |
+| `style-flowline` | [Verwendung](_style-flowline.usage.md) |
 | `style-form` | [Verwendung](_style-form.usage.md) |
 | `style-hero` | [Verwendung](_style-hero.usage.md) |
 | `style-logo-cloud` | [Verwendung](_style-logo-cloud.usage.md) |

@@ -1,0 +1,49 @@
+@use "@nextrap/ntl-card-row" as card-row;
+
+// Die Card besitzt ihre Hervorhebung und den optionalen Sichtbarkeitsaufbau selbst.
+@mixin is-highlighted() {
+  @at-root {
+    @keyframes tjs-card-highlight-enter {
+      from {
+        transform: scale(1);
+        box-shadow: none;
+      }
+
+      to {
+        transform: scale(var(--_tjs-card-highlight-scale));
+        box-shadow: var(--_tjs-card-highlight-shadow);
+      }
+    }
+  }
+
+  nte-card.is-highlighted {
+    --_tjs-card-highlight-scale: 1.05;
+    --_tjs-card-highlight-shadow: 0 var(--nt-space-2) var(--nt-space-4)
+      color-mix(in srgb, var(--nt-dark) 15%, transparent);
+
+    @include card-row.is-highlighted(
+      $scale: var(--_tjs-card-highlight-scale),
+      $shadow: var(--_tjs-card-highlight-shadow),
+      $transition: none
+    );
+
+    position: relative;
+    border-radius: var(--border-radius, var(--nt-radius));
+  }
+
+  // Ohne native Trigger oder bei Reduced Motion gilt der statische Endzustand.
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (timeline-trigger: --tjs-card-highlight-show view() entry-crossing 100% exit-crossing 0%) and
+      (animation-trigger: --tjs-card-highlight-show play-once none) and
+      (trigger-scope: --tjs-card-highlight-show) {
+      // Mobile Horizontal-Reihen haben eine lokale Scrollfläche statt des Viewports.
+      nte-card.is-highlighted:not(ntl-card-row.with-horizontal-flow[mode="mobile"] > nte-card) {
+        timeline-trigger: --tjs-card-highlight-show view()
+          entry-crossing 100% exit-crossing 0%;
+        trigger-scope: --tjs-card-highlight-show;
+        animation: tjs-card-highlight-enter .45s ease-out both;
+        animation-trigger: --tjs-card-highlight-show play-once none;
+      }
+    }
+  }
+}

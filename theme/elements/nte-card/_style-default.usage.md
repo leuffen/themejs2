@@ -9,6 +9,10 @@ description: Stellt eine eigenständige Karte mit Bild, Header, Content und Foot
 verwendet einen Wrapper-Abstand und einen unabhängigen Regions-Gap aus den
 vorhandenen Nextrap-Tokens. Das Titelbild reicht bis an die Rahmenkanten.
 
+Ein [Marker-Header](_header.usage.md) verwendet denselben Header-Slot für
+Icon oder Zahlenbadge, Titel und optionalen Kurztext. Er braucht keine
+zusätzliche Style-Klasse und hält das Icon auch mobil links.
+
 Die vorhandenen Nextrap-Modifier `with-image-fullsize`,
 `with-image-overlay`, `with-image-bleed`, `with-header-bleed`,
 `with-content-bleed` und `with-footer-bleed` bleiben verfügbar.
@@ -28,6 +32,13 @@ Ein kurzer Überblick über das Ergebnis.
 [Weiterlesen](/einblicke.html)
 {: slot="footer" }
 ```
+
+## Vollständiger Bildhintergrund
+
+[`with-image-background`](_with-image-background.usage.md) legt Header,
+Content und Footer über das vorhandene Bild. Der Inhalt bestimmt die
+Höhe; Mobile behält diese Komposition. Die Privatleistungen-Demo zeigt
+die Variante an der Card „Unsere Diagnostik“.
 
 ## Bild-Overlay
 

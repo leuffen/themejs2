@@ -31,6 +31,13 @@
       "@nextrap/ntl-card-row": ["workspaces/nextrap-monorepo/nextrap-layout/ntl-card-row/index.ts"],
       "@nextrap/ntl-card-grid": ["workspaces/nextrap-monorepo/nextrap-layout/ntl-card-grid/index.ts"],
       "@nextrap/ntl-image-gallery": ["workspaces/nextrap-monorepo/nextrap-layout/ntl-image-gallery/index.ts"],
+      // Ein vorhandener Nextrap-Workspace liefert TS-Einstiege statt unveröffentlichter index.js-Dateien.
+      "@nextrap/*": [
+        "workspaces/nextrap-monorepo/nextrap-elements/*/index.ts",
+        "workspaces/nextrap-monorepo/nextrap-layout/*/index.ts",
+        "workspaces/nextrap-monorepo/nextrap-base/*/index.ts",
+        "workspaces/nextrap-monorepo/nextrap-styles/*/index.ts"
+      ],
       "@leuffen/themejs2": ["index.ts", "index.scss"],
       "@leuffen/announcements": ["workspaces/leuffen-monorepo/packages/announcements/index.ts"],
       "@leuffen/demo": ["workspaces/leuffen-monorepo/packages/demo/index.ts"]

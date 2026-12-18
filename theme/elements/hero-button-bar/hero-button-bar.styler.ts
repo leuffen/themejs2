@@ -1,17 +1,17 @@
 import type { DiscoverElement } from "@nextrap/nte-theme-switcher";
 
-// Andere Button-Gruppen auf der Seite bleiben außerhalb der Hero-Vorschau.
+// Die gleiche Button-Gruppe ist im Hero und in Inhaltskarten einstellbar.
 const discover: DiscoverElement = element => {
-  if (element.matches("ntl-hero .hero-button-bar")) {
+  if (element.matches(".hero-button-bar")) {
     return { label: ".hero-button-bar", modifiers: ["is-desktop"], variables: ["--nt-space-3"] };
   }
-  if (element.matches("ntl-hero .hero-button-bar > p > .btn")) {
+  if (element.matches(".hero-button-bar > p > .btn")) {
     return {
       label: ".btn",
       variables: ["--btn-bg", "--btn-txt", "--nt-btn-padding-y", "--nt-border-radius"],
     };
   }
-  if (element.matches("ntl-hero .hero-button-bar > p > .btn > nte-icon")) {
+  if (element.matches(".hero-button-bar > p > .btn > nte-icon")) {
     return { label: "nte-icon", variables: ["--nte-icon-size"] };
   }
   return undefined;

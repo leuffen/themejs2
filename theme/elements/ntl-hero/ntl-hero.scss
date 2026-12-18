@@ -3,6 +3,17 @@
 @use "style-image-text" as s-image-text;
 @use "style-editorial" as s-editorial;
 @use "style-campaign" as s-campaign;
+@use "image-transition" as image-transition;
+@use "with-curve" as with-curve;
+@use "is-concave" as is-concave;
+@use "is-wave" as is-wave;
+@use "with-stripes" as with-stripes;
+@use "is-vertical" as is-vertical;
+@use "with-tiles" as with-tiles;
+@use "with-reveal" as with-reveal;
+@use "with-motion" as with-motion;
+@use "is-image-hidden-mobile" as is-image-hidden-mobile;
+@use "with-background-fade" as with-background-fade;
 
 // Gibt alle dokumentierten Styles dieses Elements gemeinsam aus.
 @include s-default.style-default();
@@ -11,3 +22,14 @@
 @include s-campaign.style-campaign();
 
 @include meta.load-css("classes/hero-box");
+@include image-transition.image-transition();
+@include with-curve.with-curve();
+@include is-concave.is-concave();
+@include is-wave.is-wave();
+@include with-stripes.with-stripes();
+@include is-vertical.is-vertical();
+@include with-tiles.with-tiles();
+@include with-reveal.with-reveal();
+@include with-motion.with-motion();
+@include is-image-hidden-mobile.is-image-hidden-mobile();
+@include with-background-fade.with-background-fade();

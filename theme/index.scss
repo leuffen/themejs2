@@ -1,4 +1,5 @@
 @use "sass:meta";
+@use "elements/nte-card/modifiers" as card-modifiers;
 @use "@nextrap/style-base" as base;
 @use "@nextrap/style-reset" as reset;
 @use "@nextrap/style-elements" as elements;
@@ -59,7 +60,7 @@ $profile-scopes: ".variant-default, .variant-raven, .variant-dommer, .variant-os
     @layer reset, schemes, themes, website;
     @layer themes {
       @layer tokens, base, typography, elements, components, patterns, utilities,
-        variants, colors, fonts;
+        variants, colors, fonts, modifiers;
     }
   }
 
@@ -208,6 +209,11 @@ $profile-scopes: ".variant-default, .variant-raven, .variant-dommer, .variant-os
     @include font-classic.font-classic();
     @include font-heritage.font-heritage();
     @include font-modern.font-modern();
+  }
+
+  // Explizite Card-Zustände bleiben unabhängig von Layout- und Profilselektoren wirksam.
+  @layer themes.modifiers {
+    @include card-modifiers.modifiers();
   }
 
   // Optionale Website-Deklarationen behalten ihren dokumentierten Override-Layer.

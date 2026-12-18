@@ -17,8 +17,8 @@
         h1 { font-size: var(--nt-font-size-header, 2rem); }
       }
 
-      // Nur das Desktop-Overlay verlängert seine Fläche bis zur linken Bildkante.
-      &:not([mode="mobile"], [mode="tablet"]):has(> [slot="bg"]) {
+      // Explizite Übergänge behalten ihre eigene Desktop-Geometrie.
+      &:not([mode="mobile"], [mode="tablet"]):not(.with-curve, .with-stripes, .with-tiles):has(> [slot="bg"]) {
         --container-width: 100%;
         --hero-panel-start: 8vw;
         --hero-panel-width: min(45rem, 84%);

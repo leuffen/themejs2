@@ -6,11 +6,18 @@ const discover: DiscoverElement = element => {
   if (!hero?.matches("ntl-hero")) return undefined;
 
   if (element.matches(".hero-box")) {
+    const transition = hero.matches(".style-default:is(.with-curve, .with-stripes, .with-tiles):not(.with-box-overlay)");
+    const imageHidden = hero.matches('.is-image-hidden-mobile:is([mode="mobile"], [mode="tablet"])') &&
+      !!hero.querySelector(':scope > [slot="bg"]');
+    const transitionDesktop = transition && hero.matches('[mode="desktop"]') &&
+      !!hero.querySelector(':scope > [slot="bg"]');
     return {
       label: ".hero-box",
       variables: [
-        "--hero-box-background", "--hero-box-color", "--hero-box-border", "--hero-box-shadow",
-        "--hero-box-radius", "--hero-box-width", "--hero-box-padding",
+        "--hero-box-background", "--hero-box-color", "--hero-box-padding",
+        ...(!transitionDesktop
+          ? ["--hero-box-border", "--hero-box-shadow", "--hero-box-radius"] as const : []),
+        ...(!imageHidden && (!transition || transitionDesktop) ? ["--hero-box-width"] as const : []),
       ],
     };
   }

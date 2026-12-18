@@ -21,13 +21,12 @@ permissions:
   id-token: write
 
 jobs:
-  deploy:
-    name: Build and deploy pull request site
+  build:
+    name: Build and verify pull request site
     if: github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+    outputs:
+      pages_artifact_name: github-pages-${{ github.run_attempt }}
 
     steps:
       # Checkt exakt den aktuellen Head-Commit des internen Pull Requests aus.
@@ -61,13 +60,57 @@ jobs:
         if: github.head_ref == 'refactor/mobile-first-modifiers'
         run: npm pkg delete 'dependencies.@nextrap/style-flow' 'dependencies.@nextrap/nte-downloads' 'dependencies.@nextrap/ntl-columns' 'dependencies.@nextrap/ntl-image-gallery'
 
-      # Installiert die veröffentlichten Projektabhängigkeiten ohne lokale Workspace-Verknüpfungen.
+      # Die PR-Vorschau bezieht noch unveröffentlichte Basispakete als echte npm-Workspaces.
+      # Der genaue Quellstand bleibt reproduzierbar; installierte Pakete werden nicht überschrieben.
+      - name: Check out Nextrap workspaces for the hero and card preview
+        if: github.event.pull_request.head.ref == 'docs/hero-cards-privatleistungen'
+        uses: actions/checkout@v7
+        with:
+          repository: nextrap/nextrap-monorepo
+          ref: 9b1bbd695a0d033ab0eb114314f203fedb9659a9
+          path: workspaces/nextrap-monorepo
+          persist-credentials: false
+
+      # npm bindet vorhandene Workspaces ein und installiert die übrigen Abhängigkeiten aus der Registry.
       - name: Install dependencies
         run: |
           # Verhindert die Installation mit einer versehentlich zurückgesetzten npm-Version.
           node --version
           test "$(npm --version)" = "11.19.0" || { echo "::error::Pages benötigt npm 11.19.0 (edgesOut-Regressionsschutz)"; exit 1; }
-          npm update
+          if [ "$GITHUB_HEAD_REF" = "docs/hero-cards-privatleistungen" ]; then
+            # Der eingecheckte Lock enthält Links zu hier nicht vorhandenen Leuffen-/TrunkJS-Workspaces.
+            # Die PR-Vorschau löst nur tatsächlich eingecheckte Workspaces auf; kein Lock wird geschrieben.
+            node --input-type=module -e '
+              import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+              const path = "package.json";
+              const pkg = JSON.parse(readFileSync(path, "utf8"));
+              pkg.workspaces = pkg.workspaces.filter(entry => existsSync(entry.split("*")[0]));
+              const packages = new Map();
+              for (const group of ["nextrap-elements", "nextrap-layout", "nextrap-base", "nextrap-styles"]) {
+                const base = "workspaces/nextrap-monorepo/" + group;
+                for (const name of readdirSync(base)) {
+                  const directory = base + "/" + name;
+                  if (!existsSync(directory + "/package.json")) continue;
+                  const manifest = JSON.parse(readFileSync(directory + "/package.json", "utf8"));
+                  packages.set(manifest.name, directory);
+                }
+              }
+              // Explizite file-Specs erhalten die Workspace-Auswahl auch in npm-Peer-Gruppen.
+              // Es werden nur vorhandene Root-Abhängigkeiten für diesen Preview-Lauf umgeschrieben.
+              for (const field of ["dependencies", "devDependencies"]) {
+                for (const name of Object.keys(pkg[field] || {})) {
+                  if (!name.startsWith("@nextrap/")) continue;
+                  if (!packages.has(name)) throw new Error("Missing preview workspace: " + name);
+                  pkg[field][name] = "file:" + packages.get(name);
+                }
+              }
+              writeFileSync(path, JSON.stringify(pkg, null, 2) + "\n");
+            '
+            npm install --package-lock=false
+            npm ls @leuffen/announcements @nextrap/nte-dialog-component lit
+          else
+            npm update
+          fi
 
       # Experiment: Build gegen exakt den zugehörigen Nextrap-PR-Commit, nicht gegen npm.
       # Nach Veröffentlichung der neuen Flow-API entfernen und Paketversionen aktualisieren.
@@ -131,13 +174,714 @@ jobs:
           source: ./docs
           destination: ./_site
 
+      # Prüft den fertigen HTML-/CSS-/JS-Stand dieses PRs ohne Screenshot-Artefakte.
+      - name: Verify hero and card preview geometry
+        if: github.event.pull_request.head.ref == 'docs/hero-cards-privatleistungen'
+        timeout-minutes: 3
+        run: |
+          node --input-type=module <<'NODE'
+          import http from "node:http";
+          import { readFile, stat } from "node:fs/promises";
+          import { existsSync } from "node:fs";
+          import { resolve, extname, sep } from "node:path";
+          import puppeteer from "puppeteer-core";
+          
+          const root = resolve("_site"), failures = [];
+          const mime = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".svg": "image/svg+xml", ".woff2": "font/woff2", ".json": "application/json" };
+          const server = http.createServer(async (req, res) => {
+            try {
+              let file = resolve(root, "." + decodeURIComponent(new URL(req.url, "http://localhost").pathname));
+              if (file !== root && !file.startsWith(root + sep)) throw new Error("outside site");
+              if ((await stat(file)).isDirectory()) file += "/index.html";
+              res.setHeader("Content-Type", mime[extname(file)] || "application/octet-stream");
+              res.end(await readFile(file));
+            } catch { res.statusCode = 404; res.end("Not found"); }
+          });
+          await new Promise(r => server.listen(0, "127.0.0.1", r));
+          const origin = "http://127.0.0.1:" + server.address().port;
+          const executablePath = process.env.CHROME_BIN || ["/usr/bin/google-chrome", "/usr/bin/chromium", "/usr/bin/chromium-browser"].find(existsSync);
+          let browser;
+          try {
+            if (!executablePath) throw new Error("Runner Chrome not found");
+            browser = await puppeteer.launch({ executablePath, headless: true, args: ["--no-sandbox"], protocolTimeout: 30000 });
+            const page = await browser.newPage();
+            page.on("pageerror", e => failures.push("JS: " + e.message));
+            page.on("response", r => { if (r.url().startsWith(origin + "/assets/") && r.status() >= 400) failures.push(r.status() + " " + r.url()); });
+            await page.setViewport({ width: 1280, height: 1000, deviceScaleFactor: 1 });
+            await page.goto(origin + "/themes/medic/leistungen/privatleistungen.html", { waitUntil: "domcontentloaded" });
+            await page.waitForFunction(() => {
+              const s = document.querySelector("main#main"), cards = s?.querySelectorAll("ntl-card-row > nte-card");
+              return s?.querySelector("ntl-hero.with-curve > .hero-box h1") && s.querySelectorAll("ntl-2col.style-flowline").length === 3 &&
+                s.querySelectorAll("ntl-card-row").length === 3 && cards?.length === 8 && [...cards].every(c => c.shadowRoot?.querySelector('[part~="header"] slot')?.assignedElements().length);
+            });
+            const settle = async width => {
+              await page.setViewport({ width, height: 1000, deviceScaleFactor: 1 });
+              await page.waitForFunction(mode => [...document.querySelectorAll("main#main ntl-hero,main#main ntl-2col.style-flowline,main#main ntl-card-row")].every(e => e.getAttribute("mode") === mode), {}, width >= 1280 ? "desktop" : "mobile");
+              await page.evaluate(async () => { await document.fonts.ready; await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(() => requestAnimationFrame(r)))); });
+            };
+            const inspectHeroFades = () => page.evaluate(() => {
+              const errors = [], near = (a, b) => Math.abs(a - b) <= 1;
+              const rect = e => e.getBoundingClientRect();
+              const part = (h, name) => h.shadowRoot.querySelector('[part~="' + name + '"]');
+              const check = (ok, label) => { if (!ok) errors.push(label); };
+              const lengthPx = (value, basis) => {
+                const input = value.trim(), expression = input.startsWith("calc(") ? input.slice(5, -1) : input;
+                if (expression === "0") return 0;
+                const pattern = /([+-]?\s*(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?)\s*(px|%)/g;
+                const terms = [...expression.matchAll(pattern)];
+                if (!terms.length || expression.replace(pattern, "").trim()) return NaN;
+                return terms.reduce((sum, term) => sum + Number(term[1].replace(/\s/g, "")) *
+                  (term[2] === "%" ? basis / 100 : 1), 0);
+              };
+              for (const h of document.querySelectorAll("main#main ntl-hero.with-background-fade")) {
+                const label = "Fade " + (h.querySelector(".kicker-line")?.getAttribute("data-kicker") || h.tagName);
+                const root = part(h, "root"), background = part(h, "background");
+                const panel = h.querySelector(":scope > .hero-box"), next = h.nextElementSibling;
+                const r = rect(root), b = rect(background), p = rect(panel);
+                const style = getComputedStyle(root), bgStyle = getComputedStyle(background);
+                const contour = getComputedStyle(panel, "::before");
+                check(bgStyle.maskImage === "none", label + ": no second background mask");
+                if (h.getAttribute("mode") !== "desktop") {
+                  check(style.maskImage === "none" && (contour.content === "none" || contour.display === "none") &&
+                    b.bottom <= p.top + 1, label + ": normal mobile stack");
+                  continue;
+                }
+                check(b.bottom > r.bottom && near(b.top, r.top) && near(rect(h).bottom, r.bottom),
+                  label + ": background extension outside content flow");
+                check(near(p.top + parseFloat(contour.top), b.top) &&
+                  near(p.top + parseFloat(contour.top) + parseFloat(contour.height), b.bottom),
+                  label + ": contour reaches background bottom");
+                check(style.maskClip === "no-clip" && ["repeat-x", "repeat no-repeat"].includes(style.maskRepeat) &&
+                  style.maskMode === "alpha", label + ": shared unclipped alpha mask");
+                const size = style.maskSize.match(/calc\([^)]*\)|\S+/g) || [];
+                const maskHeight = size.length === 2 ? lengthPx(size[1], r.height) : NaN;
+                check(size.length === 2 && near(lengthPx(size[0], r.width), r.width) &&
+                  near(maskHeight, b.height) && style.maskPosition === "0% 0%",
+                  label + ": full mask height and common origin");
+                const stops = [...style.maskImage.matchAll(/(rgba?\([^)]*\))\s+(calc\([^)]*\)|[\d.]+(?:px|%))/g)];
+                check(style.maskImage.startsWith("linear-gradient(") && stops.length === 3 &&
+                  /^rgb\(\s*0,\s*0,\s*0\s*\)$/.test(stops[1]?.[1] || "") &&
+                  /^rgba\(\s*0,\s*0,\s*0,\s*0\s*\)$/.test(stops[2]?.[1] || "") &&
+                  near(lengthPx(stops[1]?.[2] || "", maskHeight), r.height) &&
+                  near(lengthPx(stops[2]?.[2] || "", maskHeight), b.height) && p.bottom <= r.bottom + 1,
+                  label + ": text area opaque; complete fade at extended bottom");
+                check(next?.matches("ntl-card-row") && rect(next).top >= r.bottom - 1 &&
+                  rect(next).top < b.bottom && getComputedStyle(next).isolation === "isolate",
+                  label + ": following cards above fade in normal flow");
+              }
+              return errors;
+            });
+            for (const width of [1440, 1280, 800, 393, 320]) {
+              await settle(width);
+              const result = await page.evaluate(() => {
+                const s = document.querySelector("main#main"), errors = [], box = e => e.getBoundingClientRect();
+                const part = (e, n) => e.shadowRoot.querySelector('[part~="' + n + '"]'), all = q => [...s.querySelectorAll(q)];
+                const check = (ok, message) => { if (!ok) errors.push(message); }, near = (a, b) => Math.abs(a - b) <= 1;
+                const marker = (icon, text) => { if (icon) { const i = box(icon), t = box(text); check(i.width > 0 && near(i.width, i.height) && i.right <= t.left + 1, "Marker square/left: " + text.textContent.trim()); } };
+                const hero = s.querySelector("ntl-hero.with-curve"), panel = hero.querySelector(":scope > .hero-box");
+                const b = box(panel), bg = box(part(hero, "background")), curve = getComputedStyle(panel, "::before"), desktop = hero.getAttribute("mode") === "desktop";
+                const curveLeft = parseFloat(curve.left), curveWidth = parseFloat(curve.width);
+                const curveHidden = curve.content === "none" || curve.display === "none";
+                check(desktop
+                  ? !curveHidden && near(curveLeft, 0) && near(curveWidth, b.width * 1.25) &&
+                    near(curveWidth * .8, b.width) && b.left + curveLeft + curveWidth <= bg.right + 1 &&
+                    b.width < bg.width && near(b.left, bg.left) && b.top < bg.bottom
+                  : curveHidden && b.top >= bg.bottom - 1 &&
+                    near(b.width, box(part(hero, "content")).width),
+                  "Hero curve/stack");
+                const firstRow = all("ntl-card-row")[0], heroRoot = box(part(hero, "root"));
+                const backgroundStyle = getComputedStyle(part(hero, "background"));
+                const rowHeader = part(firstRow, "header"), rowHeaderSlot = rowHeader.querySelector("slot");
+                check(hero.classList.contains("with-background-fade") &&
+                  (!rowHeaderSlot || rowHeaderSlot.assignedElements().length === 0) &&
+                  getComputedStyle(rowHeader).display === "none", "Cards follow hero without section heading");
+                if (desktop) {
+                  check(near(bg.height - heroRoot.height, 20 * parseFloat(getComputedStyle(document.documentElement).fontSize)),
+                    "Default background fade height");
+                } else {
+                  check(backgroundStyle.maskImage === "none" && bg.bottom <= b.top + 1,
+                    "No background extension in mobile stack");
+                }
+                for (const flow of all("ntl-2col.style-flowline")) {
+                  const main = part(flow, "main"), aside = part(flow, "aside"), m = box(main), a = box(aside);
+                  const assigned = main.querySelector("slot").assignedElements(), icon = assigned.find(e => e.matches("nte-icon"));
+                  marker(icon, assigned.find(e => e.matches("h1,h2,h3,h4,h5,h6,p")));
+                  const action = flow.querySelector(':scope > [slot="aside"] .btn');
+                  if (action) check(flow.getAttribute("mode") === "desktop" ? a.left >= m.right - 1 && a.top < m.bottom && a.bottom > m.top : a.top >= m.bottom - 1 && near(box(action).width, a.width), "Flowline action: " + flow.textContent.trim().slice(0, 45));
+                  else check(getComputedStyle(aside).display === "none", "Empty Flowline aside");
+                }
+                const cards = all("ntl-card-row > nte-card");
+                for (const card of cards) {
+                  marker(card.querySelector(':scope > :is(nte-icon,.badge)[slot="header"]'), card.querySelector(':scope > :is(h1,h2,h3,h4,h5,h6)[slot="header"]'));
+                }
+                const overlay = s.querySelector("nte-card.with-image-background");
+                check(!!overlay && overlay.matches('[data-card-regions~="image"]'), "Overlay card image slot");
+                if (overlay) {
+                  const wrapper = part(overlay, "wrapper"), imagePart = part(overlay, "image");
+                  const w = box(wrapper), i = box(imagePart), wrapperStyle = getComputedStyle(wrapper);
+                  const imageStyle = getComputedStyle(imagePart), overlayStyle = getComputedStyle(wrapper, "::before");
+                  check(imageStyle.position === "absolute" && imageStyle.aspectRatio === "auto" &&
+                    near(i.left, w.left + parseFloat(wrapperStyle.borderLeftWidth)) &&
+                    near(i.top, w.top + parseFloat(wrapperStyle.borderTopWidth)) &&
+                    near(i.right, w.right - parseFloat(wrapperStyle.borderRightWidth)) &&
+                    near(i.bottom, w.bottom - parseFloat(wrapperStyle.borderBottomWidth)),
+                    "Image fills entire overlay card");
+                  check(overlayStyle.content !== "none" && overlayStyle.backgroundImage !== "none" &&
+                    overlayStyle.pointerEvents === "none" && Number(overlayStyle.zIndex) > Number(imageStyle.zIndex) &&
+                    near(parseFloat(overlayStyle.width), wrapper.clientWidth) &&
+                    near(parseFloat(overlayStyle.height), wrapper.clientHeight) &&
+                    getComputedStyle(part(overlay, "gradient")).backgroundImage === "none" &&
+                    wrapperStyle.isolation === "isolate" && parseFloat(wrapperStyle.paddingTop) > 0,
+                    "Full wrapper overlay and text padding");
+                  for (const region of ["header", "content", "footer"]) {
+                    const el = part(overlay, region), style = getComputedStyle(el), r = box(el);
+                    if (style.display !== "none") check(style.position === "relative" &&
+                      Number(style.zIndex) > Number(overlayStyle.zIndex) &&
+                      r.left >= w.left && r.right <= w.right + 1 && r.top >= w.top && r.bottom <= w.bottom + 1,
+                      "Overlay " + region + " remains above image inside card");
+                  }
+                  check(getComputedStyle(overlay.querySelector(':scope > [slot="header"]:is(h1,h2,h3,h4,h5,h6)')).color ===
+                    getComputedStyle(overlay).color, "Overlay heading uses foreground color");
+                }
+                check(document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1, "Page horizontal overflow");
+                for (const e of all("h1,h2,h3,p,li,.btn")) if (e.clientWidth) check(e.scrollWidth <= e.clientWidth + 1, "Content overflow: " + e.textContent.trim().slice(0, 45));
+                return { width: innerWidth, heroMode: hero.getAttribute("mode"), cardsChecked: cards.length, fontErrors: [...document.fonts].filter(f => f.status === "error").map(f => f.family), errors };
+              });
+              result.errors.push(...await inspectHeroFades());
+              console.log(JSON.stringify(result)); failures.push(...result.errors.map(e => width + ": " + e));
+            }
+            // Die zehn Formen-/Motion-Beispiele und die gemeinsamen mobilen Hero-Zustände.
+            await page.emulateMediaFeatures([{ name: "prefers-reduced-motion", value: "no-preference" }]);
+            await page.setViewport({ width: 1440, height: 1000, deviceScaleFactor: 1 });
+            await page.goto(origin + "/pages/bausteine/hero/uebergaenge.html", { waitUntil: "domcontentloaded" });
+            await page.waitForFunction(() => {
+              const heroes = [...document.querySelectorAll("main#main ntl-hero")];
+              const cards = [...document.querySelectorAll("main#main ntl-card-row > nte-card")];
+              return heroes.length === 10 && heroes.every(h => h.querySelector(":scope > .hero-box") &&
+                h.shadowRoot?.querySelector('[part~="background"] slot')?.assignedElements().length) &&
+                cards.length === 4 && cards.every(card =>
+                  card.shadowRoot?.querySelector('[part~="header"] slot')?.assignedElements().length);
+            });
+            const osmanBefore = await page.evaluate(() => [document.documentElement, document.body].map(e => e.classList.contains("variant-osman")));
+            await page.evaluate(async () => {
+              const styles = ["style-default", "style-default with-box-overlay", "style-image-text",
+                "style-image-text with-glass", "style-image-text is-overlapping", "style-editorial", "style-campaign"];
+              const fixtures = styles.map((classes, i) => {
+                const h = document.createElement("ntl-hero");
+                h.className = classes + " is-image-hidden-mobile";
+                h.dataset.mobileProbe = String(i);
+                const image = document.createElement("img");
+                image.slot = "bg"; image.alt = "";
+                image.src = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='400'%3E%3Crect width='800' height='400' fill='%23cbd5e1'/%3E%3C/svg%3E";
+                h.append(image);
+                const title = document.createElement("h2"), text = document.createElement("p");
+                title.textContent = "Mobile Probe"; text.textContent = "Der Inhalt bleibt sichtbar.";
+                if (classes.includes("style-editorial")) {
+                  title.slot = "title"; h.append(title, text);
+                } else {
+                  const panel = document.createElement("div");
+                  panel.className = classes.includes("style-image-text") ? "box" : classes.includes("style-campaign") ? "hero-copy" : "hero-box";
+                  panel.append(title, text); h.append(panel);
+                }
+                document.querySelector("main#main").append(h);
+                return h;
+              });
+              await Promise.all(fixtures.map(h => h.updateComplete));
+            });
+            for (const [width, reduced, osman] of [
+              [1440, false, false], [1440, false, true], [1440, true, false],
+              [800, false, false], [393, false, false], [320, false, false], [1440, false, false]
+            ]) {
+              await page.emulateMediaFeatures([{ name: "prefers-reduced-motion", value: reduced ? "reduce" : "no-preference" }]);
+              await page.setViewport({ width, height: 1000, deviceScaleFactor: 1 });
+              await page.evaluate(({ osman, before }) => {
+                [document.documentElement, document.body].forEach((e, i) => e.classList.toggle("variant-osman", osman || before[i]));
+              }, { osman, before: osmanBefore });
+              await page.waitForFunction(width => [...document.querySelectorAll("main#main ntl-hero")].every(h =>
+                h.getAttribute("mode") === (width >= 1280 ? "desktop" : width === 800 && h.classList.contains("style-campaign") ? "tablet" : "mobile")), {}, width);
+              await page.evaluate(async () => { await document.fonts.ready; await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))); });
+              const result = await page.evaluate(({ reduced, osman }) => {
+                const errors = [], all = [...document.querySelectorAll("main#main ntl-hero")];
+                const demos = all.filter(h => !h.hasAttribute("data-mobile-probe")), fixtures = all.filter(h => h.hasAttribute("data-mobile-probe"));
+                const rect = e => e.getBoundingClientRect(), near = (a, b) => Math.abs(a - b) <= 1;
+                const part = (h, name) => h.shadowRoot.querySelector('[part~="' + name + '"]');
+                const check = (ok, label) => { if (!ok) errors.push(label); };
+                const names = style => style.animationName.split(",").map(n => n.trim()).filter(n => n !== "none");
+                const hiddenPseudo = style => style.content === "none" || style.display === "none";
+                const lengthPx = (value, basis) => {
+                  const input = value.trim(), expression = input.startsWith("calc(") ? input.slice(5, -1) : input;
+                  if (expression === "0") return 0;
+                  const pattern = /([+-]?\s*(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?)\s*(px|%)/g;
+                  const terms = [...expression.matchAll(pattern)];
+                  if (!terms.length || expression.replace(pattern, "").trim()) return NaN;
+                  return terms.reduce((sum, term) => sum + Number(term[1].replace(/\s/g, "")) *
+                    (term[2] === "%" ? basis / 100 : 1), 0);
+                };
+                const points = style => {
+                  const clip = style.clipPath, width = parseFloat(style.width);
+                  return clip.replace(/^polygon\((?:nonzero,\s*)?|\)$/g, "").split(",").map(point => {
+                    const x = point.trim().match(/^(calc\([^)]*\)|[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?(?:px|%)?)/)?.[0];
+                    return x === undefined ? NaN : lengthPx(x, width);
+                  });
+                };
+                const expected = ["with-curve", "with-curve is-concave with-background-fade", "with-curve is-wave", "with-stripes",
+                  "with-stripes is-vertical", "with-tiles", "with-stripes with-reveal",
+                  "with-stripes with-reveal with-motion with-background-fade", "with-tiles with-reveal",
+                  "with-curve is-image-hidden-mobile"];
+                demos.forEach((h, i) => {
+                  const label = "Hero " + (i + 1), panel = h.querySelector(":scope > .hero-box"), image = h.querySelector(':scope > [slot="bg"]');
+                  const p = rect(panel), bg = part(h, "background"), b = rect(bg), content = rect(part(h, "content"));
+                  const pseudo = getComputedStyle(panel, "::before"), imageStyle = getComputedStyle(image), desktop = h.getAttribute("mode") === "desktop";
+                  check(expected[i].split(" ").every(c => h.classList.contains(c)), label + " expected variant");
+                  const reveal = desktop && !reduced && h.classList.contains("with-reveal");
+                  const motion = desktop && !reduced && h.classList.contains("with-motion");
+                  check(names(pseudo).length === Number(reveal && h.classList.contains("with-stripes")) + Number(motion), label + " pseudo animations");
+                  check(names(imageStyle).length === Number(reveal), label + " image reveal");
+                  if (motion) check(pseudo.animationIterationCount.split(",").some(v => v.trim() === "infinite"), label + " continuous motion");
+                  if (desktop) {
+                    const left = parseFloat(pseudo.left), size = parseFloat(pseudo.width), mask = pseudo.maskImage || pseudo.webkitMaskImage;
+                    const stripes = h.classList.contains("with-stripes"), tiles = h.classList.contains("with-tiles");
+                    const edge = tiles ? 7 * parseFloat(getComputedStyle(h).getPropertyValue("--hero-tile-size")) : 0;
+                    const shift = pseudo.transform === "none" ? 0 : new DOMMatrixReadOnly(pseudo.transform).m41;
+                    check(!hiddenPseudo(pseudo) && near(left, 0) &&
+                      (stripes || near(size, tiles ? p.width + edge : p.width * 1.25)) &&
+                      p.left + left + size + shift <= b.right + 1 &&
+                      p.width < b.width && near(p.left, b.left) && p.top < b.bottom, label + " decoration containment");
+                    if (stripes) {
+                      check(CSS.supports("clip-path", pseudo.clipPath) && pseudo.clipPath.startsWith("polygon("), label + " valid stripe contour");
+                      const x = points(pseudo);
+                      const gap = x[5] - x[1];
+                      const slant = h.classList.contains("is-vertical") ? 0 : parseFloat(getComputedStyle(h).getPropertyValue("--hero-stripe-slant"));
+                      const revealOffset = parseFloat(pseudo.getPropertyValue("--_tjs-hero-reveal-offset")) || 0;
+                      check([x[0], x[3], x[4], x[15]].every(v => near(v, 0)) && pseudo.transform === "none" &&
+                        near(x[2] - p.width, gap + 3 + revealOffset) && near(x[1] - x[2], slant), label + " continuous left surface");
+                      check(near(x[6] - x[5], 6) && near(x[11] - x[10], 12), label + " fixed 6/12px free bands: " + pseudo.clipPath);
+                      check(near(x[10] - x[6], gap) && (motion ? gap >= 5.99 && gap <= 16.01 : near(gap, 10)),
+                        label + " open equal gaps");
+                      check(pseudo.opacity === "1" && mask === "none", label + " opaque bands");
+                    } else {
+                      const outerCurve = h.matches(".with-curve:not(.is-concave, .is-wave)");
+                      check(outerCurve ? parseFloat(pseudo.borderEndEndRadius) > 0 :
+                        mask && mask !== "none" && CSS.supports("mask-image", mask), label + " valid contour");
+                      if (tiles) {
+                        const patterns = mask.match(/repeating-linear-gradient\((?:[^()]|\([^()]*\))*\)/g) || [];
+                        check(pseudo.maskSize.endsWith("12px 100%, 24px 100%, 48px 100%") &&
+                          !/rgba\([^)]*, 0\.[1-9]/.test(mask) && patterns.length === 3 &&
+                          patterns.every((pattern, column) => {
+                            const side = 12 * 2 ** column, stops = [...pattern.matchAll(/([\d.]+)px/g)].map(m => Number(m[1]));
+                            return stops.includes(side) && Math.max(...stops) === 2 * side &&
+                              stops.every(v => [0, side, 2 * side].includes(v));
+                          }), label + " disjoint square binary checkerboard");
+                      }
+                    }
+                    check(getComputedStyle(panel).clipPath === "none" && getComputedStyle(panel).maskImage === "none", label + " text unmasked");
+                  } else {
+                    check(hiddenPseudo(pseudo) && near(p.width, content.width), label + " mobile decoration/width");
+                    if (h.classList.contains("is-image-hidden-mobile")) {
+                      check(getComputedStyle(bg).display === "none" && imageStyle.display === "none", label + " mobile image hidden");
+                    } else {
+                      check(b.height > 0 && p.top >= b.bottom - 1, label + " mobile image before text");
+                    }
+                  }
+                });
+                fixtures.forEach(h => {
+                  const label = "Mobile fixture " + h.dataset.mobileProbe + " (" + h.className + ")";
+                  const bg = part(h, "background"), image = h.querySelector(':scope > [slot="bg"]'), desktop = h.getAttribute("mode") === "desktop";
+                  const content = part(h, "content"), wrapper = part(h, "wrapper"), root = part(h, "root");
+                  check(h.querySelectorAll(':scope > [slot="bg"]').length === 1 && rect(content).height > 0, label + " content/slot retained");
+                  if (desktop) {
+                    check(getComputedStyle(bg).display !== "none" && getComputedStyle(image).display !== "none" &&
+                      rect(bg).height > 0, label + " desktop image restored");
+                  } else {
+                    check(getComputedStyle(bg).display === "none" && getComputedStyle(image).display === "none", label + " hidden image");
+                    check([h, root, wrapper, content].every(e => getComputedStyle(e).minHeight === "0px") &&
+                      getComputedStyle(root).maxHeight === "none" && rect(h).height > 0 && rect(h).height < 500,
+                      label + " natural height without desktop minimum");
+                    const panel = h.querySelector(":scope > .hero-box,:scope > .box");
+                    if (panel) check(near(rect(panel).width, rect(content).width), label + " full-width panel");
+                    if (h.classList.contains("style-image-text")) {
+                      const style = getComputedStyle(panel);
+                      check(style.position === "relative" && style.transform === "none" && style.minBlockSize === "0px" &&
+                        hiddenPseudo(getComputedStyle(panel, "::before")) && getComputedStyle(h, "::after").display === "none",
+                        label + " image-text overlay reset");
+                    }
+                  }
+                });
+                const overlay = document.querySelector("main#main nte-card.with-image-background");
+                check(!!overlay && !overlay.matches('[data-card-regions~="image"]'), "Overlay-only card has no image");
+                if (overlay) {
+                  const wrapper = part(overlay, "wrapper"), surface = getComputedStyle(wrapper, "::before");
+                  check(getComputedStyle(part(overlay, "image")).display === "none" &&
+                    surface.content !== "none" && surface.backgroundImage !== "none" &&
+                    surface.pointerEvents === "none" &&
+                    near(parseFloat(surface.width), wrapper.clientWidth) &&
+                    near(parseFloat(surface.height), wrapper.clientHeight),
+                    "Overlay visible across card without image reserve");
+                  for (const region of ["header", "content", "footer"]) {
+                    const el = part(overlay, region), style = getComputedStyle(el), r = rect(el), w = rect(wrapper);
+                    if (style.display !== "none") check(style.position === "relative" &&
+                      Number(style.zIndex) > Number(surface.zIndex) &&
+                      r.top >= w.top && r.bottom <= w.bottom + 1, "Overlay-only " + region + " remains above overlay");
+                  }
+                }
+                check(document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1, "Demo horizontal overflow");
+                return { page: "hero/uebergaenge", width: innerWidth, reduced, osman, demos: demos.length, fixtures: fixtures.length, errors };
+              }, { reduced, osman });
+              result.errors.push(...await inspectHeroFades());
+              console.log(JSON.stringify(result));
+              failures.push(...result.errors.map(e => width + (reduced ? " reduced" : "") + (osman ? " Osman" : "") + ": " + e));
+            }
+            // Öffentliche Geometrie-Werte und echte Animationsphasen auf dem fertigen CSS prüfen.
+            const geometryOptions = await page.evaluate(async () => {
+              const errors = [], heroes = [...document.querySelectorAll("main#main ntl-hero")];
+              const stripe = heroes[3], tile = heroes[5], moving = heroes[7];
+              const read = h => getComputedStyle(h.querySelector(":scope > .hero-box"), "::before");
+              const lengthPx = (value, basis) => {
+                const input = value.trim(), expression = input.startsWith("calc(") ? input.slice(5, -1) : input;
+                if (expression === "0") return 0;
+                const pattern = /([+-]?\s*(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?)\s*(px|%)/g;
+                const terms = [...expression.matchAll(pattern)];
+                if (!terms.length || expression.replace(pattern, "").trim()) return NaN;
+                return terms.reduce((sum, term) => sum + Number(term[1].replace(/\s/g, "")) *
+                  (term[2] === "%" ? basis / 100 : 1), 0);
+              };
+              const points = style => {
+                const clip = style.clipPath, width = parseFloat(style.width);
+                return clip.replace(/^polygon\((?:nonzero,\s*)?|\)$/g, "").split(",").map(point => {
+                  const x = point.trim().match(/^(calc\([^)]*\)|[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?(?:px|%)?)/)?.[0];
+                  return x === undefined ? NaN : lengthPx(x, width);
+                });
+              };
+              const frame = () => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+              const near = (a, b) => Math.abs(a - b) <= .1;
+              stripe.style.setProperty("--hero-stripe-width", "4px");
+              stripe.style.setProperty("--hero-stripe-gap", "14px");
+              stripe.style.setProperty("--hero-stripe-slant", "32px");
+              tile.style.setProperty("--hero-tile-size", "18px");
+              await frame();
+              const x = points(read(stripe));
+              const panelWidth = h => h.querySelector(":scope > .hero-box").getBoundingClientRect().width;
+              if (![near(x[0], 0), near(x[3], 0), near(x[2] - panelWidth(stripe), 18), near(x[6] - x[5], 8),
+                near(x[11] - x[10], 16), near(x[5] - x[1], 14), near(x[1] - x[2], 32)].every(Boolean)) errors.push("Custom stripe dimensions");
+              const tileStyle = read(tile), patterns = tileStyle.maskImage.match(/repeating-linear-gradient\((?:[^()]|\([^()]*\))*\)/g) || [];
+              if (!tileStyle.maskSize.endsWith("18px 100%, 36px 100%, 72px 100%") || patterns.length !== 3 ||
+                !patterns.every((pattern, column) => {
+                  const side = 18 * 2 ** column, stops = [...pattern.matchAll(/([\d.]+)px/g)].map(m => Number(m[1]));
+                  return stops.includes(side) && Math.max(...stops) === 2 * side;
+                })) errors.push("Custom square tile size");
+              const animation = moving.getAnimations({ subtree: true }).find(a => a.animationName === "tjs-hero-stripe-gap");
+              if (!animation) errors.push("Stripe gap animation missing");
+              else {
+                animation.pause();
+                for (const [time, gap] of [[4000, 6], [12000, 16]]) {
+                  animation.currentTime = time;
+                  await frame();
+                  const style = read(moving), p = points(style);
+                  if (!near(p[5] - p[1], gap) || !near(p[0], 0) || !near(p[3], 0) ||
+                      !near(p[6] - p[5], 6) || !near(p[11] - p[10], 12)) errors.push("Gap motion phase " + time);
+                  const panel = moving.querySelector(":scope > .hero-box").getBoundingClientRect();
+                  const background = moving.shadowRoot.querySelector('[part~="background"]').getBoundingClientRect();
+                  if (!near(panel.top + parseFloat(style.top) + parseFloat(style.height), background.bottom)) {
+                    errors.push("Full contour during gap motion " + time);
+                  }
+                }
+              }
+              const reveal = heroes[6].getAnimations({ subtree: true }).find(a => a.animationName === "tjs-hero-edge-enter");
+              if (!reveal) errors.push("Stripe reveal animation missing");
+              else {
+                reveal.pause();
+                for (const time of [0, 450, 900]) {
+                  reveal.currentTime = time;
+                  await frame();
+                  const style = read(heroes[6]), p = points(style);
+                  const offset = parseFloat(style.getPropertyValue("--_tjs-hero-reveal-offset")) || 0;
+                  if (![p[0], p[3], p[4], p[15]].every(v => near(v, 0)) || style.transform !== "none" ||
+                    !near(p[2] - panelWidth(heroes[6]), 13 + offset) || !near(p[5] - p[1], 10)) errors.push("Continuous surface during reveal " + time);
+                }
+              }
+              const fading = heroes[1], part = (h, name) => h.shadowRoot.querySelector('[part~="' + name + '"]');
+              for (const [value, expected] of [["7rem", 7 * parseFloat(getComputedStyle(document.documentElement).fontSize)], ["0px", 0]]) {
+                fading.style.setProperty("--hero-background-fade-height", value);
+                await frame();
+                const root = part(fading, "root").getBoundingClientRect(), bg = part(fading, "background").getBoundingClientRect();
+                const panel = fading.querySelector(":scope > .hero-box").getBoundingClientRect(), contour = read(fading);
+                if (!near(bg.height - root.height, expected) ||
+                  !near(panel.top + parseFloat(contour.top) + parseFloat(contour.height), bg.bottom)) {
+                  errors.push("Common contour and background height " + value);
+                }
+              }
+              fading.style.removeProperty("--hero-background-fade-height");
+              const overlay = document.querySelector("main#main nte-card.with-image-background");
+              const originalStyle = overlay.getAttribute("style");
+              overlay.style.setProperty("--overlay-background", "rgb(210 235 245 / 85%)");
+              overlay.style.setProperty("--nt-text", "rgb(15, 35, 55)");
+              await frame();
+              const wrapper = part(overlay, "wrapper"), surface = getComputedStyle(wrapper, "::before");
+              const heading = overlay.querySelector(':scope > [slot="header"]:is(h1,h2,h3,h4,h5,h6)');
+              if (surface.backgroundImage !== "none" || surface.backgroundColor !== "rgba(210, 235, 245, 0.85)" ||
+                getComputedStyle(heading).color !== "rgb(15, 35, 55)" || getComputedStyle(overlay).color !== "rgb(15, 35, 55)") {
+                errors.push("Overlay-only color alpha and foreground controls");
+              }
+              overlay.classList.remove("with-image-background");
+              await frame();
+              if (getComputedStyle(wrapper, "::before").content !== "none") errors.push("Overlay reset without image");
+              overlay.classList.add("with-image-background");
+              if (originalStyle === null) overlay.removeAttribute("style");
+              else overlay.setAttribute("style", originalStyle);
+              return { page: "hero/uebergaenge", customProperties: true, squareTiles: true,
+                continuousRevealSurface: true, gapMotion: "6–16px", commonFadeExtent: true,
+                overlayWithoutImage: true, errors };
+            });
+            console.log(JSON.stringify(geometryOptions));
+            failures.push(...geometryOptions.errors);
+            // Explizite Card-Modifier bleiben bei einem Wechsel der Komposition wirksam.
+            await page.emulateMediaFeatures([{ name: "prefers-reduced-motion", value: "reduce" }]);
+            await page.setViewport({ width: 1440, height: 1000, deviceScaleFactor: 1 });
+            const cardModifiers = await page.evaluate(async () => {
+              const errors = [], near = (a, b) => Math.abs(a - b) <= 1;
+              const check = (ok, label) => { if (!ok) errors.push(label); };
+              const part = (card, name) => card.shadowRoot.querySelector('[part~="' + name + '"]');
+              const frame = () => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+              const fixture = document.createElement("section"), row = document.createElement("ntl-card-row");
+              fixture.style.cssText = "margin:3rem;padding:2rem;";
+              const card = document.createElement("nte-card"), lead = document.createElement("nte-card");
+              lead.className = "style-parent"; lead.innerHTML = "<p>Referenzkarte</p>";
+              card.className = "style-default is-highlighted with-image-background";
+              card.innerHTML = '<h3 slot="header">Card-Modifier</h3>' +
+                '<p>Der Inhalt bleibt in allen Kompositionen im normalen Textfluss.</p>' +
+                '<p slot="footer">Weitere Informationen</p><a slot="link" href="#card-modifier-probe"></a>';
+              const image = document.createElement("img");
+              image.slot = "image"; image.alt = "";
+              image.src = "data:image/svg+xml," + encodeURIComponent(
+                '<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360"><rect width="640" height="360" fill="#578396"/></svg>');
+              document.querySelector("main#main").append(fixture);
+              const settle = async () => {
+                await Promise.all([card.updateComplete, ...(row.isConnected ? [row.updateComplete] : [])]);
+                await frame(); await card.updateComplete; await frame();
+                if (row.isConnected) {
+                  const deadline = performance.now() + 5000;
+                  while (row.getAttribute("mode") !== "desktop" && performance.now() < deadline) await frame();
+                }
+              };
+              const cases = [null, "style-default", "style-default is-featured", "style-pricing",
+                "style-stories", "style-ribbon", "style-testimonial", "style-tool-gallery", null];
+              try {
+                for (const parentStyle of cases) {
+                  const label = parentStyle || "standalone";
+                  card.classList.toggle("style-default", parentStyle === null);
+                  card.classList.toggle("style-parent", parentStyle !== null);
+                  card.classList.toggle("is-featured", parentStyle === "style-stories");
+                  if (parentStyle) {
+                    row.className = parentStyle; fixture.replaceChildren(row);
+                    row.replaceChildren(...(parentStyle === "style-default is-featured" ? [lead] : []), card);
+                  } else fixture.replaceChildren(card);
+                  let heightWithImage;
+                  for (const withImage of [true, false]) {
+                    if (withImage) card.append(image); else image.remove();
+                    await settle();
+                    const context = label + (withImage ? " with image" : " without image");
+                    if (parentStyle) check(row.getAttribute("mode") === "desktop", context + ": active desktop composition, mode=" + row.getAttribute("mode"));
+                    const host = getComputedStyle(card), scale = host.transform === "none" ? 1 : new DOMMatrixReadOnly(host.transform).a;
+                    check(scale > 1 && host.boxShadow !== "none", context + ": direct highlight");
+                    check(host.animationName === "none", context + ": reduced motion is static");
+                    const wrapper = part(card, "wrapper"), media = part(card, "image");
+                    const w = wrapper.getBoundingClientRect(), wrapperStyle = getComputedStyle(wrapper);
+                    const surface = getComputedStyle(wrapper, "::before"), mediaStyle = getComputedStyle(media);
+                    check(wrapperStyle.display === "flex" && wrapperStyle.flexDirection === "column" &&
+                      parseFloat(wrapperStyle.paddingTop) > 0, context + ": protected text flow");
+                    check(surface.content !== "none" && surface.backgroundImage !== "none" &&
+                      surface.pointerEvents === "none" && near(parseFloat(surface.width), wrapper.clientWidth) &&
+                      near(parseFloat(surface.height), wrapper.clientHeight), context + ": complete overlay");
+                    if (withImage) {
+                      heightWithImage = w.height;
+                      const i = image.getBoundingClientRect(), m = media.getBoundingClientRect();
+                      check(mediaStyle.position === "absolute" &&
+                        near(parseFloat(mediaStyle.width), wrapper.clientWidth) &&
+                        near(parseFloat(mediaStyle.height), wrapper.clientHeight) &&
+                        near(i.width, m.width) && near(i.height, m.height), context + ": complete image including slot carrier");
+                    } else {
+                      check(mediaStyle.display === "none" && near(w.height, heightWithImage), context + ": no image reserve, heights=" + heightWithImage + "/" + w.height);
+                    }
+                    let previousBottom = w.top;
+                    for (const region of ["header", "content", "footer"]) {
+                      const element = part(card, region), style = getComputedStyle(element), bounds = element.getBoundingClientRect();
+                      check(style.position === "relative" && Number(style.zIndex) > Number(surface.zIndex) &&
+                        style.backgroundImage === "none" && style.backgroundColor === "rgba(0, 0, 0, 0)" &&
+                        ["paddingTop", "paddingRight", "paddingBottom", "paddingLeft"].every(name => parseFloat(style[name]) === 0) &&
+                        bounds.top >= previousBottom - 1 && bounds.bottom <= w.bottom + 1,
+                        context + ": " + region + " above overlay in natural flow");
+                      previousBottom = bounds.bottom;
+                    }
+                    check(getComputedStyle(card.querySelector("h3")).color === host.color, context + ": foreground preserved");
+                  }
+                  card.classList.add("with-header-bleed", "with-footer-bleed");
+                  await settle();
+                  const wrapperStyle = getComputedStyle(part(card, "wrapper"));
+                  check(parseFloat(wrapperStyle.paddingTop) === 0 && parseFloat(wrapperStyle.paddingBottom) === 0 &&
+                    parseFloat(getComputedStyle(part(card, "header")).marginLeft) < 0 &&
+                    parseFloat(getComputedStyle(part(card, "footer")).marginLeft) < 0, label + ": explicit text bleed with overlay");
+                  card.classList.remove("with-header-bleed", "with-footer-bleed", "with-image-background", "is-highlighted");
+                  await settle();
+                  check(getComputedStyle(part(card, "wrapper"), "::before").content === "none", label + ": overlay reset");
+                  check(getComputedStyle(card).transform === "none", label + ": highlight reset");
+                  card.classList.add("with-image-background", "is-highlighted");
+                }
+              } finally { fixture.remove(); }
+              return { cardParentChanges: cases.length, optionalImage: true, explicitBleed: true, reducedMotion: true, errors };
+            });
+            console.log(JSON.stringify(cardModifiers)); failures.push(...cardModifiers.errors);
+            
+            // Native Sichtbarkeitstrigger dürfen den Highlight-Aufbau nicht vor dem Eintritt starten.
+            await page.emulateMediaFeatures([{ name: "prefers-reduced-motion", value: "no-preference" }]);
+            const nativeHighlight = await page.evaluate(async () => {
+              window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+              const fixture = document.createElement("section");
+              fixture.style.cssText = "margin:3rem;padding:2rem;";
+              const card = document.createElement("nte-card");
+              card.id = "card-highlight-viewport-probe"; card.className = "style-default is-highlighted";
+              card.innerHTML = "<h3>Viewport-Highlight</h3><p>Aufbau beim Anzeigen.</p>";
+              fixture.append(card); document.querySelector("main#main").append(fixture);
+              await card.updateComplete;
+              await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+              const supported = CSS.supports("timeline-trigger", "--tjs-card-highlight-show view() entry-crossing 100% exit-crossing 0%") &&
+                CSS.supports("animation-trigger", "--tjs-card-highlight-show play-once none") &&
+                CSS.supports("trigger-scope", "--tjs-card-highlight-show");
+              const style = getComputedStyle(card), errors = [];
+              const scale = style.transform === "none" ? 1 : new DOMMatrixReadOnly(style.transform).a;
+              const animation = card.getAnimations().find(a => a.animationName === "tjs-card-highlight-enter");
+              const initial = { top: card.getBoundingClientRect().top, scale, boxShadow: style.boxShadow,
+                animationName: style.animationName, currentTime: animation?.currentTime ?? null,
+                progress: animation?.effect.getComputedTiming().progress ?? null };
+              const shadowLengths = [...style.boxShadow.matchAll(/([+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?)px/g)].map(m => Number(m[1]));
+              const invisibleShadow = style.boxShadow === "none" ||
+                (shadowLengths.length === 4 && shadowLengths.every(value => Math.abs(value) < .001));
+              if (supported) {
+                if (initial.top <= innerHeight || Math.abs(scale - 1) > .001 || initial.progress !== 0 ||
+                  !invisibleShadow || !style.animationName.includes("tjs-card-highlight-enter")) {
+                  errors.push("Highlight must wait outside viewport: " + JSON.stringify(initial));
+                }
+              } else if (style.animationName !== "none" || scale <= 1 || style.boxShadow === "none") {
+                errors.push("Static highlight fallback without native trigger: " + JSON.stringify(initial));
+              }
+              return { supported, initial, errors };
+            });
+            if (nativeHighlight.supported) {
+              // Selbst nach Ablauf der Animationsdauer darf eine halbe Card noch nicht aufbauen.
+              const partial = await page.evaluate(async () => {
+                const card = document.getElementById("card-highlight-viewport-probe");
+                const before = card.getBoundingClientRect();
+                window.scrollTo({ top: scrollY + before.top - innerHeight + before.height / 2, behavior: "instant" });
+                await new Promise(r => setTimeout(r, 600));
+                const bounds = card.getBoundingClientRect(), style = getComputedStyle(card);
+                const animation = card.getAnimations().find(a => a.animationName === "tjs-card-highlight-enter");
+                return { top: bounds.top, bottom: bounds.bottom, viewport: innerHeight,
+                  scale: new DOMMatrixReadOnly(style.transform).a, progress: animation?.effect.getComputedTiming().progress };
+              });
+              if (partial.top >= partial.viewport || partial.bottom <= partial.viewport ||
+                Math.abs(partial.scale - 1) > .001 || partial.progress !== 0) {
+                nativeHighlight.errors.push("Partially visible highlight must wait: " + JSON.stringify(partial));
+              }
+              nativeHighlight.partial = partial;
+              await page.evaluate(() => document.getElementById("card-highlight-viewport-probe").scrollIntoView({ block: "center", behavior: "instant" }));
+              await page.waitForFunction(() => {
+                const card = document.getElementById("card-highlight-viewport-probe"), style = getComputedStyle(card);
+                return new DOMMatrixReadOnly(style.transform).a >= 1.049 && style.boxShadow !== "none" &&
+                  card.getAnimations().find(a => a.animationName === "tjs-card-highlight-enter")?.effect.getComputedTiming().progress === 1;
+              }, { timeout: 5000 });
+              nativeHighlight.complete = await page.evaluate(() => {
+                const card = document.getElementById("card-highlight-viewport-probe"), bounds = card.getBoundingClientRect();
+                const style = getComputedStyle(card);
+                return { top: bounds.top, bottom: bounds.bottom, viewport: innerHeight,
+                  scale: new DOMMatrixReadOnly(style.transform).a, boxShadow: style.boxShadow };
+              });
+              if (nativeHighlight.complete.top < 0 || nativeHighlight.complete.bottom > nativeHighlight.complete.viewport) {
+                nativeHighlight.errors.push("Highlight should complete fully inside viewport");
+              }
+              // Eine zu hohe Card kann nie vollständig sichtbar werden.
+              const oversized = await page.evaluate(async () => {
+                window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+                const fixture = document.createElement("section"), card = document.createElement("nte-card");
+                fixture.style.cssText = "padding:2rem 3rem 120vh;";
+                card.className = "style-default is-highlighted"; card.style.height = "120vh";
+                card.innerHTML = "<h3>Übergroße Card</h3><p>Kein Aufbau ohne vollständige Sichtbarkeit.</p>";
+                fixture.append(card); document.querySelector("main#main").append(fixture);
+                await card.updateComplete;
+                const before = card.getBoundingClientRect();
+                window.scrollTo({ top: scrollY + before.top + (before.height - innerHeight) / 2, behavior: "instant" });
+                await new Promise(r => setTimeout(r, 600));
+                const bounds = card.getBoundingClientRect(), style = getComputedStyle(card);
+                const animation = card.getAnimations().find(a => a.animationName === "tjs-card-highlight-enter");
+                const result = { top: bounds.top, bottom: bounds.bottom, height: bounds.height,
+                  viewport: innerHeight, scale: new DOMMatrixReadOnly(style.transform).a,
+                  progress: animation?.effect.getComputedTiming().progress };
+                fixture.remove(); return result;
+              });
+              if (oversized.height <= oversized.viewport || oversized.top >= 0 ||
+                oversized.bottom <= oversized.viewport || Math.abs(oversized.scale - 1) > .001 || oversized.progress !== 0) {
+                nativeHighlight.errors.push("Oversized Card must not trigger: " + JSON.stringify(oversized));
+              }
+              nativeHighlight.oversized = oversized;
+            }
+            await page.evaluate(() => document.getElementById("card-highlight-viewport-probe").parentElement.remove());
+            console.log(JSON.stringify({ cardViewportHighlight: true, ...nativeHighlight }));
+            failures.push(...nativeHighlight.errors);
+            // Die lokale Scrollfläche einer mobilen Horizontal-Reihe darf nicht vorzeitig auslösen.
+            await page.setViewport({ width: 393, height: 852, deviceScaleFactor: 1 });
+            await page.evaluate(async () => {
+              window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+              const fixture = document.createElement("section"), row = document.createElement("ntl-card-row");
+              fixture.style.cssText = "margin:3rem;padding:1rem;";
+              row.id = "card-highlight-horizontal-probe"; row.className = "style-default with-horizontal-flow";
+              for (let index = 0; index < 3; index++) {
+                const card = document.createElement("nte-card");
+                card.className = "style-parent is-highlighted";
+                card.innerHTML = "<h3>Mobile Card</h3><p>Statische Hervorhebung in der Scrollfläche.</p>";
+                row.append(card);
+              }
+              fixture.append(row); document.querySelector("main#main").append(fixture);
+              await row.updateComplete;
+            });
+            await page.waitForFunction(() => document.getElementById("card-highlight-horizontal-probe").getAttribute("mode") === "mobile");
+            const horizontalHighlight = await page.evaluate(() => {
+              const row = document.getElementById("card-highlight-horizontal-probe");
+              const card = row.querySelector("nte-card"), style = getComputedStyle(card);
+              const main = row.shadowRoot.querySelector('[part~="main"]');
+              const errors = [];
+              if (row.getBoundingClientRect().top <= innerHeight || getComputedStyle(main).overflowX !== "auto" ||
+                style.animationName !== "none" || new DOMMatrixReadOnly(style.transform).a <= 1 || style.boxShadow === "none") {
+                errors.push("Mobile horizontal Card-Row must keep its highlight static outside the viewport");
+              }
+              row.parentElement.remove();
+              return { cardHorizontalHighlight: true, errors };
+            });
+            console.log(JSON.stringify(horizontalHighlight)); failures.push(...horizontalHighlight.errors);
+            if (failures.length) throw new Error(failures.join("\n"));
+          } finally {
+            await browser?.close();
+            await new Promise(r => server.close(r));
+          }
+          NODE
+
       # Verpackt den vollständigen statischen Stand für das nachfolgende Pages-Deployment.
       - name: Upload GitHub Pages artifact
         uses: actions/upload-pages-artifact@v5
         with:
+          name: github-pages-${{ github.run_attempt }}
           path: ./_site
 
+  # Getrennter Job vermeidet den unmittelbaren Artifact-Lookup nach dem Upload.
+  # Der Build-Output erhält bei einem reinen Deploy-Rerun den ursprünglichen Namen.
+  deploy:
+    name: Deploy pull request site
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       # Veröffentlicht den aktuellen Pull-Request-Stand auf der konfigurierten Pages-URL.
       - name: Deploy pull request site
         id: deployment
         uses: actions/deploy-pages@v5
+        with:
+          artifact_name: ${{ needs.build.outputs.pages_artifact_name }}

@@ -1,0 +1,8 @@
+// Der Außenbogen ergänzt die gemeinsame Fläche rechts neben dem Text.
+@mixin with-curve() {
+  ntl-hero.style-default.with-curve:not(.with-stripes, .with-tiles, .with-box-overlay) {
+    &[mode="desktop"]:has(> [slot="bg"]) > .hero-box::before {
+      border-end-end-radius: 20% 100%;
+    }
+  }
+}

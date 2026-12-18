@@ -1,0 +1,69 @@
+// Gemeinsame Fläche für die optionalen Desktop-Übergänge; Inhalt und Fokus bleiben frei.
+@mixin image-transition() {
+  ntl-hero.style-default:is(.with-curve, .with-stripes, .with-tiles):not(.with-box-overlay) {
+    > .hero-box {
+      inline-size: 100%;
+      margin-inline: 0;
+    }
+
+    // Die vorhandene Kicker-Dekoration bleibt Teil des Headings.
+    > .hero-box .kicker-line[data-kicker]::before {
+      margin-block-end: var(--nt-space-4);
+      padding-inline-start: 0;
+      padding-block-end: var(--nt-space-3);
+      background-position: left bottom;
+    }
+
+    &[mode="desktop"]:has(> [slot="bg"]):has(> .hero-box) {
+      &::part(wrapper) {
+        width: 100%;
+        padding-block: 0;
+        align-items: stretch;
+      }
+
+      &::part(content) {
+        align-items: stretch;
+      }
+
+      > .hero-box {
+        --hero-panel-surface: var(--nt-surface-raised);
+        --hero-panel-text: var(--nt-text);
+
+        position: relative;
+        isolation: isolate;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        flex: 1 0 auto;
+        // Das zusätzliche Viertel für die Dekoration bleibt innerhalb des Hero.
+        inline-size: min(80%, var(--hero-box-width, 50%));
+        padding-inline-start: max(
+          var(--nt-container-gutter),
+          calc((100% - var(--container-width)) / 2)
+        );
+        background: transparent;
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+        backdrop-filter: none;
+      }
+
+      // Die Form bestimmt die Randbreite; die Textfläche bleibt unabhängig davon sichtbar.
+      > .hero-box::before {
+        content: "";
+        position: absolute;
+        z-index: -1;
+        inset-block: 0;
+        inset-block-end: calc(-1 * var(--_hero-background-fade-height, 0px));
+        inset-inline-start: 0;
+        inline-size: var(--_hero-decoration-width, 125%);
+        background: var(--hero-box-background, var(--hero-panel-surface));
+        mask-mode: alpha;
+        mask-repeat: no-repeat;
+        pointer-events: none;
+        // Feste Plätze halten Reveal und optionale Randbewegung unabhängig.
+        animation: var(--_hero-reveal-animation, none), var(--_hero-motion-animation, none);
+      }
+    }
+  }
+}

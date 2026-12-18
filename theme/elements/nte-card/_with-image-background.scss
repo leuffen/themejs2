@@ -1,0 +1,101 @@
+// Overlay über der gesamten Card; das vorhandene Hintergrundbild ist optional.
+@mixin with-image-background() {
+  nte-card.with-image-background {
+    --nt-text: var(--nt-text-on-dark);
+    --nt-header: var(--nt-text);
+    --nt-text-muted: color-mix(in srgb, var(--nt-text) 78%, transparent);
+    --nt-link: var(--nt-text);
+    --nt-link-hover: var(--nt-text);
+    --nt-link-active: var(--nt-text);
+    --overlay-background: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--nt-dark) 72%, transparent),
+      color-mix(in srgb, var(--nt-dark) 88%, transparent)
+    );
+
+    color: var(--nt-text);
+
+    &::part(link) {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    // Der Bild-Bleed darf das Padding der Textregionen nicht entfernen.
+    &::part(wrapper) {
+      position: relative;
+      isolation: isolate;
+      display: flex;
+      flex-direction: column;
+      padding: var(--inner-padding);
+      gap: var(--gap);
+    }
+
+    // Block-Bleed folgt den Textregionen; das absolut positionierte Bild zählt nicht mit.
+    &:is(
+      .with-header-bleed[data-card-regions~="header"],
+      .with-content-bleed[data-card-regions~="content"]:not([data-card-regions~="header"]),
+      .with-footer-bleed[data-card-regions~="footer"]:not([data-card-regions~="header"], [data-card-regions~="content"])
+    )::part(wrapper) {
+      padding-block-start: 0;
+    }
+
+    &:is(
+      .with-footer-bleed[data-card-regions~="footer"],
+      .with-content-bleed[data-card-regions~="content"]:not([data-card-regions~="footer"]),
+      .with-header-bleed[data-card-regions~="header"]:not([data-card-regions~="content"], [data-card-regions~="footer"])
+    )::part(wrapper) {
+      padding-block-end: 0;
+    }
+
+    // Liegt außerhalb der leeren Bildregion und bleibt deshalb auch ohne Bild sichtbar.
+    &::part(wrapper)::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: var(--overlay-background);
+      pointer-events: none;
+    }
+
+    &::part(image) {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      min-width: 0;
+      min-height: 0;
+      margin: 0;
+      aspect-ratio: auto;
+      border-radius: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    // Auch ein kleiner Avatar-Träger wird mit dem expliziten Modifier zum Hintergrund.
+    > [slot="image"] {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      border-radius: 0;
+    }
+
+    &::part(gradient) {
+      background: none;
+    }
+
+    // Längerer Inhalt vergrößert die Card auch auf schmalen Bildschirmen.
+    &::part(header),
+    &::part(content),
+    &::part(footer) {
+      position: relative;
+      z-index: 2;
+      margin: 0;
+      padding: 0;
+      background: transparent;
+    }
+
+    > .badge[slot="header"] {
+      background: color-mix(in srgb, var(--nt-text) 18%, transparent);
+    }
+  }
+}
