@@ -1,0 +1,21 @@
+// Verbindet den vollständigen Pfad mit dem semantischen Seitentitel.
+@mixin style-page-heading() {
+  :where(#header).style-page-heading {
+    display: flex;
+    flex-direction: column;
+    gap: var(--nt-space-2);
+  }
+
+  :where(#header).style-page-heading > .breadcrumb-title {
+    display: block;
+    font-size: var(--nt-fs-h2);
+  }
+
+  :where(#header).style-page-heading .breadcrumb-current {
+    font-weight: var(--nt-font-weight-base);
+  }
+
+  :where(#header).style-page-heading.is-desktop > .breadcrumb-title {
+    font-size: var(--nt-fs-h1);
+  }
+}

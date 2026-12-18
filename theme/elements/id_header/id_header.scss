@@ -1,4 +1,16 @@
 @use "style-default" as s-default;
+@use "breadcrumbs";
+@use "style-minimal" as minimal;
+@use "style-soft-band" as soft-band;
+@use "style-segments" as segments;
+@use "style-page-heading" as page-heading;
+@use "style-back-link" as back-link;
 
-// Gibt alle dokumentierten Styles dieses Elements gemeinsam aus.
+// Gibt den bisherigen Seitenheader und alle Breadcrumb-Kompositionen im selben Element-Layer aus.
 @include s-default.style-default();
+@include breadcrumbs.breadcrumbs();
+@include minimal.style-minimal();
+@include soft-band.style-soft-band();
+@include segments.style-segments();
+@include page-heading.style-page-heading();
+@include back-link.style-back-link();

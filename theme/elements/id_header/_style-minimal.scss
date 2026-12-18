@@ -1,0 +1,7 @@
+// Zeigt den Pfad ohne Rahmen nur in seiner benötigten Breite.
+@mixin style-minimal() {
+  :where(#header).style-minimal > .breadcrumbs {
+    inline-size: fit-content;
+    max-inline-size: 100%;
+  }
+}

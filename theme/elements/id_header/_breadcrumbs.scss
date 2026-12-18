@@ -1,0 +1,76 @@
+// Gemeinsame, in allen Breadcrumb-Styles unveränderte Navigation und zugängliche Linkflächen.
+@mixin breadcrumbs() {
+  :where(#header):has(> .breadcrumbs) {
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+
+  :where(#header) > .breadcrumbs {
+    min-inline-size: 0;
+    color: var(--nt-text);
+  }
+
+  :where(#header) .breadcrumb-list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--nt-space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: var(--nt-font-size-base);
+    line-height: var(--nt-line-height-base);
+  }
+
+  :where(#header).is-desktop .breadcrumb-list {
+    font-size: var(--nt-font-size-small);
+  }
+
+  :where(#header) .breadcrumb-item {
+    display: flex;
+    align-items: center;
+    gap: var(--nt-space-2);
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    // Die Basis bietet keinen Touch-Target-Token; 2.75rem entspricht bei 16px Root 44px.
+    min-block-size: 2.75rem;
+  }
+
+  :where(#header) :is(.breadcrumb-link, .breadcrumb-back) {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--nt-space-2);
+    min-inline-size: 0;
+    min-block-size: 2.75rem;
+    color: var(--nt-link);
+    text-decoration: underline;
+    text-underline-offset: .15em;
+  }
+
+  :where(#header) :is(.breadcrumb-link, .breadcrumb-back):hover {
+    color: var(--nt-link-hover);
+  }
+
+  :where(#header) .breadcrumb-current {
+    color: var(--nt-text);
+    font-weight: var(--nt-font-weight-bold);
+  }
+
+  :where(#header) .breadcrumb-separator {
+    flex: none;
+    color: var(--nt-text-muted);
+    font-weight: var(--nt-font-weight-base);
+  }
+
+  // Nicht aktive Kompositionsteile verschwinden auch aus dem Accessibility Tree.
+  :where(#header) :is(.breadcrumb-back, .breadcrumb-home, .breadcrumb-title) {
+    display: none;
+  }
+
+  :where(#header) > .breadcrumb-title {
+    min-inline-size: 0;
+    margin: 0;
+    color: var(--nt-header);
+    line-height: var(--nt-line-height-header);
+  }
+}
