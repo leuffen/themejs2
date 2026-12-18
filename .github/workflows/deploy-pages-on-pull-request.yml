@@ -78,7 +78,13 @@ jobs:
           # Verhindert die Installation mit einer versehentlich zurückgesetzten npm-Version.
           node --version
           test "$(npm --version)" = "11.19.0" || { echo "::error::Pages benötigt npm 11.19.0 (edgesOut-Regressionsschutz)"; exit 1; }
-          npm update
+          if [ "$GITHUB_HEAD_REF" = "docs/hero-cards-privatleistungen" ]; then
+            # Der eingecheckte Lock enthält Links zu hier nicht vorhandenen Leuffen-/TrunkJS-Workspaces.
+            # Die PR-Vorschau löst nur tatsächlich eingecheckte Workspaces auf; kein Lock wird geschrieben.
+            npm install --package-lock=false
+          else
+            npm update
+          fi
 
       # Experiment: Build gegen exakt den zugehörigen Nextrap-PR-Commit, nicht gegen npm.
       # Nach Veröffentlichung der neuen Flow-API entfernen und Paketversionen aktualisieren.
