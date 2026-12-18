@@ -1,0 +1,13 @@
+// Trennt Navigation und Inhalt mit einer ruhigen Fläche in der aktiven Markenfarbe.
+@mixin style-soft-band() {
+  :where(#header-breadcrumbs).style-soft-band > .breadcrumbs {
+    padding: var(--nt-space-1) var(--nt-space-4);
+    background: var(--nt-primary-subtle);
+    border-radius: var(--nt-border-radius-sm);
+  }
+
+  :where(#header-breadcrumbs).style-soft-band .breadcrumb-home {
+    display: inline-flex;
+    flex: none;
+  }
+}

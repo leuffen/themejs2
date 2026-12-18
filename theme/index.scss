@@ -104,6 +104,7 @@ $profile-scopes: ".variant-default, .variant-raven, .variant-dommer, .variant-os
     @include elements.style-elements();
     @include meta.load-css("./elements/id_footer/id_footer");
     @include meta.load-css("./elements/id_header/id_header");
+    @include meta.load-css("./elements/id_header-breadcrumbs/id_header-breadcrumbs");
     @include meta.load-css("./elements/table/table");
     @include meta.load-css("./elements/ul/ul");
   }
