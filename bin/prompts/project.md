@@ -17,7 +17,7 @@ you actually checked and the result for each. Distinguish "not found" from
 
 Proceed autonomously within the order. Protect dependencies, infrastructure,
 generated assets, reference files and other workspaces. A workspace is a
-read-only source for Nextrap/Nextstrap NTL layouts and NTE components and their
+read-only source for Nextrap NTL layouts and NTE components and their
 slots, Parts, variants and CSS variables. Prefer existing components, utilities
 and theme tokens. Scope new visual CSS/SCSS to the requested theme. Move an
 element style into the shared theme only when explicitly requested and check
@@ -25,17 +25,13 @@ its other consumers.
 
 #### § 2.2 Layout, Rahmen und Sichtbarkeit
 
-For a new theme with distinct landing and inner-page layouts, put them in the
-same directory under `docs/_layouts/` and inherit a common `blank` layout.
-`blank` inherits the last numbered shell layout (`20_body` in the current demo)
-and yields its content without adding a navbar, page title header or footer.
-Use existing layouts such as the Osman demo as references for component markup.
-Let each concrete layout choose its navbar and footer variants. Set
-`show_navbar`, `show_title`, and `show_footer` to `true` in the global Jekyll
-front matter defaults. Omitted flags also behave as enabled. Each Markdown
-page can set any flag to `false`. Set `show_title: false` on pages with their
-own hero. Use front matter for page-specific values such as the title or hero
-image. Keep frame assets such as logos in their layouts. Dommer is the first migrated theme. Other themes are pending migration.
+Read the ThemeJS2 framework guide and applicable references via the skill
+catalog. Reuse the current website-* layout and show_* flags. Follow the
+framework's demo and customer frame rules for commissioned structural changes.
+Keep layout selection independent of variant-*, color-* and font-* profiles.
+Update the theme switcher options when adding or renaming demo profiles.
+For new targets record the intended preview path and nearest existing demo.
+A missing new page is expected until the first build after creation.
 
 #### § 2.3 Content Pane und responsive Komposition
 
@@ -58,9 +54,10 @@ Prefer existing NTL/NTE composition over custom scripts or media queries.
 Adapt Markdown templates using their front matter, Kramdown attributes,
 Content Pane sections and standalone `#[...]` shortcuts. You may change layout
 attributes and reposition existing elements within a Markdown page. You may
-also set or change classes and inline style attributes directly on the affected
-elements, for example through Kramdown attributes or Content Pane shortcuts.
-Follow the component contracts and use at most one `style-*` class per element.
+select documented classes through Kramdown attributes or Content Pane
+shortcuts. Follow docs/modifier-naming.md and load modify-theme. Check the
+relevant Nextrap usage and theming skills against the actual public API.
+Keep reusable settings in profiles and instance exceptions local.
 Preserve copy, links and editorial content unless explicitly instructed otherwise.
 Create, delete, rewrite or move entire text blocks or content sections only
 when explicitly requested. Keep structural HTML in layouts or component templates. Compare every mapped page, including
@@ -93,9 +90,11 @@ all remaining work.
 
 First return a fenced `json` block with one object per page. Use a unique ASCII
 `name`, a preview `target` beginning with `/`, and, where supplied, the exact
-HTTP(S) `reference` or `designs` entries with `file` and optional `width` and
+HTTP(S) `reference` and/or `designs` entries with `file` and optional `width` and
 `height`. Retain the order's page-to-reference mapping. Use the current preview
-as baseline for pages without a supplied reference.
+as baseline for existing pages. Only map files explicitly named in the
+work order to designs. The host supplies remaining references/ images as
+shared inspiration in the next phase. Do not request paths for them.
 
 ##### § 2.6.3 Projektkarte
 
