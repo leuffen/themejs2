@@ -25,6 +25,9 @@ uncertainties with targeted `browser_get_computed_styles` and
 `browser_inspect_node` measurements for nodes from `browser_query_selector`;
 a successful build or an overall visual match is not evidence that these
 details are correct.
+Compare the rendered result with the selected traits per image alias. Report
+remaining differences and inferred responsive behavior. Verify the changed
+classes and mixins against the package contracts and docs/modifier-naming.md.
 Check affected shared consumers for regressions. Do not claim interaction or
 keyboard verification when the available tools cannot exercise those states.
 Use bounded element captures for sections below the fold as described in

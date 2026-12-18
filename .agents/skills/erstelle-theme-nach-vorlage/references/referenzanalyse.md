@@ -4,9 +4,13 @@ Lies diese Referenz, wenn eine Website, ein Screenshot oder ein bestehendes Them
 
 ## Quellen in sinnvoller Reihenfolge
 
-1. Verwende die vom User benannte Originalseite als visuelle Hauptquelle.
+1. Ordne jeder Vorlage die im Auftrag genannte Rolle zu. Bei reinen
+   Bildaufträgen genügt die Bildserie. Halte pro Bild die übernommenen
+   Merkmale und ihre Zuordnung zu Profilen und Komponenten fest.
 2. Verwende zusätzliche Seiten nur für die ausdrücklich genannte Rolle, beispielsweise als reine Stilreferenz. Vermische weder deren Seitenstruktur noch deren Texte mit der Hauptvorlage.
-3. Prüfe Desktop- und Mobil-Screenshots in den tatsächlichen Referenzbreiten. Ergänze mindestens eine schmale Breite um 320 Pixel und eine verbreitete Breite um 375 Pixel, wenn die Vorlage das nicht bereits abdeckt.
+3. Prüfe Desktop und Mobil in den vorgesehenen Viewports. Beachte bei
+   Screenshots die bekannte CSS-Breite. Bildpixel allein belegen sie nicht.
+   Bei freier Auswahl zusätzlich etwa 320 und 375 Pixel prüfen.
 4. Untersuche bei erreichbarer Originalseite DOM, Stylesheets, Bildmaße und berechnete Geometrie. Übernimm keine fremde Framework-Struktur; nutze die Messwerte als Hinweise für Tokens, Proportionen und Rhythmus.
 5. Vergleiche das ähnlichste vorhandene Theme und, wenn genannt, dessen Nutzrepository. Dadurch werden sowohl der Theme-Vertrag als auch die reale Verwendung in Markdown und Content Pane sichtbar.
 
@@ -51,5 +55,5 @@ Miss markante Anker: linke und rechte Containerkante, Baselines von Überschrift
 - Timeline: `ntl-card-row` ist passend; horizontales Mobile-Scrolling ist gemeinsames Layoutverhalten und kein theme-spezifischer Card-Hack.
 - Testimonial: Quote, Attribution und CTA als Content; Bild/Text-Gap darf nicht durch Umdeutung des allgemeinen Content-Paddings erzeugt werden.
 - Pricing: gleiche Card-Geometrie, Featured-Zustand, Badge, CTA-Reihenfolge sowie verfügbare/nicht verfügbare Features semantisch ausdrücken.
-- FAQ: Seitentitel kann in `aside`, Accordion in `main` liegen; `is-reversed` und Justify-Modifier sind besser als eine CSS-seitige Neuordnung von Wrapper und Header.
+- FAQ: Seitentitel kann in `aside`, Accordion in `main` liegen; `is-reversed` und `is-centered` sind besser als eine CSS-seitige Neuordnung von Wrapper und Header.
 

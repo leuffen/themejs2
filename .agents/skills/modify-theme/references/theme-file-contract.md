@@ -25,10 +25,9 @@ theme/misc/<name>/
 
 ## Content Flow und Section-Rhythmus
 
-- Jedes Theme mit `tj-content-pane` muss den wiederkehrenden vertikalen Rhythmus seiner direkten Layout-Kinder vorgeben. Verwende dafür das vorhandene `--nt-spacing-section`; führe kein paralleles `--nt-content-space` ein.
-- Lege diese Regel in `elements/tj-content-pane/_content-spacing.scss` ab und lade sie über `elements/tj-content-pane/tj-content-pane.scss`.
-- Entscheide einmal pro Theme, ob der Abstand als `padding-block` am Layout-Host, Parent `gap` oder Sibling-Margin umgesetzt wird. Nutze Host-Padding, wenn eine Section-Fläche den Abstand optisch mittragen soll.
-- Scope die Regel auf direkte, tatsächlich verwendete Layout-Hosts wie `section`, `ntl-2col`, `ntl-card-row` oder `ntl-card-grid`. Verwende kein breites `tj-content-pane > *`, da vor dem Content-Pane-Arrangement auch normaler Kramdown-Content direkt im Pane liegt.
+- Nutze den [Pane-Style](../../../../theme/elements/tj-content-pane/_style-default.scss)
+  mit `@nextrap/style-flow`. `section-flow()` steuert den äußeren Rhythmus,
+  `content-flow()` den Inhalt. Keine zweite globale Abstandsregel.
 - Default-Section-Abstände dürfen im Demo- oder Seiten-Markup keine `py-*`, `my-*`, `mt-*` oder vergleichbare Utility erfordern. Utilities bleiben ausdrücklich abweichenden Einzelinstanzen vorbehalten.
 - Verschachtelte Layouts erhalten durch den globalen Content Flow keinen weiteren Section-Abstand. Eigene Hero-, Ribbon- oder vergleichbare Kompositionen dürfen im Theme gezielt vom Default-Rhythmus abweichen.
 - Der Content Flow steuert den Abstand zwischen Inhaltsbereichen. Component-Styles steuern interne Parts, Slot-Gaps und variant-spezifisches Padding, aber keine Außenabstände zu unabhängigen Layout-Geschwistern.
@@ -37,15 +36,16 @@ theme/misc/<name>/
 
 - Lege je Style File nur eine Class, einen Modifier oder ein Child Pairing ab; der Dateiname muss den Selector erkennen lassen.
 - Lege jedes `style-*`, `with-*` und jeden einfachen Modifier wie `is-reversed` in einer eigenen Datei ab.
-- Verwende `style-*` ausschließlich für `ntl-*`- oder `nte-*`-Elemente. Reine Theme-CSS-Klassen im Light DOM erhalten keinen `style-*`-Namen.
-- Ein Element darf nur eine `style-*`-Class besitzen. Verwende kein `variant-*`.
+- Folge [Klassen und Sass-Mixins](../../../../docs/modifier-naming.md).
+  Höchstens ein `style-*` je Element. Den automatischen Default im Markup
+  weglassen. `variant-*`, `color-*` und `font-*` am gemeinsamen Scope setzen.
 - `with-*`-Modifier müssen mit `style-default` kombinierbar bleiben.
 - Setze visuelle Default-Deklarationen niemals auf einen bloßen NTL-Selector; verwende `.style-default`.
 - Klassifiziere eine Class, bevor du sie ergänzt:
   - Component Structure, Part, Slot, State, Modifier oder gebundenes Child Pairing an `ntl-*`/`nte-*` → `elements/**`;
-  - wiederverwendbare semantische Darstellung im Light DOM, z. B. ein Listenmuster wie `hero__specialties` → `classes/**`;
+  - wiederverwendbare semantische Darstellung im Light DOM, z. B. ein Listenmuster wie `hero-specialties` → `theme/elements/<element>/classes/`;
   - Utility-ähnliches Verhalten → vorhandene Utility verwenden oder gemeinsame Utility-Änderung vorschlagen; nicht in einer Element-Datei definieren.
-- Reine Theme-Klassen in `classes/**` beschreiben das Content-Muster selbst statt einer Komponenten-Variante und sollen mit Standard-Markdown wie `ul`/`li`, Überschriften, Absätzen, Links oder Bildern funktionieren.
+- Reine Theme-Klassen in `theme/elements/<element>/classes/` beschreiben das Content-Muster selbst statt einer Komponenten-Variante und sollen mit Standard-Markdown wie `ul`/`li`, Überschriften, Absätzen, Links oder Bildern funktionieren.
 - Verwende keine kunden-, personen-, seiten- oder Demo-spezifischen Namen.
 - Überschreibe keine bloßen `p`, `a`, Überschriften, Listen, Bilder, `.btn` oder andere Utilities. Ein Kramdown-Child mit allgemeiner Class darf über ein Theme-gebundenes Parent/Child Pairing oder eine wiederverwendbare semantische Class gestylt werden.
 - Nutze vorhandene Utilities oder `--nt-*`-Variablen für Farbe und bewusst lokale Spacing-Ausnahmen auf Markup-Ebene; bette keine einmaligen Designwerte ein.
@@ -64,12 +64,12 @@ Lies [element-child-structure.md](element-child-structure.md) für Entry Files, 
 
 - Ergänze keine Media Queries.
 - Bevorzuge Lösungen ohne breakpoint-spezifische Zusatzklassen.
-- Braucht eine eigene Theme-Klasse im Light DOM dennoch ein responsives Verhalten, aktiviere es über die vorhandene responsive Klassenlogik im Markup, z. B. `hero__specialties xl:is-desktop`. Die Baseline bleibt in der semantischen Theme-Klasse; die responsive Klasse schaltet nur den zusätzlichen Zustand.
+- Braucht eine eigene Theme-Klasse im Light DOM dennoch ein responsives Verhalten, aktiviere es über die vorhandene responsive Klassenlogik im Markup, z. B. `hero-specialties xl:is-desktop`. Die Baseline bleibt in der semantischen Theme-Klasse; die responsive Klasse schaltet nur den zusätzlichen Zustand.
 - NTL-Komponenten stellen `mode="mobile|tablet|desktop"` bereit; setze Mode Rules auf die Komponente, der dieses Attribut gehört.
 - Verwende die responsive Klassenlogik nicht, um die interne Breakpoint-Logik von `ntl-*`-Elementen nachzubauen oder zu überschreiben.
 - Children erhalten `mode` nicht automatisch. Adressiere das Child in einer Card Row ausgehend von `ntl-card-row[mode="..."]`, nicht über `nte-card[mode="..."]`.
 - Ordne Deklarationen als allgemein, Mobile, Tablet, Desktop an und lasse ungenutzte Modes weg.
-- Verwende `--breakpoints: sm|md|lg|xl|xxl`; der Default ist `xl`.
+- Prüfe `--breakpoint` und unterstützte Modi im jeweiligen Package.
 - Verwende `--nt-container-width` für den Content Container statt eines eigenen Width Systems.
 
 ## Bilder und Icons
@@ -81,7 +81,7 @@ Lies [element-child-structure.md](element-child-structure.md) für Entry Files, 
 
 ## Visuelle Prüfung
 
-- Verwende den Skill `browser-screenshot-with-puppeteer`.
+- Beachte [Development § 7.1](../../../../skills/themejs2-development/references/framework/7_Repository-Entwicklung.md) für Browserless und Screenshot-Freigaben.
 - Prüfe sowohl die gerenderte Seite als auch ihre Autoren-/HTML-Struktur, bevor du entscheidest, dass CSS allein genügt.
 - Vergleiche Hierarchie, Rhythmus, Palette, Typography, Flächen, responsive Komposition und Robustheit bei veränderten Textlängen, Bildern und Elementanzahlen.
 - Ignoriere Navbar, Footer und Tools, die nur zur Developer Preview gehören.

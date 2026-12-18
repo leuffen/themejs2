@@ -4,14 +4,14 @@ Lies diese Referenz vor dem Anlegen des Themes, der Demo und neuer Section-Varia
 
 ## Theme zuerst als System aufbauen
 
-1. Lege den Root-Entry nach dem vorhandenen Theme-Muster an.
-2. Initialisiere das Theme über das bestehende Runtime-Mixin und `_runtime-settings.scss`.
-3. Ordne die erkannten Designregeln vorhandenen semantischen `--nt-*`-Rollen zu. Erfinde kein paralleles Token-System.
-4. Definiere den wiederkehrenden Section-Abstand einmal im `tj-content-pane`-Partial über `--nt-spacing-section`.
-5. Registriere das Theme im Entwicklungs-Entry, ohne Theme-Werte dort abzulegen.
-6. Lege Component-Styles ausschließlich unter `theme/<name>/elements/<component>/` und Light-DOM-Muster unter `theme/<name>/classes/` ab.
-
-Verwende pro Style-Datei genau eine erkennbare Verantwortung. Lade Dateien über komponentenspezifische Entries mit `meta.load-css`. Allgemeine Regeln stehen vor `mode="mobile"`, `mode="tablet"` und `mode="desktop"` in dieser Reihenfolge; unbenutzte Modes entfallen.
+1. Nutze den [gemeinsamen Entry und die Profile](../../modify-theme/references/theme-file-contract.md).
+   Trenne Layout, Farben und Typografie. Registriere neue Profile im Switcher.
+2. Ordne Designregeln vorhandenen semantischen `--nt-*`-Rollen zu.
+   Nutze den vorhandenen Content Flow für Section-Abstände.
+3. Verwende `theme/elements/<element>/` und dessen `classes/` für gemeinsame
+   Light-DOM-Muster. Setze nur die Abweichungen zur Basis.
+4. Mobile First. Prüfe unterstützte Modi und Modifier gemäß
+   [Klassenleitfaden](../../../../docs/modifier-naming.md).
 
 ## Struktur vor Styling
 
@@ -20,7 +20,7 @@ Prüfe vor jeder CSS-Regel:
 1. Liegt der Content im richtigen dokumentierten Slot?
 2. Reicht eine Instanzvariable wie `--cols`, `--gap` oder ein vorhandenes Token?
 3. Reicht eine vorhandene Utility?
-4. Reicht ein vorhandener Modifier wie `is-reversed`, `breakout-*`, `with-*` oder ein Justify-Modifier?
+4. Reicht ein vorhandener Modifier wie `is-reversed`, `is-centered` oder `with-frame`?
 5. Ist es ein allgemeines Light-DOM-Muster für Standard-Markdown?
 6. Braucht die Komponente tatsächlich eine neue, wiederverwendbare `style-*`-Baseline?
 
@@ -41,7 +41,7 @@ Ein Theme ist erst praktisch nutzbar, wenn seine Demo zeigt, wie dieselben Varia
 ## Shadow DOM und Children
 
 - Verwende ausschließlich dokumentierte Parts, Slots, States und Mixins.
-- Style Child-Elemente abhängig von der Parent-Variante in einem Child-Unterordner als `_in-style-*.scss`.
+- Kapsle größere Child-Pairings bei Bedarf im Child-Unterordner als `_in-style-*.scss`.
 - Hänge responsive Child-Regeln an den Parent, der das `mode`-Attribut tatsächlich besitzt.
 - Setze keine visuellen Defaults auf einen bloßen `ntl-*`-Selector.
 - Verwende keine Media Queries; nutze `mode` und die vorhandene responsive Klassenlogik.

@@ -9,8 +9,8 @@ mit einem isolierten Browserless-Chromium-Context.
 
 Voraussetzungen: PHP 8.5, Composer, PHP-YAML, PHP-mbstring, Node-Abhängigkeiten,
 Jekyll, API-Zugang gemäß Phore AI Harness und der vorhandene Kickstart-Stack.
-Benötigt wird `phore/ai-harness` auf `dev-main` mit der Browser-Erweiterung aus
-[Harness PR #37](https://github.com/phore/phore-ai-harness/pull/37).
+Benötigt wird `phore/ai-harness` auf `dev-main` mit `AiContext::task()`,
+`DeveloperPrompt`, Skill-Katalog und Browser-Tools.
 `chrome-php/chrome` wird bereits von diesem Entwicklungsprojekt bereitgestellt;
 die Erweiterung im Harness lädt das Modul optional und meldet bei fehlendem
 Modul oder unerreichbarem Endpoint eine `BrowserUnavailableException`.
@@ -18,6 +18,8 @@ Führe im Projektverzeichnis aus:
 
 ```bash
 composer install
+# Bei älterem Checkout mit vorhandenem Lockfile
+composer update phore/ai-harness -W
 kick dev
 bin/theme-develop auftrag.md
 bin/theme-develop --debug auftrag.md
@@ -39,6 +41,24 @@ relativ zum Auftrag oder als absolute Pfade.
 Passe die Osman-Startseite an https://example.com/ an. Übertrage die
 Typografie und Abstände; erhalte die editierbare Content-Struktur.
 ```
+
+### Bilder als Stilvorlage
+
+Lege PNG-, JPEG- oder WebP-Dateien direkt in `references/` neben `auftrag.md`.
+Alle sichtbaren Bilder dort gehen an den Modellanbieter, auch ohne Erwähnung im
+Auftrag. Unterordner und Symlinks werden übersprungen. Nutze dafür einen eigenen
+Auftragsordner außerhalb des veröffentlichten Verzeichnisses.
+
+Benenne im Auftrag Zielprofil und Zielseite. Ohne Seitenzuordnung prägen die
+Bilder das gesamte Theme. Für eine bestimmte Seite gib den genauen Pfad wie
+`references/start-mobile.png` an. Das geht auch zusammen mit einer Live-URL.
+Gib bei Bedarf an, welches Bild etwa die Farbwelt oder das Layout vorgibt.
+Die Vorlagen bleiben schreibgeschützt und dienen nur dem visuellen Vergleich.
+
+Starte nach Änderungen an den Vorlagen mit `-n` neu. Der Checkpoint prüft
+Dateipfade und Inhalte sowie Viewports und registrierte SKILL.md-Dateien.
+
+### Vergleichsgrößen
 
 `CONF_VIEWPORTS` in `bin/theme-develop` legt Auswahl und Reihenfolge der
 Auflösungen fest. Standard: 1280×800 und 393×852 (DPR 1). Weitere
@@ -115,6 +135,12 @@ API-Zugriff; es ist keine zusätzliche Such-API erforderlich. Ein fehlerhafter
 Build beendet wie bisher den Lauf.
 
 ## Projektanalyse und Iterationen
+
+Der Harness lädt ThemeJS2 Development und Usage beim Start. Die lokalen
+Workflows für Theme-Entwicklung und Bildvergleich sowie verfügbare Skills aus
+`workspaces/nextrap-monorepo` stehen über den Skill-Katalog bereit.
+Paketverträge unter `skills/` und `.agents/skills/` werden bei Bedarf gelesen.
+Ohne Nextrap-Workspace stehen nur die lokalen ThemeJS2-Quellen zur Verfügung.
 
 Vor der Referenzanalyse erhält der Agent das AiFileSystem themejs2-readonly.
 Schreiboperationen sind durch die FilesystemPolicy gesperrt. Er erstellt eine

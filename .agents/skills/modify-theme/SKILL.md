@@ -1,13 +1,13 @@
 ---
 name: modify-theme
-description: Entwickelt wiederverwendbare Nextstrap-Themes, auch aus Designvorlagen. Ergebnis sind ein tokenbasiertes Theme und eine Inhalts-Demo mit vorhandenen NTL-/NTE-Komponenten; Website-Kopie sowie Header-/Footer-Arbeit sind ohne ausdrücklichen Auftrag ausgeschlossen.
+description: Entwickelt wiederverwendbare Nextrap-Themes, auch aus Designvorlagen. Ergebnis sind ein tokenbasiertes Theme und eine Inhalts-Demo mit vorhandenen NTL-/NTE-Komponenten; Website-Kopie sowie Header-/Footer-Arbeit sind ohne ausdrücklichen Auftrag ausgeschlossen.
 ---
 
 # Theme entwickeln
 
-Wenn eine Vorlage existiert, übertrage ihre wiederkehrende visuelle Sprache – Hierarchie, Farbwelt, Typografie, Flächen und Rhythmus – in Nextstrap-Tokens und Theme-gebundene Varianten. Übernimm keine Website-Daten oder einmaligen Strukturen. Das Ergebnis muss mit unterschiedlichen Personen, Textlängen, Bildern und Elementanzahlen funktionieren.
+Wenn eine Vorlage existiert, übertrage ihre wiederkehrende visuelle Sprache – Hierarchie, Farbwelt, Typografie, Flächen und Rhythmus – in Nextrap-Tokens und Theme-gebundene Varianten. Übernimm keine Website-Daten oder einmaligen Strukturen. Das Ergebnis muss mit unterschiedlichen Personen, Textlängen, Bildern und Elementanzahlen funktionieren.
 
-## Nextstrap-Modell
+## Nextrap-Modell
 
 | Typ | Präfix | Verantwortung | Beispiele |
 | --- | --- | --- | --- |
@@ -18,14 +18,15 @@ Layouts dürfen Elements komponieren: `ntl-card-row` ordnet beispielsweise mehre
 
 ## Komponenten-spezifische Theme-Verträge
 
-Bevor du Styles für eine konkrete `ntl-*`- oder `nte-*`-Komponente entwickelst oder änderst, suche im jeweiligen Komponenten-Package nach einem lokalen Theming-Skill unter einem dieser Pfade:
+Prüfe für jedes betroffene Package `skills/` und `.agents/skills/`.
+Lies die passenden Usage- und Theming-Skills. Fehlen sie, prüfe öffentliche
+Entries, `.ai-usage-info.md`, README, Tests und ThemeJS2-`.usage.md`.
+Nutze nur belegte Slots, Parts, Klassen und Mixins.
 
-- `.agent/skills/<component>-theming/SKILL.md`
-- `.agents/skills/<component>-theming/SKILL.md`
-
-Lies jeden passenden `*-theming`-Skill vollständig und verwende ihn als verbindlichen Komponenten-Vertrag für diese Styles. Dieser globale Theme-Skill ergänzt den lokalen Vertrag nur für allgemeine Theme-Regeln, Token-Architektur, Demo-Abgrenzung und Wiederverwendungsentscheidungen, die im Komponenten-Skill nicht bereits spezifischer geregelt sind.
-
-Sind mehrere Komponenten betroffen, lies und beachte den lokalen `*-theming`-Skill jeder betroffenen Komponente.
+Folge [Klassen und Sass-Mixins](../../../docs/modifier-naming.md).
+`is-*` beschreibt Zustände und Darstellung, `with-*` additive Features.
+Wiederholte Kombinationen über die gleichnamigen öffentlichen Modifier-Mixins
+im Profil setzen. Instanzklassen bleiben Ausnahmen. Utilities unverändert lassen.
 
 ### Styling-Vertrag
 
@@ -50,9 +51,9 @@ Klärung umgesetzt werden.
   die gewählte Variante ergänzen.
 - Ergänze eine weitere `style-*`-Variant nur für eine allgemeine Darstellung, niemals für einen Kunden, eine Person, eine Seite oder Beispiel-Content.
 - Style NTE-Content über seine dokumentierte API oder eine eigene allgemeine Variant. Hängt das Styling von einer NTL-Komposition ab, bleibt es innerhalb dieser NTL-Variant und verwendet die Child-Pairing-Struktur aus [references/element-child-structure.md](references/element-child-structure.md).
-- Lege Theme-Styles für eine konkrete `ntl-*`- oder `nte-*`-Komponente immer unter `theme/<theme-name>/elements/<component-name>/` ab. Verwende dort einen komponentenspezifischen Entry wie `nte-navbar.scss`, der die zugehörigen `_style-*.scss`-Varianten lädt. Platziere solche Komponenten-Styles nicht lose im zentralen Theme-Entry, damit Struktur, Variante und Komponentenvertrag am gleichen Ort nachvollziehbar bleiben.
+- Lege Theme-Styles für eine konkrete `ntl-*`- oder `nte-*`-Komponente immer unter `theme/elements/<component-name>/` ab. Verwende dort einen komponentenspezifischen Entry wie `nte-navbar.scss`, der die zugehörigen `_style-*.scss`-Varianten lädt. Platziere solche Komponenten-Styles nicht lose im zentralen Theme-Entry, damit Struktur, Variante und Komponentenvertrag am gleichen Ort nachvollziehbar bleiben.
 - Vermeide einen bloßen Theme-weiten NTE-Override, außer der Auftrag verlangt ausdrücklich die Änderung jeder Instanz in diesem Theme.
-- Für reine Theme-CSS-Klassen im Light DOM verwende keine `style-*`-Namen. Nutze stattdessen eine semantische Klassenfunktion wie bei `hero__specialties`: Die Klasse beschreibt das wiederverwendbare Content-Muster selbst und nicht eine NTL-/NTE-Variant.
+- Für reine Theme-CSS-Klassen im Light DOM verwende keine `style-*`-Namen. Nutze stattdessen eine semantische Klassenfunktion wie bei `hero-specialties`: Die Klasse beschreibt das wiederverwendbare Content-Muster selbst und nicht eine NTL-/NTE-Variant.
 - Solche reinen Theme-Klassen sollen mit Standard-Markdown wie `ul`/`li`, Überschriften, Absätzen, Links oder Bildern funktionieren und nur dann ergänzt werden, wenn vorhandene Utilities oder Komponenten nicht ausreichen.
 
 ### Slot- und Variantenentscheidung
@@ -119,12 +120,12 @@ Setze eine Kundenergänzung zunächst für das aktuelle Layout um, drücke sie a
 
 1. Lies [references/development-findings.md](references/development-findings.md) und beachte die für die Aufgabe relevanten Einträge.
 2. Erfasse wiederkehrende Designregeln der Vorlage statt einzelner Pixelwerte.
-3. Suche vor dem Styling oder Seaming jeder Komponente in ihrem Package- oder Komponentenverzeichnis nach komponentenspezifischen `.agents/skills` und lies den passenden Skill vollständig. Verwende insbesondere dessen Szenarien und Regeln für Slots, Content-Platzierung und erlaubte Kompositionen als Komponenten-Contract. Prüfe danach ergänzend die relevanten APIs von Style Base, Style Utils, Style Typography und NTL/NTE sowie das ähnlichste vorhandene Theme; ordne jede Designregel einem Token, Utility, einer Komponentenkomposition oder einer allgemeinen `style-*`-Variante zu.
+3. Suche vor dem Styling oder Seaming jeder Komponente in ihrem Package- oder Komponentenverzeichnis unter `skills/` und `.agents/skills/` und lies den passenden Skill vollständig. Verwende insbesondere dessen Szenarien und Regeln für Slots, Content-Platzierung und erlaubte Kompositionen als Komponenten-Contract. Prüfe danach ergänzend die relevanten APIs von Style Base, Style Utils, Style Typography und NTL/NTE sowie das ähnlichste vorhandene Theme; ordne jede Designregel einem Token, Utility, einer Komponentenkomposition oder einer allgemeinen `style-*`-Variante zu.
 4. Wende vor jeder gemeinsamen neuen Fähigkeit die nachfolgende Wiederverwendungsentscheidung an.
 5. Implementiere die kleinste Theme-spezifische Schicht und prüfe sie mit Demo und Screenshots.
 6. Ergänze neue wiederverwendbare Fehler und Lösungen dort knapp als `TODO`, `DON’T` oder `EXAMPLE`. Übernimm ausgereifte Einträge in die passende Rule und entferne sie danach aus der Liste.
 
-Bevorzuge eine schlüssige Nextstrap-Interpretation gegenüber einer pixelgenauen Kopie. Bewahre den Charakter der Vorlage mit vorhandenen Bausteinen.
+Bevorzuge eine schlüssige Nextrap-Interpretation gegenüber einer pixelgenauen Kopie. Bewahre den Charakter der Vorlage mit vorhandenen Bausteinen.
 
 ## Wiederverwenden vor Erweitern
 
@@ -133,7 +134,7 @@ Gehe in dieser Reihenfolge vor:
 1. Vorhandenes NTL mit normalem Kramdown-Inhalt, Klassen und Attributen.
 2. Vorhandenes NTL mit vorhandenen NTE-Komponenten und Utilities.
 3. Theme-gebundenes Styling über dokumentierte Tokens, Mixins, Parts, Slots, Zustände, Child-Pairings oder eine allgemeine Variante.
-4. Allgemeine Erweiterung der zuständigen gemeinsamen Nextstrap-Komponente.
+4. Allgemeine Erweiterung der zuständigen gemeinsamen Nextrap-Komponente.
 5. Neue NTE-Komponente.
 6. Neue NTL-Komponente.
 
@@ -154,7 +155,7 @@ Lege für jede vorgeschlagene Komponente einen kompakten Plan vor und lasse ihn 
 
 Fasse mehrere Vorschläge in einem kurzen Plan zusammen, behandle aber jede Komponente einzeln. Fahre erst nach ausdrücklicher Bestätigung dieses Plans fort.
 
-Gemeinsames Komponentenverhalten gehört für NTL in Nextstrap Layouts und für NTE in Nextstrap Elements; verstecke es niemals in einem Theme. Das Theme enthält nur seine Token-Werte und Theme-spezifisches Variant-Styling. Ergänze keine API nur zur Nachbildung einer einzelnen Referenz-Section. Fehlt im Shadow DOM ein erforderlicher Part, Slot oder eine API, frage nach, statt die Encapsulation zu umgehen.
+Gemeinsames Komponentenverhalten gehört für NTL in Nextrap Layouts und für NTE in Nextrap Elements; verstecke es niemals in einem Theme. Das Theme enthält nur seine Token-Werte und Theme-spezifisches Variant-Styling. Ergänze keine API nur zur Nachbildung einer einzelnen Referenz-Section. Fehlt im Shadow DOM ein erforderlicher Part, Slot oder eine API, frage nach, statt die Encapsulation zu umgehen.
 
 ## Theme- und Token-Architektur
 
@@ -192,9 +193,8 @@ Jeder neue oder aktualisierte interne Pull Request löst `.github/workflows/depl
 
 ## Responsives Verhalten und Prüfung
 
-- Verwende die API `mode="mobile|tablet|desktop"` aus `@trunkjs/responsive`; ergänze keine Media Queries.
-- Bevorzuge Lösungen, die ganz ohne breakpoint-spezifische Zusatzklassen auskommen.
-- Wenn eine eigene Theme-Klasse dennoch ein responsives Verhalten braucht, aktiviere dieses über die vorhandene responsive Klassenlogik im Markup statt über Media Queries, z. B. `hero__specialties xl:is-desktop`. Die Theme-Klasse enthält die Baseline; die responsive Klasse schaltet nur den zusätzlichen Desktop-Zustand zu.
-- Verwende dieses Muster nur für eigene Theme-Klassen oder Light-DOM-Strukturen, nicht für `ntl-*`-Elemente mit eigener Breakpoint-Logik. Bei `ntl-*`-Komponenten bleiben responsive Regeln an deren dokumentiertem `mode`-Attribut und Parts gescoped.
+- Mobile First ohne Modusklasse. Verwende nur unterstützte Modi, etwa
+  `xl:is-desktop` oder `:md:is-tablet:xl:is-desktop`. Kein paralleler
+  Resize-Listener. Beachte bei automatischem `mode` den Komponentenvertrag.
 - Folge dem Ablauf für responsive und visuelle Prüfung aus [references/theme-file-contract.md](references/theme-file-contract.md).
 - Lege den Vorschlag vor und frage nach, bevor du mehr als fünf Dateien änderst oder das Ergebnis eine neue Token-Kategorie beziehungsweise Header-/Footer-Arbeit benötigt.

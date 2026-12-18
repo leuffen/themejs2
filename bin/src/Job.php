@@ -12,6 +12,8 @@ final class Job
 {
     /** Die Seitenzuordnung wird erst nach der Projektanalyse gesetzt. */
     public array $pages = [];
+    /** Unzugeordnete Bilder dienen als gemeinsame Stilvorlagen. */
+    public array $inspiration = [];
     public array $protectedPaths = [];
 
     /** Der Dateipfad verankert relative Referenzen neben dem Auftrag. */
@@ -38,13 +40,43 @@ final class Job
         return new self($path, trim($content), $preview, $browser, $model, $iterations);
     }
 
+    /** Nur direkt abgelegte Bilder übernehmen, keine verlinkten Dateien. */
+    private function referenceImages(): array
+    {
+        $directory = dirname($this->file) . '/references';
+        if (is_link($directory)) {
+            throw new InvalidArgumentException('Linked reference directory: ' . $directory);
+        }
+        if (!file_exists($directory)) {
+            return [];
+        }
+
+        $images = [];
+        foreach (new \FilesystemIterator($directory) as $entry) {
+            if (str_starts_with($entry->getFilename(), '.') || $entry->isLink()
+                || !$entry->isFile()
+                || !in_array(strtolower($entry->getExtension()), ['png', 'jpg', 'jpeg', 'webp'], true)) {
+                continue;
+            }
+            $path = $entry->getPathname();
+            if (!$entry->isReadable()
+                || !in_array(mime_content_type($path), ['image/png', 'image/jpeg', 'image/webp'], true)) {
+                throw new InvalidArgumentException('Expected readable PNG, JPEG or WebP: ' . $path);
+            }
+            $images[$path] = $path;
+        }
+        ksort($images, SORT_STRING);
+        return $images;
+    }
+
     /** Validiert die ermittelten Seiten und schützt Auftrag und Designvorlagen vor Änderungen. */
     public function setPages(array $pages, string $root): void
     {
         if (!array_is_list($pages) || $pages === []) {
             throw new InvalidArgumentException('Project discovery must identify at least one target page.');
         }
-        $protected = [$this->file];
+        $images = $this->referenceImages();
+        $protected = [$this->file, dirname($this->file) . '/references'];
         $resolved = [];
         foreach ($pages as $page) {
             $name = $page['name'] ?? '';
@@ -54,7 +86,7 @@ final class Job
             if (!is_string($name) || !preg_match('/^[a-zA-Z0-9_-]+$/D', $name) || isset($resolved[$name])
                 || !is_string($target) || !str_starts_with($target, '/') || str_starts_with($target, '//')
                 || preg_match('/[\x00-\x20\x7f\\\\]/', $target) || !is_array($designs) || !array_is_list($designs)
-                || ($reference !== null && ($designs !== [] || !is_string($reference) || !str_contains($this->instructions, $reference)
+                || ($reference !== null && (!is_string($reference) || !str_contains($this->instructions, $reference)
                     || filter_var($reference, FILTER_VALIDATE_URL) === false
                     || !in_array(parse_url($reference, PHP_URL_SCHEME), ['http', 'https'], true)
                     || parse_url($reference, PHP_URL_USER) !== null || parse_url($reference, PHP_URL_PASS) !== null))) {
@@ -71,6 +103,8 @@ final class Job
                     throw new InvalidArgumentException('Expected an image or PDF design: ' . $file);
                 }
                 $design['file'] = $path;
+                // Eine explizite Seitenzuordnung hat Vorrang vor globaler Inspiration.
+                unset($images[$path]);
                 $protected[] = $path;
             }
             unset($design);
@@ -84,6 +118,7 @@ final class Job
                 $this->protectedPaths[] = substr($source, strlen($prefix));
             }
         }
+        $this->inspiration = array_values($images);
         $this->pages = array_values($resolved);
     }
 }
