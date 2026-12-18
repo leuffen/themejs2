@@ -10,13 +10,16 @@ Schachbrett verwenden dieselbe Textkomposition und die vorhandenen Tokens.
 
 Kurven verwenden eine dekorative Fläche von 125 % der Boxbreite.
 Kacheln ergänzen einen aus `--hero-tile-size` berechneten Rand mit einer
-vollständig deckenden Textmaske. Bei Streifen bleibt die feste Boxfläche
-unmaskiert; das Pseudo rechts daneben zeichnet nur die drei Bänder.
+vollständig deckenden Textmaske. Bei Streifen zeichnet dasselbe Pseudo
+die linke Fläche und die Bandkanten; die Textbox bleibt transparent.
 
-Masken und Clip-Pfade betreffen ausschließlich die Dekoration.
-Text, Links und Fokusrahmen bleiben frei. Die maximale Dekorationsbreite
-wird bei der Boxbreite berücksichtigt; die Abstandsmotion verändert die
-Textbreite nicht.
+Die Formmasken und Clip-Pfade betreffen die Dekoration. Mit
+[`with-background-fade`](_with-background-fade.usage.md) reichen Bild
+und Kontur gemeinsam bis zum Ende der Verlängerung. Der vorhandene
+Root blendet diese zusammengesetzte Fläche erst unterhalb der natürlichen
+Hero-Höhe aus; Text, Links und Fokus bleiben im vollständig deckenden
+Bereich. Die maximale Dekorationsbreite wird bei der Boxbreite
+berücksichtigt; die Abstandsmotion verändert die Textbreite nicht.
 
 Mobile/Tablet verwenden den vorhandenen Stack. Die allgemeine Option
 `is-image-hidden-mobile` kann den Bildbereich ausblenden.

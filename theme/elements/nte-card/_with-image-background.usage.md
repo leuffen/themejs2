@@ -1,13 +1,14 @@
 ---
-description: Bildhintergrund einer Card mit Header, Content und Footer vollständig darüber.
+description: Ganzflächiges Card-Overlay mit optionalem Bild und Text vollständig darüber.
 ---
 
-# Card mit vollständigem Bildhintergrund
+# Card mit Overlay und optionalem Bild
 
-`with-image-background` setzt das vorhandene Bild hinter die gesamte
-Card. Header, Kurztext, Content, Buttons und Footer stehen darüber und
-bleiben im normalen Textfluss. Lange Inhalte vergrößern die Card auch
-auf Mobile; es gibt keine feste Texthöhe und keine zusätzliche Bildzeile.
+`with-image-background` legt ein Overlay über die gesamte Card-Fläche.
+Ein vorhandenes Bild liegt dahinter; ohne Bild wirkt das Overlay auf den
+normalen Card-Hintergrund. Header, Kurztext, Content, Buttons und Footer
+stehen darüber und bleiben im normalen Textfluss. Lange Inhalte vergrößern
+die Card auch auf Mobile; es entsteht keine zusätzliche Bildzeile.
 
 Der Modifier gilt für eine eigenständige `nte-card.style-default` und
 für einzelne Cards in `ntl-card-row.style-default` ohne `is-featured`.
@@ -64,21 +65,46 @@ Icon und Kurztext nutzt den bestehenden Header-Vertrag. Die automatisch
 gesetzte Klasse `style-parent` bleibt erhalten. Der Bildabsatz verwendet
 den bestehenden `image`-Slot.
 
+## Overlay ohne Bild
+
+Den Bildabsatz weglassen; derselbe Modifier bleibt aktiv und im Styler
+auswählbar. Eine Farbe oder ein Verlauf mit Alpha verdunkelt oder färbt
+die vorhandene Card-Fläche:
+
+```markdown
+### Informationen im Überblick
+{: .header section-class="with-image-background"
+   section-style="--overlay-background: rgb(20 45 70 / 85%);" }
+
+Alle Informationen und nächsten Schritte auf einen Blick.
+```
+
+Dieser Ausschnitt gehört in die oben gezeigte Card-Row. Ein leerer
+Bild-Slot ist nicht nötig.
+
 ## Darstellung und Optionen
 
-Das Bild füllt die Card mit `object-fit: cover`. Die vorhandene
-`--overlay-background`-Property legt einen dunklen Verlauf über die
-gesamte Bildfläche, standardmäßig von 72 bis 88 Prozent
-`--nt-dark`. Text und Links verwenden `--nt-text-on-dark`.
-Ein eigener Verlauf soll auch unter Header und Footer genug Deckung
-behalten; bei einem Bildwechsel Lesbarkeit prüfen.
+Ein vorhandenes Bild füllt die Card mit `object-fit: cover`. Das Overlay
+liegt auf dem Wrapper und reicht auch ohne Bild über die gesamte Fläche.
+Standard ist ein Verlauf mit 72 bis 88 Prozent `--nt-dark`.
+
+| Property an der Card | Wirkung |
+| --- | --- |
+| `--overlay-background` | Overlay-Farbe oder Verlauf; Alpha im Farbwert steuert die Deckkraft. |
+| `--nt-text` | Gemeinsame Farbe für Text, Heading, Icon und Links; Default `var(--nt-text-on-dark)`. |
+| `--background-color` | Card-Grundfläche unter dem Overlay und dem optionalen Bild. |
+
+Für eine helle Tönung beispielsweise
+`--overlay-background: rgb(210 235 245 / 85%); --nt-text: var(--nt-dark);`
+setzen. Beide Werte sind bei aktivem Modifier auch ohne Bild im Styler
+verfügbar. Bei Farbe, Deckkraft und Bildwechsel die Lesbarkeit prüfen.
 
 `--inner-padding`, `--gap`, `--border`, `--border-radius` und
 `--card-shadow` bleiben wirksam. Die Card-Höhe folgt dem Inhalt und
 dem Stretch ihrer Reihe. `--image-aspect-ratio` wird hier nicht verwendet.
 
-Ohne Bild fällt die Card auf ihre normale Darstellung zurück.
-`with-image-background` ist alternativ zu `with-image-fullsize`
-und `with-image-overlay`. Der bestehende Image-Overlay-Modifier
+Ohne Bild bleibt die Bildregion ausgeblendet; Overlay, Rundung und
+Padding bleiben erhalten. `with-image-background` ist alternativ zu
+`with-image-fullsize` und `with-image-overlay`. Der bestehende Image-Overlay-Modifier
 überlagert nur Bild und Content; die neue Variante umfasst alle
 Textregionen. Image-Bleed benötigt keine zusätzliche Einstellung.

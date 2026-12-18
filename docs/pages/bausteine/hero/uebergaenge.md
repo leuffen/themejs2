@@ -10,7 +10,9 @@ layout_override:
 
 Sechs Formen mit identischem Bild und Textaufbau. Darunter folgen drei
 Beispiele für Bildaufbau und Abstandsmotion und ein Beispiel mit ausgeblendetem Bild auf
-schmalen Ansichten. Die Auswahl erfolgt über die Hero-Modifier im Styler.
+schmalen Ansichten. Innenbogen und bewegte Streifen zeigen außerdem
+einen Hintergrund-Fade unter folgenden Cards. Die Auswahl erfolgt über
+die Hero-Modifier im Styler.
 
 Die Übergänge gelten auf Desktop. In Mobile und Tablet stehen Bild und
 Text normalerweise untereinander; `is-image-hidden-mobile` lässt den
@@ -34,18 +36,34 @@ kann der Modifier im Styler aus- und wieder eingeschaltet werden.
 Ruhiger, nach außen gebogener Übergang vom Text zum Bild.
 
 ---
-{: layout="2;ntl-hero.with-curve.is-concave.is-compact" }
+{: layout="2;ntl-hero.with-curve.is-concave.with-background-fade.is-compact" }
 
 ![Blauer Farbverlauf als Hintergrund für den Formenvergleich](https://cdn.leuffen.de//leu-stock/v2/103/51-23_gfedcba/AdobeStock_615106897.webp)
 {: slot="bg" }
 
 ---
-{: layout="2.5;.hero-box" }
+{: layout="2.5;.hero-box" section-style="--hero-box-background: var(--nt-primary-subtle);" }
 
 ## Raum für klare Inhalte
-{: layout="3" .kicker-line data-kicker="Kurve nach innen" }
+{: layout="3" .kicker-line data-kicker="Innenbogen mit Background Fade" }
 
-Die Bildkante greift nach innen in den dekorativen Rand.
+Die konkave Kante läuft unter den Cards weiter. Bild und getönte Fläche
+blenden gemeinsam aus, ohne Bruch am unteren Hero-Rand.
+
+---
+{: layout="2;ntl-card-row" section-style="--cols: 6;" }
+
+### Informationen im Überblick
+{: .header }
+
+Die Cards bleiben im normalen Seitenfluss. Dahinter setzt sich der
+Innenbogen bis zum Ende des Bildauslaufs fort.
+
+### Farbfläche ohne Bild
+{: .header section-class="with-image-background"
+   section-style="--overlay-background: linear-gradient(135deg, color-mix(in srgb, var(--nt-primary) 88%, transparent), color-mix(in srgb, var(--nt-dark) 92%, transparent));" }
+
+Diese Card verwendet nur das farbige Overlay. Ein Bild ist dafür nicht nötig.
 
 ---
 {: layout="2;ntl-hero.with-curve.is-wave.is-compact" }
@@ -118,7 +136,7 @@ Deckende Fläche und sichtbares Bild wechseln sich in Quadraten ab: 12 × 12, 24
 Das Bild wird einmalig aufgebaut; danach bleibt dieser Hero ruhig.
 
 ---
-{: layout="2;ntl-hero.with-stripes.is-vertical.with-reveal.with-motion.is-compact" }
+{: layout="2;ntl-hero.with-stripes.with-reveal.with-motion.with-background-fade.is-compact" }
 
 ![Blauer Farbverlauf als Hintergrund für den Formenvergleich](https://cdn.leuffen.de//leu-stock/v2/103/51-23_gfedcba/AdobeStock_615106897.webp)
 {: slot="bg" }
@@ -127,9 +145,25 @@ Das Bild wird einmalig aufgebaut; danach bleibt dieser Hero ruhig.
 {: layout="2.5;.hero-box" }
 
 ## Raum für klare Inhalte
-{: layout="3" .kicker-line data-kicker="Streifen mit Abstandsmotion" }
+{: layout="3" .kicker-line data-kicker="Bewegte Streifen mit Background Fade" }
 
-Nach dem Aufbau schwanken die Abstände zwischen 6 und 16 Pixeln. Die Bandbreiten bleiben fest.
+Nach dem Aufbau schwanken die Abstände zwischen 6 und 16 Pixeln. Die
+linke Fläche und alle Streifen reichen bis zum Ende des Hintergrund-Fade.
+
+---
+{: layout="2;ntl-card-row" section-style="--cols: 6;" }
+
+### Durchgehende Streifen
+{: .header }
+
+Auch unterhalb des Hero bleiben die Bandkanten durchgehend. Die linke
+Fläche verdeckt das Bild bis zur ersten Streifenkante.
+
+### Ruhiger Inhalt
+{: .header }
+
+Die Abstände der Streifen bewegen sich. Text und Cards bleiben an ihrem
+Platz; auf schmalen Ansichten entfällt der verlängerte Hintergrund.
 
 ---
 {: layout="2;ntl-hero.with-tiles.with-reveal.is-compact" }

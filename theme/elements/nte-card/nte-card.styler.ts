@@ -20,16 +20,17 @@ const discover: DiscoverElement = element => {
   const hasImage = element.matches('[data-card-regions~="image"], :has(> [slot="image"])');
   const supportsImageBackground = element.matches(".style-default") ||
     !!parent?.matches("ntl-card-row.style-default:not(.is-featured)");
-  const imageBackground = hasImage && supportsImageBackground &&
+  const imageBackground = supportsImageBackground &&
     element.classList.contains("with-image-background");
-  if (hasImage && supportsImageBackground) modifiers.push("with-image-background");
+  if (supportsImageBackground) modifiers.push("with-image-background");
   if (imageBackground) modifiers.splice(modifiers.indexOf("with-image-bleed"), 1);
-  if (hasImage) {
-    if (!imageBackground && !parent?.matches("ntl-card-row.style-stories")) {
-      variables.push("--image-aspect-ratio");
-    }
-    if (imageBackground || element.matches(".with-image-overlay")) variables.push("--overlay-background");
+  if (hasImage && !imageBackground && !parent?.matches("ntl-card-row.style-stories")) {
+    variables.push("--image-aspect-ratio");
   }
+  if (imageBackground || (hasImage && element.matches(".with-image-overlay"))) {
+    variables.push("--overlay-background");
+  }
+  if (imageBackground) variables.push("--nt-text");
   if (element.matches(".style-default") ||
       parent?.matches("ntl-card-grid.style-default, ntl-card-row:is(.style-default, .style-ribbon, .style-pricing)")) {
     variables.push("--card-shadow");

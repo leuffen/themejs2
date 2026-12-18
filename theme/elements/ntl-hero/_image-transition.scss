@@ -54,6 +54,7 @@
         position: absolute;
         z-index: -1;
         inset-block: 0;
+        inset-block-end: calc(-1 * var(--_hero-background-fade-height, 0px));
         inset-inline-start: 0;
         inline-size: var(--_hero-decoration-width, 125%);
         background: var(--hero-box-background, var(--hero-panel-surface));

@@ -20,28 +20,31 @@
             4.8 * var(--_hero-stripe-base-gap) - 24px
           )
         );
-        background: var(--hero-box-background, var(--hero-panel-surface));
       }
 
       > .hero-box::before {
         --_hero-stripe-gap: calc(
           var(--_hero-stripe-base-gap) * var(--_tjs-hero-stripe-gap-factor, 1)
         );
-        --_hero-stripe-one: calc(var(--_hero-stripe-gap) + var(--_tjs-hero-reveal-offset, 0px));
+        --_hero-stripe-one: calc(
+          var(--_hero-stripe-panel) + var(--_hero-stripe-gap) +
+          var(--_tjs-hero-reveal-offset, 0px)
+        );
         --_hero-stripe-two: calc(
-          2 * var(--_hero-stripe-gap) + var(--_hero-stripe-width) +
+          var(--_hero-stripe-panel) + 2 * var(--_hero-stripe-gap) + var(--_hero-stripe-width) +
           var(--_tjs-hero-reveal-offset, 0px)
         );
         --_hero-stripe-three: calc(
-          3 * var(--_hero-stripe-gap) + 3 * var(--_hero-stripe-width) +
+          var(--_hero-stripe-panel) + 3 * var(--_hero-stripe-gap) + 3 * var(--_hero-stripe-width) +
           var(--_tjs-hero-reveal-offset, 0px)
         );
-        --_hero-decoration-width: calc(
+        --_hero-stripe-edge: calc(
           var(--_hero-stripe-slant) + 3 * var(--_hero-stripe-gap) +
           7 * var(--_hero-stripe-width) + var(--_tjs-hero-reveal-offset, 0px)
         );
 
-        inset-inline-start: 100%;
+        --_hero-decoration-width: calc(100% + var(--_hero-stripe-edge));
+        --_hero-stripe-panel: calc(100% - var(--_hero-stripe-edge));
         // Die linke Fläche bleibt fest verbunden; nur die rechten Kanten gleiten beim Reveal.
         // Geschlossene Teilpfade verbinden sich ausschließlich entlang der oberen Kante.
         clip-path: polygon(

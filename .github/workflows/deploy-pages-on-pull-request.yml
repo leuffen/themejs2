@@ -219,6 +219,58 @@ jobs:
               await page.waitForFunction(mode => [...document.querySelectorAll("main#main ntl-hero,main#main ntl-2col.style-flowline,main#main ntl-card-row")].every(e => e.getAttribute("mode") === mode), {}, width >= 1280 ? "desktop" : "mobile");
               await page.evaluate(async () => { await document.fonts.ready; await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(() => requestAnimationFrame(r)))); });
             };
+            const inspectHeroFades = () => page.evaluate(() => {
+              const errors = [], near = (a, b) => Math.abs(a - b) <= 1;
+              const rect = e => e.getBoundingClientRect();
+              const part = (h, name) => h.shadowRoot.querySelector('[part~="' + name + '"]');
+              const check = (ok, label) => { if (!ok) errors.push(label); };
+              const lengthPx = (value, basis) => {
+                const input = value.trim(), expression = input.startsWith("calc(") ? input.slice(5, -1) : input;
+                if (expression === "0") return 0;
+                const pattern = /([+-]?\s*(?:\d+(?:\.\d*)?|\.\d+))\s*(px|%)/g;
+                const terms = [...expression.matchAll(pattern)];
+                if (!terms.length || expression.replace(pattern, "").trim()) return NaN;
+                return terms.reduce((sum, term) => sum + Number(term[1].replace(/\s/g, "")) *
+                  (term[2] === "%" ? basis / 100 : 1), 0);
+              };
+              for (const h of document.querySelectorAll("main#main ntl-hero.with-background-fade")) {
+                const label = "Fade " + (h.querySelector(".kicker-line")?.getAttribute("data-kicker") || h.tagName);
+                const root = part(h, "root"), background = part(h, "background");
+                const panel = h.querySelector(":scope > .hero-box"), next = h.nextElementSibling;
+                const r = rect(root), b = rect(background), p = rect(panel);
+                const style = getComputedStyle(root), bgStyle = getComputedStyle(background);
+                const contour = getComputedStyle(panel, "::before");
+                check(bgStyle.maskImage === "none", label + ": no second background mask");
+                if (h.getAttribute("mode") !== "desktop") {
+                  check(style.maskImage === "none" && (contour.content === "none" || contour.display === "none") &&
+                    b.bottom <= p.top + 1, label + ": normal mobile stack");
+                  continue;
+                }
+                check(b.bottom > r.bottom && near(b.top, r.top) && near(rect(h).bottom, r.bottom),
+                  label + ": background extension outside content flow");
+                check(near(p.top + parseFloat(contour.top), b.top) &&
+                  near(p.top + parseFloat(contour.top) + parseFloat(contour.height), b.bottom),
+                  label + ": contour reaches background bottom");
+                check(style.maskClip === "no-clip" && ["repeat-x", "repeat no-repeat"].includes(style.maskRepeat) &&
+                  style.maskMode === "alpha", label + ": shared unclipped alpha mask");
+                const size = style.maskSize.match(/calc\([^)]*\)|\S+/g) || [];
+                const maskHeight = size.length === 2 ? lengthPx(size[1], r.height) : NaN;
+                check(size.length === 2 && near(lengthPx(size[0], r.width), r.width) &&
+                  near(maskHeight, b.height) && style.maskPosition === "0% 0%",
+                  label + ": full mask height and common origin");
+                const stops = [...style.maskImage.matchAll(/(rgba?\([^)]*\))\s+(calc\([^)]*\)|[\d.]+(?:px|%))/g)];
+                check(style.maskImage.startsWith("linear-gradient(") && stops.length === 3 &&
+                  /^rgb\(\s*0,\s*0,\s*0\s*\)$/.test(stops[1]?.[1] || "") &&
+                  /^rgba\(\s*0,\s*0,\s*0,\s*0\s*\)$/.test(stops[2]?.[1] || "") &&
+                  near(lengthPx(stops[1]?.[2] || "", maskHeight), r.height) &&
+                  near(lengthPx(stops[2]?.[2] || "", maskHeight), b.height) && p.bottom <= r.bottom + 1,
+                  label + ": text area opaque; complete fade at extended bottom");
+                check(next?.matches("ntl-card-row") && rect(next).top >= r.bottom - 1 &&
+                  rect(next).top < b.bottom && getComputedStyle(next).isolation === "isolate",
+                  label + ": following cards above fade in normal flow");
+              }
+              return errors;
+            });
             for (const width of [1440, 1280, 800, 393, 320]) {
               await settle(width);
               const result = await page.evaluate(() => {
@@ -244,10 +296,8 @@ jobs:
                   (!rowHeaderSlot || rowHeaderSlot.assignedElements().length === 0) &&
                   getComputedStyle(rowHeader).display === "none", "Cards follow hero without section heading");
                 if (desktop) {
-                  check(near(bg.height - heroRoot.height, 20 * parseFloat(getComputedStyle(document.documentElement).fontSize)) &&
-                    near(bg.top, heroRoot.top) && bg.bottom > box(firstRow).top &&
-                    backgroundStyle.maskImage !== "none" && getComputedStyle(firstRow).isolation === "isolate",
-                    "Background fade behind first card row");
+                  check(near(bg.height - heroRoot.height, 20 * parseFloat(getComputedStyle(document.documentElement).fontSize)),
+                    "Default background fade height");
                 } else {
                   check(backgroundStyle.maskImage === "none" && bg.bottom <= b.top + 1,
                     "No background extension in mobile stack");
@@ -269,19 +319,24 @@ jobs:
                 if (overlay) {
                   const wrapper = part(overlay, "wrapper"), imagePart = part(overlay, "image");
                   const w = box(wrapper), i = box(imagePart), wrapperStyle = getComputedStyle(wrapper);
-                  const imageStyle = getComputedStyle(imagePart), gradientStyle = getComputedStyle(part(overlay, "gradient"));
+                  const imageStyle = getComputedStyle(imagePart), overlayStyle = getComputedStyle(wrapper, "::before");
                   check(imageStyle.position === "absolute" && imageStyle.aspectRatio === "auto" &&
                     near(i.left, w.left + parseFloat(wrapperStyle.borderLeftWidth)) &&
                     near(i.top, w.top + parseFloat(wrapperStyle.borderTopWidth)) &&
                     near(i.right, w.right - parseFloat(wrapperStyle.borderRightWidth)) &&
                     near(i.bottom, w.bottom - parseFloat(wrapperStyle.borderBottomWidth)),
                     "Image fills entire overlay card");
-                  check(gradientStyle.backgroundImage !== "none" && wrapperStyle.isolation === "isolate" &&
-                    parseFloat(wrapperStyle.paddingTop) > 0, "Full overlay and text padding");
+                  check(overlayStyle.content !== "none" && overlayStyle.backgroundImage !== "none" &&
+                    overlayStyle.pointerEvents === "none" && Number(overlayStyle.zIndex) > Number(imageStyle.zIndex) &&
+                    near(parseFloat(overlayStyle.width), wrapper.clientWidth) &&
+                    near(parseFloat(overlayStyle.height), wrapper.clientHeight) &&
+                    getComputedStyle(part(overlay, "gradient")).backgroundImage === "none" &&
+                    wrapperStyle.isolation === "isolate" && parseFloat(wrapperStyle.paddingTop) > 0,
+                    "Full wrapper overlay and text padding");
                   for (const region of ["header", "content", "footer"]) {
                     const el = part(overlay, region), style = getComputedStyle(el), r = box(el);
                     if (style.display !== "none") check(style.position === "relative" &&
-                      Number(style.zIndex) > Number(imageStyle.zIndex) &&
+                      Number(style.zIndex) > Number(overlayStyle.zIndex) &&
                       r.left >= w.left && r.right <= w.right + 1 && r.top >= w.top && r.bottom <= w.bottom + 1,
                       "Overlay " + region + " remains above image inside card");
                   }
@@ -292,6 +347,7 @@ jobs:
                 for (const e of all("h1,h2,h3,p,li,.btn")) if (e.clientWidth) check(e.scrollWidth <= e.clientWidth + 1, "Content overflow: " + e.textContent.trim().slice(0, 45));
                 return { width: innerWidth, heroMode: hero.getAttribute("mode"), cardsChecked: cards.length, fontErrors: [...document.fonts].filter(f => f.status === "error").map(f => f.family), errors };
               });
+              result.errors.push(...await inspectHeroFades());
               console.log(JSON.stringify(result)); failures.push(...result.errors.map(e => width + ": " + e));
             }
             // Die zehn Formen-/Motion-Beispiele und die gemeinsamen mobilen Hero-Zustände.
@@ -300,8 +356,11 @@ jobs:
             await page.goto(origin + "/pages/bausteine/hero/uebergaenge.html", { waitUntil: "domcontentloaded" });
             await page.waitForFunction(() => {
               const heroes = [...document.querySelectorAll("main#main ntl-hero")];
+              const cards = [...document.querySelectorAll("main#main ntl-card-row > nte-card")];
               return heroes.length === 10 && heroes.every(h => h.querySelector(":scope > .hero-box") &&
-                h.shadowRoot?.querySelector('[part~="background"] slot')?.assignedElements().length);
+                h.shadowRoot?.querySelector('[part~="background"] slot')?.assignedElements().length) &&
+                cards.length === 4 && cards.every(card =>
+                  card.shadowRoot?.querySelector('[part~="header"] slot')?.assignedElements().length);
             });
             const osmanBefore = await page.evaluate(() => [document.documentElement, document.body].map(e => e.classList.contains("variant-osman")));
             await page.evaluate(async () => {
@@ -349,9 +408,23 @@ jobs:
                 const check = (ok, label) => { if (!ok) errors.push(label); };
                 const names = style => style.animationName.split(",").map(n => n.trim()).filter(n => n !== "none");
                 const hiddenPseudo = style => style.content === "none" || style.display === "none";
-                const expected = ["with-curve", "with-curve is-concave", "with-curve is-wave", "with-stripes",
+                const lengthPx = (value, basis) => {
+                  const input = value.trim(), expression = input.startsWith("calc(") ? input.slice(5, -1) : input;
+                  if (expression === "0") return 0;
+                  const pattern = /([+-]?\s*(?:\d+(?:\.\d*)?|\.\d+))\s*(px|%)/g;
+                  const terms = [...expression.matchAll(pattern)];
+                  if (!terms.length || expression.replace(pattern, "").trim()) return NaN;
+                  return terms.reduce((sum, term) => sum + Number(term[1].replace(/\s/g, "")) *
+                    (term[2] === "%" ? basis / 100 : 1), 0);
+                };
+                const points = style => style.clipPath.replace(/^polygon\((?:nonzero,\s*)?|\)$/g, "")
+                  .split(",").map(point => {
+                    const x = point.trim().match(/^(calc\([^)]*\)|[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:px|%)?)/)?.[0];
+                    return x === undefined ? NaN : lengthPx(x, parseFloat(style.width));
+                  });
+                const expected = ["with-curve", "with-curve is-concave with-background-fade", "with-curve is-wave", "with-stripes",
                   "with-stripes is-vertical", "with-tiles", "with-stripes with-reveal",
-                  "with-stripes is-vertical with-reveal with-motion", "with-tiles with-reveal",
+                  "with-stripes with-reveal with-motion with-background-fade", "with-tiles with-reveal",
                   "with-curve is-image-hidden-mobile"];
                 demos.forEach((h, i) => {
                   const label = "Hero " + (i + 1), panel = h.querySelector(":scope > .hero-box"), image = h.querySelector(':scope > [slot="bg"]');
@@ -368,18 +441,18 @@ jobs:
                     const stripes = h.classList.contains("with-stripes"), tiles = h.classList.contains("with-tiles");
                     const edge = tiles ? 7 * parseFloat(getComputedStyle(h).getPropertyValue("--hero-tile-size")) : 0;
                     const shift = pseudo.transform === "none" ? 0 : new DOMMatrixReadOnly(pseudo.transform).m41;
-                    check(!hiddenPseudo(pseudo) && near(left, stripes ? p.width : 0) &&
+                    check(!hiddenPseudo(pseudo) && near(left, 0) &&
                       (stripes || near(size, tiles ? p.width + edge : p.width * 1.25)) &&
                       p.left + left + size + shift <= b.right + 1 &&
                       p.width < b.width && near(p.left, b.left) && p.top < b.bottom, label + " decoration containment");
                     if (stripes) {
                       check(CSS.supports("clip-path", pseudo.clipPath) && pseudo.clipPath.startsWith("polygon("), label + " valid stripe contour");
-                      const x = pseudo.clipPath.replace(/^polygon\((?:nonzero,\s*)?|\)$/g, "").split(",").map(point => parseFloat(point.trim()));
+                      const x = points(pseudo);
                       const gap = x[5] - x[1];
                       const slant = h.classList.contains("is-vertical") ? 0 : parseFloat(getComputedStyle(h).getPropertyValue("--hero-stripe-slant"));
                       const revealOffset = parseFloat(pseudo.getPropertyValue("--_tjs-hero-reveal-offset")) || 0;
                       check([x[0], x[3], x[4], x[15]].every(v => near(v, 0)) && pseudo.transform === "none" &&
-                        near(x[2], gap + 3 + revealOffset) && near(x[1] - x[2], slant), label + " continuous left surface");
+                        near(x[2] - p.width, gap + 3 + revealOffset) && near(x[1] - x[2], slant), label + " continuous left surface");
                       check(near(x[6] - x[5], 6) && near(x[11] - x[10], 12), label + " fixed 6/12px free bands");
                       check(near(x[10] - x[6], gap) && (motion ? gap >= 5.99 && gap <= 16.01 : near(gap, 10)),
                         label + " open equal gaps");
@@ -432,9 +505,27 @@ jobs:
                     }
                   }
                 });
+                const overlay = document.querySelector("main#main nte-card.with-image-background");
+                check(!!overlay && !overlay.matches('[data-card-regions~="image"]'), "Overlay-only card has no image");
+                if (overlay) {
+                  const wrapper = part(overlay, "wrapper"), surface = getComputedStyle(wrapper, "::before");
+                  check(getComputedStyle(part(overlay, "image")).display === "none" &&
+                    surface.content !== "none" && surface.backgroundImage !== "none" &&
+                    surface.pointerEvents === "none" &&
+                    near(parseFloat(surface.width), wrapper.clientWidth) &&
+                    near(parseFloat(surface.height), wrapper.clientHeight),
+                    "Overlay visible across card without image reserve");
+                  for (const region of ["header", "content", "footer"]) {
+                    const el = part(overlay, region), style = getComputedStyle(el), r = rect(el), w = rect(wrapper);
+                    if (style.display !== "none") check(style.position === "relative" &&
+                      Number(style.zIndex) > Number(surface.zIndex) &&
+                      r.top >= w.top && r.bottom <= w.bottom + 1, "Overlay-only " + region + " remains above overlay");
+                  }
+                }
                 check(document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1, "Demo horizontal overflow");
                 return { page: "hero/uebergaenge", width: innerWidth, reduced, osman, demos: demos.length, fixtures: fixtures.length, errors };
               }, { reduced, osman });
+              result.errors.push(...await inspectHeroFades());
               console.log(JSON.stringify(result));
               failures.push(...result.errors.map(e => width + (reduced ? " reduced" : "") + (osman ? " Osman" : "") + ": " + e));
             }
@@ -443,7 +534,20 @@ jobs:
               const errors = [], heroes = [...document.querySelectorAll("main#main ntl-hero")];
               const stripe = heroes[3], tile = heroes[5], moving = heroes[7];
               const read = h => getComputedStyle(h.querySelector(":scope > .hero-box"), "::before");
-              const points = s => s.clipPath.replace(/^polygon\((?:nonzero,\s*)?|\)$/g, "").split(",").map(p => parseFloat(p.trim()));
+              const lengthPx = (value, basis) => {
+                const input = value.trim(), expression = input.startsWith("calc(") ? input.slice(5, -1) : input;
+                if (expression === "0") return 0;
+                const pattern = /([+-]?\s*(?:\d+(?:\.\d*)?|\.\d+))\s*(px|%)/g;
+                const terms = [...expression.matchAll(pattern)];
+                if (!terms.length || expression.replace(pattern, "").trim()) return NaN;
+                return terms.reduce((sum, term) => sum + Number(term[1].replace(/\s/g, "")) *
+                  (term[2] === "%" ? basis / 100 : 1), 0);
+              };
+              const points = style => style.clipPath.replace(/^polygon\((?:nonzero,\s*)?|\)$/g, "")
+                .split(",").map(point => {
+                  const x = point.trim().match(/^(calc\([^)]*\)|[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:px|%)?)/)?.[0];
+                  return x === undefined ? NaN : lengthPx(x, parseFloat(style.width));
+                });
               const frame = () => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
               const near = (a, b) => Math.abs(a - b) <= .1;
               stripe.style.setProperty("--hero-stripe-width", "4px");
@@ -452,7 +556,8 @@ jobs:
               tile.style.setProperty("--hero-tile-size", "18px");
               await frame();
               const x = points(read(stripe));
-              if (![near(x[0], 0), near(x[3], 0), near(x[2], 18), near(x[6] - x[5], 8),
+              const panelWidth = h => h.querySelector(":scope > .hero-box").getBoundingClientRect().width;
+              if (![near(x[0], 0), near(x[3], 0), near(x[2] - panelWidth(stripe), 18), near(x[6] - x[5], 8),
                 near(x[11] - x[10], 16), near(x[5] - x[1], 14), near(x[1] - x[2], 32)].every(Boolean)) errors.push("Custom stripe dimensions");
               const tileStyle = read(tile), patterns = tileStyle.maskImage.match(/repeating-linear-gradient\((?:[^()]|\([^()]*\))*\)/g) || [];
               if (!tileStyle.maskSize.endsWith("18px 100%, 36px 100%, 72px 100%") || patterns.length !== 3 ||
@@ -460,16 +565,21 @@ jobs:
                   const side = 18 * 2 ** column, stops = [...pattern.matchAll(/([\d.]+)px/g)].map(m => Number(m[1]));
                   return stops.includes(side) && Math.max(...stops) === 2 * side;
                 })) errors.push("Custom square tile size");
-              const animation = document.getAnimations().find(a => a.animationName === "tjs-hero-stripe-gap");
+              const animation = moving.getAnimations({ subtree: true }).find(a => a.animationName === "tjs-hero-stripe-gap");
               if (!animation) errors.push("Stripe gap animation missing");
               else {
                 animation.pause();
                 for (const [time, gap] of [[4000, 6], [12000, 16]]) {
                   animation.currentTime = time;
                   await frame();
-                  const p = points(read(moving));
+                  const style = read(moving), p = points(style);
                   if (!near(p[5] - p[1], gap) || !near(p[0], 0) || !near(p[3], 0) ||
                       !near(p[6] - p[5], 6) || !near(p[11] - p[10], 12)) errors.push("Gap motion phase " + time);
+                  const panel = moving.querySelector(":scope > .hero-box").getBoundingClientRect();
+                  const background = moving.shadowRoot.querySelector('[part~="background"]').getBoundingClientRect();
+                  if (!near(panel.top + parseFloat(style.top) + parseFloat(style.height), background.bottom)) {
+                    errors.push("Full contour during gap motion " + time);
+                  }
                 }
               }
               const reveal = heroes[6].getAnimations({ subtree: true }).find(a => a.animationName === "tjs-hero-edge-enter");
@@ -482,11 +592,41 @@ jobs:
                   const style = read(heroes[6]), p = points(style);
                   const offset = parseFloat(style.getPropertyValue("--_tjs-hero-reveal-offset")) || 0;
                   if (![p[0], p[3], p[4], p[15]].every(v => near(v, 0)) || style.transform !== "none" ||
-                    !near(p[2], 13 + offset) || !near(p[5] - p[1], 10)) errors.push("Continuous surface during reveal " + time);
+                    !near(p[2] - panelWidth(heroes[6]), 13 + offset) || !near(p[5] - p[1], 10)) errors.push("Continuous surface during reveal " + time);
                 }
               }
+              const fading = heroes[1], part = (h, name) => h.shadowRoot.querySelector('[part~="' + name + '"]');
+              for (const [value, expected] of [["7rem", 7 * parseFloat(getComputedStyle(document.documentElement).fontSize)], ["0px", 0]]) {
+                fading.style.setProperty("--hero-background-fade-height", value);
+                await frame();
+                const root = part(fading, "root").getBoundingClientRect(), bg = part(fading, "background").getBoundingClientRect();
+                const panel = fading.querySelector(":scope > .hero-box").getBoundingClientRect(), contour = read(fading);
+                if (!near(bg.height - root.height, expected) ||
+                  !near(panel.top + parseFloat(contour.top) + parseFloat(contour.height), bg.bottom)) {
+                  errors.push("Common contour and background height " + value);
+                }
+              }
+              fading.style.removeProperty("--hero-background-fade-height");
+              const overlay = document.querySelector("main#main nte-card.with-image-background");
+              const originalStyle = overlay.getAttribute("style");
+              overlay.style.setProperty("--overlay-background", "rgb(210 235 245 / 85%)");
+              overlay.style.setProperty("--nt-text", "rgb(15, 35, 55)");
+              await frame();
+              const wrapper = part(overlay, "wrapper"), surface = getComputedStyle(wrapper, "::before");
+              const heading = overlay.querySelector(':scope > [slot="header"]:is(h1,h2,h3,h4,h5,h6)');
+              if (surface.backgroundImage !== "none" || surface.backgroundColor !== "rgba(210, 235, 245, 0.85)" ||
+                getComputedStyle(heading).color !== "rgb(15, 35, 55)" || getComputedStyle(overlay).color !== "rgb(15, 35, 55)") {
+                errors.push("Overlay-only color alpha and foreground controls");
+              }
+              overlay.classList.remove("with-image-background");
+              await frame();
+              if (getComputedStyle(wrapper, "::before").content !== "none") errors.push("Overlay reset without image");
+              overlay.classList.add("with-image-background");
+              if (originalStyle === null) overlay.removeAttribute("style");
+              else overlay.setAttribute("style", originalStyle);
               return { page: "hero/uebergaenge", customProperties: true, squareTiles: true,
-                continuousRevealSurface: true, gapMotion: "6–16px", errors };
+                continuousRevealSurface: true, gapMotion: "6–16px", commonFadeExtent: true,
+                overlayWithoutImage: true, errors };
             });
             console.log(JSON.stringify(geometryOptions));
             failures.push(...geometryOptions.errors);
