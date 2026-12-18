@@ -15,10 +15,13 @@ const discover: DiscoverElement = element => {
   return {
     label: "ntl-hero",
     variables: ["--breakpoint"],
-    exclusiveModifiers: [["with-glass", "is-overlapping"]],
+    exclusiveModifiers: [
+      ["with-glass", "is-overlapping"],
+      ["with-curve", "with-box-overlay"],
+    ],
     styles: {
       "style-default": {
-        modifiers: box && background ? ["with-box-overlay", "is-compact"] : [],
+        modifiers: box && background ? ["with-curve", "with-box-overlay", "is-compact"] : [],
         variables: sizing,
       },
       "style-image-text": {

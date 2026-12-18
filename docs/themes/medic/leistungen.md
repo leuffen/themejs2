@@ -5,7 +5,7 @@ order: 10
 short_title: Leistungen
 submenu_title: Übersicht
 title: Leistungen
-description: Fünf Beispiele für Leistungsseiten im Medic-Theme.
+description: Beispiele für Leistungsseiten und Landingpages im Medic-Theme.
 layout_override:
   header: breadcrumbs
 ---
@@ -22,7 +22,7 @@ Wechselnde Bild- und Textspalten, Akkordeons und ein Zitat.
 
 ### Behandlungen
 
-Kompakte Übersicht mit Karten und eingerahmten Abschnitten.
+Kompakte internistische Übersicht mit Karten und einem eingerahmten Einstieg.
 
 [Behandlungen ansehen]({{ '/themes/medic/leistungen/behandlungen.html' | relative_url }}){: .btn .btn-primary }
 {: .footer }
@@ -46,4 +46,11 @@ Diagnostik und Therapie in zwei Karten mit aufklappbaren Details.
 Schwerpunkte, medizinische Themen und Werdegang als Tabelle.
 
 [Orthopädie ansehen]({{ '/themes/medic/leistungen/orthopaedie.html' | relative_url }}){: .btn .btn-primary }
+{: .footer }
+
+### Privatleistungen
+
+Geschwungener Bild-Hero, Icon-Header, Laborpakete und kompakte Aktionsbänder.
+
+[Privatleistungen ansehen]({{ '/themes/medic/leistungen/privatleistungen.html' | relative_url }}){: .btn .btn-primary }
 {: .footer }

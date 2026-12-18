@@ -38,7 +38,7 @@ const discover: DiscoverElement = element => {
       "style-footer": {},
       "style-feature-list": {},
       "style-metrics": { modifiers: ["is-dark"] },
-      "style-pricing": {},
+      "style-pricing": { variables: cards },
       "style-stories": {},
       "style-testimonial": { modifiers: ["is-dark", "is-list"] },
       "style-timeline": {},

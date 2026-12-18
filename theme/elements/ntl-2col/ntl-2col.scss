@@ -4,6 +4,7 @@
 @use "style-faq" as faq;
 @use "style-feature" as feature;
 @use "style-feature-grid" as feature-grid;
+@use "style-flowline" as flowline;
 @use "style-form" as form;
 @use "style-hero" as hero;
 @use "style-logo-cloud" as logo-cloud;
@@ -21,6 +22,7 @@
 @include faq.style-faq();
 @include feature.style-feature();
 @include feature-grid.style-feature-grid();
+@include flowline.style-flowline();
 @include form.style-form();
 @include hero.style-hero();
 @include logo-cloud.style-logo-cloud();

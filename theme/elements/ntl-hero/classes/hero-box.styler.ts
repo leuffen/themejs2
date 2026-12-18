@@ -6,11 +6,16 @@ const discover: DiscoverElement = element => {
   if (!hero?.matches("ntl-hero")) return undefined;
 
   if (element.matches(".hero-box")) {
+    const curved = hero.matches(".style-default.with-curve:not(.with-box-overlay)");
+    const curvedDesktop = curved && hero.matches('[mode="desktop"]') &&
+      !!hero.querySelector(':scope > [slot="bg"]');
     return {
       label: ".hero-box",
       variables: [
-        "--hero-box-background", "--hero-box-color", "--hero-box-border", "--hero-box-shadow",
-        "--hero-box-radius", "--hero-box-width", "--hero-box-padding",
+        "--hero-box-background", "--hero-box-color", "--hero-box-padding",
+        ...(!curvedDesktop
+          ? ["--hero-box-border", "--hero-box-shadow", "--hero-box-radius"] as const : []),
+        ...(!curved || curvedDesktop ? ["--hero-box-width"] as const : []),
       ],
     };
   }

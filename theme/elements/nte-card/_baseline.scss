@@ -1,4 +1,5 @@
 @use "@nextrap/nte-card" as card;
+@use "header";
 
 // Einzelkarte, Grid und Reihe verwenden dieselben Flächen und Abstände.
 @mixin surface($row: false) {
@@ -18,6 +19,7 @@
     $border-radius: $radius
   );
   @include card.with-region-bleed(image);
+  @include header.header();
   @if not $row {
     --card-shadow: none;
     &::part(wrapper) { box-shadow: var(--card-shadow); }
@@ -30,12 +32,12 @@
   --card-background: initial;
   --card-border: initial;
   --card-radius: initial;
-  --card-shadow: none;
+  --card-shadow: initial;
 
   > nte-card {
     --image-aspect-ratio: var(--card-image-aspect-ratio, var(--aspect-ratio, 16 / 9));
     --card-shadow: inherit;
-    &::part(wrapper) { box-shadow: var(--card-shadow); }
+    &::part(wrapper) { box-shadow: var(--card-shadow, none); }
   }
 
   &[mode="mobile"] > nte-card {

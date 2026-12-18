@@ -32,50 +32,13 @@ Diagnostik und individuelle Betreuung bei Diabetes mellitus.
 Begleitung bei konservativer und chirurgischer Therapie sowie Vor- und Nachsorge.
 
 
-## Zahnmedizinisches Leistungsspektrum
-{: layout="ntl-2col.with-frame" data-kicker="Beispiel: Musterzahnarztpraxis" }
+## Zahnmedizinische Leistungen
+{: layout="ntl-2col.with-frame" }
 
-Das Beispiel zeigt Zahnmedizin für Kinder und Erwachsene. Ein
-Schwerpunkt ist Zahnersatz, auch auf Implantaten. Zum Leistungsspektrum gehören:
+Informationen zu Prophylaxe, Zahnersatz und Implantatprothetik finden Sie
+auf unserer Zahnmedizin-Seite.
 
-- Prophylaxe und professionelle Zahnreinigung
-- Parodontologie und Endodontie
-- Prothetik und Implantatprothetik
-- Füllungstherapie und zahnärztliche Chirurgie
-- Kinderbehandlung
-
-![](https://cdn.leuffen.de//leu-stock/v2/195/c_gfedcba/AdobeStock_513258614.webp)
-
-## Kronen, Brücken und Prothesen
-{: layout="ntl-2col.is-reversed-desktop.with-frame" data-kicker="Versorgungsmöglichkeiten für Zahnersatz" }
-
-Kronen können stark geschädigte Zähne überdecken und ergänzen. Brücken ersetzen
-fehlende Zähne und können auf geeigneten natürlichen Zähnen oder Implantaten
-abgestützt werden. Herausnehmbare Prothesen lassen sich zur Reinigung aus dem
-Mund nehmen. Welche Versorgung geeignet ist, richtet sich nach dem Befund.
-
-![](https://cdn.leuffen.de//leu-stock/v2/134/c_gfedcba/AdobeStock_631666941.webp)
-
-## Implantatprothetik
-{: layout="ntl-2col.with-frame" data-kicker="Gut zu wissen" }
-
-Implantate sind künstliche Zahnwurzeln, die als Grundlage für Kronen, Brücken
-oder Prothesen dienen können. Die implantatprothetische Versorgung ist ein
-Schwerpunkt der Musterzahnarztpraxis. Das chirurgische Einsetzen der Implantate ist
-ein eigener Behandlungsschritt und wird dort nicht als Praxisleistung beschrieben.
-
-![](https://cdn.leuffen.de//leu-stock/v2/12/c_gfedcba/smiling-dentist-explaining-tooth-implantation-2021-09-24-03-53-51-utc.webp)
-
----
-{: layout="2;ntl-2col.style-testimonial"}
-
-![Platzhalter für das Arztporträt](https://cdn.leuffen.de//leu-stock/v2/164/107-92_ba/default-person-male.webp)
-
-Unsere Tätigkeitsschwerpunkte sind Prothetik und Implantatprothetik. Zu unserem
-Angebot gehören festsitzender und herausnehmbarer Zahnersatz sowie Kronen,
-Brücken und Prothesen auf Implantaten.
-
-— Dr. med. dent. Max Mustermann
+[Zahnmedizin ansehen]({{ '/themes/medic/leistungen/zahnmedizin.html' | relative_url }}){: .btn .btn-primary }
 
 ## Sie haben Fragen? Wir helfen gerne weiter
 {: layout="ntl-2col.style-cta" section-style="--cols: 12;" }

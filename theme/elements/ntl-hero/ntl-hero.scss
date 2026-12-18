@@ -3,6 +3,7 @@
 @use "style-image-text" as s-image-text;
 @use "style-editorial" as s-editorial;
 @use "style-campaign" as s-campaign;
+@use "with-curve" as curve;
 
 // Gibt alle dokumentierten Styles dieses Elements gemeinsam aus.
 @include s-default.style-default();
@@ -11,3 +12,4 @@
 @include s-campaign.style-campaign();
 
 @include meta.load-css("classes/hero-box");
+@include curve.with-curve();

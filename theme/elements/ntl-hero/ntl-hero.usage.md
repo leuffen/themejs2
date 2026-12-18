@@ -9,6 +9,7 @@ Wird von `theme/index.scss` geladen. Consumer verwenden ausschließlich
 - [style-image-text](_style-image-text.usage.md)
 - [style-editorial](_style-editorial.usage.md)
 - [style-campaign](_style-campaign.usage.md)
+- [with-curve](_with-curve.usage.md): geschwungener Übergang im Default-Hero
 
 ## Gemeinsame Unterelemente
 

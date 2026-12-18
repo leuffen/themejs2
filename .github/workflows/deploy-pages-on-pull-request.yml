@@ -68,7 +68,7 @@ jobs:
         uses: actions/checkout@v7
         with:
           repository: nextrap/nextrap-monorepo
-          ref: 9b1bbd695a0d033ab0eb114314f203fedb9659a9
+          ref: 6f2b5573a14c0eed6ba34774e181b29e9a03a054
           path: workspaces/nextrap-monorepo
           persist-credentials: false
 
@@ -88,7 +88,16 @@ jobs:
               pkg.workspaces = pkg.workspaces.filter(entry => existsSync(entry.split("*")[0]));
               writeFileSync(path, JSON.stringify(pkg, null, 2) + "\n");
             '
-            npm install --package-lock=false --loglevel=verbose
+            # Bei der Preview-Auflösung müssen die tatsächlich veröffentlichten Peer-Verträge sichtbar sein.
+            for package in '@leuffen/announcements@^1.0.1' '@nextrap/nte-dialog-component@^2.0.0' '@trunkjs/content-pane@^1.1.3' 'lit@^3.3.3'; do
+              npm view "$package" name version peerDependencies peerDependenciesMeta --json || true
+            done
+            npm install --package-lock=false --loglevel=verbose || {
+              for report in "$(npm config get cache)"/_logs/*-eresolve-report.txt; do
+                if [ -f "$report" ]; then cat "$report"; fi
+              done
+              exit 1
+            }
           else
             npm update
           fi

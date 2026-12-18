@@ -1,0 +1,66 @@
+// Ergänzt den Default-Hero um eine dekorative Kurve ohne zusätzlichen Content-Wrapper.
+@mixin with-curve() {
+  ntl-hero.style-default.with-curve:not(.with-box-overlay) {
+    // Die gestapelte Box bleibt auch nach einer lokalen Desktop-Breitenwahl vollständig breit.
+    > .hero-box {
+      inline-size: 100%;
+      margin-inline: 0;
+    }
+
+    // Der vorhandene Kicker bleibt editierbarer Heading-Inhalt; nur seine Linie wandert nach unten.
+    > .hero-box .kicker-line[data-kicker]::before {
+      margin-block-end: var(--nt-space-4);
+      padding-inline-start: 0;
+      padding-block-end: var(--nt-space-3);
+      background-position: left bottom;
+    }
+
+    // Nur mit Bild und Box entsteht die breite Desktop-Fläche; die mobile Basis bleibt gestapelt.
+    &[mode="desktop"]:has(> [slot="bg"]):has(> .hero-box) {
+      &::part(wrapper) {
+        width: 100%;
+        padding-block: 0;
+        align-items: stretch;
+      }
+
+      &::part(content) {
+        align-items: stretch;
+      }
+
+      > .hero-box {
+        --hero-panel-surface: var(--nt-surface-raised);
+        --hero-panel-text: var(--nt-text);
+
+        position: relative;
+        isolation: isolate;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        flex: 1 0 auto;
+        // Ein Viertel der Boxbreite bleibt für den Bogen frei; 80 % verhindern Überlauf.
+        inline-size: min(80%, var(--hero-box-width, 50%));
+        padding-inline-start: max(
+          var(--nt-container-gutter),
+          calc((100% - var(--container-width)) / 2)
+        );
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+        backdrop-filter: none;
+      }
+
+      // Die Form liegt neben dem Text; kein Clip oder Masking beschneidet Inhalt oder Fokusrahmen.
+      > .hero-box::before {
+        content: "";
+        position: absolute;
+        z-index: -1;
+        inset-block: 0;
+        inset-inline-start: 100%;
+        inline-size: 25%;
+        background: var(--hero-box-background, var(--hero-panel-surface));
+        border-end-end-radius: 100% 100%;
+        pointer-events: none;
+      }
+    }
+  }
+}

@@ -2,6 +2,9 @@ import type { DiscoverElement } from "@nextrap/nte-theme-switcher";
 
 // Die Reihe legt die Komposition fest. Ihre erzeugten Cards behalten style-parent.
 const discover: DiscoverElement = element => {
+  if (element.matches('nte-card > nte-icon[slot="header"]')) {
+    return { label: "nte-icon", variables: ["--nte-icon-size"] };
+  }
   if (!element.matches("nte-card")) return undefined;
 
   const modifiers = [
@@ -19,7 +22,7 @@ const discover: DiscoverElement = element => {
     if (element.matches(".with-image-overlay")) variables.push("--overlay-background");
   }
   if (element.matches(".style-default") ||
-      parent?.matches("ntl-card-grid.style-default, ntl-card-row:is(.style-default, .style-ribbon)")) {
+      parent?.matches("ntl-card-grid.style-default, ntl-card-row:is(.style-default, .style-ribbon, .style-pricing)")) {
     variables.push("--card-shadow");
   }
   if (parent?.matches("ntl-card-row")) {

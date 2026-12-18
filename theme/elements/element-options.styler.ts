@@ -93,7 +93,19 @@ const discover: DiscoverElement = element => {
   const key = element.matches("header#header") ? "#header"
     : element.matches(".leuffen-footer") ? ".leuffen-footer" : element.localName;
   if (!Object.prototype.hasOwnProperty.call(options, key)) return undefined;
-  if (element.matches("ul.list, table.table")) return undefined;
+  if (element.matches("table.table")) return undefined;
+  // Listen verwenden die vorhandene Klassen-API, ohne eine zweite Style-Familie.
+  if (element.matches("ul.list")) {
+    return {
+      label: ".list",
+      modifiers: ["list-status-plain", "list-status-circle", "list-item-tick", "list-item-cross"],
+      exclusiveModifiers: [
+        ["list-status-plain", "list-status-circle"],
+        ["list-item-tick", "list-item-cross"],
+      ],
+      variables: ["--list-status-indicator-color", "--list-status-indicator-size"],
+    };
+  }
   const definition = options[key];
   if (!definition) return undefined;
   return { label: key, ...definition };

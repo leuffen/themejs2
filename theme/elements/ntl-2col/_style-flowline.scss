@@ -1,0 +1,104 @@
+@use "@nextrap/ntl-2col" as twoCol;
+
+// Verbindet kurze Information und Aktion zu einem Band für Beratung, Hinweise und Stellenangebote.
+@mixin style-flowline() {
+  ntl-2col.style-flowline {
+    @include twoCol.default-style(
+      $innerPadding: var(--nt-spacing-component),
+      $gap: var(--nt-spacing-text),
+      $background: var(--nt-primary-subtle),
+      $border: 0,
+      $border-radius: var(--nt-border-radius),
+      $objectFit: none,
+      $wrapper-bg-color: var(--background),
+      $modifierClasses: false,
+      $justify: none
+    );
+
+    color: var(--nt-text);
+
+    // Mobile und Tablet behalten die Lesereihenfolge; Fokusrahmen dürfen den Rand überragen.
+    &::part(wrapper) {
+      flex-direction: column;
+      align-items: stretch;
+      overflow: visible;
+    }
+
+    &::part(main) {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--nt-space-1);
+      min-inline-size: 0;
+    }
+
+    > :where(:not([slot]), [slot=""]) {
+      min-inline-size: 0;
+      grid-column: 1;
+    }
+
+    // Das optionale direkte Icon gehört zu Main; benannte Slots behalten ihre eigene Rolle.
+    &:has(> nte-icon:where(:not([slot]), [slot=""]):not([hidden], .d-none)) {
+      &::part(main) {
+        grid-template-columns: auto minmax(0, 1fr);
+        column-gap: var(--nt-spacing-control);
+      }
+
+      > :where(:not([slot]), [slot=""]):not(nte-icon) {
+        grid-column: 2;
+      }
+    }
+
+    > nte-icon:where(:not([slot]), [slot=""]) {
+      --nte-icon-size: var(--nt-space-7);
+      grid-column: 1;
+      grid-row: 1;
+      align-self: center;
+      color: var(--nt-primary);
+    }
+
+    // Bei Titel und Beschreibung überspannt das Icon beide Zeilen; reine Hinweise benötigen nur eine.
+    &:has(> :is(h1, h2, h3, h4, h5, h6):where(:not([slot]), [slot=""])):has(> p:where(:not([slot]), [slot=""])) {
+      > nte-icon:where(:not([slot]), [slot=""]) {
+        grid-row: 1 / span 2;
+      }
+    }
+
+    // Die Aktion bleibt ein normaler Link und füllt auf schmalen Flächen ihre eigene Zeile.
+    &::part(aside) {
+      align-items: stretch;
+    }
+
+    > p[slot="aside"] {
+      inline-size: 100%;
+      min-inline-size: 0;
+    }
+
+    > p[slot="aside"] > .btn {
+      inline-size: 100%;
+      max-inline-size: 100%;
+      min-inline-size: 0;
+      white-space: normal;
+      overflow-wrap: anywhere;
+    }
+
+    // Main erhält den verbleibenden Platz; lange Aktionslabels dürfen in ihrer natürlichen Spalte umbrechen.
+    &[mode="desktop"] {
+      &::part(wrapper) {
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+
+      &::part(main) {
+        width: auto;
+        flex: 1 1 0;
+      }
+
+      &::part(aside) {
+        width: auto;
+        flex: 0 1 auto;
+        max-inline-size: 45%;
+      }
+    }
+  }
+}
