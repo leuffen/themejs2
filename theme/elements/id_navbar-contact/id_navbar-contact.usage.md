@@ -13,8 +13,8 @@ Meldungsleiste besitzen eigene Styles. ThemeJS2 und der bestehende
 
 | Klasse | Darstellung |
 | --- | --- |
-| `style-soft-band` | Sanftes Band mit Kontaktlabels; Standard im Medic-Include. |
-| `style-minimal` | Kompakte Textlinks mit unterer Trennlinie. |
+| `style-soft-band` | Sanftes Band mit Kontaktwerten und runden Icons. |
+| `style-minimal` | Kompakte Textlinks mit unterer Trennlinie; Standard im Medic-Include. |
 | `style-overview` | Kontaktgruppen mit Straße und Ort in getrennten Zeilen. |
 | `style-split` | Buchung als eigener Abschnitt über die gesamte Zeilenhöhe. |
 | `style-chips` | Kompakte Aktionsgruppe am rechten Rand. |
@@ -56,7 +56,7 @@ bestehenden Navbar nur die Kontaktzeile einsetzen; den vorhandenen
   <nte-navbar class="is-sticky">
     {% comment %}Sanftes Band als Standard; mobil bleiben die Kontakticons sichtbar.{% endcomment %}
     <nte-navbar-line id="navbar-contact"
-                     class="style-soft-band with-collapse-on-scroll xl:is-desktop">
+                     class="style-minimal with-collapse-on-scroll xl:is-desktop">
       <a slot="start" href="tel:{{ location.phone1 | escape }}"
          class="contact-phone"
          aria-label="Praxis anrufen: {{ location.phone1_text | default: location.phone1 | escape }}">

@@ -34,7 +34,7 @@
           {% assign breadcrumb_back_title = breadcrumb_parent.nav_title | default: breadcrumb_parent.short_title | default: breadcrumb_parent.title %}
       <li class="breadcrumb-item">
         <span class="breadcrumb-separator" aria-hidden="true">›</span>
-        <a class="breadcrumb-link" href="{{ breadcrumb_back_url | escape }}">{{ breadcrumb_back_title | escape }}</a>
+        <a class="breadcrumb-link" href="{{ breadcrumb_back_url | escape }}"><span>{{ breadcrumb_back_title | escape }}</span></a>
       </li>
         {% endif %}
       {% endfor %}

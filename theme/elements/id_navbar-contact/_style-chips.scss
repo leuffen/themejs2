@@ -11,13 +11,12 @@
   }
 
   #navbar-contact.style-chips > :is(.contact-phone, .contact-location) {
+    min-block-size: 0;
+    padding-block: var(--nt-btn-sm-padding-y, 0.25rem);
     padding-inline: var(--nt-space-3);
     border: var(--nt-border-width) solid var(--nt-border);
-    border-radius: calc(2 * var(--nt-border-radius-xl));
-    font-size: var(--nt-font-size-small);
-  }
-
-  #navbar-contact.style-chips > .contact-booking {
-    border-radius: calc(2 * var(--nt-border-radius-xl));
+    border-radius: var(--nt-border-radius);
+    font-size: inherit;
+    line-height: inherit;
   }
 }

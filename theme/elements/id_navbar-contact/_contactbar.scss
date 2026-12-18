@@ -7,6 +7,10 @@
     --text-color: var(--nt-text);
   }
 
+  #navbar-contact.is-desktop:is(.style-soft-band, .style-minimal) {
+    --height: calc(2.75rem + var(--nt-space-2));
+  }
+
   #navbar-contact::part(container) {
     box-sizing: border-box;
     column-gap: var(--nt-space-2);
@@ -42,11 +46,13 @@
 
   #navbar-contact > .contact-location {
     color: var(--nt-text-muted);
-    font-size: var(--nt-font-size-small);
   }
 
   #navbar-contact > :is(.contact-phone, .contact-location):hover {
     color: var(--nt-link-hover);
+  }
+
+  #navbar-contact > :is(.contact-phone, .contact-location):hover .contact-copy {
     text-decoration: underline;
     text-underline-offset: 0.15em;
   }
@@ -67,7 +73,7 @@
   #navbar-contact .contact-label {
     display: none;
     color: var(--nt-text-muted);
-    font-size: var(--nt-font-size-small);
+    font-size: min(var(--nt-font-size-small), 0.75rem);
   }
 
   #navbar-contact .contact-value {
@@ -76,13 +82,10 @@
 
   // Löst nur den Terminbutton aus der Legacy-Höhe der Navbar-Buttons.
   #navbar-contact > .contact-booking {
-    gap: var(--nt-space-2);
     block-size: auto;
     min-inline-size: 0;
-    min-block-size: 2.75rem;
     max-inline-size: 100%;
     margin: 0;
-    font-weight: var(--nt-font-weight-bold);
     white-space: normal;
   }
 

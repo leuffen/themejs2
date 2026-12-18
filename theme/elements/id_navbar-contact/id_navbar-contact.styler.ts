@@ -6,6 +6,7 @@ const discover: DiscoverElement = element => {
 
   return {
     label: "#navbar-contact",
+    variables: ["--background"],
     styles: {
       "style-soft-band": {},
       "style-minimal": {},

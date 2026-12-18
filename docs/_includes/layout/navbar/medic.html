@@ -9,9 +9,9 @@
     </div>
   </div>
 
-  {% comment %}Sanftes Band als Standard; mobil bleiben die Kontakticons sichtbar.{% endcomment %}
+  {% comment %}Kompakte Kontaktzeile; mobil bleiben die Kontakticons sichtbar.{% endcomment %}
   <nte-navbar-line id="navbar-contact"
-                   class="style-soft-band with-collapse-on-scroll xl:is-desktop">
+                   class="style-minimal with-collapse-on-scroll xl:is-desktop">
     <a slot="start" href="tel:{{ location.phone1 | escape }}"
        class="contact-phone"
        aria-label="Praxis anrufen: {{ location.phone1_text | default: location.phone1 | escape }}">

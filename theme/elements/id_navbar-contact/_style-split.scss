@@ -11,17 +11,18 @@
   }
 
   #navbar-contact.style-split > .contact-booking {
+    --btn-txt: var(--nt-link);
+    --btn-bg: var(--nt-surface);
+    --btn-bg-hover: var(--nt-surface-muted);
+    --btn-bg-active: var(--nt-surface-muted);
+
     block-size: 100%;
-    margin: 0;
     padding-inline: var(--nt-space-4);
     border-color: transparent;
     border-radius: 0;
-    color: var(--nt-link);
-    background: var(--nt-surface);
   }
 
   #navbar-contact.style-split > .contact-booking:hover {
-    color: var(--nt-link-hover);
-    background: var(--nt-surface-muted);
+    --btn-txt: var(--nt-link-hover);
   }
 }

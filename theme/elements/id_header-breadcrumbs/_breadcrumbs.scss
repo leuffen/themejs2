@@ -43,6 +43,10 @@
     min-inline-size: 0;
     min-block-size: 2.75rem;
     color: var(--nt-link);
+    text-decoration: none;
+  }
+
+  :where(#header-breadcrumbs) :is(.breadcrumb-link, .breadcrumb-back) > span {
     text-decoration: underline;
     text-underline-offset: .15em;
   }

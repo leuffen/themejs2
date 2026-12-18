@@ -3,7 +3,7 @@
   :where(#header-breadcrumbs).style-soft-band > .breadcrumbs {
     padding: var(--nt-space-1) var(--nt-space-4);
     background: var(--nt-primary-subtle);
-    border-radius: var(--nt-border-radius-sm);
+    border-radius: var(--nt-border-radius);
   }
 
   :where(#header-breadcrumbs).style-soft-band .breadcrumb-home {
