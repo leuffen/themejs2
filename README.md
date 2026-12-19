@@ -7,7 +7,17 @@
 
 Die Skills verweisen auf die jeweils benötigten References und API-Beispiele.
 
-[Demo](docs/index.md) · [Jekyll Includes](README_INCLUDES.md)
+[Demo](docs/index.md) · [Jekyll Includes](README_INCLUDES.md) · [Migrationen](MIGRATIONS.md)
+
+## Upgrade bestehender Websites
+
+Vor jedem ThemeJS2-Upgrade die installierte und die gewünschte Version
+ermitteln. Das [Migrationsprotokoll](MIGRATIONS.md) der Zielversion im entsprechenden
+Release-Stand lesen. Nach der Installation liegt dasselbe Protokoll unter
+`node_modules/@leuffen/themejs2/MIGRATIONS.md`.
+Alle zutreffenden Einträge in Versionsreihenfolge umsetzen und betroffene
+Dateien prüfen. Kopierte Layouts und Includes gezielt abgleichen; sie werden
+durch npm-Updates nicht ersetzt.
 
 ## Klassen und Lesbarkeit
 
