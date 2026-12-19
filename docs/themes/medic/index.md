@@ -93,11 +93,11 @@ Für weitere Informationen oder zur Terminvereinbarung kontaktieren Sie uns bitt
 
 ![](https://cdn.leuffen.de//leu-stock/v2/147/c_gfedcba/AdobeStock_131548362.webp)
 
-Wir suchen neue Mitarbeiter für unser Team. Werden Sie Teil unseres Teams und unterstützen Sie uns bei der medizinischen Versorgung unserer Patienten. Wir freuen uns auf Ihre Bewerbung.
+Wir suchen neue **Medizinische Fachangstellte (m/w/d) in Voll- oder Teilzeit** sowie **Auszubildene zur Medizinischen Fachanstellten (m/w/d)** für unser Team.
+Kennen Sie jemanden? Dann <nte-share-btn>klicken Sie hier, um die Stellenanzeige per Whatsapp oder E-Mail zu empfehlen</nte-share-btn>
 
 [Stellenanzeige ansehen](/misc/karriere.html#stellen){: .btn .btn-primary .btn-lg}
-<nte-share-btn class="btn btn-outline-primary btn-lg" url="/misc/karriere.html#stellen" title="Medizinische Fachangestellte (w/m/d) – Musterpraxis in Musterstadt">Stellenanzeige teilen</nte-share-btn>
-
+#[nte-share-btn.btn.btn-outline-primary.btn-lg url="/karriere" text="Wäre das nicht was für Dich? Viele Grüße" > Stellenanzeige teilen]
 
 
 

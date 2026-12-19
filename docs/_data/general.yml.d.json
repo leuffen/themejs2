@@ -6,15 +6,15 @@
   "properties": {
     "pagebuilder": {
       "type": "string",
-      "description": "Pagebuilder-URL"
+      "description": "Pagebuilder-URL - use only if it is dedicated provided - wird ansonsten aus subscription-id gebaut"
     },
     "site_base_url": {
       "type": "string",
-      "description": "Canonical Base-URL in 10_blanc"
+      "description": "Canonical Base-URL sollte mit https://www. starten - kein Slash am ende in 10_blanc"
     },
     "subscription_id": {
       "type": "string",
-      "description": "Formmailer-Konfiguration in 10_blanc"
+      "description": "Genellere Subscription-Id in der form k1234-xyz - -Konfiguration in 10_blanc"
     },
     "title": {
       "type": "string",
@@ -224,7 +224,6 @@
     }
   },
   "required": [
-    "pagebuilder",
     "site_base_url",
     "subscription_id",
     "title",

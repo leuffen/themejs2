@@ -59,14 +59,14 @@ Haben wir Ihr Interesse geweckt?
 
 Dann freuen wir uns auf Ihre Bewerbung. Gerne per Email.
 
-<nte-share-btn class="btn btn-outline-primary btn-lg" url="/misc/karriere.html#stellen" title="Medizinische Fachangestellte (w/m/d) – Musterpraxis in Musterstadt">Stellenanzeige teilen</nte-share-btn>
+Kennen Sie jemanden? Dann <nte-share-btn url="/misc/karriere.html#stellen" title="Medizinische Fachangestellte (w/m/d) – Musterpraxis in Musterstadt" text="Wäre das nicht was für Dich? Viele Grüße">klicken Sie hier, um die Stellenanzeige per Whatsapp oder E-Mail zu empfehlen</nte-share-btn>.
 
 <!-- @todo: Nachfolgend Call to Action: Immer Einfügen und Links/Text anpassen -->
 
 ---
 {: layout="2;tj-form" }
 
-## Bewirb dich jetzt
+## Fragen zur Stelle oder Schnellbewerbung?
 {: layout="2.1;ntl-2col.style-cta" .top data-kicker="Interesse geweckt?" }
 
 #[nte-input.style-default.with-hoverlabel type="select" name="Anrede" label="Anrede" data-options="Frau; Herr; Divers" required]
@@ -77,7 +77,7 @@ Dann freuen wir uns auf Ihre Bewerbung. Gerne per Email.
 ---
 {: layout=".aside" }
 
-#[nte-input.style-default.with-hoverlabel type="text" name="Bewerbung als" label="Bewerbung als" required]
-#[nte-input.style-default.with-hoverlabel type="textarea" minlength="50" maxlength="250" name="Ihre Nachricht (optional)" label="Ihre Nachricht (optional)" style="height: 120px;"]
+#[nte-input.style-default.with-hoverlabel type="text" name="Bewerbung als" label="Bewerbung als / Frage zu" required]
+#[nte-input.style-default.with-hoverlabel type="textarea" maxlength="500" name="Ihre Nachricht (optional)" label="Ihre Nachricht (optional)" style="height: 120px;"]
 #[nte-input.style-default type="checkbox" name="Datenschutz" label="Ich habe die Datenschutzerklärung zur Kenntnis genommen. Meine Angaben, einschließlich gegebenenfalls enthaltener Gesundheitsdaten, werden zur Bearbeitung und Beantwortung meines Anliegens verarbeitet." required]
 #[button type="submit" class="btn btn-primary" > Absenden]
