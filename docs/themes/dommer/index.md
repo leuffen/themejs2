@@ -90,7 +90,9 @@ bei Ihrer Krankenkasse nach.
 {: #sprechstundenzeiten}
 
 <liweco-collapse-openhour-table>
+<leuffen-table-highlighter class="is-today-only">
 {% include components/site/opening-hours.html class="table opening-hours" %}
+</leuffen-table-highlighter>
 </liweco-collapse-openhour-table>
 
 Wir bitten um eine Terminvereinbarung.

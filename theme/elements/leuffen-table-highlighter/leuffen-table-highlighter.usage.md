@@ -13,10 +13,11 @@ Umschließe die Tabelle mit `leuffen-table-highlighter`. Das vorhandene
 </leuffen-table-highlighter>
 ```
 
+- Ohne Klasse bleibt die ganze Woche sichtbar; die heutige Zeile wird
+  hervorgehoben.
 - `is-today-only` zeigt zunächst nur die heutigen Zeiten. Mit „Ganze Woche
-  anzeigen“ und „Nur heute anzeigen“ wechselst du die Ansicht.
-- `is-highlighted` hebt die heutige Zeile hervor. Kombiniere beide Klassen,
-  um sie auch in der aufgeklappten Woche hervorzuheben.
+  anzeigen“ und „Nur heute anzeigen“ wechselst du die Ansicht. Die heutige
+  Zeile bleibt auch in der aufgeklappten Woche hervorgehoben.
 
 Die Komponente prüft die erste Zelle (`th` oder `td`) jeder Zeile im
 `tbody` der ersten Tabelle. Sie erkennt `Mo` bis `So`, auch mit Punkt,

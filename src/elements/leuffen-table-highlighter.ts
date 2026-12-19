@@ -75,9 +75,7 @@ export class LeuffenTableHighlighter extends HTMLElement {
       if (matches.length) {
         this.rows = rows;
         matches.forEach(row => row.classList.add("is-today"));
-        if (this.classList.contains("is-today-only") || this.classList.contains("is-highlighted")) {
-          matches[0].cells[0].append(this.today);
-        }
+        matches[0].cells[0].append(this.today);
         if (this.classList.contains("is-today-only") && matches.length < rows.length) {
           this.updateVisibility();
           table.after(this.toggle);

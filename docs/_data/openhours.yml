@@ -8,7 +8,7 @@ table:
     time: '08:00 - 13:00<br>14:00 - 17:00'
   - day: Do
     time: '08:00 - 13:00<br>14:00 - 17:00'
-  - day: Fr
+  - day: Sa
     time: '08:00 - 13:00'
 json:
   - dayOfWeek: 1

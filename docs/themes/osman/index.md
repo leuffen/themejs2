@@ -31,12 +31,17 @@ pid: site
 
 ### Sprechstundenzeiten
 
+<leuffen-table-highlighter class="is-today-only">
 <table class="style-open-hours is-compact with-dividers">
   <tbody>
-    <tr><th scope="row">Mo, Di, Do</th><td>08:00 - 15:30</td></tr>
-    <tr><th scope="row">Mi, Fr</th><td>08:00 - 12:00</td></tr>
+    <tr><th scope="row">Mo</th><td>08:00 - 15:30</td></tr>
+    <tr><th scope="row">Di</th><td>08:00 - 15:30</td></tr>
+    <tr><th scope="row">Mi</th><td>08:00 - 12:00</td></tr>
+    <tr><th scope="row">Do</th><td>08:00 - 15:30</td></tr>
+    <tr><th scope="row">Fr</th><td>08:00 - 12:00</td></tr>
   </tbody>
 </table>
+</leuffen-table-highlighter>
 
 [Termin online buchen](/services/online-termin.html){: .btn .btn-primary .w-100}
 {: .footer .content-footer }

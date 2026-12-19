@@ -40,7 +40,9 @@ Außerhalb der Öffnungszeiten erreichen Sie den Notdienst unter [112](tel:112).
 
 ### Unsere Sprechzeiten
 
+<leuffen-table-highlighter class="is-today-only">
 {% include components/site/opening-hours.html class="table style-open-hours is-compact mueller-start-hours" %}
+</leuffen-table-highlighter>
 
 ---
 {: layout="/2;"}

@@ -175,6 +175,8 @@ Musterstraße 44
 ---
 {: layout="=2" }
 
+<leuffen-table-highlighter class="is-today-only bottom" markdown="block">
+
 | Tag | Sprechzeiten |
 | --- | --- |
 | Montag | 08:00&#8288;–&#8288;13:00 · 14:00&#8288;–&#8288;17:00 |
@@ -182,7 +184,9 @@ Musterstraße 44
 | Mittwoch | 08:00&#8288;–&#8288;13:00 · 14:00&#8288;–&#8288;17:00 |
 | Donnerstag | 08:00&#8288;–&#8288;13:00 · 14:00&#8288;–&#8288;17:00 |
 | Freitag | 08:00&#8288;–&#8288;13:00 |
-{: .style-open-hours .bottom aria-label="Sprechzeiten" }
+{: .style-open-hours aria-label="Sprechzeiten" }
+
+</leuffen-table-highlighter>
 
 ## Termin&shy;vereinbarung über das Musterzentrum für Orthopädie.
 {: .kicker-line layout="ntl-2col.style-card.is-reversed" .aside data-kicker="Termin & Kontakt" section-style="--cols: 5;" }
