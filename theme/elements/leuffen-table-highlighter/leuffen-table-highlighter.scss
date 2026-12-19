@@ -1,0 +1,67 @@
+leuffen-table-highlighter {
+  display: block;
+
+  &.is-today-only tr.is-other-day {
+    display: none;
+  }
+
+  &.is-highlighted tr.is-today > :is(th, td) {
+    background: color-mix(in srgb, var(--nt-primary) 12%, transparent);
+    font-weight: 700;
+  }
+
+  .today-label {
+    font-size: .875em;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .week-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--nt-space-2);
+    width: 100%;
+    min-height: 2.75rem;
+    padding: var(--nt-space-2) var(--nt-space-3);
+    border: 1px solid var(--nt-border);
+    border-radius: var(--nt-radius);
+    background: color-mix(in srgb, currentColor 5%, transparent);
+    color: inherit;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+
+    &::after {
+      content: "";
+      width: .5em;
+      height: .5em;
+      border-right: 2px solid;
+      border-bottom: 2px solid;
+      transform: translateY(-15%) rotate(45deg);
+    }
+
+    &[aria-expanded="true"]::after {
+      transform: translateY(15%) rotate(225deg);
+    }
+
+    &:hover,
+    &:focus-visible {
+      background: color-mix(in srgb, currentColor 12%, transparent);
+      border-color: currentColor;
+    }
+
+    &:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: 2px;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition: background-color .2s, border-color .2s;
+
+      &::after {
+        transition: transform .2s;
+      }
+    }
+  }
+}
