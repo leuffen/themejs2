@@ -20,6 +20,7 @@ import "@nextrap/nte-icon";
 
 // Registriert projektspezifische Custom Elements für den zentralen Theme-Entry.
 import "./src/elements/progress-bar";
+import "./src/elements/leuffen-table-highlighter";
 
 import "@micx/lib-js";
 import "@leuffen/announcements";
