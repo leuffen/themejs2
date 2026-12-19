@@ -95,7 +95,8 @@ Für weitere Informationen oder zur Terminvereinbarung kontaktieren Sie uns bitt
 
 Wir suchen neue Mitarbeiter für unser Team. Werden Sie Teil unseres Teams und unterstützen Sie uns bei der medizinischen Versorgung unserer Patienten. Wir freuen uns auf Ihre Bewerbung.
 
-[Offene Stellen & Bewerbung](/misc/karriere.html){: .btn .btn-primary .btn-lg}
+[Stellenanzeige ansehen](/misc/karriere.html#stellen){: .btn .btn-primary .btn-lg}
+<nte-share-btn class="btn btn-outline-primary btn-lg" url="/misc/karriere.html#stellen" title="Medizinische Fachangestellte (w/m/d) – Musterpraxis in Musterstadt">Stellenanzeige teilen</nte-share-btn>
 
 
 
