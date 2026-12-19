@@ -18,7 +18,7 @@ Wir sind stets auf der Suche nach engagierten und qualifizierten Mitarbeitern, d
 Unser Ziel ist es, ein Arbeitsumfeld zu schaffen, in dem sich jeder Einzelne wohlfühlt und seine Fähigkeiten optimal einbringen kann. Wir legen großen Wert auf eine individuelle Betreuung und Förderung unserer Mitarbeiter und bieten regelmäßige Weiterbildungsmöglichkeiten an.
 
 ## Aktuelle Jobangebote
-{: layout="ntl-2col" data-kicker="Offene Stellen" }
+{: #stellen layout="ntl-2col" data-kicker="Offene Stellen" }
 ---
 {: layout="nte-accordion"}
 
@@ -58,6 +58,8 @@ Zeitpunkt Medizinische Fachangestellte (w/m/d).
 Haben wir Ihr Interesse geweckt?
 
 Dann freuen wir uns auf Ihre Bewerbung. Gerne per Email.
+
+<nte-share-btn class="btn btn-outline-primary btn-lg" url="/misc/karriere.html#stellen" title="Medizinische Fachangestellte (w/m/d) – Musterpraxis in Musterstadt">Stellenanzeige teilen</nte-share-btn>
 
 <!-- @todo: Nachfolgend Call to Action: Immer Einfügen und Links/Text anpassen -->
 

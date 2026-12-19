@@ -22,6 +22,7 @@
       // Nutzt bis zum Paketrelease den lokalen Einstieg der Icon-Komponente.
       "@nextrap/nte-icon": ["workspaces/nextrap-monorepo/nextrap-elements/nte-icon/index.ts"],
       // Lokale Komponenten liefern auch die zur Sass-API passenden Shadow-Styles.
+      "@nextrap/nte-share-btn": ["workspaces/nextrap-monorepo/nextrap-elements/nte-share-btn/index.ts"],
       "@nextrap/nte-downloads": ["workspaces/nextrap-monorepo/nextrap-elements/nte-downloads/index.ts"],
       "@nextrap/nte-navbar": ["workspaces/nextrap-monorepo/nextrap-elements/nte-navbar/index.ts"],
       "@nextrap/nte-input": ["workspaces/nextrap-monorepo/nextrap-elements/nte-input/index.ts"],
