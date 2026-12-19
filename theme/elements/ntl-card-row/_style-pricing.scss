@@ -6,7 +6,7 @@
 @mixin style-pricing() {
   ntl-card-row.style-pricing {
     --breakpoint: lg;
-    @include cardRow.default-style(
+    @include cardRow.style-config(
       $container-width: var(--nt-container-width),
       $cols: 6,
       $gap: var(--nt-spacing-layout),

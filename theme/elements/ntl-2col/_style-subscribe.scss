@@ -9,7 +9,7 @@
     --cols: 6;
     --breakpoint: sm, lg;
 
-    @include twoCol.default-style(
+    @include twoCol.style-config(
       $innerPadding: 0,
       $gap: var(--nt-space-6),
       $background: transparent,

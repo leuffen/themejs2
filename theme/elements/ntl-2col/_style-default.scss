@@ -3,7 +3,7 @@
 // Registriert dieselbe Bild-/Text-Basis für alle Paletten; die Slots bleiben unverändert.
 @mixin style-default() {
   ntl-2col.style-default {
-    @include twoCol.default-style(
+    @include twoCol.style-config(
       $innerPadding: var(--nt-spacing-text),
       $gap: var(--nt-spacing-layout),
       $background: var(--nt-standard-surface-background, transparent),

@@ -4,7 +4,7 @@
 @mixin style-subpage-lead() {
   // Stellt einen ruhigen Unterseitenkopf mit Titel links sowie Einleitung und Bild rechts bereit.
   ntl-2col.style-subpage-lead {
-    @include twoCol.default-style(
+    @include twoCol.style-config(
       $innerPadding: 0px,
       $gap: clamp(var(--nt-space-7), 6vw, var(--nt-space-9)),
       $background: transparent,

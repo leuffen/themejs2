@@ -7,7 +7,7 @@
     margin-block: 0;
     border-bottom: var(--nt-border-width) solid var(--nt-border);
 
-    @include twoCol.default-style(
+    @include twoCol.style-config(
       $innerPadding: var(--nt-spacing-section) 0px,
       $gap: clamp(var(--nt-space-7), 6vw, var(--nt-space-9)),
       $background: var(--nt-surface),

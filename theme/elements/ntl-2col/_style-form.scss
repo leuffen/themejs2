@@ -4,7 +4,7 @@
 @mixin style-form() {
   // Richtet Formular und Begleitinhalt an einer gemeinsamen oberen Kante aus.
   ntl-2col.style-form {
-    @include twoCol.default-style(
+    @include twoCol.style-config(
       $innerPadding: var(--nt-space-4),
       $gap: var(--nt-spacing-layout),
       $background: transparent,

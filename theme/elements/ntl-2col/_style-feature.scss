@@ -13,7 +13,7 @@
       --breakpoint: sm, lg;
     }
 
-    @include twoCol.default-style(
+    @include twoCol.style-config(
       $innerPadding: 0,
       $gap: 0px,
       $background: transparent,

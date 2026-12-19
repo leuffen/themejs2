@@ -12,7 +12,7 @@
     text-align: center;
     background-color: var(--nt-primary-subtle);
 
-    @include twoCol.default-style(
+    @include twoCol.style-config(
       $innerPadding: var(--nt-spacing-section),
       $gap: var(--nt-spacing-text),
       $background: transparent,

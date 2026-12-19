@@ -1,3 +1,4 @@
+@use "@nextrap/ntl-2col" as twoCol;
 @use "style-default" as default;
 @use "style-card" as card;
 @use "style-cta" as cta;
@@ -14,6 +15,44 @@
 @use "style-subscribe" as subscribe;
 @use "style-testimonial" as testimonial;
 @use "style-video" as video;
+
+// Gemeinsame Baseline; nicht registrierte Styles und style-null bleiben ungestylt.
+ntl-2col:is(.style-default,
+  .style-card,
+  .style-cta,
+  .style-faq,
+  .style-feature,
+  .style-feature-grid,
+  .style-flowline,
+  .style-form,
+  .style-hero,
+  .style-logo-cloud,
+  .style-saas-hero,
+  .style-step,
+  .style-subpage-lead,
+  .style-subscribe,
+  .style-testimonial,
+  .style-video) {
+  @include twoCol.style-base();
+}
+
+ntl-2col:is(.style-default,
+  .style-card,
+  .style-cta,
+  .style-faq,
+  .style-feature,
+  .style-feature-grid,
+  .style-form,
+  .style-hero,
+  .style-logo-cloud,
+  .style-saas-hero,
+  .style-step,
+  .style-subpage-lead,
+  .style-subscribe,
+  .style-testimonial,
+  .style-video) {
+  @include twoCol.with-modifier-classes();
+}
 
 // Lädt jede funktionale Komposition einmal in den Layer des gemeinsamen Theme-Entrys.
 @include default.style-default();
