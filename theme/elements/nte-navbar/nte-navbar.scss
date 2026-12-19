@@ -5,6 +5,10 @@
 @include s-default.style-default();
 @include s-business.style-business();
 
+nte-navbar > nte-navbar-line:has(> nte-burger[slot="end"])::part(end) {
+  flex-shrink: 0;
+}
+
 // Nur die Hauptnavigation wird transparent; die Kontaktzeile behält ihre eigene Fläche.
 nte-navbar.with-transparent-at-top:not(.is-below-threshold),
 nte-navbar.with-transparent-at-top:not(.is-below-threshold) > nte-navbar-line:has(> nte-nav) {
