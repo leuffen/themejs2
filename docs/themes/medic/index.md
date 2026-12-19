@@ -97,7 +97,6 @@ Wir suchen neue **Medizinische Fachangstellte (m/w/d) in Voll- oder Teilzeit** s
 Kennen Sie jemanden? Dann <nte-share-btn>klicken Sie hier, um die Stellenanzeige per Whatsapp oder E-Mail zu empfehlen</nte-share-btn>
 
 [Stellenanzeige ansehen](/misc/karriere.html#stellen){: .btn .btn-primary .btn-lg}
-#[nte-share-btn.btn.btn-outline-primary.btn-lg url="/karriere" text="Wäre das nicht was für Dich? Viele Grüße" > Stellenanzeige teilen]
 
 
 

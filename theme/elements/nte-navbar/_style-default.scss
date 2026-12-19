@@ -23,7 +23,7 @@
     > nte-navbar-line {
       --background: var(--nt-surface);
       --text-color: var(--nt-text);
-      --height: var(--brand-height, 64px);
+      --height: var(--brand-height, 80px);
     }
 
     > nte-navbar-line.style-topbar {
@@ -36,17 +36,18 @@
 
     > nte-navbar-line > .brand-logo[slot="start"] {
       inline-size: 100%;
-      block-size: var(--brand-height, 100%);
+      block-size: 100%;
       line-height: 1.1;
       text-decoration: none;
     }
 
-    > nte-navbar-line > .brand-logo[slot="start"]:not(:has(> img)) {
-      aspect-ratio: auto;
+    > nte-navbar-line > .brand-logo[slot="start"] > img {
+      inline-size: auto;
+      max-block-size: min(max(0px, calc(var(--height) - 1rem)), var(--brand-logo-max-height, 4rem));
     }
 
-    > nte-navbar-line > .brand-logo[slot="start"]:has(> img) {
-      inline-size: auto;
+    > nte-navbar-line > .brand-logo[slot="start"]:not(:has(> img)) {
+      aspect-ratio: auto;
     }
 
     // Der dunkle Frame ist ein expliziter Modifier, kein Effekt der Palette.

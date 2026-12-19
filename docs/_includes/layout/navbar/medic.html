@@ -1,5 +1,5 @@
 <nte-navbar id="navbar" class="style-default is-sticky"
-            style="--brand-height: 75px" style-xl="--brand-height: 100px">
+            style="--brand-height: 80px">
   <div id="topbar">
     <div class="announcement-line topline">
       <div class="announcement-line-content">
@@ -9,11 +9,11 @@
     </div>
   </div>
 
-  {% comment %}Kompakte Kontaktzeile; mobil bleiben die Kontakticons sichtbar.{% endcomment %}
+  {% comment %}Unterhalb von sm bleibt nur der Terminbutton sichtbar.{% endcomment %}
   <nte-navbar-line id="navbar-contact"
                    class="style-minimal with-collapse-on-scroll xl:is-desktop">
     <a slot="start" href="tel:{{ location.phone1 | escape }}"
-       class="contact-phone"
+       class="contact-phone -sm:d-none"
        aria-label="Praxis anrufen: {{ location.phone1_text | default: location.phone1 | escape }}">
       <nte-icon class="contact-icon bi bi-telephone" aria-hidden="true"></nte-icon>
       <span class="contact-copy -xl:d-none">
@@ -26,7 +26,7 @@
     </a>
     {% if location.map_link != blank and location.street != blank %}
     <a slot="start" href="{{ location.map_link | escape }}"
-       class="contact-location"
+       class="contact-location -sm:d-none"
        target="_blank" rel="noopener" aria-label="Anfahrt zur Praxis">
       <nte-icon class="contact-icon bi bi-geo-alt" aria-hidden="true"></nte-icon>
       <span class="contact-copy -xl:d-none">
@@ -39,12 +39,13 @@
     </a>
     {% endif %}
     <a slot="end" href="{{ '/misc/termin-redirect.html' | relative_url }}"
-       class="contact-booking btn btn-primary btn-sm">
-      <nte-icon class="bi bi-calendar-check" aria-hidden="true"></nte-icon> Termin online buchen
+       class="contact-booking btn btn-primary btn-sm btn-glow btn-glow-on-view" aria-label="Termin online buchen">
+      <nte-icon class="bi bi-calendar-check" aria-hidden="true"></nte-icon>
+      <span class="text-truncate">Termin online buchen</span>
     </a>
   </nte-navbar-line>
 
-  <nte-navbar-line class="navbar-line" style="--height: 75px" style-xl="--height: 100px">
+  <nte-navbar-line class="navbar-line">
     {% include fragments/logo.html href=brand_url %}
     <nte-nav id="nav-horizontal" slot="end" class="is-horizontal"
              aria-label="Hauptnavigation" style="--nte-nav-flow: row; --nte-nav-align: stretch; width: auto">

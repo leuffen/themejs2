@@ -15,9 +15,9 @@ desc: Evidenzbasierte Medizin des Bewegungsapparates mit Schwerpunkt Sporttrauma
 ## logoimg: Bild-URL oder relativer Pfad; leer bedeutet kein Bild.
 ## logoalt: sichtbarer Titel oder Alt-Text bei einem reinen Bildlogo.
 ## logosub: optionale Subline; aktiviert bei gesetztem Bild zusätzlich den Text.
-logoimg: ~
-logoalt: Musterpraxis
-logosub: Facharzt für Orthopädie und Unfallchirurgie
+logoimg: /assets/leuffen/leuffen-logo-big.svg
+logoalt: Leuffen
+logosub: ~
 
 ## Name der Praxis wie in der Datenschutzerklärung angegeben. Wird in der Datenschutzerklärung als Name des Verantwortlichen verwendet.
 name: Musterpraxis
