@@ -90,9 +90,9 @@ HTMLDirectives.controllers.terminplanung = directive => {
     state.available = slots.size;
   });
   directive.on(calendar, "nte-calendar-limit", () => {
-    const count = state.limit === 1 ? "einen Termin" : state.limit === 3 ? "drei Termine" : state.limit + " Termine";
+    const count = state.limit === 1 ? "einen Wunschtag" : state.limit === 3 ? "drei Wunschtage" : state.limit + " Wunschtage";
     void Feedback.info("Sie haben bereits " + count + " ausgewählt. " +
-      "Klicken Sie auf einen vorhandenen Termin, um ihn wieder abzuwählen.");
+      "Klicken Sie erneut auf einen ausgewählten Tag, um ihn abzuwählen.");
   });
 
   function updateProposals() {
