@@ -1,4 +1,16 @@
 _editor: openhours/v1
+_features:
+  variants:
+    - value: info
+      label: Information
+      description: "Auf der Startseite vor dem Begrüßungstext. Für Neuigkeiten und geplante Änderungen."
+    - value: warning
+      label: Warnung
+      description: "Nur der Titel erscheint auf allen Seiten über der Navigation. Für dringende Hinweise, etwa eine Telefonstörung."
+  appointments: false # Nutzt die interne Terminbuchung
+  vacation: true      # Urlaub und Kurzmeldungen
+  info: true          # Hinweise
+  popup: true         # Nur eigenständige Pop-ups
 table:
   - day: Mo
     time: '08:00 - 13:00<br>14:00 - 17:00'
@@ -56,7 +68,7 @@ vacation:
     title: 'Demo: Zeitgesteuerte Urlaubsmeldung'
     text: >-
       Dies ist eine Urlaubsmeldung mit Start- und Enddatum. Der Titel erscheint
-      während dieses Zeitraums in der oberen Meldungszeile. Das Popup ist deaktiviert.
+      während dieses Zeitraums unter „Aktuelles“. Das Popup ist deaktiviert.
   - from: '2020-09-18'
     till: '2099-09-18'
     popup: false

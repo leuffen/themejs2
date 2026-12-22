@@ -58,4 +58,7 @@ eine Stelle sie benötigt; keine zusätzliche Konfigurationsvariable.
 
 - `<leuffen-vacation-modal>` muss in `20_body.html` eingebunden bleiben und darf nicht entfernt werden.
 - Wenn eine Urlaubs- oder Vertretungsmeldung oder ihr Popup deaktiviert werden soll, ändere ausschließlich die betreffenden Einträge in `docs/_data/openhours.yml`. Ändere dafür nicht das Layout.
-
+- Medic zeigt über der Navigation nur Hinweise mit `variants="warning"`.
+  Unter „Aktuelles“ stehen Urlaubstitel. Vor dem Vorstellungstext stehen Hinweise mit
+  `exclude-variants="warning"`. Beide Filter gemeinsam anpassen.
+  Eigenständige Pop-ups bleiben im Dialog.

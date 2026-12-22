@@ -47,3 +47,27 @@ Bei Bild und sichtbarem Titel bleibt das Bild-Alt-Attribut leer, um
 doppelte Screenreader-Ausgaben zu vermeiden. Die Bildpfade in den
 Beispielen sind Platzhalter; nur vorhandene Bilder oder gültige URLs
 eintragen. `standorte.*.name` bleibt unabhängig vom Branding.
+
+## Öffnungszeiten und Meldungen
+
+Maßgeblich ist `@leuffen/announcements/openhours.schema.json`.
+In `_data/openhours.yml` steuert `_features` die Meldungstypen `vacation`,
+`info` und `popup` (jeweils standardmäßig aktiv). `popup` schaltet nur
+eigenständige Pop-ups. Das Urlaubs-Pop-up steuert der Eintrag selbst.
+
+Urlaub erscheint ab `from` (leer = sofort) bis einschließlich `till`
+(ohne Enddatum unsichtbar). Das optionale Pop-up startet innerhalb dieses
+Zeitraums ab `popup_from`, sonst ab `from`. Ohne Start kein Pop-up.
+
+Nur `appointments: true` aktiviert im Editor die maschinenlesbaren Zeiten
+und die Praxisschließung für die interne Terminbuchung. Bei `is_closed`
+gelten `closed_from` und `closed_till` unabhängig von der Anzeige.
+Alte Schließungen ohne eigene Daten übernehmen den Anzeigezeitraum.
+Ausgeblendete Daten beim Speichern erhalten.
+
+`_features.variants` definiert die Kategorien für Mitteilungen. Jeder
+Eintrag enthält `value`, `label` und `description`. Standard sind `info`
+und `warning`. Die Variante `warning` verwendet nur den Titel. Die
+Beschreibung muss zur Platzierung im Template passen. Bestehende Werte
+bleiben erhalten. `variants` am Element filtert kommagetrennt, leer
+bedeutet alle Varianten.
