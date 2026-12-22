@@ -1,5 +1,5 @@
+// Gemeinsames Logo-Layout für Navbar und Ladebildschirm.
 .brand-logo-element {
-  --brand-logo-max-height: 4rem;
   display: inline-flex;
   align-items: center;
   gap: var(--nt-space-2, .5rem);
@@ -15,7 +15,7 @@
     width: auto;
     height: auto;
     max-width: 100%;
-    max-block-size: var(--brand-logo-max-height);
+    max-block-size: var(--brand-logo-max-height, 4rem);
     object-fit: contain;
     opacity: var(--brand-logo-image-opacity, 1);
     filter: var(--brand-logo-image-filter, none);

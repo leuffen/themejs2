@@ -59,7 +59,7 @@ Haben wir Ihr Interesse geweckt?
 
 Dann freuen wir uns auf Ihre Bewerbung. Gerne per Email.
 
-Kennen Sie jemanden? Dann <nte-share-btn url="/misc/karriere.html#stellen" title="Medizinische Fachangestellte (w/m/d) – Musterpraxis in Musterstadt" text="Wäre das nicht was für Dich? Viele Grüße">klicken Sie hier, um die Stellenanzeige per Whatsapp oder E-Mail zu empfehlen</nte-share-btn>.
+Kennen Sie jemanden? Dann <nte-share-btn url="/misc/karriere.html#stellen" text="Wäre das nicht was für Dich? Viele Grüße">klicken Sie hier, um die Stellenanzeige per Whatsapp oder E-Mail zu empfehlen</nte-share-btn>.
 
 <!-- @todo: Nachfolgend Call to Action: Immer Einfügen und Links/Text anpassen -->
 

@@ -28,6 +28,14 @@
     flex: none;
   }
 
+  // In der gestapelten Ansicht steht das Icon links, der Text mittig daneben.
+  &:not(.is-desktop) > p > .btn:has(> nte-icon:first-child + span:last-child) {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    text-align: center;
+  }
+
   // Alle Absätze übernehmen die Höhe der höchsten Button-Reihe.
   &.is-desktop {
     grid-auto-rows: 1fr;

@@ -79,7 +79,7 @@ Außerhalb der Sprechstundenzeiten wenden sie sich bitte an den KV-Bereitschafts
 ---
 {: layout="2;.container"}
 
-<leuffen-announcements class="style-full-output-box" type="info" exclude-variants="warning" display-mode="full"></leuffen-announcements>
+<leuffen-announcements class="style-full-output-box" type="info" variants="info" display-mode="full"></leuffen-announcements>
 
 ## Individuelle und professionelle medizinische Versorgung
 {: layout="ntl-2col" data-kicker="Musterpraxis in Musterstadt" }
