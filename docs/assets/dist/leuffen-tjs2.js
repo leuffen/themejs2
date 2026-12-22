@@ -4543,9 +4543,10 @@ applyPluginStyleSheet_fn = function(styleSheet) {
   if (!styleSheet) {
     return;
   }
-  if (typeof CSSStyleSheet !== "undefined" && styleSheet instanceof CSSStyleSheet && "adoptedStyleSheets" in renderRoot) {
-    renderRoot.adoptedStyleSheets = [...renderRoot.adoptedStyleSheets, styleSheet];
-    __privateSet$b(this, _pluginConstructableStyleSheet, styleSheet);
+  const pluginSheet = typeof styleSheet === "string" ? r(styleSheet).styleSheet : styleSheet;
+  if (pluginSheet && "adoptedStyleSheets" in renderRoot) {
+    renderRoot.adoptedStyleSheets = [...renderRoot.adoptedStyleSheets, pluginSheet];
+    __privateSet$b(this, _pluginConstructableStyleSheet, pluginSheet);
     return;
   }
   const styleElement = document.createElement("style");
@@ -5064,7 +5065,7 @@ const _DefaultTextPlugin = class _DefaultTextPlugin extends AbstractNteInputPlug
 };
 _DefaultTextPlugin.types = ["text", "email", "password", "date", "tel"];
 let DefaultTextPlugin = _DefaultTextPlugin;
-const style$j = ':host {\n  display: flex;\n  flex-direction: column;\n  height: auto;\n  min-height: 0;\n  max-height: none;\n}\n\n:host(.inline) {\n  display: inline-flex;\n}\n\n:where(#wrapper) {\n  display: flex;\n  flex-direction: column;\n  flex: 1 1 auto;\n  box-sizing: border-box;\n  height: inherit;\n  min-height: inherit;\n  max-height: inherit;\n}\n\n:where(#field) {\n  flex: 1 1 auto;\n  min-height: 0;\n  grid-template-rows: minmax(0, 1fr);\n}\n\n:where(#field:has(> #label-area:not([hidden]))) {\n  grid-template-rows: auto minmax(0, 1fr);\n}\n\n:host(.compact[label=""]) :where(#field) {\n  grid-template-rows: minmax(0, 1fr);\n}\n\n:where(#control-shell) {\n  min-height: 0;\n  align-self: stretch;\n}\n\n:where(#control-input) {\n  align-self: stretch;\n  flex-direction: column;\n}\n\ntextarea {\n  box-sizing: border-box;\n  width: 100%;\n  min-width: 0;\n  min-height: 0;\n  field-sizing: content;\n  color: inherit;\n  font: inherit;\n  background: transparent;\n  border: 0;\n  outline: 0;\n  overflow-y: auto;\n  resize: none;\n}\n\n@supports (field-sizing: content) and (flex-basis: calc-size(auto, size)) {\n  textarea {\n    flex-basis: calc-size(auto, max(var(--_nte-input-textarea-min-height, 3lh), min(size, var(--_nte-input-textarea-max-height, size))));\n  }\n}';
+const style$j = ':host {\n  display: flex;\n  flex-direction: column;\n  height: auto;\n  min-height: 0;\n  max-height: none;\n}\n\n:host(.inline) {\n  display: inline-flex;\n}\n\n:where(#wrapper) {\n  display: flex;\n  flex-direction: column;\n  flex: 1 1 auto;\n  box-sizing: border-box;\n  height: inherit;\n  min-height: inherit;\n  max-height: inherit;\n}\n\n:where(#field) {\n  flex: 1 1 auto;\n  min-height: 0;\n  grid-template-rows: minmax(0, 1fr);\n}\n\n:where(#field:has(> #label-area:not([hidden]))) {\n  grid-template-rows: auto minmax(0, 1fr);\n}\n\n:host(.compact[label=""]) :where(#field) {\n  grid-template-rows: minmax(0, 1fr);\n}\n\n:where(#control-shell),\n:where(#control),\n:where(#control-input) {\n  box-sizing: border-box;\n  min-height: 0;\n  max-height: 100%;\n}\n\n:where(#control-shell) {\n  align-self: stretch;\n}\n\n:where(#control-input) {\n  align-self: stretch;\n  flex-direction: column;\n}\n\n:where(#start),\n:where(#end) {\n  align-self: flex-start;\n  align-items: center;\n  max-height: 100%;\n}\n\n:where(#start)::slotted(*),\n:where(#end)::slotted(*) {\n  align-self: center;\n  height: auto;\n}\n\ntextarea {\n  box-sizing: border-box;\n  width: 100%;\n  min-width: 0;\n  min-height: 0;\n  field-sizing: content;\n  color: inherit;\n  font: inherit;\n  background: transparent;\n  border: 0;\n  outline: 0;\n  overflow-y: auto;\n  resize: none;\n}\n\n@supports (field-sizing: content) and (flex-basis: calc-size(auto, size)) {\n  textarea {\n    max-height: 100%;\n    flex-basis: calc-size(auto, max(var(--_nte-input-textarea-min-height, 3lh), min(size, var(--_nte-input-textarea-max-height, size))));\n  }\n}';
 const _DefaultTextareaPlugin = class _DefaultTextareaPlugin extends AbstractNteInputPlugin {
   getStyleSheet() {
     return style$j;
@@ -9623,6 +9624,102 @@ __decorateClass$5([
 ProgressBar = __decorateClass$5([
   t("progress-bar")
 ], ProgressBar);
+const weekdays = [
+  "Sonntag",
+  "Montag",
+  "Dienstag",
+  "Mittwoch",
+  "Donnerstag",
+  "Freitag",
+  "Samstag"
+];
+const _LeuffenTableHighlighter = class _LeuffenTableHighlighter extends HTMLElement {
+  constructor() {
+    super();
+    this.observer = new MutationObserver((records) => {
+      if (records.some((record) => record.target !== this.toggle)) {
+        this.refresh();
+      }
+    });
+    this.toggle = document.createElement("button");
+    this.today = document.createElement("span");
+    this.rows = [];
+    this.expanded = false;
+    this.today.className = "today-label";
+    this.today.textContent = " (heute)";
+    this.toggle.type = "button";
+    this.toggle.className = "week-toggle";
+    this.toggle.addEventListener("click", () => {
+      this.expanded = !this.expanded;
+      this.updateVisibility();
+      if (this.expanded && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        for (const row of this.rows) {
+          if (!row.classList.contains("is-today")) {
+            row.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200 });
+          }
+        }
+      }
+    });
+  }
+  connectedCallback() {
+    this.refresh();
+  }
+  disconnectedCallback() {
+    this.observer.disconnect();
+    window.clearTimeout(this.midnight);
+    this.clearMarkers();
+  }
+  attributeChangedCallback() {
+    if (this.isConnected) {
+      this.expanded = false;
+      this.refresh();
+    }
+  }
+  clearMarkers() {
+    this.today.remove();
+    this.toggle.remove();
+    for (const row of this.rows) {
+      row.classList.remove("is-today", "is-other-day");
+    }
+    this.rows = [];
+  }
+  refresh() {
+    this.observer.disconnect();
+    this.clearMarkers();
+    const now = /* @__PURE__ */ new Date();
+    const name = weekdays[now.getDay()];
+    const day = new RegExp("^(" + name + "s?|" + name.slice(0, 2) + ")[.:]?$", "i");
+    const table = this.querySelector("table");
+    if (table) {
+      const rows = Array.from(table.tBodies).flatMap((body) => Array.from(body.rows));
+      const matches = rows.filter((row) => day.test(row.cells[0]?.textContent?.trim() ?? ""));
+      if (matches.length) {
+        this.rows = rows;
+        matches.forEach((row) => row.classList.add("is-today"));
+        matches[0].cells[0].append(this.today);
+        if (this.classList.contains("is-today-only") && matches.length < rows.length) {
+          this.updateVisibility();
+          table.after(this.toggle);
+        }
+      }
+    }
+    this.observer.observe(this, { childList: true, subtree: true, characterData: true });
+    window.clearTimeout(this.midnight);
+    const next = new Date(now);
+    next.setHours(24, 0, 0, 0);
+    this.midnight = window.setTimeout(() => this.refresh(), next.getTime() - now.getTime());
+  }
+  updateVisibility() {
+    for (const row of this.rows) {
+      row.classList.toggle("is-other-day", !this.expanded && !row.classList.contains("is-today"));
+    }
+    this.toggle.setAttribute("aria-expanded", String(this.expanded));
+    this.toggle.textContent = this.expanded ? "Nur heute anzeigen" : "Ganze Woche anzeigen";
+  }
+};
+_LeuffenTableHighlighter.observedAttributes = ["class"];
+let LeuffenTableHighlighter = _LeuffenTableHighlighter;
+customElements.define("leuffen-table-highlighter", LeuffenTableHighlighter);
 const DAY_OF_WEEK = [
   "Sunday",
   "Monday",
@@ -10703,6 +10800,53 @@ NtlImageGallery.styles = [r(resetStyle), r(style$9)];
 NtlImageGallery = __decorateClass$2([
   t("ntl-image-gallery")
 ], NtlImageGallery);
+class NteShareBtn extends HTMLElement {
+  constructor() {
+    super();
+    const slot = document.createElement("slot");
+    slot.textContent = "Teilen";
+    this.attachShadow({ mode: "open" }).append(slot);
+    this.addEventListener("click", () => this.sharePage());
+    this.addEventListener("keydown", (event) => {
+      if (event.key !== "Enter" && event.key !== " ") return;
+      event.preventDefault();
+      if (!event.repeat && event.key === "Enter") this.click();
+    });
+    this.addEventListener("keyup", (event) => {
+      if (event.key === " ") this.click();
+    });
+  }
+  connectedCallback() {
+    if (this.classList.length === 0) this.classList.add("text-link");
+    this.setAttribute("role", "button");
+    if (!this.hasAttribute("tabindex")) this.tabIndex = 0;
+  }
+  async sharePage() {
+    if (this.hidden) return;
+    try {
+      const target = this.getAttribute("url")?.trim();
+      const url = target ? new URL(target, location.origin).href : location.href;
+      const title = this.getAttribute("title") ?? document.title;
+      const text = this.getAttribute("text") ?? "Schau mal, ist das nicht etwas für dich?";
+      if (!window.isSecureContext || typeof navigator.share !== "function") {
+        const subject = encodeURIComponent(title);
+        const body = encodeURIComponent(text ? `${text}\r
+\r
+${url}` : url);
+        console.warn("nte-share-btn: Natives Teilen ist nicht verfügbar. Stattdessen wird ein E-Mail-Entwurf per mailto: geöffnet.");
+        window.location.href = `mailto:?subject=${subject}&body=${body}`;
+        return;
+      }
+      await navigator.share({ url, title, text });
+    } catch (error) {
+      if (error instanceof DOMException && error.name === "AbortError") return;
+      console.error("nte-share-btn: Teilen fehlgeschlagen", error);
+    }
+  }
+}
+if (!customElements.get("nte-share-btn")) {
+  customElements.define("nte-share-btn", NteShareBtn);
+}
 const style$8 = "/* The ShadowDOM Styles */\n#wrapper {\n  height: 100%;\n  width: 100%;\n  display: grid;\n  grid-template-rows: 1fr;\n  grid-template-columns: 1fr 1fr;\n}\n\n#image {\n  width: 100%;\n  height: 100%;\n  grid-row: 1;\n  grid-column: 2;\n  z-index: 0;\n}\n\n#gradient {\n  width: 100%;\n  height: 100%;\n  grid-row: 1;\n  grid-column: 2;\n  z-index: 1;\n}\n\n#content {\n  width: 100%;\n  height: 100%;\n  grid-row: 1;\n  grid-column: 1;\n}";
 var __create$7 = Object.create;
 var __defProp$9 = Object.defineProperty;
@@ -12559,5 +12703,5 @@ registerFormPreset({
     }
   }
 });
-window.elementStylerLoader = () => /* @__PURE__ */ Object.assign({ "../../theme/elements/btn/btn.styler.ts": () => __vitePreload(() => import("./assets/btn.styler-TXEfNLEf.js"), true ? [] : void 0), "../../theme/elements/element-options.styler.ts": () => __vitePreload(() => import("./assets/element-options.styler-D35XRPGh.js"), true ? [] : void 0), "../../theme/elements/hero-button-bar/hero-button-bar.styler.ts": () => __vitePreload(() => import("./assets/hero-button-bar.styler-Bg_GbXLU.js"), true ? [] : void 0), "../../theme/elements/id_footer/id_footer.styler.ts": () => __vitePreload(() => import("./assets/id_footer.styler-SR_68e-V.js"), true ? [] : void 0), "../../theme/elements/id_header-breadcrumbs/id_header-breadcrumbs.styler.ts": () => __vitePreload(() => import("./assets/id_header-breadcrumbs.styler-D6yEKuVO.js"), true ? [] : void 0), "../../theme/elements/id_navbar-contact/id_navbar-contact.styler.ts": () => __vitePreload(() => import("./assets/id_navbar-contact.styler-B6i6EG6X.js"), true ? [] : void 0), "../../theme/elements/nte-card/nte-card.styler.ts": () => __vitePreload(() => import("./assets/nte-card.styler-AJPHIb2v.js"), true ? [] : void 0), "../../theme/elements/nte-image/nte-image.styler.ts": () => __vitePreload(() => import("./assets/nte-image.styler-CnYH2dHr.js"), true ? [] : void 0), "../../theme/elements/nte-navbar/nte-navbar.styler.ts": () => __vitePreload(() => import("./assets/nte-navbar.styler-CwTdZ8aR.js"), true ? [] : void 0), "../../theme/elements/ntl-2col/ntl-2col.styler.ts": () => __vitePreload(() => import("./assets/ntl-2col.styler-D2m3aC1Q.js"), true ? [] : void 0), "../../theme/elements/ntl-card-row/ntl-card-row.styler.ts": () => __vitePreload(() => import("./assets/ntl-card-row.styler-CcR0w49F.js"), true ? [] : void 0), "../../theme/elements/ntl-hero/classes/hero-box.styler.ts": () => __vitePreload(() => import("./assets/hero-box.styler-Dy6mSNIt.js"), true ? [] : void 0), "../../theme/elements/ntl-hero/ntl-hero.styler.ts": () => __vitePreload(() => import("./assets/ntl-hero.styler-Dinjbz07.js"), true ? [] : void 0) });
+window.elementStylerLoader = () => /* @__PURE__ */ Object.assign({ "../../theme/elements/btn/btn.styler.ts": () => __vitePreload(() => import("./assets/btn.styler-TXEfNLEf.js"), true ? [] : void 0), "../../theme/elements/element-options.styler.ts": () => __vitePreload(() => import("./assets/element-options.styler-D35XRPGh.js"), true ? [] : void 0), "../../theme/elements/hero-button-bar/hero-button-bar.styler.ts": () => __vitePreload(() => import("./assets/hero-button-bar.styler-Bg_GbXLU.js"), true ? [] : void 0), "../../theme/elements/id_footer/id_footer.styler.ts": () => __vitePreload(() => import("./assets/id_footer.styler-SR_68e-V.js"), true ? [] : void 0), "../../theme/elements/id_header-breadcrumbs/id_header-breadcrumbs.styler.ts": () => __vitePreload(() => import("./assets/id_header-breadcrumbs.styler-D6yEKuVO.js"), true ? [] : void 0), "../../theme/elements/id_navbar-contact/id_navbar-contact.styler.ts": () => __vitePreload(() => import("./assets/id_navbar-contact.styler-B6i6EG6X.js"), true ? [] : void 0), "../../theme/elements/leuffen-table-highlighter/leuffen-table-highlighter.styler.ts": () => __vitePreload(() => import("./assets/leuffen-table-highlighter.styler-Dh--bfRi.js"), true ? [] : void 0), "../../theme/elements/nte-card/nte-card.styler.ts": () => __vitePreload(() => import("./assets/nte-card.styler-AJPHIb2v.js"), true ? [] : void 0), "../../theme/elements/nte-image/nte-image.styler.ts": () => __vitePreload(() => import("./assets/nte-image.styler-CnYH2dHr.js"), true ? [] : void 0), "../../theme/elements/nte-navbar/nte-navbar.styler.ts": () => __vitePreload(() => import("./assets/nte-navbar.styler-CwTdZ8aR.js"), true ? [] : void 0), "../../theme/elements/ntl-2col/ntl-2col.styler.ts": () => __vitePreload(() => import("./assets/ntl-2col.styler-D2m3aC1Q.js"), true ? [] : void 0), "../../theme/elements/ntl-card-row/ntl-card-row.styler.ts": () => __vitePreload(() => import("./assets/ntl-card-row.styler-CcR0w49F.js"), true ? [] : void 0), "../../theme/elements/ntl-hero/classes/hero-box.styler.ts": () => __vitePreload(() => import("./assets/hero-box.styler-Dy6mSNIt.js"), true ? [] : void 0), "../../theme/elements/ntl-hero/ntl-hero.styler.ts": () => __vitePreload(() => import("./assets/ntl-hero.styler-Dinjbz07.js"), true ? [] : void 0) });
 //# sourceMappingURL=leuffen-tjs2.js.map
