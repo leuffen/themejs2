@@ -76,7 +76,7 @@ jobs:
         uses: actions/checkout@v7
         with:
           repository: nextrap/nextrap-monorepo
-          ref: df13a56e9a45bf142babaa0cc6102cd7ad65cfa1
+          ref: 2457d2f728cf4af99c7398e1993e4f7bd00f05f7
           path: workspaces/nextrap-monorepo
           persist-credentials: false
 

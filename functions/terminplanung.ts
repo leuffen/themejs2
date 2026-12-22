@@ -1,5 +1,6 @@
 import "@nextrap/nte-calendar";
 import "@nextrap/nte-input";
+import { Feedback } from "@nextrap/nte-feedback";
 import "@trunkjs/html-directives";
 import { defineReactiveScope } from "@trunkjs/scope";
 
@@ -66,11 +67,38 @@ function init(controller: HTMLElementTagNameMap["tj-html-directives"], hours: Ho
     calendar.availableDates = [...slots.keys()];
     state.available = slots.size;
   });
-  calendar.addEventListener("change", () => {
+  const proposals = controller.querySelector<HTMLElement>("[data-proposals]")!;
+  calendar.addEventListener("nte-calendar-limit", () => {
+    const count = state.limit === 1 ? "einen Termin" : state.limit === 3 ? "drei Termine" : state.limit + " Termine";
+    void Feedback.info("Sie haben bereits " + count + " ausgewählt. " +
+      "Klicken Sie auf einen vorhandenen Termin, um ihn wieder abzuwählen.");
+  });
+
+  function updateProposals() {
     state.error = "";
     state.selected = calendar.value.map(date => ({
       date, label: dateLabel.format(Date.parse(date)), slots: slots.get(date) ?? [],
     }));
+  }
+
+  calendar.addEventListener("change", () => {
+    updateProposals();
+    if (state.selected.length !== state.limit) return;
+    // Erst nach dem Rendern der x-for-Zeilen zur Auswahl scrollen.
+    requestAnimationFrame(() => {
+      if (state.selected.length !== state.limit) return;
+      proposals.scrollIntoView({
+        block: "center",
+        behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
+      });
+    });
+  });
+  proposals.addEventListener("click", event => {
+    const button = event.target instanceof Element ? event.target.closest("[data-remove-date]") : null;
+    const date = button?.closest("nte-input")?.getAttribute("data-date");
+    if (!date) return;
+    calendar.value = calendar.value.filter(day => day !== date);
+    updateProposals();
   });
   // Nur aktuelle, zum Grund passende Vorschläge an den Formmailer übergeben.
   form.addEventListener("tj-form-submit", event => {
