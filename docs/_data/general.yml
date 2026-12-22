@@ -41,7 +41,7 @@ standorte:
     street: Musterstraße 44
     zip: "12345"
     city: Musterstadt
-    termin_url: "/services/online-termin.html"
+    termin_url: "/services/online-terminplanung.html"
     map_url: "https://www.google.com/maps?q=Deutschland&z=5&output=embed"
     map_link: ~
     # Mock-Kontaktdaten für das Template; vor Kundenbetrieb ersetzen.

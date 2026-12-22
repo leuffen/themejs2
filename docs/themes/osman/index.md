@@ -43,14 +43,14 @@ pid: site
 </table>
 </leuffen-table-highlighter>
 
-[Termin online buchen](/services/online-termin.html){: .btn .btn-primary .w-100}
+[Termin online buchen](/services/online-terminplanung.html){: .btn .btn-primary .w-100}
 {: .footer .content-footer }
 
 ### Spezielle Makulauntersuchungen
 
 Hinweis - Spezielle Makulauntersuchung für Privatpatienten und Selbstzahler.
 
-[Privattermin buchen](/services/online-termin.html){: .btn .btn-primary .w-100}
+[Privattermin buchen](/services/online-terminplanung.html){: .btn .btn-primary .w-100}
 {: .footer .content-footer }
 
 ### Aktuelle Meldungen
@@ -179,7 +179,7 @@ Für Rückfragen und Terminwünsche sind wir gerne für Sie da. Nutzen Sie die f
 - **Online-Terminvergabe:** schnell und bequem über unsere Praxisseite
 {: .list .list-diamond }
 
-[Termin online buchen](/services/online-termin.html){: .btn .btn-primary}
+[Termin online buchen](/services/online-terminplanung.html){: .btn .btn-primary}
 
 
 ---

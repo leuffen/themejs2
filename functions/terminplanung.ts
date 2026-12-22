@@ -52,11 +52,12 @@ function schedule(hours: Hours, reason: string, days: number, lead: number, toda
 
 HTMLDirectives.controllers.terminplanung = directive => {
   const hours: Hours = (window as Window & { openhours?: Hours }).openhours ?? {};
-  const { calendar, reason, form, proposals } = directive.refs as {
+  const { calendar, reason, form, proposals, contact } = directive.refs as {
     calendar: HTMLElementTagNameMap["nte-calendar"];
     reason: HTMLElementTagNameMap["nte-input"];
     form: HTMLElement;
     proposals: HTMLElement;
+    contact: HTMLElement;
   };
   const config = hours._features;
   const reasons = config?.appointments ? [...new Set(config.appointment_reasons ?? [])] : [];
@@ -117,7 +118,17 @@ HTMLDirectives.controllers.terminplanung = directive => {
   directive.on(proposals, "change", event => {
     const input = event.target as HTMLElementTagNameMap["nte-input"];
     const day = state.selected.find(item => item.date === input.dataset["date"]);
-    if (day) day.time = String(input.value ?? "");
+    if (!day) return;
+    const wasComplete = state.selected.every(item => item.time);
+    day.time = String(input.value ?? "");
+    if (wasComplete || !state.selected.every(item => item.time)) return;
+    requestAnimationFrame(() => {
+      if (directive.data !== state || !state.selected.length || !state.selected.every(item => item.time)) return;
+      contact.scrollIntoView({
+        block: "start",
+        behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
+      });
+    });
   });
   directive.on(proposals, "click", event => {
     const button = event.target instanceof Element ? event.target.closest("[data-remove-date]") : null;
@@ -132,7 +143,7 @@ HTMLDirectives.controllers.terminplanung = directive => {
     const validSlots = schedule(hours, state.reason, days, lead);
     const requests: string[] = [];
     for (const { date, label, time } of state.selected) {
-      if (validSlots.get(date)?.includes(time)) requests.push(label + ", " + time);
+      if (validSlots.get(date)?.includes(time)) requests.push(label + ": " + time);
     }
     if (!requests.length || requests.length !== calendar.value.length || requests.length > state.limit
         || !reasons.includes(state.reason) || reason.value !== state.reason) {
@@ -141,6 +152,7 @@ HTMLDirectives.controllers.terminplanung = directive => {
       return;
     }
     const { value } = (event as CustomEvent<{ value: Record<string, unknown> }>).detail;
-    value["Wunschtermine"] = requests.join("\n");
+    value["Wunschtermine"] = requests.join(";\n");
   });
+  form.hidden = false;
 };
