@@ -1,4 +1,9 @@
 _editor: openhours/v1
+_features:
+  appointments: false # Nutzt die interne Terminbuchung
+  vacation: true      # Urlaub und Kurzmeldungen
+  info: true          # Hinweise
+  popup: true         # Nur eigenständige Pop-ups
 table:
   - day: Mo
     time: '08:00 - 13:00<br>14:00 - 17:00'
