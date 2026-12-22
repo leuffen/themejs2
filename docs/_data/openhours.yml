@@ -9,7 +9,6 @@ _features:
       description: "Nur der Titel erscheint auf allen Seiten über der Navigation. Für dringende Hinweise, etwa eine Telefonstörung."
   appointments: true
   appointment_reasons: ["Kontrolle", "Prophylaxe", "Beratung"]
-  max_selections: 3
   vacation: true      # Urlaub und Kurzmeldungen
   info: true          # Hinweise
   popup: true         # Nur eigenständige Pop-ups

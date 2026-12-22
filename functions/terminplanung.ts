@@ -5,11 +5,12 @@ import "@trunkjs/html-directives";
 import { defineReactiveScope } from "@trunkjs/scope";
 
 interface Hours {
-  _features?: { appointments?: boolean; appointment_reasons?: string[]; max_selections?: number };
+  _features?: { appointments?: boolean; appointment_reasons?: string[] };
   json?: { dayOfWeek: string | number; from: string; till: string; reasons?: string[] }[];
   vacation?: { type?: string; is_closed?: boolean; from?: string; till?: string; closed_from?: string; closed_till?: string }[];
 }
 
+const MAX_SELECTIONS = 3;
 const dateLabel = new Intl.DateTimeFormat("de-DE", { dateStyle: "full", timeZone: "UTC" });
 const dayMs = 86400000;
 const iso = (time: number) => new Date(time).toISOString().slice(0, 10);
@@ -49,9 +50,9 @@ function init(controller: HTMLElementTagNameMap["tj-html-directives"], hours: Ho
   const days = Number(controller.dataset["days"]) || 90;
   calendar.start = iso(start);
   calendar.end = iso(start + (days - 1) * dayMs);
-  calendar.maxSelections = config?.max_selections || 3;
+  calendar.maxSelections = MAX_SELECTIONS;
   const state = defineReactiveScope({
-    reasons, reason: "", limit: calendar.maxSelections, available: 0,
+    reasons, reason: "", limit: MAX_SELECTIONS, available: 0,
     selected: [] as { date: string; label: string; slots: string[] }[],
     error: "",
   });
