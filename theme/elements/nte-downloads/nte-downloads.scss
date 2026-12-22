@@ -1,4 +1,11 @@
+@use "@nextrap/nte-downloads" as downloads;
 @use "sass:meta";
+
+// Gemeinsame Struktur vor den individuellen Overrides registrieren.
+nte-downloads:is(.style-default, .style-cards, .style-preview, .style-featured) {
+  @include downloads.group-base();
+  > nte-download.style-parent { @include downloads.download-base(); }
+}
 
 // Registriert die unabhängigen Style-Varianten im Theme-Layer.
 @include meta.load-css("./_style-default");

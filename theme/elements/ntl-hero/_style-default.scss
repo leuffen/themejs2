@@ -3,7 +3,7 @@
 // Registriert die vollständige Komposition am gewählten Element.
 @mixin style-default() {
   ntl-hero.style-default {
-    @include hero.default-style($background: var(--nt-surface-muted));
+    @include hero.default-style($background: var(--nt-surface-muted), $with-base: false);
 
     &.is-compact { @include hero.is-compact(); }
 

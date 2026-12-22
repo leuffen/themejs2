@@ -2,5 +2,5 @@
 
 // Hervorgehobener Einzel-Download mit Medienregion.
 nte-download.style-featured {
-  @include downloads.download-featured-style();
+  @include downloads.download-featured-style($with-base: false);
 }

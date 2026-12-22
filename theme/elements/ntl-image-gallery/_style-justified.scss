@@ -3,7 +3,7 @@
 // Justified Gallery über die öffentliche Nextrap-Mixin-API bereitstellen.
 @mixin style-justified() {
   ntl-image-gallery.style-justified {
-    @include gallery.justified-style();
+    @include gallery.justified-style($with-base: false);
     max-width: var(--nt-container-width);
     margin-inline: auto;
   }

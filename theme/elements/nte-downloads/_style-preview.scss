@@ -2,5 +2,5 @@
 
 // Responsive Downloads mit großer Vorschau.
 nte-downloads.style-preview {
-  @include downloads.preview-style();
+  @include downloads.preview-style($with-base: false);
 }

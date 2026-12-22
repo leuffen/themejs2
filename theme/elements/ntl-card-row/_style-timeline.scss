@@ -57,6 +57,7 @@
     // Entfernt die Kartenoptik und lässt jede Zelle einen gleichwertigen Abschnitt der Zeitachse tragen.
     > nte-card {
       @include card.default-style(
+        $with-base: false,
         $innerPadding: 0,
         $border: 0,
         $background-color: transparent,

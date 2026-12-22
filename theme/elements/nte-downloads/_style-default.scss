@@ -2,5 +2,5 @@
 
 // Kompakte Downloadliste.
 nte-downloads.style-default {
-  @include downloads.default-style();
+  @include downloads.default-style($with-base: false);
 }

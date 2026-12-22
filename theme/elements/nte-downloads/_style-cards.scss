@@ -2,5 +2,5 @@
 
 // Responsive Download-Cards.
 nte-downloads.style-cards {
-  @include downloads.cards-style();
+  @include downloads.cards-style($with-base: false);
 }

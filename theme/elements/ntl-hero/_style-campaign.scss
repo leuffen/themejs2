@@ -5,11 +5,13 @@
 @mixin style-campaign() {
   // Komponiert einen fokussierten Kampagnen-Einstieg für Produktstarts ebenso wie für Beratungsangebote.
   ntl-hero.style-campaign {
-    @include hero.default-style($background: var(--nt-surface), $min-height: 37.5rem, $max-height: none);
-    --bg-color: var(--nt-surface);
+    @include hero.default-style(
+      $background: var(--nt-surface),
+      $min-height: 37.5rem,
+      $max-height: none,
+      $with-base: false
+    );
     --breakpoint: sm, lg;
-    --min-height: 37.5rem;
-    --max-height: none;
 
     position: relative;
     display: block;

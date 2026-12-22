@@ -1,3 +1,4 @@
+import {nestStyleBases} from "./build/nest-style-bases";
 import {defineConfig} from "vite";
 import {resolve} from "node:path";
 import tsconfigPaths from "vite-tsconfig-paths";
@@ -31,6 +32,7 @@ export default defineConfig({
   root: __dirname,
   css: {
     devSourcemap: true,
+    postcss: {plugins: [nestStyleBases]},
   },
   esbuild: {
     sourcemap: true,

@@ -1,6 +1,12 @@
+@use "@nextrap/nte-accordion" as accordion;
 @use "style-default" as s-default;
 @use "style-faq" as s-faq;
 @use "style-process" as s-process;
+
+// Gemeinsame Struktur vor den individuellen Overrides registrieren.
+nte-accordion:is(.style-default, .style-faq, .style-process) {
+  @include accordion.style-base();
+}
 
 // Gibt alle dokumentierten Styles dieses Elements gemeinsam aus.
 @include s-default.style-default();

@@ -4,7 +4,7 @@
 @mixin style-image-text() {
   // Bindet die funktionale Hero-Baseline ein und bewahrt die Bild-und-Text-Komposition.
   ntl-hero.style-image-text {
-    @include hero.default-style($background: var(--nt-surface-muted));
+    @include hero.default-style($background: var(--nt-surface-muted), $with-base: false);
 
     --height-offset: 12.75rem;
 

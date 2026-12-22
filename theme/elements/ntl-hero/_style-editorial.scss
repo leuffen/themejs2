@@ -4,7 +4,7 @@
 @mixin style-editorial() {
   // Zentriert den redaktionellen Einstieg mit optionalem Slider.
   ntl-hero.style-editorial {
-    @include hero.default-style($background: var(--nt-surface-muted));
+    @include hero.default-style($background: var(--nt-surface-muted), $with-base: false);
 
     display: block;
 

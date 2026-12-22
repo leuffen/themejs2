@@ -31,6 +31,7 @@
     // Direkte Cards bilden eine gemeinsame Zitat-Komposition mit kleinem Portrait.
     > nte-card {
       @include card.default-style(
+        $with-base: false,
         $innerPadding: var(--nt-space-5),
         $border: var(--nt-border-width) solid var(--nt-border),
         $background-color: var(--nt-surface-raised),

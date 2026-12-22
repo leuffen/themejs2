@@ -2,5 +2,5 @@
 
 // Einzel-Download mit großer Vorschau.
 nte-download.style-preview {
-  @include downloads.download-preview-style();
+  @include downloads.download-preview-style($with-base: false);
 }
