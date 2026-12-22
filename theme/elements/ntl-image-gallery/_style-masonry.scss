@@ -3,7 +3,7 @@
 // Masonry-Galerie über die öffentliche Nextrap-Mixin-API bereitstellen.
 @mixin style-masonry() {
   ntl-image-gallery.style-masonry {
-    @include gallery.masonry-style();
+    @include gallery.masonry-style($with-base: false);
     max-width: var(--nt-container-width);
     margin-inline: auto;
   }

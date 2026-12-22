@@ -29,6 +29,7 @@
     // Transparente Cards teilen sich die Footer-Fläche und behalten ihre eigenen Inhalte.
     > nte-card {
       @include card.default-style(
+        $with-base: false,
         $innerPadding: var(--nt-space-5),
         $border: 0,
         $background-color: transparent,

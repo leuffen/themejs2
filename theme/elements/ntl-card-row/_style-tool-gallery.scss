@@ -47,6 +47,7 @@
   ntl-card-row.style-tool-gallery {
     > nte-card {
       @include card.default-style(
+        $with-base: false,
         $innerPadding: var(--nt-space-4),
         $border: 0,
         $background-color: transparent,

@@ -16,7 +16,8 @@
     $gap: var(--nt-spacing-text),
     $background-color: $surface,
     $border: $edge,
-    $border-radius: $radius
+    $border-radius: $radius,
+    $with-base: not $row
   );
   @include card.with-region-bleed(image);
   @include header.header();

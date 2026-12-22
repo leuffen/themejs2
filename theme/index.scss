@@ -55,7 +55,22 @@ $profile-scopes: ".variant-default, .variant-raven, .variant-dommer, .variant-os
   ".font-editorial, .font-organic, .font-digital, .font-minimal" + ", " +
   ".font-classic, .font-heritage, .font-modern";
 
-// Liefert genau eine Theme-Basis; der aufrufende Scope bleibt durch :where spezifitätsfrei.
+// Ein expliziter Aufruf-Scope bleibt erhalten. Nur globale Defaults benötigen :root.
+@mixin -scope($profiles: null) {
+  @if & {
+    @if $profiles {
+      &, :where(#{$profiles}) { @content; }
+    } @else {
+      @content;
+    }
+  } @else if $profiles {
+    :where(:root), :where(#{$profiles}) { @content; }
+  } @else {
+    :where(:root) { @content; }
+  }
+}
+
+// Komponenten, Patterns und Utilities können direkt im Layer stehen.
 @mixin theme() {
   // Deklariert die vollständige Reihenfolge vor Reset, Fonts oder Komponenten-Ausgabe.
   @at-root {
@@ -67,23 +82,23 @@ $profile-scopes: ".variant-default, .variant-raven, .variant-dommer, .variant-os
   }
 
   @layer reset {
-    @include reset.reset();
+    @include -scope { @include reset.reset(); }
   }
 
   @layer schemes {
-    @include base.runtime-scheme-selectors();
+    @include -scope { @include base.runtime-scheme-selectors(); }
   }
 
   @layer themes.tokens {
     // Berechnet Derived Tokens aus den Input Tokens desselben Scope-Elements.
-    &, :where(#{$profile-scopes}) {
+    @include -scope($profile-scopes) {
       @include base.runtime-theme-scoped();
     }
   }
 
   @layer themes.base {
     // Wertet Tokens am jeweiligen Scope-Element aus, statt berechnete Root Tokens zu erben.
-    &, :where(body, #{$profile-scopes}) {
+    @include -scope("body, #{$profile-scopes}") {
       @include typography.base();
       background: var(--nt-surface);
     }

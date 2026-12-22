@@ -1,3 +1,4 @@
+@use "@nextrap/nte-card" as card;
 @use "@nextrap/ntl-card-row" as cardRow;
 @use "./style-default" as default;
 @use "./style-ribbon" as ribbon;
@@ -23,6 +24,9 @@ ntl-card-row:is(.style-default,
   .style-tool-gallery) {
   @include cardRow.style-base();
   @include cardRow.with-modifier-classes();
+
+  // Nur direkte Karten dieser zehn Styles teilen Wrapper, Slots und Modifier.
+  > nte-card { @include card.style-base(); }
 }
 
 // Registriert jede Kartenkomposition einmal innerhalb des gemeinsamen Theme-Layers.

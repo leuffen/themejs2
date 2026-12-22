@@ -1,6 +1,6 @@
 @use "@nextrap/nte-downloads" as downloads;
 
-// Kompakter Einzel-Download.
-nte-download.style-default {
+// Der kompakte Download ist die gemeinsame Basis aller vier Einzelstyles.
+nte-download:is(.style-default, .style-card, .style-preview, .style-featured) {
   @include downloads.download-default-style();
 }

@@ -41,6 +41,7 @@
     // Richtet Inhalte und Aktionen gleich hoch aus, ohne die Card-Breiten zu setzen.
     > nte-card {
       @include card.default-style(
+        $with-base: false,
         $innerPadding: var(--nt-spacing-component),
         $gap: var(--nt-spacing-text),
         $border: var(--card-border, 0),

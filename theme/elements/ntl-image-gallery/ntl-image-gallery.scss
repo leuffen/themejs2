@@ -1,3 +1,4 @@
+@use "@nextrap/ntl-image-gallery" as gallery;
 @use "style-default" as gallery-1;
 @use "style-masonry" as gallery-2;
 @use "style-bento" as gallery-3;
@@ -6,6 +7,11 @@
 @use "with-motion" as gallery-6;
 @use "with-grayscale" as gallery-7;
 @use "with-lightbox" as gallery-8;
+
+// Gemeinsame Struktur vor den individuellen Overrides registrieren.
+ntl-image-gallery:is(.style-default, .style-masonry, .style-bento, .style-justified) {
+  @include gallery.default-style();
+}
 
 // Gibt die Gallery-Varianten und kombinierbaren Modifier über den gemeinsamen Theme-Entry aus.
 @include gallery-1.style-default();

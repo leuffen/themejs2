@@ -2,5 +2,5 @@
 
 // Hervorgehobene Downloads.
 nte-downloads.style-featured {
-  @include downloads.featured-style();
+  @include downloads.featured-style($with-base: false);
 }

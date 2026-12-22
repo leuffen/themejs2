@@ -53,6 +53,7 @@
     // Nutzt die öffentliche Card-Baseline, während der Innenabstand den Rhythmus zwischen den Separatoren erzeugt.
     > nte-card {
       @include card.default-style(
+        $with-base: false,
         $innerPadding: var(--nt-space-6),
         $border: 0,
         $background-color: transparent,
