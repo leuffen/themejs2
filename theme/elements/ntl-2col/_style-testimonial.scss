@@ -11,7 +11,7 @@
     color: var(--nt-text);
     background: var(--nt-primary-subtle);
 
-    @include twoCol.default-style(
+    @include twoCol.style-config(
       $innerPadding: var(--nt-spacing-component),
       $gap: clamp(var(--nt-space-4), 3vw, var(--nt-space-7)),
       $background: transparent,

@@ -9,7 +9,7 @@
   ntl-card-row.style-metrics {
     --breakpoint: sm, md;
 
-    @include cardRow.default-style(
+    @include cardRow.style-config(
       $container-width: var(--nt-container-width),
       $gap: var(--nt-space-6),
       $inner-padding: 0,

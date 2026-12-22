@@ -3,7 +3,7 @@
 // Verbindet kurze Information und Aktion zu einem Band für Beratung, Hinweise und Stellenangebote.
 @mixin style-flowline() {
   ntl-2col.style-flowline {
-    @include twoCol.default-style(
+    @include twoCol.style-config(
       $innerPadding: var(--nt-spacing-component),
       $gap: var(--nt-spacing-text),
       $background: var(--nt-primary-subtle),
@@ -11,7 +11,6 @@
       $border-radius: var(--nt-border-radius),
       $objectFit: none,
       $wrapper-bg-color: var(--background),
-      $modifierClasses: false,
       $justify: none
     );
 

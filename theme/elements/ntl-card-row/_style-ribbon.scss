@@ -5,7 +5,7 @@
 // Verbindet kompakte Informationskarten zu einem durchgehenden Band.
 @mixin style-ribbon() {
   ntl-card-row.style-ribbon {
-    @include cardRow.default-style(
+    @include cardRow.style-config(
       $cols: 4,
       $container-width: var(--nt-container-width),
       $gap: 0px,

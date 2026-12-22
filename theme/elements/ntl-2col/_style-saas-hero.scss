@@ -12,7 +12,7 @@
     overflow-x: clip;
     padding-block: clamp(var(--nt-space-8), 8vw, 6rem);
 
-    @include twoCol.default-style(
+    @include twoCol.style-config(
       $innerPadding: 0,
       $gap: var(--nt-space-7),
       $background: transparent,

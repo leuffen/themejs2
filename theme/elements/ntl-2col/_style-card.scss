@@ -8,7 +8,7 @@
     --nt-header: var(--nt-white);
     --nt-text-muted: color-mix(in srgb, var(--nt-white) 78%, transparent);
 
-    @include twoCol.default-style(
+    @include twoCol.style-config(
       $innerPadding: clamp(var(--nt-space-7), 6vw, calc(var(--nt-space-10) + var(--nt-space-2))),
       $gap: clamp(var(--nt-space-6), 6vw, calc(var(--nt-space-10) + var(--nt-space-1))),
       $background: transparent,

@@ -11,7 +11,7 @@
     padding-block: var(--nt-space-7);
 
     // Die Bildautomatik priorisiert mobil das Bild; hier steuert die Schrittfolge selbst Reihenfolge und Bildproportion.
-    @include twoCol.default-style(
+    @include twoCol.style-config(
       $innerPadding: 0,
       $gap: var(--nt-space-7),
       $background: transparent,

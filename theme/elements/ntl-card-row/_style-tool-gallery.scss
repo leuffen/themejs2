@@ -8,7 +8,7 @@
 
   // Nutzt das vorhandene Zwölfspaltenmodell für vier gleichwertige Galeriekarten pro Desktop-Zeile.
   ntl-card-row.style-tool-gallery {
-    @include cardRow.default-style(
+    @include cardRow.style-config(
       $container-width: var(--nt-container-width),
       $cols: 3,
       $gap: var(--nt-space-5),

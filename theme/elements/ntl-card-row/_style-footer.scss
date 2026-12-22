@@ -4,7 +4,7 @@
 // Fasst Kontakt, Navigation und ergänzende Informationen als Footer-Karten zusammen.
 @mixin style-footer() {
   ntl-card-row.style-footer {
-    @include cardRow.default-style(
+    @include cardRow.style-config(
       $container-width: var(--nt-container-width),
       $cols: 4,
       $gap: 0px,

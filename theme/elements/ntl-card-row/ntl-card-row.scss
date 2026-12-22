@@ -1,3 +1,4 @@
+@use "@nextrap/ntl-card-row" as cardRow;
 @use "./style-default" as default;
 @use "./style-ribbon" as ribbon;
 @use "./style-footer" as footer;
@@ -8,6 +9,21 @@
 @use "./style-testimonial" as testimonial;
 @use "./style-timeline" as timeline;
 @use "./style-tool-gallery" as tool-gallery;
+
+// Gemeinsame Baseline und Modifier; style-null bleibt ungestylt.
+ntl-card-row:is(.style-default,
+  .style-ribbon,
+  .style-footer,
+  .style-feature-list,
+  .style-metrics,
+  .style-pricing,
+  .style-stories,
+  .style-testimonial,
+  .style-timeline,
+  .style-tool-gallery) {
+  @include cardRow.style-base();
+  @include cardRow.with-modifier-classes();
+}
 
 // Registriert jede Kartenkomposition einmal innerhalb des gemeinsamen Theme-Layers.
 @include default.style-default();
