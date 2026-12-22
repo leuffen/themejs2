@@ -50,8 +50,8 @@
     ],
     "author": "",
     "dependencies": {
-        "@leuffen/announcements": "^1.0.1",
-        "@leuffen/vite-jekyll-hmr-manager": "^1.0.1",
+        "@leuffen/announcements": "^1.2.0",
+        "@leuffen/vite-jekyll-hmr-manager": "^2.0.0",
         "@micx/lib-js": "^2.1.0",
         "@nextrap/nte-accordion": "^2.0.0",
         "@nextrap/nte-burger": "^2.0.0",
