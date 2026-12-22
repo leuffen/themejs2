@@ -15,6 +15,9 @@
     "skipDefaultLibCheck": true,
     "baseUrl": ".",
     "paths": {
+      "@trunkjs/browser-utils": ["workspaces/trunkjs-monorepo/packages/browser-utils/index.ts"],
+      "@trunkjs/html-directives": ["workspaces/trunkjs-monorepo/packages/html-directives/index.ts"],
+      "@trunkjs/scope": ["workspaces/trunkjs-monorepo/packages/scope/index.ts"],
       // Testet die Discovery-API vor dem Release direkt aus dem Nextrap-Workspace.
       "@nextrap/nte-theme-switcher": [
         "workspaces/nextrap-monorepo/nextrap-elements/nte-theme-switcher/index.ts"
