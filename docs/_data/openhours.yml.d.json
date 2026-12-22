@@ -66,14 +66,30 @@
           "type": "boolean",
           "description": "Interne Terminbuchung. Zeigt strukturierte Öffnungszeiten und Praxisschließung im Editor.",
           "default": false
+        },
+        "appointment_reasons": {
+          "type": "array",
+          "description": "Angebotene Termingründe in Anzeigereihenfolge.",
+          "items": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "uniqueItems": true,
+          "default": []
+        },
+        "max_selections": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 3,
+          "description": "Maximale Anzahl verschiedener Wunschtermine pro Anfrage."
         }
       },
       "additionalProperties": true
     },
     "table": {
       "type": "array",
-        "description": "Table with opening hours. Provide a dedicated row for each day in the week (Mo - Fr).",
-        "items": {
+      "description": "Table with opening hours. Provide a dedicated row for each day in the week (Mo - Fr).",
+      "items": {
         "type": "object",
         "properties": {
           "day": {
@@ -85,7 +101,10 @@
             "description": "Time range, e.g. '08:00 - 12:00<br>13:00 - 17:00'"
           }
         },
-        "required": ["day", "time"]
+        "required": [
+          "day",
+          "time"
+        ]
       }
     },
     "json": {
@@ -94,8 +113,32 @@
         "type": "object",
         "properties": {
           "dayOfWeek": {
-            "type": "integer",
-            "description": "Day of the week represented as a number, e.g. 1"
+            "description": "Wochentag: 0 = Sonntag, 1 = Montag, 2 = Dienstag, 3 = Mittwoch, 4 = Donnerstag, 5 = Freitag, 6 = Samstag. Ein leerer String ist für einen Entwurf erlaubt. Der Page Builder speichert Strings; ältere numerische YAML-Werte werden als Strings gelesen.",
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "",
+                  "0",
+                  "1",
+                  "2",
+                  "3",
+                  "4",
+                  "5",
+                  "6"
+                ]
+              },
+              {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 6
+              }
+            ],
+            "default": "",
+            "examples": [
+              "1",
+              "6"
+            ]
           },
           "from": {
             "type": "string",
@@ -106,11 +149,34 @@
             "description": "End of the time slot, e.g. '12:00'"
           },
           "status": {
-            "type": "string",
-            "description": "Reserved for future use"
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Frei konfigurierbarer Status, üblicherweise aus _status_values. Vorhandene andere Statuswerte sind ebenfalls erlaubt. Kein Status: null oder leerer String (wird beim Speichern zu null).",
+            "default": null,
+            "examples": [
+              "Offen",
+              "Nach Vereinbarung",
+              null
+            ]
+          },
+          "reasons": {
+            "type": "array",
+            "description": "Termingründe für dieses Zeitfenster aus _features.appointment_reasons. Leer oder fehlend erlaubt alle konfigurierten Gründe.",
+            "items": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "uniqueItems": true,
+            "default": []
           }
         },
-        "required": ["dayOfWeek", "from", "till", "status"]
+        "required": [
+          "dayOfWeek",
+          "from",
+          "till"
+        ]
       }
     },
     "vacation": {
@@ -232,5 +298,10 @@
       ]
     }
   },
-  "required": ["_editor", "table", "json", "vacation"]
+  "required": [
+    "_editor",
+    "table",
+    "json",
+    "vacation"
+  ]
 }

@@ -1,0 +1,45 @@
+<tj-html-directives data-terminplanung data-days="90" hidden disabled>
+  <tj-form class="d-grid gap-3">
+    <input type="hidden" name="type" value="Terminanfrage">
+    <p x-show="!reasons.length">Bitte vereinbaren Sie Ihren Termin telefonisch.</p>
+    <label x-show="reasons.length">Termingrund
+      <select class="form-select" name="termingrund" required>
+        <option value="">Bitte auswählen</option>
+        <template x-for="item in reasons" x-key="item">
+          <option x-bind:value="item" x-text="item"></option>
+        </template>
+      </select>
+    </label>
+    <p role="status" x-show="reason &amp;&amp; !available">Für diesen Termingrund sind derzeit keine Zeitfenster verfügbar.</p>
+    <section x-show="available">
+      <h2>Ihre Wunschtermine</h2>
+      <p>Wählen Sie bis zu <span x-text="limit"></span> Tage aus. Klicken Sie zum Abwählen erneut auf den Tag.</p>
+      <nte-calendar style="--nte-calendar-selected:var(--bs-primary,#145b49);--nte-calendar-available:var(--bs-success-bg-subtle,#def3e8)"></nte-calendar>
+    </section>
+    <template x-for="day in selected" x-key="day.date">
+      <label>
+        <strong x-text="day.label"></strong>
+        <select class="form-select" aria-label="Zeitfenster" x-bind:data-date="day.date" required>
+          <option value="">Zeitfenster auswählen</option>
+          <template x-for="slot in day.slots" x-key="slot">
+            <option x-bind:value="slot" x-text="slot"></option>
+          </template>
+        </select>
+      </label>
+    </template>
+    <p role="alert" x-show="error" x-text="error"></p>
+    <section x-show="selected.length">
+      <h2>Wie erreichen wir Sie?</h2>
+      <div class="d-grid gap-3">
+        <nte-input class="with-hoverlabel" type="text" name="name" label="Name" required></nte-input>
+        <nte-input class="with-hoverlabel" type="email" name="email" label="E-Mail" required></nte-input>
+        <nte-input class="with-hoverlabel" type="tel" name="telefon" label="Telefon" required></nte-input>
+        <nte-input type="textarea" name="nachricht" label="Ihre Nachricht (optional)" maxlength="250"></nte-input>
+        <nte-input type="checkbox" name="datenschutz" label="Ich habe die Datenschutzerklärung zur Kenntnis genommen. Meine Angaben, einschließlich gegebenenfalls enthaltener Gesundheitsdaten, werden zur Bearbeitung und Beantwortung meines Anliegens verarbeitet." required></nte-input>
+        <p>Wir melden uns bei Ihnen, um den Termin zu bestätigen. Ihre Anfrage ist noch keine Buchung.</p>
+        <button type="submit" class="btn btn-primary">Terminanfrage senden</button>
+      </div>
+    </section>
+    <small>Terminplanung von <a href="https://leuffen.de/"><img src="/assets/leuffen/leuffen-logo-big.svg" height="18" width="59" alt="Leuffen"></a></small>
+  </tj-form>
+</tj-html-directives>

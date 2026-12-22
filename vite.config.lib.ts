@@ -27,6 +27,7 @@ export default defineConfig({
       entry: {
         index: resolve(__dirname, "index.ts"),
         "functions/formmailer": resolve(__dirname, "functions/formmailer.ts"),
+        "functions/terminplanung": resolve(__dirname, "functions/terminplanung.ts"),
       },
       formats: ["es"],
     },
