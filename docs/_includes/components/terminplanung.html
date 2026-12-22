@@ -2,30 +2,18 @@
   <tj-form class="d-grid gap-3">
     <input type="hidden" name="type" value="Terminanfrage">
     <p x-show="!reasons.length">Bitte vereinbaren Sie Ihren Termin telefonisch.</p>
-    <label x-show="reasons.length">Termingrund
-      <select class="form-select" name="termingrund" required>
-        <option value="">Bitte auswählen</option>
-        <template x-for="item in reasons" x-key="item">
-          <option x-bind:value="item" x-text="item"></option>
-        </template>
-      </select>
-    </label>
+    <nte-input class="is-compact" type="select" name="termingrund" label="Termingrund" required
+      x-show="reasons.length" x-bind:data-options="JSON.stringify([{ value: '', label: 'Bitte auswählen' }, ...reasons])"></nte-input>
     <p role="status" x-show="reason &amp;&amp; !available">Für diesen Termingrund sind derzeit keine Zeitfenster verfügbar.</p>
     <section x-show="available">
       <h2>Ihre Wunschtermine</h2>
       <p>Wählen Sie bis zu <span x-text="limit"></span> Tage aus. Klicken Sie zum Abwählen erneut auf den Tag.</p>
-      <nte-calendar style="--nte-calendar-selected:var(--bs-primary,#145b49);--nte-calendar-available:var(--bs-success-bg-subtle,#def3e8)"></nte-calendar>
+      <nte-calendar past-days="muted"></nte-calendar>
     </section>
     <template x-for="day in selected" x-key="day.date">
-      <label>
-        <strong x-text="day.label"></strong>
-        <select class="form-select" aria-label="Zeitfenster" x-bind:data-date="day.date" required>
-          <option value="">Zeitfenster auswählen</option>
-          <template x-for="slot in day.slots" x-key="slot">
-            <option x-bind:value="slot" x-text="slot"></option>
-          </template>
-        </select>
-      </label>
+      <nte-input class="is-compact" type="select" required
+        x-bind:label="day.label" x-bind:data-date="day.date"
+        x-bind:data-options="JSON.stringify([{ value: '', label: 'Zeitfenster auswählen' }, ...day.slots])"></nte-input>
     </template>
     <p role="alert" x-show="error" x-text="error"></p>
     <section x-show="selected.length">

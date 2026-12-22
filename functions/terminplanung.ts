@@ -1,4 +1,5 @@
 import "@nextrap/nte-calendar";
+import "@nextrap/nte-input";
 import "@trunkjs/html-directives";
 import { defineReactiveScope } from "@trunkjs/scope";
 
@@ -40,7 +41,7 @@ function init(controller: HTMLElementTagNameMap["tj-html-directives"], hours: Ho
   const config = hours._features;
   const reasons = config?.appointments ? [...new Set(config.appointment_reasons ?? [])] : [];
   const calendar = controller.querySelector("nte-calendar")!;
-  const reason = controller.querySelector<HTMLSelectElement>("[name=termingrund]")!;
+  const reason = controller.querySelector<HTMLElementTagNameMap["nte-input"]>("[name=termingrund]")!;
   const form = controller.querySelector("tj-form")!;
   const today = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Berlin" }).format(new Date());
   const start = Date.parse(today) + dayMs;
@@ -56,9 +57,10 @@ function init(controller: HTMLElementTagNameMap["tj-html-directives"], hours: Ho
   controller.data = state;
   let slots = new Map<string, string[]>();
   reason.addEventListener("change", () => {
-    state.reason = reason.value;
+    const selectedReason = String(reason.value ?? "");
+    state.reason = selectedReason;
     state.error = "";
-    slots = reasons.includes(reason.value) ? schedule(hours, reason.value, start, days) : new Map();
+    slots = reasons.includes(selectedReason) ? schedule(hours, selectedReason, start, days) : new Map();
     state.selected = [];
     calendar.value = [];
     calendar.availableDates = [...slots.keys()];
@@ -74,11 +76,11 @@ function init(controller: HTMLElementTagNameMap["tj-html-directives"], hours: Ho
   form.addEventListener("tj-form-submit", event => {
     const requests: string[] = [];
     for (const date of calendar.value) {
-      const slot = controller.querySelector<HTMLSelectElement>('select[data-date="' + date + '"]')?.value;
-      if (slot && slots.get(date)?.includes(slot)) requests.push(dateLabel.format(Date.parse(date)) + ", " + slot);
+      const slot = controller.querySelector<HTMLElementTagNameMap["nte-input"]>('nte-input[data-date="' + date + '"]')?.value;
+      if (typeof slot === "string" && slots.get(date)?.includes(slot)) requests.push(dateLabel.format(Date.parse(date)) + ", " + slot);
     }
     if (!requests.length || requests.length !== calendar.value.length || requests.length > state.limit
-        || !reasons.includes(reason.value) || reason.value !== state.reason) {
+        || !reasons.includes(state.reason) || reason.value !== state.reason) {
       event.preventDefault();
       state.error = "Bitte wählen Sie für jeden Wunschtag ein gültiges Zeitfenster.";
       return;
