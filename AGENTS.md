@@ -7,6 +7,15 @@
   `docs/_layouts/20_body.html` aktualisieren (`data-variant`, `data-color`,
   `data-font`). Nur vorhandene Profile anbieten.
 
+- Bei jeder ThemeJS2-Änderung prüfen, ob Konsumenten-Repositories angepasst
+  werden müssen (z. B. API, Markup, Styles, Dependencies, kopierte Layouts
+  oder Includes). Falls ja, im selben PR einen Eintrag in
+  [MIGRATIONS.md](MIGRATIONS.md) mit Datum, Ausgangs-/Zielversion, betroffenen
+  Dateien, Breaking Changes, konkreten Schritten, Vorher/Nachher und
+  Kompatibilität ergänzen. Ein Breaking Change ohne Migrationseintrag ist
+  unvollständig. Noch unveröffentlichte Einträge unter `Unreleased` sammeln;
+  der Release-Verantwortliche ordnet sie der tatsächlichen Version zu.
+
 Die jeweils verlinkten References sind gemäß den Ladebedingungen verbindlich. Bei gemischten Aufgaben beide Skills verwenden.
 
 ## Klassen und Lesbarkeit
