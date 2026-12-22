@@ -57,8 +57,8 @@ shiller:
 
 ### Aktuelles
 
-<!-- Achtung: Hier werden die aktuellen Hinweise CRM automatisch eingebunden. Bitte Änderungen direkt unter Öffnungzeiten & Urlaub vornehmen. -->
-<leuffen-announcements>Keine aktuellen Hinweise</leuffen-announcements>
+<!-- Meldungen unter Öffnungszeiten & Urlaub pflegen. Warnungen stehen in der Navigation. -->
+<leuffen-announcements type="vacation" display-mode="title">Keine aktuellen Hinweise</leuffen-announcements>
 
 ### Sprechstundenzeiten
 
@@ -75,6 +75,11 @@ Wir bitten um eine Terminvereinbarung.
 Außerhalb der Sprechstundenzeiten wenden sie sich bitte an den KV-Bereitschaftsdienst unter der Telefonnummer [116 117](tel:116117) oder den Notruf unter [112](tel:112).
 
 
+
+---
+{: layout="2;.container"}
+
+<leuffen-announcements class="style-full-output-box" type="info" exclude-variants="warning" display-mode="full"></leuffen-announcements>
 
 ## Individuelle und professionelle medizinische Versorgung
 {: layout="ntl-2col" data-kicker="Musterpraxis in Musterstadt" }
