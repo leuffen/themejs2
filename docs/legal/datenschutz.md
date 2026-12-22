@@ -7,6 +7,7 @@ order: 0
 image: ""
 ptags:
   - footer-nav
+  - footer-legal
   - mininav
 shiller:
   tags: [base, mueller]

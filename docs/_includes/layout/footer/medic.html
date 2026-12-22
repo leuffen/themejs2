@@ -1,15 +1,61 @@
 <footer id="footer" class="style-medic">
-  <div class="footer-groups xl:is-desktop">
-    <address class="small mb-0">{{ location.name | escape }}{% if location.street %} · {{ location.street | escape }}{% endif %}{% if location.city %} · {{ location.zip | escape }} {{ location.city | escape }}{% endif %}</address>
-    <nav aria-label="Footer-Navigation">
-      <ul class="links">
+  {% assign footer_description = page.meta-description | strip_html | normalize_whitespace %}
+  <div class="footer-groups row gx-6 gy-5 gap-0 align-items-start text-start lg:is-desktop">
+    <section class="col-12:lg:col-4" aria-labelledby="footer-medic-address">
+      <address class="mb-0">
+        {% include components/contact/address.html %}
+      </address>
+    </section>
+    <section class="col-12:lg:col-4" aria-labelledby="footer-medic-info">
+      <h3 id="footer-medic-info" class="fs-6">Info</h3>
+      <p class="mb-0">{{ footer_description | escape }}</p>
+    </section>
+    <nav class="col-12:lg:col-4 text-start:lg:text-end" aria-labelledby="footer-medic-navigation">
+      <h3 id="footer-medic-navigation" class="fs-6">Navigation</h3>
+      <ul class="links d-grid gap-2 justify-content-start:lg:justify-content-end">
         {% if demo_navigation_root == empty %}
-          {% include components/navigation/footer.html tag="footer-nav" show_icons=false %}
+          {% include components/navigation/footer.html tag="footer-nav" exclude_tag="footer-legal" show_icons=false %}
         {% else %}
-          {% include components/navigation/footer.html tag="footer-nav" root=demo_navigation_root show_icons=false %}
+          {% include components/navigation/footer.html tag="footer-nav" exclude_tag="footer-legal" root=demo_navigation_root show_icons=false %}
         {% endif %}
       </ul>
+
     </nav>
+  </div>
+  <div class="bottom">
+    <div class="row gx-6 w-100">
+      <div class="col-12:lg:col-6">
+        <nav aria-label="Rechtliche Hinweise">
+          <ul class="meta d-flex flex-wrap list-unstyled mb-0">
+            {% include components/navigation/footer.html tag="footer-legal" show_icons=false %}
+          </ul>
+        </nav>
+      </div>
+      <div class="col-12:lg:col-6">
+        <div class="social d-flex flex-wrap justify-content-end" role="group" aria-label="Social Media">
+          <a href="javascript:void(0)" aria-label="Instagram">
+            <nte-icon class="bi bi-instagram" aria-hidden="true"></nte-icon>
+          </a>
+          <a href="javascript:void(0)" aria-label="Facebook">
+            <nte-icon class="bi bi-facebook" aria-hidden="true"></nte-icon>
+          </a>
+          <a href="javascript:void(0)" aria-label="LinkedIn">
+            <nte-icon class="bi bi-linkedin" aria-hidden="true"></nte-icon>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-divider" aria-hidden="true"></div>
+    <div class="row gx-6 w-100">
+      <div class="col-12">
+        <a href="https://www.epraxis.digital/"
+           style="--seal-size: 120px; display: inline-block; width: var(--seal-size); max-width: 100%;">
+          <img src="{{ '/assets/leuffen/epraxis-siegel-datensparsame-website-150.png' | relative_url }}"
+               width="150" height="150" alt="epraxis.digital – Magazin für Praxismarketing und Digitalisierung"
+               style="display: block; width: 100%; height: auto;">
+        </a>
+      </div>
+    </div>
   </div>
   {% include components/leuffen-footer.html %}
 </footer>

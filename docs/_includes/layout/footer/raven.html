@@ -24,12 +24,17 @@
       <h3 id="footer-raven-legal">Navigation</h3>
       <ul class="links">
         {% if demo_navigation_root == empty %}
-          {% include components/navigation/footer.html tag="footer-nav" show_icons=false %}
+          {% include components/navigation/footer.html tag="footer-nav" exclude_tag="footer-legal" show_icons=false %}
         {% else %}
-          {% include components/navigation/footer.html tag="footer-nav" root=demo_navigation_root show_icons=false %}
+          {% include components/navigation/footer.html tag="footer-nav" exclude_tag="footer-legal" root=demo_navigation_root show_icons=false %}
         {% endif %}
       </ul>
     </section>
   </div>
+  <nav class="bottom" aria-label="Rechtliche Hinweise">
+    <ul class="meta list-unstyled mb-0">
+      {% include components/navigation/footer.html tag="footer-legal" show_icons=false %}
+    </ul>
+  </nav>
   {% include components/leuffen-footer.html style="style-dark" %}
 </footer>

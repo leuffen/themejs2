@@ -8,7 +8,7 @@
     <section>
       <h2>Leuffen</h2>
       <ul class="links">
-        {% include components/navigation/footer.html tag="footer-nav" root=demo_navigation_root show_icons=false %}
+        {% include components/navigation/footer.html tag="footer-nav" exclude_tag="footer-legal" root=demo_navigation_root show_icons=false %}
       </ul>
     </section>
     <section>
@@ -43,10 +43,9 @@
   </nav>
 
   <div class="bottom">
-    <div class="meta">
-      <a href="{{ '/legal/impressum.html' | relative_url }}">Impressum</a>
-      <a href="{{ '/legal/datenschutz.html' | relative_url }}">Datenschutz</a>
-    </div>
+    <ul class="meta list-unstyled mb-0">
+      {% include components/navigation/footer.html tag="footer-legal" show_icons=false %}
+    </ul>
     {% if site.data.general.social_links and site.data.general.social_links != empty %}
     <div class="social" aria-label="Social Links">
       {% for social in site.data.general.social_links %}

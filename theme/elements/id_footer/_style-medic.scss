@@ -1,0 +1,43 @@
+@mixin style-medic() {
+  #footer.style-medic {
+    --footer-background: var(--nt-secondary);
+    --footer-text-color: var(--nt-text-on-secondary);
+    --footer-border: var(--nt-border-width) solid var(--nt-border);
+    --footer-gap: var(--nt-spacing-layout);
+
+    > .footer-groups.row,
+    > .bottom > .row {
+      // Die Row-Utility setzt die horizontalen Ränder ebenfalls mit !important.
+      margin-inline: auto !important;
+    }
+
+    > .footer-groups.row { padding-block: var(--nt-space-7); }
+
+    .company-name {
+      font-size: 1.125em;
+      font-weight: 700;
+    }
+
+    > .bottom {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+
+      :is(.meta, .social) { gap: var(--nt-space-2) var(--gutters-x, 0px); }
+    }
+
+    > .footer-groups > nav > .links a:not(.btn),
+    > .bottom a:not(.btn) {
+      color: color-mix(in srgb, var(--footer-text-color) 80%, transparent);
+      text-decoration: none;
+
+      &:hover, &:focus-visible { color: inherit; text-decoration: underline; }
+    }
+
+    > .footer-groups > :is(section, nav) > h3 {
+      margin: 0 0 var(--nt-space-3);
+      color: inherit;
+      letter-spacing: normal;
+      text-transform: none;
+    }
+  }
+}

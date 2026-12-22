@@ -58,6 +58,7 @@ export default defineConfig({
         assetFileNames: (assetInfo) => assetInfo.name && assetInfo.name.endsWith(".css") ? "[name][extname]" : "assets/[name]-[hash][extname]",
         entryFileNames: "[name].js",
         manualChunks(id) {
+          if (/\.styler\.[cm]?[jt]sx?(?:\?|$)/.test(id)) return "stylers";
           if (id.includes("node_modules")) return "vendor";
         },
         dir: "docs/assets/dist",

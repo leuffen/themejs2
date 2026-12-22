@@ -3,8 +3,10 @@
 @use "style-raven" as raven;
 @use "style-leuffen" as leuffen;
 
-// style-medic bleibt bei der kompakten Basis, style-default folgt dem Profil.
+@use "style-medic" as medic;
+
 @include base.style-default();
+@include medic.style-medic();
 @include raven.style-raven();
 @include leuffen.style-leuffen();
 @include osman.style-osman();

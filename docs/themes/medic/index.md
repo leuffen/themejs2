@@ -11,7 +11,7 @@ meta-description: "Entdecken Sie die Musterpraxis in Musterstadt. Professionelle
   Versorgung, Vorsorge, Diagnostik und IGeL-Leistungen. \U0001FA7A\U0001F469‍⚕️ Jetzt
   Termin vereinbaren! \U0001F4DE"
 layout_override:
-  footer: raven
+  footer: medic
   header: none
 published: true
 title: Medic

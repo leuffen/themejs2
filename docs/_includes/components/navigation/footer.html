@@ -7,6 +7,7 @@ Required:
 Optional:
 - root: normalized directory without leading or trailing slash; empty selects the site root
 - show_icons: renders configured icons; defaults to true
+- exclude_tag: skips items with this tag
 {%- endcomment -%}
 {%- assign show_icons = true -%}
 {%- if include.show_icons == false -%}{%- assign show_icons = false -%}{%- endif -%}
@@ -34,6 +35,9 @@ Optional:
 {%- assign footer_items = footer_items | sort: "order" -%}
 {%- for item in footer_items -%}
 {%- if item.published == false -%}{%- continue -%}{%- endif -%}
+{%- if include.exclude_tag and item.ptags contains include.exclude_tag -%}
+    {%- continue -%}
+{%- endif -%}
 {%- assign item_label = item.short_title | default: item.title -%}
 {%- if item.has_subnav != true -%}
 <li><a href="{{ item.url }}">{% if show_icons and item.nav_icon %}<i class="{{ item.nav_icon }}" aria-hidden="true"></i>{% endif %}{{ item_label }}</a></li>

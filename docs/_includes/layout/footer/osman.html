@@ -2,13 +2,12 @@
   <div class="footer-groups xl:is-desktop">
     <nav aria-label="Footer-Navigation">
       <ul class="links">
-        {% include components/navigation/footer.html tag="footer-nav" root=demo_navigation_root show_icons=false %}
+        {% include components/navigation/footer.html tag="footer-nav" exclude_tag="footer-legal" root=demo_navigation_root show_icons=false %}
       </ul>
     </nav>
     <nav aria-label="Rechtliches">
       <ul class="links">
-        <li><a href="{{ '/legal/impressum.html' | relative_url }}">Impressum</a></li>
-        <li><a href="{{ '/legal/datenschutz.html' | relative_url }}">Datenschutz</a></li>
+        {% include components/navigation/footer.html tag="footer-legal" show_icons=false %}
       </ul>
     </nav>
     {% if site.data.general.social_links and site.data.general.social_links != empty %}
