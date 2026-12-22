@@ -71,6 +71,11 @@ jobs:
           path: workspaces/nextrap-monorepo
           persist-credentials: false
 
+      # Nur für die Terminplanung bis zum Release von nextrap#274 und trunkjs#54.
+      - name: Exclude unpublished appointment packages from registry install
+        if: github.head_ref == 'feat/appointment-selection'
+        run: npm pkg delete 'dependencies.@nextrap/nte-calendar' 'dependencies.@trunkjs/html-directives' 'dependencies.@trunkjs/scope'
+
       # npm bindet vorhandene Workspaces ein und installiert die übrigen Abhängigkeiten aus der Registry.
       - name: Install dependencies
         run: |
@@ -111,6 +116,29 @@ jobs:
           else
             npm update
           fi
+
+      - name: Check out calendar sources for appointment preview
+        if: github.head_ref == 'feat/appointment-selection'
+        uses: actions/checkout@v7
+        with:
+          repository: nextrap/nextrap-monorepo
+          ref: 8a4f51512f4b53dd865defdae7a70caa74f6cb52
+          path: workspaces/nextrap-monorepo
+          sparse-checkout: nextrap-elements/nte-calendar
+          persist-credentials: false
+
+      - name: Check out HTML directives for appointment preview
+        if: github.head_ref == 'feat/appointment-selection'
+        uses: actions/checkout@v7
+        with:
+          repository: trunkjs/trunkjs-monorepo
+          ref: ed3eaf8c3705f620428aeeabe3f4510768fcae77
+          path: workspaces/trunkjs-monorepo
+          sparse-checkout: |
+            packages/html-directives
+            packages/scope
+            packages/browser-utils
+          persist-credentials: false
 
       # Experiment: Build gegen exakt den zugehörigen Nextrap-PR-Commit, nicht gegen npm.
       # Nach Veröffentlichung der neuen Flow-API entfernen und Paketversionen aktualisieren.
