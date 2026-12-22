@@ -131,7 +131,7 @@ jobs:
         uses: actions/checkout@v7
         with:
           repository: trunkjs/trunkjs-monorepo
-          ref: ed3eaf8c3705f620428aeeabe3f4510768fcae77
+          ref: 6e4ff9e1f262f52d2b6c0d425ad0ec0b9dd5c75e
           path: workspaces/trunkjs-monorepo
           sparse-checkout: |
             packages/html-directives

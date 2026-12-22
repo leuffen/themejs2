@@ -1,16 +1,16 @@
-<tj-html-directives data-terminplanung data-days="90" data-lead-workdays="2" hidden disabled>
-  <tj-form class="content-flow">
+<tj-html-directives controller="terminplanung" data-days="90" data-lead-workdays="2">
+  <tj-form class="content-flow" x-ref="form" hidden x-bind:hidden="false">
     <input type="hidden" name="type" value="Terminanfrage">
     <p x-show="!reasons.length">Bitte vereinbaren Sie Ihren Termin telefonisch.</p>
-    <nte-input class="is-compact" type="select" name="termingrund" label="Termingrund" required
+    <nte-input class="is-compact" type="select" name="termingrund" x-ref="reason" label="Termingrund" required
       x-show="reasons.length" x-bind:data-options="JSON.stringify([{ value: '', label: 'Bitte auswählen' }, ...reasons])"></nte-input>
     <p role="status" x-show="reason &amp;&amp; !available">Für diesen Termingrund sind derzeit keine Zeitfenster verfügbar.</p>
     <section class="content-flow" x-show="available">
       <h2>Ihre Wunschtermine</h2>
       <p>Wählen Sie bis zu <span x-text="limit"></span> Tage aus. Klicken Sie zum Abwählen erneut auf den Tag.</p>
-      <nte-calendar past-days="muted"></nte-calendar>
+      <nte-calendar x-ref="calendar" past-days="muted"></nte-calendar>
     </section>
-    <div class="content-flow" data-proposals x-show="selected.length">
+    <div class="content-flow" x-ref="proposals" x-show="selected.length">
       <template x-for="day in selected" x-key="day.date">
         <nte-input class="is-compact" type="select" required
           x-bind:label="day.label" x-bind:data-date="day.date"

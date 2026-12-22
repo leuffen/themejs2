@@ -1,8 +1,7 @@
 import "@nextrap/nte-calendar";
 import "@nextrap/nte-input";
 import { Feedback } from "@nextrap/nte-feedback";
-import "@trunkjs/html-directives";
-import { defineReactiveScope } from "@trunkjs/scope";
+import { HTMLDirectives } from "@trunkjs/html-directives";
 
 interface Hours {
   _features?: { appointments?: boolean; appointment_reasons?: string[] };
@@ -51,29 +50,35 @@ function schedule(hours: Hours, reason: string, days: number, lead: number, toda
   return result;
 }
 
-function init(controller: HTMLElementTagNameMap["tj-html-directives"], hours: Hours) {
+HTMLDirectives.controllers.terminplanung = directive => {
+  const hours: Hours = (window as Window & { openhours?: Hours }).openhours ?? {};
+  const { calendar, reason, form, proposals } = directive.refs as {
+    calendar: HTMLElementTagNameMap["nte-calendar"];
+    reason: HTMLElementTagNameMap["nte-input"];
+    form: HTMLElement;
+    proposals: HTMLElement;
+  };
   const config = hours._features;
   const reasons = config?.appointments ? [...new Set(config.appointment_reasons ?? [])] : [];
-  const calendar = controller.querySelector("nte-calendar")!;
-  const reason = controller.querySelector<HTMLElementTagNameMap["nte-input"]>("[name=termingrund]")!;
-  const form = controller.querySelector("tj-form")!;
   const today = todayInBerlin();
   // Ab morgen vollständig ausgesparte Praxistage. Do + 2 bei Mo–Fr ergibt Di.
-  const configuredLead = Number(controller.dataset["leadWorkdays"]);
+  const configuredLead = Number(directive.dataset["leadWorkdays"]);
   const lead = Number.isSafeInteger(configuredLead) && configuredLead > 0
     ? configuredLead : DEFAULT_LEAD_WORKDAYS;
-  const days = Number(controller.dataset["days"]) || 90;
+  const days = Number(directive.dataset["days"]) || 90;
   calendar.start = iso(today + dayMs);
   calendar.end = iso(today + days * dayMs);
   calendar.maxSelections = MAX_SELECTIONS;
-  const state = defineReactiveScope({
+  const state = directive.reactive({
     reasons, reason: "", limit: MAX_SELECTIONS, available: 0,
-    selected: [] as { date: string; label: string; slots: string[] }[],
+    selected: [] as { date: string; label: string; slots: string[]; time: string }[],
     error: "",
   });
-  controller.data = state;
+  reason.value = "";
+  calendar.value = [];
+  calendar.availableDates = [];
   let slots = new Map<string, string[]>();
-  reason.addEventListener("change", () => {
+  directive.on(reason, "change", () => {
     const selectedReason = String(reason.value ?? "");
     state.reason = selectedReason;
     state.error = "";
@@ -83,8 +88,7 @@ function init(controller: HTMLElementTagNameMap["tj-html-directives"], hours: Ho
     calendar.availableDates = [...slots.keys()];
     state.available = slots.size;
   });
-  const proposals = controller.querySelector<HTMLElement>("[data-proposals]")!;
-  calendar.addEventListener("nte-calendar-limit", () => {
+  directive.on(calendar, "nte-calendar-limit", () => {
     const count = state.limit === 1 ? "einen Termin" : state.limit === 3 ? "drei Termine" : state.limit + " Termine";
     void Feedback.info("Sie haben bereits " + count + " ausgewählt. " +
       "Klicken Sie auf einen vorhandenen Termin, um ihn wieder abzuwählen.");
@@ -94,22 +98,28 @@ function init(controller: HTMLElementTagNameMap["tj-html-directives"], hours: Ho
     state.error = "";
     state.selected = calendar.value.map(date => ({
       date, label: dateLabel.format(Date.parse(date)), slots: slots.get(date) ?? [],
+      time: state.selected.find(day => day.date === date)?.time ?? "",
     }));
   }
 
-  calendar.addEventListener("change", () => {
+  directive.on(calendar, "change", () => {
     updateProposals();
     if (state.selected.length !== state.limit) return;
     // Erst nach dem Rendern der x-for-Zeilen zur Auswahl scrollen.
     requestAnimationFrame(() => {
-      if (state.selected.length !== state.limit) return;
+      if (directive.data !== state || state.selected.length !== state.limit) return;
       proposals.scrollIntoView({
         block: "center",
         behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
       });
     });
   });
-  proposals.addEventListener("click", event => {
+  directive.on(proposals, "change", event => {
+    const input = event.target as HTMLElementTagNameMap["nte-input"];
+    const day = state.selected.find(item => item.date === input.dataset["date"]);
+    if (day) day.time = String(input.value ?? "");
+  });
+  directive.on(proposals, "click", event => {
     const button = event.target instanceof Element ? event.target.closest("[data-remove-date]") : null;
     const date = button?.closest("nte-input")?.getAttribute("data-date");
     if (!date) return;
@@ -117,13 +127,12 @@ function init(controller: HTMLElementTagNameMap["tj-html-directives"], hours: Ho
     updateProposals();
   });
   // Nur aktuelle, zum Grund passende Vorschläge an den Formmailer übergeben.
-  form.addEventListener("tj-form-submit", event => {
+  directive.on(form, "tj-form-submit", event => {
     // Bei länger geöffneten Formularen den Vorlauf erneut prüfen.
     const validSlots = schedule(hours, state.reason, days, lead);
     const requests: string[] = [];
-    for (const date of calendar.value) {
-      const slot = controller.querySelector<HTMLElementTagNameMap["nte-input"]>('nte-input[data-date="' + date + '"]')?.value;
-      if (typeof slot === "string" && validSlots.get(date)?.includes(slot)) requests.push(dateLabel.format(Date.parse(date)) + ", " + slot);
+    for (const { date, label, time } of state.selected) {
+      if (validSlots.get(date)?.includes(time)) requests.push(label + ", " + time);
     }
     if (!requests.length || requests.length !== calendar.value.length || requests.length > state.limit
         || !reasons.includes(state.reason) || reason.value !== state.reason) {
@@ -134,15 +143,4 @@ function init(controller: HTMLElementTagNameMap["tj-html-directives"], hours: Ho
     const { value } = (event as CustomEvent<{ value: Record<string, unknown> }>).detail;
     value["Wunschtermine"] = requests.join("\n");
   });
-  controller.removeAttribute("disabled");
-  controller.hidden = false;
-}
-
-function activate() {
-  const hours = (window as Window & { openhours?: Hours }).openhours ?? {};
-  document.querySelectorAll("tj-html-directives").forEach(controller => {
-    if (controller.hasAttribute("data-terminplanung")) init(controller, hours);
-  });
-}
-if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", activate, { once: true });
-else activate();
+};
