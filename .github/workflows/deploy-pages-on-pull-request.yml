@@ -71,10 +71,19 @@ jobs:
           path: workspaces/nextrap-monorepo
           persist-credentials: false
 
+      - name: Check out calendar sources for appointment preview
+        if: github.head_ref == 'feat/appointment-selection'
+        uses: actions/checkout@v7
+        with:
+          repository: nextrap/nextrap-monorepo
+          ref: 8a4f51512f4b53dd865defdae7a70caa74f6cb52
+          path: workspaces/nextrap-monorepo
+          persist-credentials: false
+
       # Nur für die Terminplanung bis zum Release von nextrap#274 und trunkjs#54.
       - name: Exclude unpublished appointment packages from registry install
         if: github.head_ref == 'feat/appointment-selection'
-        run: npm pkg delete 'dependencies.@nextrap/nte-calendar' 'dependencies.@trunkjs/html-directives' 'dependencies.@trunkjs/scope'
+        run: npm pkg delete 'dependencies.@trunkjs/html-directives' 'dependencies.@trunkjs/scope'
 
       # npm bindet vorhandene Workspaces ein und installiert die übrigen Abhängigkeiten aus der Registry.
       - name: Install dependencies
@@ -82,7 +91,7 @@ jobs:
           # Verhindert die Installation mit einer versehentlich zurückgesetzten npm-Version.
           node --version
           test "$(npm --version)" = "11.19.0" || { echo "::error::Pages benötigt npm 11.19.0 (edgesOut-Regressionsschutz)"; exit 1; }
-          if [ "$GITHUB_HEAD_REF" = "docs/hero-cards-privatleistungen" ]; then
+          if [[ "$GITHUB_HEAD_REF" == "docs/hero-cards-privatleistungen" || "$GITHUB_HEAD_REF" == "feat/appointment-selection" ]]; then
             # Der eingecheckte Lock enthält Links zu hier nicht vorhandenen Leuffen-/TrunkJS-Workspaces.
             # Die PR-Vorschau löst nur tatsächlich eingecheckte Workspaces auf; kein Lock wird geschrieben.
             node --input-type=module -e '
@@ -116,16 +125,6 @@ jobs:
           else
             npm update
           fi
-
-      - name: Check out calendar sources for appointment preview
-        if: github.head_ref == 'feat/appointment-selection'
-        uses: actions/checkout@v7
-        with:
-          repository: nextrap/nextrap-monorepo
-          ref: 8a4f51512f4b53dd865defdae7a70caa74f6cb52
-          path: workspaces/nextrap-monorepo
-          sparse-checkout: nextrap-elements/nte-calendar
-          persist-credentials: false
 
       - name: Check out HTML directives for appointment preview
         if: github.head_ref == 'feat/appointment-selection'
