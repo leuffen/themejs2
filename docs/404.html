@@ -1,0 +1,19 @@
+---
+layout: 10_blanc
+title: 404 – Seite nicht gefunden
+permalink: /404.html
+sitemap: false
+---
+<!-- Der Rückweg zur Startseite funktioniert auch ohne JavaScript und Seitenmenü. -->
+<body class="{{ page.body_class | escape }}">
+  <main class="d-flex flex-column align-items-center justify-content-center gap-3 p-4 text-center"
+        style="min-height: 100vh; min-height: 100dvh">
+    {% include fragments/logo.html %}
+    <h1>
+      <span class="d-block text-primary" style="font-size: clamp(4rem, 12vw, 8rem)">404</span>
+      Seite nicht gefunden
+    </h1>
+    <p>Vielleicht ist der Link veraltet oder die Adresse wurde falsch eingegeben.</p>
+    <a class="btn btn-primary" href="{{ '/' | relative_url }}">Zur Startseite</a>
+  </main>
+</body>
