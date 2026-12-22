@@ -17,24 +17,33 @@ const iso = (time: number) => new Date(time).toISOString().slice(0, 10);
 const clock = (s: string) => /^([01]?\d|2[0-3]):[0-5]\d$/.test(s) ? s.padStart(5, "0") : "";
 
 // Kalendertage in der Praxis-Zeitzone, unabhängig von Sommerzeit und Endgerät.
-function schedule(hours: Hours, reason: string, start: number, days: number) {
+const practiceDate = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Berlin" });
+const todayInBerlin = () => Date.parse(practiceDate.format(new Date()));
+
+function schedule(hours: Hours, reason: string, days: number, lead: number, today = todayInBerlin()) {
   const closures = (hours.vacation ?? []).filter(v => (v.type ?? "vacation") === "vacation" && v.is_closed);
   const result = new Map<string, string[]>();
-  for (let i = 0; i < days; i++) {
-    const time = start + i * dayMs;
+  let workdays = 0;
+  for (let i = 1; i <= days; i++) {
+    const time = today + i * dayMs;
     const day = iso(time);
     if (closures.some(v => {
       const from = v.closed_from || v.from, till = v.closed_till || v.till;
       return from && till && from <= day && day <= till;
     })) continue;
+    // Ein geöffneter Tag zählt nur einmal, unabhängig von Grund und Mittagspause.
+    let open = false;
     const slots = new Set<string>();
     for (const row of hours.json ?? []) {
       if (String(row.dayOfWeek) !== String(new Date(time).getUTCDay())) continue;
-      if (row.reasons?.length && !row.reasons.includes(reason)) continue;
       const from = clock(row.from), till = clock(row.till);
-      if (from && from < till) slots.add(from + " – " + till + " Uhr");
+      if (!from || from >= till) continue;
+      open = true;
+      if (row.reasons?.length && !row.reasons.includes(reason)) continue;
+      slots.add(from + " – " + till + " Uhr");
     }
-    if (slots.size) result.set(day, [...slots]);
+    if (open) workdays++;
+    if (workdays > lead && slots.size) result.set(day, [...slots]);
   }
   return result;
 }
@@ -45,11 +54,13 @@ function init(controller: HTMLElementTagNameMap["tj-html-directives"], hours: Ho
   const calendar = controller.querySelector("nte-calendar")!;
   const reason = controller.querySelector<HTMLElementTagNameMap["nte-input"]>("[name=termingrund]")!;
   const form = controller.querySelector("tj-form")!;
-  const today = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Berlin" }).format(new Date());
-  const start = Date.parse(today) + dayMs;
+  const today = todayInBerlin();
+  // Ab morgen vollständig ausgesparte Praxistage. Do + 2 bei Mo–Fr ergibt Di.
+  const configuredLead = Number(controller.dataset["leadWorkdays"]);
+  const lead = Number.isSafeInteger(configuredLead) && configuredLead >= 0 ? configuredLead : 0;
   const days = Number(controller.dataset["days"]) || 90;
-  calendar.start = iso(start);
-  calendar.end = iso(start + (days - 1) * dayMs);
+  calendar.start = iso(today + dayMs);
+  calendar.end = iso(today + days * dayMs);
   calendar.maxSelections = MAX_SELECTIONS;
   const state = defineReactiveScope({
     reasons, reason: "", limit: MAX_SELECTIONS, available: 0,
@@ -62,7 +73,7 @@ function init(controller: HTMLElementTagNameMap["tj-html-directives"], hours: Ho
     const selectedReason = String(reason.value ?? "");
     state.reason = selectedReason;
     state.error = "";
-    slots = reasons.includes(selectedReason) ? schedule(hours, selectedReason, start, days) : new Map();
+    slots = reasons.includes(selectedReason) ? schedule(hours, selectedReason, days, lead) : new Map();
     state.selected = [];
     calendar.value = [];
     calendar.availableDates = [...slots.keys()];
@@ -103,10 +114,12 @@ function init(controller: HTMLElementTagNameMap["tj-html-directives"], hours: Ho
   });
   // Nur aktuelle, zum Grund passende Vorschläge an den Formmailer übergeben.
   form.addEventListener("tj-form-submit", event => {
+    // Bei länger geöffneten Formularen den Vorlauf erneut prüfen.
+    const validSlots = schedule(hours, state.reason, days, lead);
     const requests: string[] = [];
     for (const date of calendar.value) {
       const slot = controller.querySelector<HTMLElementTagNameMap["nte-input"]>('nte-input[data-date="' + date + '"]')?.value;
-      if (typeof slot === "string" && slots.get(date)?.includes(slot)) requests.push(dateLabel.format(Date.parse(date)) + ", " + slot);
+      if (typeof slot === "string" && validSlots.get(date)?.includes(slot)) requests.push(dateLabel.format(Date.parse(date)) + ", " + slot);
     }
     if (!requests.length || requests.length !== calendar.value.length || requests.length > state.limit
         || !reasons.includes(state.reason) || reason.value !== state.reason) {
