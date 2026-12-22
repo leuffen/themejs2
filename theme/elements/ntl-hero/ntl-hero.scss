@@ -41,6 +41,24 @@ ntl-hero:is(.style-default, .style-image-text, .style-editorial, .style-campaign
 @include is-image-hidden-mobile.is-image-hidden-mobile();
 @include with-background-fade.with-background-fade();
 
+ntl-hero[mode="desktop"] {
+  > nte-image[slot="bg"] {
+    --nte-image-height: 100%;
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  > img[slot="bg"],
+  > picture[slot="bg"],
+  > picture[slot="bg"] > img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
 ntl-hero nte-image {
   @include image.no-indicators();
 
