@@ -11,6 +11,7 @@ interface Hours {
 }
 
 const MAX_SELECTIONS = 3;
+const DEFAULT_LEAD_WORKDAYS = 2;
 const dateLabel = new Intl.DateTimeFormat("de-DE", { dateStyle: "full", timeZone: "UTC" });
 const dayMs = 86400000;
 const iso = (time: number) => new Date(time).toISOString().slice(0, 10);
@@ -23,6 +24,8 @@ const todayInBerlin = () => Date.parse(practiceDate.format(new Date()));
 function schedule(hours: Hours, reason: string, days: number, lead: number, today = todayInBerlin()) {
   const closures = (hours.vacation ?? []).filter(v => (v.type ?? "vacation") === "vacation" && v.is_closed);
   const result = new Map<string, string[]>();
+  // 1 bedeutet nächster Öffnungstag. Ab 2 zählen nur vollständig verstrichene Praxistage.
+  const skippedDays = lead === 1 ? 0 : lead;
   let workdays = 0;
   for (let i = 1; i <= days; i++) {
     const time = today + i * dayMs;
@@ -43,7 +46,7 @@ function schedule(hours: Hours, reason: string, days: number, lead: number, toda
       slots.add(from + " – " + till + " Uhr");
     }
     if (open) workdays++;
-    if (workdays > lead && slots.size) result.set(day, [...slots]);
+    if (workdays > skippedDays && slots.size) result.set(day, [...slots]);
   }
   return result;
 }
@@ -57,7 +60,8 @@ function init(controller: HTMLElementTagNameMap["tj-html-directives"], hours: Ho
   const today = todayInBerlin();
   // Ab morgen vollständig ausgesparte Praxistage. Do + 2 bei Mo–Fr ergibt Di.
   const configuredLead = Number(controller.dataset["leadWorkdays"]);
-  const lead = Number.isSafeInteger(configuredLead) && configuredLead >= 0 ? configuredLead : 0;
+  const lead = Number.isSafeInteger(configuredLead) && configuredLead > 0
+    ? configuredLead : DEFAULT_LEAD_WORKDAYS;
   const days = Number(controller.dataset["days"]) || 90;
   calendar.start = iso(today + dayMs);
   calendar.end = iso(today + days * dayMs);
