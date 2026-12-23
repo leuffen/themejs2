@@ -5,7 +5,7 @@ import { HTMLDirectives } from "@trunkjs/html-directives";
 
 interface Hours {
   _features?: { appointments?: boolean; appointment_reasons?: string[] };
-  json?: { dayOfWeek: string | number; from: string; till: string; reasons?: string[] }[];
+  json?: { dayOfWeek: string | number; from: string; till: string }[];
   vacation?: { type?: string; is_closed?: boolean; from?: string; till?: string; closed_from?: string; closed_till?: string }[];
 }
 
@@ -20,7 +20,8 @@ const clock = (s: string) => /^([01]?\d|2[0-3]):[0-5]\d$/.test(s) ? s.padStart(5
 const practiceDate = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Berlin" });
 const todayInBerlin = () => Date.parse(practiceDate.format(new Date()));
 
-function schedule(hours: Hours, reason: string, days: number, lead: number, today = todayInBerlin()) {
+// Alle Termingründe nutzen dieselben Öffnungszeiten.
+function schedule(hours: Hours, days: number, lead: number, today = todayInBerlin()) {
   const closures = (hours.vacation ?? []).filter(v => (v.type ?? "vacation") === "vacation" && v.is_closed);
   const result = new Map<string, string[]>();
   // 1 bedeutet nächster Öffnungstag. Ab 2 zählen nur vollständig verstrichene Praxistage.
@@ -33,19 +34,17 @@ function schedule(hours: Hours, reason: string, days: number, lead: number, toda
       const from = v.closed_from || v.from, till = v.closed_till || v.till;
       return from && till && from <= day && day <= till;
     })) continue;
-    // Ein geöffneter Tag zählt nur einmal, unabhängig von Grund und Mittagspause.
-    let open = false;
+    // Ein geöffneter Tag zählt nur einmal, auch bei Mittagspause.
     const slots = new Set<string>();
     for (const row of hours.json ?? []) {
       if (String(row.dayOfWeek) !== String(new Date(time).getUTCDay())) continue;
       const from = clock(row.from), till = clock(row.till);
       if (!from || from >= till) continue;
-      open = true;
-      if (row.reasons?.length && !row.reasons.includes(reason)) continue;
       slots.add(from + " – " + till + " Uhr");
     }
-    if (open) workdays++;
-    if (workdays > skippedDays && slots.size) result.set(day, [...slots]);
+    if (!slots.size) continue;
+    workdays++;
+    if (workdays > skippedDays) result.set(day, [...slots]);
   }
   return result;
 }
@@ -83,7 +82,7 @@ HTMLDirectives.controllers.terminplanung = directive => {
     const selectedReason = String(reason.value ?? "");
     state.reason = selectedReason;
     state.error = "";
-    slots = reasons.includes(selectedReason) ? schedule(hours, selectedReason, days, lead) : new Map();
+    slots = reasons.includes(selectedReason) ? schedule(hours, days, lead) : new Map();
     state.selected = [];
     calendar.value = [];
     calendar.availableDates = [...slots.keys()];
@@ -137,10 +136,10 @@ HTMLDirectives.controllers.terminplanung = directive => {
     calendar.value = calendar.value.filter(day => day !== date);
     updateProposals();
   });
-  // Nur aktuelle, zum Grund passende Vorschläge an den Formmailer übergeben.
+  // Nur aktuelle Vorschläge mit gültigem Termingrund an den Formmailer übergeben.
   directive.on(form, "tj-form-submit", event => {
     // Bei länger geöffneten Formularen den Vorlauf erneut prüfen.
-    const validSlots = schedule(hours, state.reason, days, lead);
+    const validSlots = schedule(hours, days, lead);
     const requests: string[] = [];
     for (const { date, label, time } of state.selected) {
       if (validSlots.get(date)?.includes(time)) requests.push(label + ": " + time);
